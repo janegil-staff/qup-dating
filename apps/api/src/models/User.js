@@ -68,8 +68,10 @@ const userSchema = new mongoose.Schema(
     bannedAt: { type: Date, default: null }, // banned people can't sign in and are hidden everywhere
     banReason: { type: String, default: null },
     sessionVersion: { type: Number, default: 0 }, // part of every session token; +1 signs out all devices
-    // Email/password accounts confirm their email with a code (false until then). Older accounts and Google/Apple ones count as confirmed.
+    // Email/password accounts can confirm their email with a code, for a badge (false until then). Older accounts and Google/Apple ones count as confirmed.
     emailVerified: { type: Boolean, default: true },
+    pendingEmail: { type: String, select: false }, // a new address waiting for its code (account settings)
+    paused: { type: Boolean, default: false }, // hidden from Discover, picks and Likes You; matches and chats go on
     appleRefreshToken: { type: String, select: false }, // encrypted; revoked at Apple when the account is deleted (lib/appleTokens.js)
     emailCodeHash: { type: String, select: false }, // SHA-256 of the emailed code, never the code itself
     emailCodeExpires: { type: Date, select: false },

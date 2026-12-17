@@ -56,7 +56,8 @@
     "preferences": "Who you want to meet",
     "remove": "Remove",
     "next": "Next: {{item}}",
-    "worldwide": "Show people worldwide"
+    "worldwide": "Show people worldwide",
+    "emailConfirmed": "Email confirmed"
   },
   "gender": {
     "woman": "Woman",
@@ -101,14 +102,37 @@
   },
   "safety": {
     "report": "Report",
-    "block": "Block"
+    "block": "Block",
+    "unmatch": "Unmatch",
+    "unmatchTitle": "Unmatch {{name}}?",
+    "unmatchText": "The chat disappears for both of you, and you won't see each other again."
   },
   "settings": {
     "language": "Language",
     "theme": "Appearance",
     "themeSystem": "Automatic",
     "themeLight": "Light",
-    "themeDark": "Dark"
+    "themeDark": "Dark",
+    "confirmEmail": "Confirm your email",
+    "confirmEmailText": "Get the “Email confirmed” badge on your profile.",
+    "account": "Account",
+    "changePassword": "Change password",
+    "setPassword": "Set a password",
+    "currentPassword": "Current password",
+    "passwordChanged": "Password changed. Your other devices are signed out.",
+    "changeEmail": "Change email",
+    "newEmail": "New email",
+    "emailCodeSent": "We sent a code to {{email}}. Enter it to switch.",
+    "emailChanged": "Your email is now {{email}}.",
+    "pause": "Pause my profile",
+    "pauseText": "Hide your profile from Discover and Today's picks. Your matches and chats stay.",
+    "pausedBanner": "Your profile is paused. Nobody new can find you.",
+    "resume": "Unpause",
+    "downloadData": "Download my data",
+    "downloadText": "Get a copy of everything we have about you, as a file.",
+    "emailData": "Email me my data",
+    "dataSent": "On its way to {{email}}.",
+    "sendCode": "Send code"
   },
   "errors": {
     "generic": "Something went wrong. Please try again.",
@@ -132,7 +156,7 @@
     "offline": "Can't reach Qup Dating. Check your connection and try again.",
     "codeWrong": "That code isn't right. Check the email and try again.",
     "codeExpired": "That code has expired. Send a new one.",
-    "emailNotVerified": "Confirm your email address first."
+    "sameEmail": "That's already your email address."
   },
   "landing": {
     "subtitle": "Swipe, match and chat with people near you, in your own language.",
@@ -172,7 +196,9 @@
     "resetIgnore": "If you didn't ask for this, you can ignore this email. Your password stays the same.",
     "codeSubject": "{{code}} is your Qup Dating code",
     "codeText": "Enter this code to confirm your email address. It works for 30 minutes.",
-    "codeIgnore": "If you didn't create an account on Qup Dating, you can ignore this email."
+    "codeIgnore": "If you didn't create an account on Qup Dating, you can ignore this email.",
+    "exportSubject": "Your Qup Dating data",
+    "exportText": "Attached is a copy of the data we have about you, as a file (JSON). It contains your messages, so keep it somewhere safe."
   },
   "legal": {
     "terms": "Terms of use",
@@ -303,7 +329,7 @@
     "resend": "Send a new code",
     "resendIn": "Send a new code in {{seconds}} s",
     "resent": "A new code is on its way.",
-    "otherAccount": "Use another account",
-    "spam": "Can't find it? Check your spam folder."
+    "spam": "Can't find it? Check your spam folder.",
+    "later": "Later"
   }
 }

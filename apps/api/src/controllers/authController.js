@@ -27,7 +27,7 @@ export async function register(req, res) {
   const passwordHash = await bcrypt.hash(password, 12);
   let user;
   try {
-    // Not confirmed until they type the code we email (see verifyEmail)
+    // The email isn't confirmed until they type the code we email (optional, earns a badge; see verifyEmail)
     user = await User.create({ name, email, passwordHash, birthDate: new Date(`${birthDate}T00:00:00Z`), locale, emailVerified: false });
   } catch (err) {
     if (err?.code === 11000) throw new HttpError(409, "errors.emailTaken");

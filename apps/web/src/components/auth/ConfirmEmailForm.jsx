@@ -1,8 +1,10 @@
 // apps/web/src/components/auth/ConfirmEmailForm.jsx
-// The 6-digit code from the email. Six boxes on top of one real input, so typing, pasting and the browser's
-// one-time-code autofill all work. Sends by itself when all six digits are in.
+// Confirming the email (optional; earns the "Email confirmed" badge). Opened from the profile, it sends a fresh
+// code. Six boxes on top of one real input, so typing, pasting and the browser's one-time-code autofill all work.
+// Sends by itself when all six digits are in.
 "use client";
 
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { errorKey } from "@qup-dating/shared/i18n";
@@ -29,7 +31,11 @@ export function ConfirmEmailForm() {
   useEffect(() => {
     api
       .me()
-      .then(({ user }) => (user.emailVerified ? router.replace("/discover") : setMe(user)))
+      .then(({ user }) => {
+        if (user.emailVerified) return router.replace("/profile");
+        setMe(user);
+        api.resendCode().catch(() => {}); // a fresh code each time this opens
+      })
       .catch(() => router.replace("/sign-in"));
   }, [router]);
 
@@ -46,7 +52,7 @@ export function ConfirmEmailForm() {
     setNote("");
     try {
       await api.verifyEmail(value);
-      router.replace("/discover");
+      router.replace("/profile");
     } catch (err) {
       setError(t(errorKey(err)));
       setCode("");
@@ -68,11 +74,6 @@ export function ConfirmEmailForm() {
     await api.resendCode().catch(() => {});
     setNote(t("confirm.resent"));
     input.current?.focus();
-  };
-
-  const otherAccount = async () => {
-    await api.logout().catch(() => {});
-    router.replace("/sign-in");
   };
 
   if (!me) return <div className="h-64 animate-pulse rounded-3xl bg-tint" />;
@@ -146,9 +147,9 @@ export function ConfirmEmailForm() {
         </p>
         <p className="text-muted">{t("confirm.spam")}</p>
         <p>
-          <button type="button" onClick={otherAccount} className="font-medium text-muted underline-offset-4 hover:text-ink hover:underline">
-            {t("confirm.otherAccount")}
-          </button>
+          <Link href="/profile" className="font-medium text-muted underline-offset-4 hover:text-ink hover:underline">
+            {t("confirm.later")}
+          </Link>
         </p>
       </div>
     </form>

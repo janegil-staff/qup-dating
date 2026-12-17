@@ -73,6 +73,11 @@ export const resetPasswordSchema = z.object({
 // Deleting your account asks for your password again (accounts made with Google/Apple have none)
 export const deleteAccountSchema = z.object({ password: z.string().max(128).optional() });
 
+// Account settings. currentPassword/password are left out by Google/Apple accounts that have none yet.
+export const changePasswordSchema = z.object({ currentPassword: z.string().max(128).optional(), newPassword });
+export const changeEmailSchema = z.object({ email, password: z.string().max(128).optional() });
+export const pauseSchema = z.object({ paused: z.boolean() });
+
 const unique = (list) => new Set(list).size === list.length;
 
 export const profileSchema = z

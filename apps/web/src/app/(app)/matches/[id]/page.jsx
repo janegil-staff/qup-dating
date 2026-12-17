@@ -168,6 +168,14 @@ export default function ChatPage() {
     router.replace("/matches");
   };
 
+  // Unmatch: ends the match for both without blocking, after asking once
+  const [confirmUnmatch, setConfirmUnmatch] = useState(false);
+  const unmatch = async () => {
+    await api.unmatch(id).catch(() => {});
+    router.replace("/matches");
+  };
+  useRealtime("match:ended", ({ matchId }) => matchId === id && router.replace("/matches")); // they unmatched
+
   if (!person) return <p className="py-20 text-center text-muted">…</p>;
 
   const lastMine = [...messages].reverse().find((m) => m.mine);
@@ -198,9 +206,44 @@ export default function ChatPage() {
           ⋯
         </button>
         {menu && (
-          <button onClick={block} className="absolute end-4 top-14 z-10 rounded-xl bg-surface px-4 py-2.5 text-sm font-semibold text-red-600 shadow-lg ring-1 ring-line">
-            {t("safety.block")}
-          </button>
+          <div role="menu" className="absolute end-4 top-14 z-10 flex min-w-44 flex-col overflow-hidden rounded-xl bg-surface py-1 text-sm font-semibold shadow-lg ring-1 ring-line">
+            <button role="menuitem" onClick={() => (setMenu(false), setConfirmUnmatch(true))} className="px-4 py-2.5 text-start text-ink hover:bg-tint">
+              {t("safety.unmatch")}
+            </button>
+            <button role="menuitem" onClick={block} className="px-4 py-2.5 text-start text-red-600 hover:bg-tint">
+              {t("safety.block")}
+            </button>
+          </div>
+        )}
+        {confirmUnmatch && (
+          <div className="fixed inset-0 z-50 flex items-end justify-center bg-[rgb(10_2_8/0.6)] p-4 sm:items-center" onClick={() => setConfirmUnmatch(false)}>
+            <div
+              role="alertdialog"
+              aria-modal="true"
+              aria-labelledby="unmatch-title"
+              aria-describedby="unmatch-text"
+              onClick={(e) => e.stopPropagation()}
+              className="sheet-up w-full max-w-sm rounded-[28px] bg-surface p-6 text-center text-ink shadow-2xl ring-1 ring-line"
+            >
+              <span className="mx-auto block size-16 overflow-hidden rounded-full">
+                <Avatar person={person} size="lg" />
+              </span>
+              <h2 id="unmatch-title" className="mt-4 text-xl font-bold">
+                {t("safety.unmatchTitle", { name: person.name })}
+              </h2>
+              <p id="unmatch-text" className="mt-2 text-ink-soft">
+                {t("safety.unmatchText")}
+              </p>
+              <div className="mt-6 flex flex-col gap-2">
+                <button autoFocus onClick={unmatch} className="rounded-full bg-rose py-3 font-semibold text-white hover:bg-rose-dark">
+                  {t("safety.unmatch")}
+                </button>
+                <button onClick={() => setConfirmUnmatch(false)} className="rounded-full py-3 font-medium text-muted hover:bg-tint">
+                  {t("account.cancel")}
+                </button>
+              </div>
+            </div>
+          </div>
         )}
       </header>
 

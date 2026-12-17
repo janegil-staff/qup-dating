@@ -56,7 +56,8 @@
     "preferences": "Wen du kennenlernen willst",
     "remove": "Entfernen",
     "next": "Als Nächstes: {{item}}",
-    "worldwide": "Menschen weltweit anzeigen"
+    "worldwide": "Menschen weltweit anzeigen",
+    "emailConfirmed": "E-Mail bestätigt"
   },
   "gender": {
     "woman": "Frau",
@@ -101,14 +102,37 @@
   },
   "safety": {
     "report": "Melden",
-    "block": "Blockieren"
+    "block": "Blockieren",
+    "unmatch": "Match auflösen",
+    "unmatchTitle": "Match mit {{name}} auflösen?",
+    "unmatchText": "Der Chat verschwindet für euch beide, und ihr seht euch nicht wieder."
   },
   "settings": {
     "language": "Sprache",
     "theme": "Darstellung",
     "themeSystem": "Automatisch",
     "themeLight": "Hell",
-    "themeDark": "Dunkel"
+    "themeDark": "Dunkel",
+    "confirmEmail": "E-Mail bestätigen",
+    "confirmEmailText": "Hol dir das Abzeichen „E-Mail bestätigt“ für dein Profil.",
+    "account": "Konto",
+    "changePassword": "Passwort ändern",
+    "setPassword": "Passwort festlegen",
+    "currentPassword": "Aktuelles Passwort",
+    "passwordChanged": "Passwort geändert. Deine anderen Geräte sind abgemeldet.",
+    "changeEmail": "E-Mail ändern",
+    "newEmail": "Neue E-Mail",
+    "emailCodeSent": "Wir haben einen Code an {{email}} geschickt. Gib ihn ein, um zu wechseln.",
+    "emailChanged": "Deine E-Mail ist jetzt {{email}}.",
+    "pause": "Profil pausieren",
+    "pauseText": "Verberge dein Profil in Entdecken und der Tagesauswahl. Deine Matches und Chats bleiben.",
+    "pausedBanner": "Dein Profil ist pausiert. Niemand Neues kann dich finden.",
+    "resume": "Fortsetzen",
+    "downloadData": "Meine Daten herunterladen",
+    "downloadText": "Eine Kopie von allem, was wir über dich haben, als Datei.",
+    "emailData": "Meine Daten per E-Mail",
+    "dataSent": "Unterwegs an {{email}}.",
+    "sendCode": "Code senden"
   },
   "errors": {
     "generic": "Etwas ist schiefgelaufen. Bitte versuche es erneut.",
@@ -132,7 +156,7 @@
     "offline": "Qup Dating ist nicht erreichbar. Prüfe deine Verbindung und versuche es erneut.",
     "codeWrong": "Der Code stimmt nicht. Prüfe die E-Mail und versuch es noch einmal.",
     "codeExpired": "Der Code ist abgelaufen. Fordere einen neuen an.",
-    "emailNotVerified": "Bestätige zuerst deine E-Mail-Adresse."
+    "sameEmail": "Das ist schon deine E-Mail-Adresse."
   },
   "landing": {
     "subtitle": "Swipe, matche und chatte mit Menschen in deiner Nähe, in deiner eigenen Sprache.",
@@ -172,7 +196,9 @@
     "resetIgnore": "Wenn du das nicht warst, kannst du diese E-Mail ignorieren. Dein Passwort bleibt unverändert.",
     "codeSubject": "{{code}} ist dein Code für Qup Dating",
     "codeText": "Gib diesen Code ein, um deine E-Mail-Adresse zu bestätigen. Er gilt 30 Minuten.",
-    "codeIgnore": "Wenn du kein Konto bei Qup Dating erstellt hast, kannst du diese E-Mail ignorieren."
+    "codeIgnore": "Wenn du kein Konto bei Qup Dating erstellt hast, kannst du diese E-Mail ignorieren.",
+    "exportSubject": "Deine Daten von Qup Dating",
+    "exportText": "Im Anhang findest du eine Kopie der Daten, die wir über dich haben, als Datei (JSON). Sie enthält deine Nachrichten, also bewahre sie sicher auf."
   },
   "legal": {
     "terms": "Nutzungsbedingungen",
@@ -303,7 +329,7 @@
     "resend": "Neuen Code senden",
     "resendIn": "Neuen Code in {{seconds}} s senden",
     "resent": "Ein neuer Code ist unterwegs.",
-    "otherAccount": "Anderes Konto verwenden",
-    "spam": "Nicht gefunden? Schau im Spam-Ordner nach."
+    "spam": "Nicht gefunden? Schau im Spam-Ordner nach.",
+    "later": "Später"
   }
 }

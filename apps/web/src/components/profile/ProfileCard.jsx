@@ -10,7 +10,7 @@ import { useEffect, useState } from "react";
 import { GOALS, INTERESTS } from "@qup-dating/shared/profile-options";
 import { LANGUAGES } from "@qup-dating/shared/languages";
 import { useT } from "@/lib/i18n-client";
-import { BriefcaseIcon, ChevronDownIcon, ChevronUpIcon, HeartIcon, PinIcon, RulerIcon, SpeechIcon, StarIcon } from "./icons";
+import { BriefcaseIcon, ChevronDownIcon, ChevronUpIcon, HeartIcon, PinIcon, RulerIcon, SpeechIcon, StarIcon, MailCheckIcon } from "./icons";
 
 const languageName = (code) => LANGUAGES.find((l) => l.code === code)?.name ?? code;
 
@@ -182,6 +182,7 @@ export function ProfileDetails({ person, onLikeItem }) {
     person.heightCm && { icon: RulerIcon, text: `${person.heightCm} cm` },
     person.job && { icon: BriefcaseIcon, text: person.job },
     person.languages?.length && { icon: SpeechIcon, text: person.languages.map(languageName).join(", ") },
+    person.emailConfirmed && { icon: MailCheckIcon, text: t("profile.emailConfirmed") },
   ].filter(Boolean);
 
   return (

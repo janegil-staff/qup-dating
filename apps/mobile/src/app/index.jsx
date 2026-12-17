@@ -12,5 +12,5 @@ export default function Index() {
         <ActivityIndicator color={colors.rose} />
       </View>
     );
-  return <Redirect href={!me ? "/welcome" : me.emailVerified === false ? "/confirm-email" : "/discover"} />;
+  return <Redirect href={me ? "/discover" : "/welcome"} />;
 }

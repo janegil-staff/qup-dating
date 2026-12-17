@@ -26,6 +26,7 @@ import { api } from "@/lib/api";
 import { LanguageSelect } from "@/components/LanguageSelect";
 import { PhotoGrid } from "@/components/PhotoGrid";
 import { DeleteAccount } from "@/components/DeleteAccount";
+import { AccountSettings } from "@/components/AccountSettings";
 import { ProfileCard } from "@/components/profile/ProfileCard";
 import { Verify } from "@/components/profile/Verify";
 import { LocationPicker } from "@/components/LocationPicker";
@@ -221,6 +222,8 @@ export default function ProfilePage() {
       </Card>
 
       <Appearance />
+
+      <AccountSettings />
 
       <DeleteAccount />
       <p className="flex justify-center gap-5 text-sm text-muted">

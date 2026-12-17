@@ -56,7 +56,8 @@
     "preferences": "Koga želiš upoznati",
     "remove": "Ukloni",
     "next": "Sljedeće: {{item}}",
-    "worldwide": "Prikaži osobe iz cijelog svijeta"
+    "worldwide": "Prikaži osobe iz cijelog svijeta",
+    "emailConfirmed": "E-pošta potvrđena"
   },
   "gender": {
     "woman": "Žena",
@@ -101,14 +102,37 @@
   },
   "safety": {
     "report": "Prijavi korisnika",
-    "block": "Blokiraj"
+    "block": "Blokiraj",
+    "unmatch": "Poništi podudaranje",
+    "unmatchTitle": "Poništiti podudaranje s {{name}}?",
+    "unmatchText": "Razgovor nestaje za oboje i više se nećete vidjeti."
   },
   "settings": {
     "language": "Jezik",
     "theme": "Izgled",
     "themeSystem": "Automatski",
     "themeLight": "Svijetli",
-    "themeDark": "Tamni"
+    "themeDark": "Tamni",
+    "confirmEmail": "Potvrdi e-poštu",
+    "confirmEmailText": "Dobij značku „E-pošta potvrđena” na profilu.",
+    "account": "Račun",
+    "changePassword": "Promijeni lozinku",
+    "setPassword": "Postavi lozinku",
+    "currentPassword": "Trenutna lozinka",
+    "passwordChanged": "Lozinka je promijenjena. Ostali uređaji su odjavljeni.",
+    "changeEmail": "Promijeni e-poštu",
+    "newEmail": "Nova e-pošta",
+    "emailCodeSent": "Poslali smo kod na {{email}}. Upiši ga za promjenu.",
+    "emailChanged": "Tvoja e-pošta sada je {{email}}.",
+    "pause": "Pauziraj profil",
+    "pauseText": "Sakrij profil u Otkrij i Današnjem odabiru. Tvoja podudaranja i razgovori ostaju.",
+    "pausedBanner": "Profil ti je pauziran. Nitko novi te ne može pronaći.",
+    "resume": "Nastavi",
+    "downloadData": "Preuzmi moje podatke",
+    "downloadText": "Kopija svega što imamo o tebi, kao datoteka.",
+    "emailData": "Pošalji mi podatke e-poštom",
+    "dataSent": "Na putu prema {{email}}.",
+    "sendCode": "Pošalji kod"
   },
   "errors": {
     "generic": "Nešto je pošlo po zlu. Pokušaj ponovno.",
@@ -132,7 +156,7 @@
     "offline": "Nije moguće spojiti se na Qup Dating. Provjeri vezu i pokušaj ponovno.",
     "codeWrong": "Kod nije točan. Provjeri e-poštu i pokušaj ponovno.",
     "codeExpired": "Kod je istekao. Zatraži novi.",
-    "emailNotVerified": "Najprije potvrdi adresu e-pošte."
+    "sameEmail": "To je već tvoja adresa e-pošte."
   },
   "landing": {
     "subtitle": "Listaj, spajaj se i dopisuj s ljudima u blizini, na svom jeziku.",
@@ -172,7 +196,9 @@
     "resetIgnore": "Ako to nisi bio ti, zanemari ovu poruku. Tvoja lozinka ostaje ista.",
     "codeSubject": "{{code}} je tvoj kod za Qup Dating",
     "codeText": "Upiši ovaj kod kako bi potvrdio adresu e-pošte. Vrijedi 30 minuta.",
-    "codeIgnore": "Ako nisi otvorio račun na Qup Datingu, zanemari ovu poruku."
+    "codeIgnore": "Ako nisi otvorio račun na Qup Datingu, zanemari ovu poruku.",
+    "exportSubject": "Tvoji podaci s Qup Datinga",
+    "exportText": "U privitku je kopija podataka koje imamo o tebi, kao datoteka (JSON). Sadrži tvoje poruke pa je čuvaj na sigurnom."
   },
   "legal": {
     "terms": "Uvjeti korištenja",
@@ -303,7 +329,7 @@
     "resend": "Pošalji novi kod",
     "resendIn": "Novi kod za {{seconds}} s",
     "resent": "Novi kod je na putu.",
-    "otherAccount": "Koristi drugi račun",
-    "spam": "Ne možeš ga naći? Provjeri mapu neželjene pošte."
+    "spam": "Ne možeš ga naći? Provjeri mapu neželjene pošte.",
+    "later": "Kasnije"
   }
 }

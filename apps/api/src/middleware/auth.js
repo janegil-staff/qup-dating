@@ -4,13 +4,8 @@ import { User } from "../models/User.js";
 import { HttpError } from "../lib/HttpError.js";
 import { SESSION_COOKIE, readToken } from "../lib/token.js";
 
-/** Signed in, and the email is confirmed. Most routes use this. */
-export const requireAuth = (req, res, next) => authenticate(req, next, { verified: true });
-
-/** Signed in, even before the email is confirmed: for confirming it, reading yourself, and deleting the account. */
-export const requireSession = (req, res, next) => authenticate(req, next, { verified: false });
-
-async function authenticate(req, next, { verified }) {
+/** Signed in. Confirming the email is optional (it earns a badge), so it isn't checked here. */
+export async function requireAuth(req, res, next) {
   const header = req.get("authorization");
   const token = header?.startsWith("Bearer ") ? header.slice(7) : req.cookies?.[SESSION_COOKIE];
   const session = token ? readToken(token) : null;
@@ -19,11 +14,13 @@ async function authenticate(req, next, { verified }) {
   const user = await User.findById(session.userId);
   if (!user || session.version !== (user.sessionVersion ?? 0)) throw new HttpError(401, "errors.generic"); // gone, or signed out by a password reset
   if (user.bannedAt) throw new HttpError(403, "errors.banned");
-  if (verified && user.emailVerified === false) throw new HttpError(403, "errors.emailNotVerified");
 
   req.user = user;
   next();
 }
+
+/** The same as requireAuth (kept for routes that name it). */
+export const requireSession = requireAuth;
 
 /** After requireAuth: only admins (role "admin", set with npm run admin). */
 export function requireAdmin(req, res, next) {

@@ -56,7 +56,8 @@
     "preferences": "Ką norite sutikti",
     "remove": "Pašalinti",
     "next": "Toliau: {{item}}",
-    "worldwide": "Rodyti žmones iš viso pasaulio"
+    "worldwide": "Rodyti žmones iš viso pasaulio",
+    "emailConfirmed": "El. paštas patvirtintas"
   },
   "gender": {
     "woman": "Moteris",
@@ -101,14 +102,37 @@
   },
   "safety": {
     "report": "Pranešti",
-    "block": "Blokuoti"
+    "block": "Blokuoti",
+    "unmatch": "Atšaukti porą",
+    "unmatchTitle": "Atšaukti porą su {{name}}?",
+    "unmatchText": "Pokalbis dings jums abiem, ir daugiau vienas kito nematysite."
   },
   "settings": {
     "language": "Kalba",
     "theme": "Išvaizda",
     "themeSystem": "Automatinė",
     "themeLight": "Šviesi",
-    "themeDark": "Tamsi"
+    "themeDark": "Tamsi",
+    "confirmEmail": "Patvirtink el. paštą",
+    "confirmEmailText": "Gauk ženklelį „El. paštas patvirtintas“ savo profilyje.",
+    "account": "Paskyra",
+    "changePassword": "Keisti slaptažodį",
+    "setPassword": "Nustatyti slaptažodį",
+    "currentPassword": "Dabartinis slaptažodis",
+    "passwordChanged": "Slaptažodis pakeistas. Kituose įrenginiuose atsijungta.",
+    "changeEmail": "Keisti el. paštą",
+    "newEmail": "Naujas el. paštas",
+    "emailCodeSent": "Išsiuntėme kodą į {{email}}. Įvesk jį, kad pakeistum.",
+    "emailChanged": "Tavo el. paštas dabar {{email}}.",
+    "pause": "Pristabdyti profilį",
+    "pauseText": "Paslėpk profilį skiltyse Atrask ir Šiandienos atranka. Tavo poros ir pokalbiai lieka.",
+    "pausedBanner": "Tavo profilis pristabdytas. Niekas naujas tavęs neras.",
+    "resume": "Tęsti",
+    "downloadData": "Atsisiųsti mano duomenis",
+    "downloadText": "Visko, ką apie tave turime, kopija faile.",
+    "emailData": "Atsiųsti duomenis el. paštu",
+    "dataSent": "Keliauja į {{email}}.",
+    "sendCode": "Siųsti kodą"
   },
   "errors": {
     "generic": "Kažkas nepavyko. Bandyk dar kartą.",
@@ -132,7 +156,7 @@
     "offline": "Nepavyksta pasiekti Qup Dating. Patikrink ryšį ir bandyk dar kartą.",
     "codeWrong": "Kodas neteisingas. Patikrink laišką ir bandyk dar kartą.",
     "codeExpired": "Kodo galiojimas baigėsi. Paprašyk naujo.",
-    "emailNotVerified": "Pirmiausia patvirtink el. pašto adresą."
+    "sameEmail": "Tai jau tavo el. pašto adresas."
   },
   "landing": {
     "subtitle": "Brauk, rask porą ir kalbėkis su žmonėmis netoliese savo kalba.",
@@ -172,7 +196,9 @@
     "resetIgnore": "Jei to neprašėte, galite nekreipti dėmesio į šį laišką. Jūsų slaptažodis nepasikeis.",
     "codeSubject": "{{code}} – tavo Qup Dating kodas",
     "codeText": "Įvesk šį kodą, kad patvirtintum el. pašto adresą. Jis galioja 30 minučių.",
-    "codeIgnore": "Jei nekūrei paskyros Qup Dating, gali šio laiško nepaisyti."
+    "codeIgnore": "Jei nekūrei paskyros Qup Dating, gali šio laiško nepaisyti.",
+    "exportSubject": "Tavo Qup Dating duomenys",
+    "exportText": "Prisegta tavo duomenų kopija faile (JSON). Joje yra tavo žinutės, tad laikyk ją saugiai."
   },
   "legal": {
     "terms": "Naudojimo sąlygos",
@@ -303,7 +329,7 @@
     "resend": "Siųsti naują kodą",
     "resendIn": "Naujas kodas po {{seconds}} s",
     "resent": "Naujas kodas jau keliauja.",
-    "otherAccount": "Naudoti kitą paskyrą",
-    "spam": "Nerandi? Patikrink šlamšto aplanką."
+    "spam": "Nerandi? Patikrink šlamšto aplanką.",
+    "later": "Vėliau"
   }
 }

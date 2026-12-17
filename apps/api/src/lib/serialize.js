@@ -20,6 +20,7 @@ export function publicProfile(user, distanceMeters) {
     languages: [...(user.languages ?? [])],
     lastActiveAt: user.lastActiveAt ?? null,
     verified: user.verification?.status === "approved",
+    emailConfirmed: user.emailVerified !== false, // optional: shown as a badge in the full profile
   };
 }
 
@@ -41,6 +42,7 @@ export function privateProfile(user) {
     isAdmin: user.role === "admin",
     hasPassword: user.passwordSet !== false,
     emailVerified: user.emailVerified !== false,
+    paused: Boolean(user.paused),
     verification: verificationView(user.verification),
   };
 }

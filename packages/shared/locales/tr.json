@@ -56,7 +56,8 @@
     "preferences": "Kiminle tanışmak istiyorsun",
     "remove": "Kaldır",
     "next": "Sıradaki: {{item}}",
-    "worldwide": "Dünyanın her yerinden kişileri göster"
+    "worldwide": "Dünyanın her yerinden kişileri göster",
+    "emailConfirmed": "E-posta doğrulandı"
   },
   "gender": {
     "woman": "Kadın",
@@ -101,14 +102,37 @@
   },
   "safety": {
     "report": "Bildir",
-    "block": "Engelle"
+    "block": "Engelle",
+    "unmatch": "Eşleşmeyi kaldır",
+    "unmatchTitle": "{{name}} ile eşleşme kaldırılsın mı?",
+    "unmatchText": "Sohbet ikiniz için de kaybolur ve birbirinizi bir daha görmezsiniz."
   },
   "settings": {
     "language": "Dil",
     "theme": "Görünüm",
     "themeSystem": "Otomatik",
     "themeLight": "Açık",
-    "themeDark": "Koyu"
+    "themeDark": "Koyu",
+    "confirmEmail": "E-postanı doğrula",
+    "confirmEmailText": "Profilinde “E-posta doğrulandı” rozetini al.",
+    "account": "Hesap",
+    "changePassword": "Şifreyi değiştir",
+    "setPassword": "Şifre oluştur",
+    "currentPassword": "Mevcut şifre",
+    "passwordChanged": "Şifre değiştirildi. Diğer cihazlarında oturum kapatıldı.",
+    "changeEmail": "E-postayı değiştir",
+    "newEmail": "Yeni e-posta",
+    "emailCodeSent": "{{email}} adresine bir kod gönderdik. Değiştirmek için kodu gir.",
+    "emailChanged": "E-postan artık {{email}}.",
+    "pause": "Profilimi duraklat",
+    "pauseText": "Profilini Keşfet ve Günün seçimlerinden gizle. Eşleşmelerin ve sohbetlerin kalır.",
+    "pausedBanner": "Profilin duraklatıldı. Yeni kimse seni bulamaz.",
+    "resume": "Devam et",
+    "downloadData": "Verilerimi indir",
+    "downloadText": "Hakkında sahip olduğumuz her şeyin bir kopyası, dosya olarak.",
+    "emailData": "Verilerimi e-postayla gönder",
+    "dataSent": "{{email}} adresine gönderiliyor.",
+    "sendCode": "Kod gönder"
   },
   "errors": {
     "generic": "Bir şeyler ters gitti. Lütfen tekrar dene.",
@@ -132,7 +156,7 @@
     "offline": "Qup Dating'e ulaşılamıyor. Bağlantını kontrol edip tekrar dene.",
     "codeWrong": "Kod doğru değil. E-postayı kontrol edip tekrar dene.",
     "codeExpired": "Kodun süresi doldu. Yeni bir kod iste.",
-    "emailNotVerified": "Önce e-posta adresini doğrula."
+    "sameEmail": "Bu zaten senin e-posta adresin."
   },
   "landing": {
     "subtitle": "Yakınındaki insanlarla kendi dilinde kaydır, eşleş ve sohbet et.",
@@ -172,7 +196,9 @@
     "resetIgnore": "Bunu sen istemediysen bu e-postayı yok sayabilirsin. Şifren aynı kalır.",
     "codeSubject": "{{code}} Qup Dating kodun",
     "codeText": "E-posta adresini doğrulamak için bu kodu gir. 30 dakika geçerlidir.",
-    "codeIgnore": "Qup Dating'de hesap oluşturmadıysan bu e-postayı yok sayabilirsin."
+    "codeIgnore": "Qup Dating'de hesap oluşturmadıysan bu e-postayı yok sayabilirsin.",
+    "exportSubject": "Qup Dating verilerin",
+    "exportText": "Hakkında sahip olduğumuz verilerin bir kopyası ekte, dosya olarak (JSON). Mesajlarını içerir, bu yüzden güvenli bir yerde sakla."
   },
   "legal": {
     "terms": "Kullanım koşulları",
@@ -303,7 +329,7 @@
     "resend": "Yeni kod gönder",
     "resendIn": "{{seconds}} sn sonra yeni kod",
     "resent": "Yeni bir kod yolda.",
-    "otherAccount": "Başka bir hesap kullan",
-    "spam": "Bulamadın mı? Spam klasörüne bak."
+    "spam": "Bulamadın mı? Spam klasörüne bak.",
+    "later": "Sonra"
   }
 }

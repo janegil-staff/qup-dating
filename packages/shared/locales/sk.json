@@ -56,7 +56,8 @@
     "preferences": "Koho chcete spoznať",
     "remove": "Odstrániť",
     "next": "Ďalej: {{item}}",
-    "worldwide": "Zobrazovať ľudí z celého sveta"
+    "worldwide": "Zobrazovať ľudí z celého sveta",
+    "emailConfirmed": "E-mail overený"
   },
   "gender": {
     "woman": "Žena",
@@ -101,14 +102,37 @@
   },
   "safety": {
     "report": "Nahlásiť",
-    "block": "Zablokovať"
+    "block": "Zablokovať",
+    "unmatch": "Zrušiť zhodu",
+    "unmatchTitle": "Zrušiť zhodu s {{name}}?",
+    "unmatchText": "Chat zmizne vám obom a už sa neuvidíte."
   },
   "settings": {
     "language": "Jazyk",
     "theme": "Vzhľad",
     "themeSystem": "Automaticky",
     "themeLight": "Svetlý",
-    "themeDark": "Tmavý"
+    "themeDark": "Tmavý",
+    "confirmEmail": "Overte svoj e-mail",
+    "confirmEmailText": "Získajte na profil odznak „E-mail overený“.",
+    "account": "Účet",
+    "changePassword": "Zmeniť heslo",
+    "setPassword": "Nastaviť heslo",
+    "currentPassword": "Aktuálne heslo",
+    "passwordChanged": "Heslo zmenené. Ostatné zariadenia boli odhlásené.",
+    "changeEmail": "Zmeniť e-mail",
+    "newEmail": "Nový e-mail",
+    "emailCodeSent": "Poslali sme kód na {{email}}. Zadajte ho na zmenu.",
+    "emailChanged": "Váš e-mail je teraz {{email}}.",
+    "pause": "Pozastaviť profil",
+    "pauseText": "Skryte profil v Objavovať a Dnešnom výbere. Vaše zhody a chaty zostanú.",
+    "pausedBanner": "Váš profil je pozastavený. Nikto nový vás nenájde.",
+    "resume": "Pokračovať",
+    "downloadData": "Stiahnuť moje údaje",
+    "downloadText": "Kópia všetkého, čo o vás máme, ako súbor.",
+    "emailData": "Poslať údaje e-mailom",
+    "dataSent": "Na ceste na {{email}}.",
+    "sendCode": "Poslať kód"
   },
   "errors": {
     "generic": "Niečo sa pokazilo. Skús to znova.",
@@ -132,7 +156,7 @@
     "offline": "Nedá sa spojiť s Qup Dating. Skontrolujte pripojenie a skúste to znova.",
     "codeWrong": "Kód nie je správny. Skontrolujte e-mail a skúste to znova.",
     "codeExpired": "Platnosť kódu vypršala. Pošlite si nový.",
-    "emailNotVerified": "Najprv potvrďte svoju e-mailovú adresu."
+    "sameEmail": "To už je váš e-mail."
   },
   "landing": {
     "subtitle": "Swipuj, matchuj a chatuj s ľuďmi v okolí, vo svojom jazyku.",
@@ -172,7 +196,9 @@
     "resetIgnore": "Ak ste o to nežiadali, môžete tento e-mail ignorovať. Vaše heslo zostane rovnaké.",
     "codeSubject": "{{code}} je váš kód pre Qup Dating",
     "codeText": "Zadajte tento kód a potvrďte svoju e-mailovú adresu. Platí 30 minút.",
-    "codeIgnore": "Ak ste si účet na Qup Dating nevytvorili, môžete tento e-mail ignorovať."
+    "codeIgnore": "Ak ste si účet na Qup Dating nevytvorili, môžete tento e-mail ignorovať.",
+    "exportSubject": "Vaše údaje z Qup Dating",
+    "exportText": "V prílohe je kópia údajov, ktoré o vás máme, ako súbor (JSON). Obsahuje vaše správy, preto ho bezpečne uložte."
   },
   "legal": {
     "terms": "Podmienky používania",
@@ -303,7 +329,7 @@
     "resend": "Poslať nový kód",
     "resendIn": "Nový kód o {{seconds}} s",
     "resent": "Nový kód je na ceste.",
-    "otherAccount": "Použiť iný účet",
-    "spam": "Neviete ho nájsť? Pozrite sa do spamu."
+    "spam": "Neviete ho nájsť? Pozrite sa do spamu.",
+    "later": "Neskôr"
   }
 }

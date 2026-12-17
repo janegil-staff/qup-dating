@@ -34,6 +34,7 @@ import { LocationPicker } from "../../components/LocationPicker";
 import { unregisterPush } from "../../lib/push";
 import { signOutOfGoogle } from "../../lib/socialSignIn";
 import { LanguagePicker } from "../../components/LanguagePicker";
+import { AccountCard } from "../../components/AccountCard";
 import { LegalLinks } from "../../components/LegalLinks";
 import { ProfileCard, ProfileDetails } from "../../components/ProfileCard";
 import { useColors, useStyles, useTheme } from "../../lib/themeMode";
@@ -274,6 +275,8 @@ export default function Profile() {
         </Card>
 
         <Appearance />
+
+        <AccountCard />
 
         <PrimaryButton label={t("profile.save")} onPress={save} arrow={false} />
         {!!status.text && <Text style={[styles.status, status.error && { color: colors.danger }]}>{status.text}</Text>}

@@ -3,7 +3,7 @@ import { Router } from "express";
 import { messageSchema, reactionSchema } from "@qup-dating/shared/schemas";
 import { validate } from "../middleware/validate.js";
 import { requireAuth } from "../middleware/auth.js";
-import { chatPhotoSign, listMatches, listMessages, react, readMatch, sendMessage } from "../controllers/matchController.js";
+import { chatPhotoSign, listMatches, listMessages, react, readMatch, sendMessage, unmatch } from "../controllers/matchController.js";
 
 const router = Router();
 
@@ -12,6 +12,7 @@ router.get("/", listMatches);
 router.get("/:id/messages", listMessages);
 router.post("/:id/messages", validate(messageSchema), sendMessage);
 router.post("/:id/read", readMatch);
+router.post("/:id/unmatch", unmatch);
 router.post("/:id/photo-sign", chatPhotoSign);
 router.post("/:id/messages/:messageId/reaction", validate(reactionSchema), react);
 

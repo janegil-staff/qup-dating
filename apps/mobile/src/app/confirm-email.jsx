@@ -1,6 +1,7 @@
 // apps/mobile/src/app/confirm-email.jsx
-// After sign-up with email and password: type the 6-digit code from the email. Six boxes on top of one real
-// input, so typing, pasting and iOS's code suggestion from Mail all work. Sends by itself at six digits.
+// Confirming the email (optional; earns the "Email confirmed" badge), opened from the profile. Sends a fresh code
+// when it opens. Six boxes on top of one real input, so typing, pasting and iOS's code suggestion from Mail all
+// work. Sends by itself at six digits.
 import { useEffect, useRef, useState } from "react";
 import { KeyboardAvoidingView, Platform, Pressable, ScrollView, Text, TextInput, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -22,7 +23,7 @@ export default function ConfirmEmail() {
   const c = useColors();
   const styles = useStyles(makeStyles);
   const t = useT();
-  const { api, me, setMe, signOut, ready } = useAuth();
+  const { api, me, setMe, ready } = useAuth();
   const input = useRef(null);
   const [code, setCode] = useState("");
   const [error, setError] = useState("");
@@ -32,13 +33,17 @@ export default function ConfirmEmail() {
   const [focused, setFocused] = useState(true);
 
   useEffect(() => {
+    if (me?.emailVerified === false) api.resendCode().catch(() => {}); // a fresh code each time this opens
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+
+  useEffect(() => {
     if (wait <= 0) return;
     const timer = setTimeout(() => setWait((w) => w - 1), 1000);
     return () => clearTimeout(timer);
   }, [wait]);
 
   if (ready && !me) return <Redirect href="/welcome" />;
-  if (me && me.emailVerified !== false) return <Redirect href="/discover" />;
+  if (me && me.emailVerified !== false && !busy) return <Redirect href="/profile" />;
 
   const submit = async (value = code) => {
     if (value.length !== LENGTH || busy) return;
@@ -48,7 +53,7 @@ export default function ConfirmEmail() {
     try {
       const { user } = await api.verifyEmail(value);
       setMe(user);
-      router.replace("/discover");
+      back();
     } catch (err) {
       setError(withDetail(t(errorKey(err)), err));
       setCode("");
@@ -71,10 +76,7 @@ export default function ConfirmEmail() {
     setNote(t("confirm.resent"));
   };
 
-  const otherAccount = async () => {
-    await signOut();
-    router.replace("/welcome");
-  };
+  const back = () => (router.canGoBack() ? router.back() : router.replace("/profile"));
 
   return (
     <SafeAreaView style={styles.screen}>
@@ -141,8 +143,8 @@ export default function ConfirmEmail() {
             </Text>
           </Pressable>
           <Text style={styles.spam}>{t("confirm.spam")}</Text>
-          <Pressable onPress={otherAccount} hitSlop={8} accessibilityRole="button">
-            <Text style={styles.other}>{t("confirm.otherAccount")}</Text>
+          <Pressable onPress={back} hitSlop={8} accessibilityRole="button">
+            <Text style={styles.other}>{t("confirm.later")}</Text>
           </Pressable>
         </ScrollView>
       </KeyboardAvoidingView>

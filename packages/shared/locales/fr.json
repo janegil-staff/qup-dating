@@ -56,7 +56,8 @@
     "preferences": "Qui tu veux rencontrer",
     "remove": "Retirer",
     "next": "Ensuite : {{item}}",
-    "worldwide": "Afficher des personnes du monde entier"
+    "worldwide": "Afficher des personnes du monde entier",
+    "emailConfirmed": "E-mail confirmé"
   },
   "gender": {
     "woman": "Femme",
@@ -101,14 +102,37 @@
   },
   "safety": {
     "report": "Signaler",
-    "block": "Bloquer"
+    "block": "Bloquer",
+    "unmatch": "Annuler le match",
+    "unmatchTitle": "Annuler le match avec {{name}} ?",
+    "unmatchText": "La discussion disparaît pour vous deux, et vous ne vous reverrez plus."
   },
   "settings": {
     "language": "Langue",
     "theme": "Apparence",
     "themeSystem": "Automatique",
     "themeLight": "Clair",
-    "themeDark": "Sombre"
+    "themeDark": "Sombre",
+    "confirmEmail": "Confirmer votre e-mail",
+    "confirmEmailText": "Obtenez le badge « E-mail confirmé » sur votre profil.",
+    "account": "Compte",
+    "changePassword": "Changer le mot de passe",
+    "setPassword": "Créer un mot de passe",
+    "currentPassword": "Mot de passe actuel",
+    "passwordChanged": "Mot de passe changé. Vos autres appareils sont déconnectés.",
+    "changeEmail": "Changer d'e-mail",
+    "newEmail": "Nouvel e-mail",
+    "emailCodeSent": "Nous avons envoyé un code à {{email}}. Saisissez-le pour changer.",
+    "emailChanged": "Votre e-mail est maintenant {{email}}.",
+    "pause": "Mettre mon profil en pause",
+    "pauseText": "Masquez votre profil dans Découvrir et la Sélection du jour. Vos matchs et discussions restent.",
+    "pausedBanner": "Votre profil est en pause. Personne de nouveau ne peut vous trouver.",
+    "resume": "Reprendre",
+    "downloadData": "Télécharger mes données",
+    "downloadText": "Une copie de tout ce que nous avons sur vous, sous forme de fichier.",
+    "emailData": "M'envoyer mes données par e-mail",
+    "dataSent": "En route vers {{email}}.",
+    "sendCode": "Envoyer le code"
   },
   "errors": {
     "generic": "Une erreur s'est produite. Veuillez réessayer.",
@@ -132,7 +156,7 @@
     "offline": "Impossible de joindre Qup Dating. Vérifiez votre connexion et réessayez.",
     "codeWrong": "Ce code n'est pas correct. Vérifiez l'e-mail et réessayez.",
     "codeExpired": "Ce code a expiré. Demandez-en un nouveau.",
-    "emailNotVerified": "Confirmez d'abord votre adresse e-mail."
+    "sameEmail": "C'est déjà votre adresse e-mail."
   },
   "landing": {
     "subtitle": "Swipez, matchez et discutez avec des gens près de chez vous, dans votre langue.",
@@ -172,7 +196,9 @@
     "resetIgnore": "Si ce n'était pas toi, tu peux ignorer cet e-mail. Ton mot de passe reste le même.",
     "codeSubject": "{{code}} est votre code Qup Dating",
     "codeText": "Saisissez ce code pour confirmer votre adresse e-mail. Il est valable 30 minutes.",
-    "codeIgnore": "Si vous n'avez pas créé de compte sur Qup Dating, vous pouvez ignorer cet e-mail."
+    "codeIgnore": "Si vous n'avez pas créé de compte sur Qup Dating, vous pouvez ignorer cet e-mail.",
+    "exportSubject": "Vos données Qup Dating",
+    "exportText": "Vous trouverez en pièce jointe une copie des données que nous avons sur vous (fichier JSON). Elle contient vos messages : conservez-la en lieu sûr."
   },
   "legal": {
     "terms": "Conditions d'utilisation",
@@ -303,7 +329,7 @@
     "resend": "Envoyer un nouveau code",
     "resendIn": "Nouveau code dans {{seconds}} s",
     "resent": "Un nouveau code est en route.",
-    "otherAccount": "Utiliser un autre compte",
-    "spam": "Vous ne le trouvez pas ? Regardez dans vos spams."
+    "spam": "Vous ne le trouvez pas ? Regardez dans vos spams.",
+    "later": "Plus tard"
   }
 }

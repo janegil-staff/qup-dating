@@ -56,7 +56,8 @@
     "preferences": "Ko vēlaties satikt",
     "remove": "Noņemt",
     "next": "Tālāk: {{item}}",
-    "worldwide": "Rādīt cilvēkus no visas pasaules"
+    "worldwide": "Rādīt cilvēkus no visas pasaules",
+    "emailConfirmed": "E-pasts apstiprināts"
   },
   "gender": {
     "woman": "Sieviete",
@@ -101,14 +102,37 @@
   },
   "safety": {
     "report": "Ziņot",
-    "block": "Bloķēt"
+    "block": "Bloķēt",
+    "unmatch": "Atcelt pāri",
+    "unmatchTitle": "Atcelt pāri ar {{name}}?",
+    "unmatchText": "Saruna pazudīs jums abiem, un jūs vairs neredzēsiet viens otru."
   },
   "settings": {
     "language": "Valoda",
     "theme": "Izskats",
     "themeSystem": "Automātisks",
     "themeLight": "Gaišs",
-    "themeDark": "Tumšs"
+    "themeDark": "Tumšs",
+    "confirmEmail": "Apstiprini savu e-pastu",
+    "confirmEmailText": "Iegūsti profilā žetonu “E-pasts apstiprināts”.",
+    "account": "Konts",
+    "changePassword": "Mainīt paroli",
+    "setPassword": "Iestatīt paroli",
+    "currentPassword": "Pašreizējā parole",
+    "passwordChanged": "Parole nomainīta. Pārējās ierīces ir izrakstītas.",
+    "changeEmail": "Mainīt e-pastu",
+    "newEmail": "Jaunais e-pasts",
+    "emailCodeSent": "Nosūtījām kodu uz {{email}}. Ievadi to, lai mainītu.",
+    "emailChanged": "Tavs e-pasts tagad ir {{email}}.",
+    "pause": "Pauzēt profilu",
+    "pauseText": "Paslēp profilu sadaļās Atklāt un Šodienas izlase. Tavi pāri un sarunas paliek.",
+    "pausedBanner": "Tavs profils ir pauzēts. Neviens jauns tevi neatradīs.",
+    "resume": "Turpināt",
+    "downloadData": "Lejupielādēt manus datus",
+    "downloadText": "Kopija visam, kas mums par tevi ir, kā fails.",
+    "emailData": "Sūtīt datus uz e-pastu",
+    "dataSent": "Ceļā uz {{email}}.",
+    "sendCode": "Sūtīt kodu"
   },
   "errors": {
     "generic": "Kaut kas nogāja greizi. Mēģini vēlreiz.",
@@ -132,7 +156,7 @@
     "offline": "Nevar sazināties ar Qup Dating. Pārbaudi savienojumu un mēģini vēlreiz.",
     "codeWrong": "Kods nav pareizs. Pārbaudi e-pastu un mēģini vēlreiz.",
     "codeExpired": "Koda derīgums ir beidzies. Pieprasi jaunu.",
-    "emailNotVerified": "Vispirms apstiprini savu e-pasta adresi."
+    "sameEmail": "Tā jau ir tava e-pasta adrese."
   },
   "landing": {
     "subtitle": "Velc, atrodi sakritības un tērzē ar cilvēkiem tuvumā savā valodā.",
@@ -172,7 +196,9 @@
     "resetIgnore": "Ja to nepieprasījāt jūs, varat šo e-pastu ignorēt. Jūsu parole paliek nemainīga.",
     "codeSubject": "{{code}} ir tavs Qup Dating kods",
     "codeText": "Ievadi šo kodu, lai apstiprinātu e-pasta adresi. Tas derīgs 30 minūtes.",
-    "codeIgnore": "Ja neesi izveidojis kontu Qup Dating, vari šo e-pastu ignorēt."
+    "codeIgnore": "Ja neesi izveidojis kontu Qup Dating, vari šo e-pastu ignorēt.",
+    "exportSubject": "Tavi Qup Dating dati",
+    "exportText": "Pielikumā ir kopija datiem, kas mums par tevi ir, kā fails (JSON). Tajā ir tavas ziņas, tāpēc glabā to drošībā."
   },
   "legal": {
     "terms": "Lietošanas noteikumi",
@@ -303,7 +329,7 @@
     "resend": "Sūtīt jaunu kodu",
     "resendIn": "Jauns kods pēc {{seconds}} s",
     "resent": "Jauns kods ir ceļā.",
-    "otherAccount": "Izmantot citu kontu",
-    "spam": "Nevari atrast? Pārbaudi surogātpasta mapi."
+    "spam": "Nevari atrast? Pārbaudi surogātpasta mapi.",
+    "later": "Vēlāk"
   }
 }

@@ -56,7 +56,8 @@
     "preferences": "Kivel szeretnél találkozni",
     "remove": "Eltávolítás",
     "next": "Következő: {{item}}",
-    "worldwide": "Emberek megjelenítése az egész világról"
+    "worldwide": "Emberek megjelenítése az egész világról",
+    "emailConfirmed": "E-mail megerősítve"
   },
   "gender": {
     "woman": "Nő",
@@ -101,14 +102,37 @@
   },
   "safety": {
     "report": "Jelentés",
-    "block": "Letiltás"
+    "block": "Letiltás",
+    "unmatch": "Pár megszüntetése",
+    "unmatchTitle": "Megszünteted a párt vele: {{name}}?",
+    "unmatchText": "A csevegés mindkettőtöknél eltűnik, és többé nem látjátok egymást."
   },
   "settings": {
     "language": "Nyelv",
     "theme": "Megjelenés",
     "themeSystem": "Automatikus",
     "themeLight": "Világos",
-    "themeDark": "Sötét"
+    "themeDark": "Sötét",
+    "confirmEmail": "Erősítsd meg az e-mail-címed",
+    "confirmEmailText": "Szerezd meg az „E-mail megerősítve” jelvényt a profilodra.",
+    "account": "Fiók",
+    "changePassword": "Jelszó módosítása",
+    "setPassword": "Jelszó beállítása",
+    "currentPassword": "Jelenlegi jelszó",
+    "passwordChanged": "A jelszó megváltozott. A többi eszközödön kijelentkeztettünk.",
+    "changeEmail": "E-mail módosítása",
+    "newEmail": "Új e-mail",
+    "emailCodeSent": "Kódot küldtünk ide: {{email}}. Írd be a váltáshoz.",
+    "emailChanged": "Az e-mail-címed mostantól {{email}}.",
+    "pause": "Profil szüneteltetése",
+    "pauseText": "Rejtsd el a profilod a Felfedezés és a Mai válogatás elől. A párjaid és csevegéseid megmaradnak.",
+    "pausedBanner": "A profilod szünetel. Új emberek nem találnak meg.",
+    "resume": "Folytatás",
+    "downloadData": "Adataim letöltése",
+    "downloadText": "Másolat mindenről, amit rólad tárolunk, fájlként.",
+    "emailData": "Adataim küldése e-mailben",
+    "dataSent": "Úton ide: {{email}}.",
+    "sendCode": "Kód küldése"
   },
   "errors": {
     "generic": "Hiba történt. Próbáld újra.",
@@ -132,7 +156,7 @@
     "offline": "Nem érhető el a Qup Dating. Ellenőrizd a kapcsolatot, és próbáld újra.",
     "codeWrong": "A kód nem jó. Nézd meg az e-mailt, és próbáld újra.",
     "codeExpired": "A kód lejárt. Kérj újat.",
-    "emailNotVerified": "Előbb erősítsd meg az e-mail-címed."
+    "sameEmail": "Ez már a te e-mail-címed."
   },
   "landing": {
     "subtitle": "Lapozz, találj párt és csevegj a közeledben lévőkkel, a saját nyelveden.",
@@ -172,7 +196,9 @@
     "resetIgnore": "Ha nem te kérted, hagyd figyelmen kívül ezt az e-mailt. A jelszavad nem változik.",
     "codeSubject": "{{code}} a Qup Dating kódod",
     "codeText": "Írd be ezt a kódot az e-mail-címed megerősítéséhez. 30 percig érvényes.",
-    "codeIgnore": "Ha nem hoztál létre fiókot a Qup Datingen, hagyd figyelmen kívül ezt az e-mailt."
+    "codeIgnore": "Ha nem hoztál létre fiókot a Qup Datingen, hagyd figyelmen kívül ezt az e-mailt.",
+    "exportSubject": "Az adataid a Qup Datingből",
+    "exportText": "Csatolva küldjük a rólad tárolt adatok másolatát fájlként (JSON). Az üzeneteidet is tartalmazza, ezért tartsd biztonságos helyen."
   },
   "legal": {
     "terms": "Felhasználási feltételek",
@@ -303,7 +329,7 @@
     "resend": "Új kód küldése",
     "resendIn": "Új kód {{seconds}} mp múlva",
     "resent": "Úton van egy új kód.",
-    "otherAccount": "Másik fiók használata",
-    "spam": "Nem találod? Nézd meg a spam mappát."
+    "spam": "Nem találod? Nézd meg a spam mappát.",
+    "later": "Később"
   }
 }

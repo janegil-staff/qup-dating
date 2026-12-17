@@ -11,8 +11,7 @@ import { MeContext } from "@/lib/me";
 import { ThemeProvider } from "@/lib/theme";
 import { RealtimeProvider, useRealtimeContext } from "@/lib/realtime";
 
-// Signed-in area: loads the user once, sends visitors without a session to /sign-in, and new accounts that
-// haven't confirmed their email to /confirm-email
+// Signed-in area: loads the user once, sends visitors without a session to /sign-in
 export default function AppLayout({ children }) {
   const t = useT();
   const router = useRouter();
@@ -22,7 +21,7 @@ export default function AppLayout({ children }) {
   useEffect(() => {
     api
       .me()
-      .then(({ user }) => (user.emailVerified === false ? router.replace("/confirm-email") : setMe(user)))
+      .then(({ user }) => setMe(user))
       .catch(() => router.replace("/sign-in"));
   }, [router]);
 

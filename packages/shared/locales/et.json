@@ -56,7 +56,8 @@
     "preferences": "Keda tahad kohata",
     "remove": "Eemalda",
     "next": "Järgmiseks: {{item}}",
-    "worldwide": "Näita inimesi üle kogu maailma"
+    "worldwide": "Näita inimesi üle kogu maailma",
+    "emailConfirmed": "E-post kinnitatud"
   },
   "gender": {
     "woman": "Naine",
@@ -101,14 +102,37 @@
   },
   "safety": {
     "report": "Teata",
-    "block": "Blokeeri"
+    "block": "Blokeeri",
+    "unmatch": "Tühista sobivus",
+    "unmatchTitle": "Tühistada sobivus kasutajaga {{name}}?",
+    "unmatchText": "Vestlus kaob teie mõlema jaoks ja te ei näe enam teineteist."
   },
   "settings": {
     "language": "Keel",
     "theme": "Välimus",
     "themeSystem": "Automaatne",
     "themeLight": "Hele",
-    "themeDark": "Tume"
+    "themeDark": "Tume",
+    "confirmEmail": "Kinnita oma e-post",
+    "confirmEmailText": "Saa profiilile märk „E-post kinnitatud”.",
+    "account": "Konto",
+    "changePassword": "Muuda parooli",
+    "setPassword": "Määra parool",
+    "currentPassword": "Praegune parool",
+    "passwordChanged": "Parool on muudetud. Teistest seadmetest on välja logitud.",
+    "changeEmail": "Muuda e-posti",
+    "newEmail": "Uus e-post",
+    "emailCodeSent": "Saatsime koodi aadressile {{email}}. Sisesta see vahetamiseks.",
+    "emailChanged": "Sinu e-post on nüüd {{email}}.",
+    "pause": "Peata mu profiil",
+    "pauseText": "Peida profiil vaates Avasta ja Tänane valik. Sinu sobivused ja vestlused jäävad alles.",
+    "pausedBanner": "Su profiil on peatatud. Keegi uus ei leia sind.",
+    "resume": "Jätka",
+    "downloadData": "Laadi mu andmed alla",
+    "downloadText": "Koopia kõigest, mis meil sinu kohta on, failina.",
+    "emailData": "Saada mu andmed e-postiga",
+    "dataSent": "Teel aadressile {{email}}.",
+    "sendCode": "Saada kood"
   },
   "errors": {
     "generic": "Midagi läks valesti. Proovi uuesti.",
@@ -132,7 +156,7 @@
     "offline": "Qup Datingiga ei saa ühendust. Kontrolli ühendust ja proovi uuesti.",
     "codeWrong": "Kood ei ole õige. Kontrolli e-kirja ja proovi uuesti.",
     "codeExpired": "Kood on aegunud. Telli uus.",
-    "emailNotVerified": "Kinnita esmalt oma e-posti aadress."
+    "sameEmail": "See on juba sinu e-posti aadress."
   },
   "landing": {
     "subtitle": "Libista, leia sobivusi ja vestle lähedal olevate inimestega oma keeles.",
@@ -172,7 +196,9 @@
     "resetIgnore": "Kui see polnud sina, võid selle kirja tähelepanuta jätta. Sinu parool jääb samaks.",
     "codeSubject": "{{code}} on sinu Qup Datingu kood",
     "codeText": "Sisesta see kood, et kinnitada oma e-posti aadress. See kehtib 30 minutit.",
-    "codeIgnore": "Kui sa ei loonud Qup Datingus kontot, võid selle kirja tähelepanuta jätta."
+    "codeIgnore": "Kui sa ei loonud Qup Datingus kontot, võid selle kirja tähelepanuta jätta.",
+    "exportSubject": "Sinu andmed Qup Datingust",
+    "exportText": "Manuses on koopia andmetest, mis meil sinu kohta on, failina (JSON). See sisaldab sinu sõnumeid, seega hoia seda turvaliselt."
   },
   "legal": {
     "terms": "Kasutustingimused",
@@ -303,7 +329,7 @@
     "resend": "Saada uus kood",
     "resendIn": "Uus kood {{seconds}} s pärast",
     "resent": "Uus kood on teel.",
-    "otherAccount": "Kasuta teist kontot",
-    "spam": "Ei leia? Vaata rämpsposti kausta."
+    "spam": "Ei leia? Vaata rämpsposti kausta.",
+    "later": "Hiljem"
   }
 }

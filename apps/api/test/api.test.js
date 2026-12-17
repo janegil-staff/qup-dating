@@ -49,6 +49,13 @@ test("confirming the email needs a session, and the code is checked before anyth
   assert.equal((await post("/auth/resend-code", {})).status, 401);
 });
 
+test("account settings and unmatch need a session", async () => {
+  for (const path of ["/account/password", "/account/email", "/account/email/confirm", "/account/export-email", "/matches/abc/unmatch"]) {
+    assert.equal((await post(path, {})).status, 401, path);
+  }
+  assert.equal((await fetch(`${base}/account/export`)).status, 401);
+});
+
 test("unknown routes give the same error shape", async () => {
   const res = await fetch(`${base}/nope`);
   assert.equal(res.status, 404);

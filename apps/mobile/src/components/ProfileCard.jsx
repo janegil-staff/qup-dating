@@ -144,6 +144,7 @@ export function ProfileDetails({ person, footer, header, onClose, onLikeItem }) 
     person.heightCm && { icon: "resize-outline", text: `${person.heightCm} cm` },
     person.job && { icon: "briefcase-outline", text: person.job },
     person.languages?.length && { icon: "chatbubble-outline", text: person.languages.map(languageName).join(", ") },
+    person.emailConfirmed && { icon: "mail-open-outline", text: t("profile.emailConfirmed") },
   ].filter(Boolean);
 
   return (

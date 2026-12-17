@@ -56,7 +56,8 @@
     "preferences": "Bạn muốn gặp ai",
     "remove": "Xóa",
     "next": "Tiếp theo: {{item}}",
-    "worldwide": "Hiển thị mọi người trên toàn thế giới"
+    "worldwide": "Hiển thị mọi người trên toàn thế giới",
+    "emailConfirmed": "Đã xác nhận email"
   },
   "gender": {
     "woman": "Nữ",
@@ -101,14 +102,37 @@
   },
   "safety": {
     "report": "Báo cáo",
-    "block": "Chặn"
+    "block": "Chặn",
+    "unmatch": "Hủy ghép đôi",
+    "unmatchTitle": "Hủy ghép đôi với {{name}}?",
+    "unmatchText": "Cuộc trò chuyện sẽ biến mất với cả hai, và hai bạn sẽ không thấy nhau nữa."
   },
   "settings": {
     "language": "Ngôn ngữ",
     "theme": "Giao diện",
     "themeSystem": "Tự động",
     "themeLight": "Sáng",
-    "themeDark": "Tối"
+    "themeDark": "Tối",
+    "confirmEmail": "Xác nhận email",
+    "confirmEmailText": "Nhận huy hiệu “Đã xác nhận email” trên hồ sơ.",
+    "account": "Tài khoản",
+    "changePassword": "Đổi mật khẩu",
+    "setPassword": "Đặt mật khẩu",
+    "currentPassword": "Mật khẩu hiện tại",
+    "passwordChanged": "Đã đổi mật khẩu. Các thiết bị khác đã bị đăng xuất.",
+    "changeEmail": "Đổi email",
+    "newEmail": "Email mới",
+    "emailCodeSent": "Chúng tôi đã gửi mã tới {{email}}. Nhập mã để đổi.",
+    "emailChanged": "Email của bạn giờ là {{email}}.",
+    "pause": "Tạm dừng hồ sơ",
+    "pauseText": "Ẩn hồ sơ khỏi Khám phá và Gợi ý hôm nay. Các lượt ghép đôi và cuộc trò chuyện vẫn còn.",
+    "pausedBanner": "Hồ sơ của bạn đang tạm dừng. Không ai mới tìm thấy bạn.",
+    "resume": "Tiếp tục",
+    "downloadData": "Tải dữ liệu của tôi",
+    "downloadText": "Bản sao mọi thứ chúng tôi có về bạn, dưới dạng tệp.",
+    "emailData": "Gửi dữ liệu qua email",
+    "dataSent": "Đang gửi tới {{email}}.",
+    "sendCode": "Gửi mã"
   },
   "errors": {
     "generic": "Đã xảy ra lỗi. Vui lòng thử lại.",
@@ -132,7 +156,7 @@
     "offline": "Không thể kết nối với Qup Dating. Hãy kiểm tra kết nối và thử lại.",
     "codeWrong": "Mã không đúng. Hãy kiểm tra email và thử lại.",
     "codeExpired": "Mã đã hết hạn. Hãy yêu cầu mã mới.",
-    "emailNotVerified": "Hãy xác nhận địa chỉ email trước."
+    "sameEmail": "Đó đã là email của bạn."
   },
   "landing": {
     "subtitle": "Vuốt, tương hợp và trò chuyện với những người ở gần, bằng ngôn ngữ của bạn.",
@@ -172,7 +196,9 @@
     "resetIgnore": "Nếu không phải bạn yêu cầu, hãy bỏ qua email này. Mật khẩu của bạn vẫn giữ nguyên.",
     "codeSubject": "{{code}} là mã Qup Dating của bạn",
     "codeText": "Nhập mã này để xác nhận địa chỉ email. Mã có hiệu lực trong 30 phút.",
-    "codeIgnore": "Nếu bạn không tạo tài khoản trên Qup Dating, hãy bỏ qua email này."
+    "codeIgnore": "Nếu bạn không tạo tài khoản trên Qup Dating, hãy bỏ qua email này.",
+    "exportSubject": "Dữ liệu Qup Dating của bạn",
+    "exportText": "Đính kèm là bản sao dữ liệu chúng tôi có về bạn, dưới dạng tệp (JSON). Tệp có tin nhắn của bạn, vì vậy hãy cất giữ an toàn."
   },
   "legal": {
     "terms": "Điều khoản sử dụng",
@@ -303,7 +329,7 @@
     "resend": "Gửi mã mới",
     "resendIn": "Gửi mã mới sau {{seconds}} giây",
     "resent": "Mã mới đang được gửi.",
-    "otherAccount": "Dùng tài khoản khác",
-    "spam": "Không thấy? Hãy kiểm tra thư mục spam."
+    "spam": "Không thấy? Hãy kiểm tra thư mục spam.",
+    "later": "Để sau"
   }
 }

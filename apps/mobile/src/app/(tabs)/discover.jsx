@@ -180,6 +180,15 @@ export default function Discover() {
             </Pressable>
           )}
         </View>
+        {me?.paused && (
+          <View style={styles.photoNudge} accessibilityRole="text">
+            <Ionicons name="pause-circle" size={22} color={colors.petal} />
+            <Text style={styles.photoNudgeText}>{t("settings.pausedBanner")}</Text>
+            <Pressable onPress={async () => setMe((await api.setPaused(false)).user)} hitSlop={8} accessibilityRole="button">
+              <Text style={styles.photoNudgeLink}>{t("settings.resume")}</Text>
+            </Pressable>
+          </View>
+        )}
         {me && !me.photos?.length && (
           <Pressable onPress={() => router.push("/profile")} style={styles.photoNudge}>
             <Ionicons name="camera" size={20} color={colors.petal} />

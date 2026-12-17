@@ -56,7 +56,8 @@
     "preferences": "만나고 싶은 사람",
     "remove": "삭제",
     "next": "다음: {{item}}",
-    "worldwide": "전 세계 사람 보기"
+    "worldwide": "전 세계 사람 보기",
+    "emailConfirmed": "이메일 확인됨"
   },
   "gender": {
     "woman": "여성",
@@ -101,14 +102,37 @@
   },
   "safety": {
     "report": "신고",
-    "block": "차단"
+    "block": "차단",
+    "unmatch": "매치 취소",
+    "unmatchTitle": "{{name}}님과의 매치를 취소할까요?",
+    "unmatchText": "채팅이 두 사람 모두에게서 사라지고, 서로 다시 보이지 않아요."
   },
   "settings": {
     "language": "언어",
     "theme": "화면 모드",
     "themeSystem": "자동",
     "themeLight": "라이트",
-    "themeDark": "다크"
+    "themeDark": "다크",
+    "confirmEmail": "이메일 확인하기",
+    "confirmEmailText": "프로필에 ‘이메일 확인됨’ 배지를 받아요.",
+    "account": "계정",
+    "changePassword": "비밀번호 변경",
+    "setPassword": "비밀번호 설정",
+    "currentPassword": "현재 비밀번호",
+    "passwordChanged": "비밀번호를 변경했어요. 다른 기기에서는 로그아웃되었어요.",
+    "changeEmail": "이메일 변경",
+    "newEmail": "새 이메일",
+    "emailCodeSent": "{{email}}(으)로 코드를 보냈어요. 입력하면 변경돼요.",
+    "emailChanged": "이메일이 {{email}}(으)로 변경되었어요.",
+    "pause": "프로필 일시 중지",
+    "pauseText": "탐색과 오늘의 추천에서 프로필을 숨겨요. 매치와 채팅은 그대로예요.",
+    "pausedBanner": "프로필이 일시 중지되었어요. 새로운 사람에게는 보이지 않아요.",
+    "resume": "다시 시작",
+    "downloadData": "내 데이터 다운로드",
+    "downloadText": "나에 관한 모든 데이터의 사본을 파일로 받아요.",
+    "emailData": "내 데이터 이메일로 받기",
+    "dataSent": "{{email}}(으)로 보내는 중이에요.",
+    "sendCode": "코드 보내기"
   },
   "errors": {
     "generic": "문제가 발생했어요. 다시 시도해 주세요.",
@@ -132,7 +156,7 @@
     "offline": "Qup Dating에 연결할 수 없어요. 연결 상태를 확인하고 다시 시도하세요.",
     "codeWrong": "코드가 맞지 않아요. 이메일을 확인하고 다시 시도하세요.",
     "codeExpired": "코드가 만료되었어요. 새 코드를 받으세요.",
-    "emailNotVerified": "먼저 이메일 주소를 확인하세요."
+    "sameEmail": "이미 사용 중인 이메일 주소예요."
   },
   "landing": {
     "subtitle": "가까이 있는 사람들과 내 언어로 스와이프하고, 매치하고, 채팅하세요.",
@@ -172,7 +196,9 @@
     "resetIgnore": "요청하지 않으셨다면 이 이메일을 무시하세요. 비밀번호는 그대로 유지됩니다.",
     "codeSubject": "{{code}}은(는) Qup Dating 코드입니다",
     "codeText": "이메일 주소를 확인하려면 이 코드를 입력하세요. 30분 동안 유효합니다.",
-    "codeIgnore": "Qup Dating 계정을 만들지 않았다면 이 이메일은 무시하세요."
+    "codeIgnore": "Qup Dating 계정을 만들지 않았다면 이 이메일은 무시하세요.",
+    "exportSubject": "Qup Dating 데이터",
+    "exportText": "나에 관한 데이터 사본을 파일(JSON)로 첨부했어요. 메시지가 포함되어 있으니 안전하게 보관하세요."
   },
   "legal": {
     "terms": "이용약관",
@@ -303,7 +329,7 @@
     "resend": "새 코드 보내기",
     "resendIn": "{{seconds}}초 후 새 코드",
     "resent": "새 코드를 보냈어요.",
-    "otherAccount": "다른 계정 사용",
-    "spam": "찾을 수 없나요? 스팸 폴더를 확인하세요."
+    "spam": "찾을 수 없나요? 스팸 폴더를 확인하세요.",
+    "later": "나중에"
   }
 }

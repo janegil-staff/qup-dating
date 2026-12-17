@@ -56,7 +56,8 @@
     "preferences": "Quem você quer conhecer",
     "remove": "Remover",
     "next": "Próximo: {{item}}",
-    "worldwide": "Mostrar pessoas do mundo todo"
+    "worldwide": "Mostrar pessoas do mundo todo",
+    "emailConfirmed": "E-mail confirmado"
   },
   "gender": {
     "woman": "Mulher",
@@ -101,14 +102,37 @@
   },
   "safety": {
     "report": "Denunciar",
-    "block": "Bloquear"
+    "block": "Bloquear",
+    "unmatch": "Desfazer match",
+    "unmatchTitle": "Desfazer o match com {{name}}?",
+    "unmatchText": "A conversa some para vocês dois, e vocês não se verão mais."
   },
   "settings": {
     "language": "Idioma",
     "theme": "Aparência",
     "themeSystem": "Automática",
     "themeLight": "Clara",
-    "themeDark": "Escura"
+    "themeDark": "Escura",
+    "confirmEmail": "Confirme seu e-mail",
+    "confirmEmailText": "Ganhe o selo “E-mail confirmado” no seu perfil.",
+    "account": "Conta",
+    "changePassword": "Alterar senha",
+    "setPassword": "Criar uma senha",
+    "currentPassword": "Senha atual",
+    "passwordChanged": "Senha alterada. Seus outros dispositivos foram desconectados.",
+    "changeEmail": "Alterar e-mail",
+    "newEmail": "Novo e-mail",
+    "emailCodeSent": "Enviamos um código para {{email}}. Digite-o para trocar.",
+    "emailChanged": "Seu e-mail agora é {{email}}.",
+    "pause": "Pausar meu perfil",
+    "pauseText": "Esconda seu perfil em Descobrir e na Seleção de hoje. Seus matches e conversas continuam.",
+    "pausedBanner": "Seu perfil está pausado. Ninguém novo pode te encontrar.",
+    "resume": "Retomar",
+    "downloadData": "Baixar meus dados",
+    "downloadText": "Uma cópia de tudo o que temos sobre você, em um arquivo.",
+    "emailData": "Enviar meus dados por e-mail",
+    "dataSent": "A caminho de {{email}}.",
+    "sendCode": "Enviar código"
   },
   "errors": {
     "generic": "Algo deu errado. Tente novamente.",
@@ -132,7 +156,7 @@
     "offline": "Não foi possível conectar ao Qup Dating. Verifique sua conexão e tente de novo.",
     "codeWrong": "Esse código não está certo. Verifique o e-mail e tente de novo.",
     "codeExpired": "Esse código expirou. Peça um novo.",
-    "emailNotVerified": "Confirme seu endereço de e-mail primeiro."
+    "sameEmail": "Esse já é o seu e-mail."
   },
   "landing": {
     "subtitle": "Deslize, dê match e converse com pessoas perto de você, no seu idioma.",
@@ -172,7 +196,9 @@
     "resetIgnore": "Se não foi você, ignore este e-mail. Sua senha continua a mesma.",
     "codeSubject": "{{code}} é seu código do Qup Dating",
     "codeText": "Digite este código para confirmar seu endereço de e-mail. Ele vale por 30 minutos.",
-    "codeIgnore": "Se você não criou uma conta no Qup Dating, pode ignorar este e-mail."
+    "codeIgnore": "Se você não criou uma conta no Qup Dating, pode ignorar este e-mail.",
+    "exportSubject": "Seus dados do Qup Dating",
+    "exportText": "Em anexo está uma cópia dos dados que temos sobre você, em um arquivo (JSON). Ela contém suas mensagens, então guarde em um lugar seguro."
   },
   "legal": {
     "terms": "Termos de uso",
@@ -303,7 +329,7 @@
     "resend": "Enviar um novo código",
     "resendIn": "Enviar um novo código em {{seconds}} s",
     "resent": "Um novo código está a caminho.",
-    "otherAccount": "Usar outra conta",
-    "spam": "Não encontrou? Verifique a pasta de spam."
+    "spam": "Não encontrou? Verifique a pasta de spam.",
+    "later": "Depois"
   }
 }

@@ -72,3 +72,8 @@ export const SparklesIcon = (p) => (
     <path d="M18 13.5c.3 1.9 1.1 2.7 3 3-1.9.3-2.7 1.1-3 3-.3-1.9-1.1-2.7-3-3 1.9-.3 2.7-1.1 3-3Z" fill="currentColor" />
   </svg>
 );
+export const MailCheckIcon = (p) => (
+  <svg viewBox="0 0 24 24" aria-hidden="true" {...p}>
+    <path d="M21 12.5V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h8M3.5 6.5 12 12.5l8.5-6M15.5 18l2 2 4-4" {...line} />
+  </svg>
+);

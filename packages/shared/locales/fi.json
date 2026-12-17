@@ -56,7 +56,8 @@
     "preferences": "Kenet haluat tavata",
     "remove": "Poista",
     "next": "Seuraavaksi: {{item}}",
-    "worldwide": "Näytä ihmisiä kaikkialta maailmasta"
+    "worldwide": "Näytä ihmisiä kaikkialta maailmasta",
+    "emailConfirmed": "Sähköposti vahvistettu"
   },
   "gender": {
     "woman": "Nainen",
@@ -101,14 +102,37 @@
   },
   "safety": {
     "report": "Ilmoita",
-    "block": "Estä"
+    "block": "Estä",
+    "unmatch": "Poista match",
+    "unmatchTitle": "Poistetaanko match käyttäjän {{name}} kanssa?",
+    "unmatchText": "Keskustelu katoaa teiltä molemmilta, ettekä näe toisianne enää."
   },
   "settings": {
     "language": "Kieli",
     "theme": "Ulkoasu",
     "themeSystem": "Automaattinen",
     "themeLight": "Vaalea",
-    "themeDark": "Tumma"
+    "themeDark": "Tumma",
+    "confirmEmail": "Vahvista sähköpostisi",
+    "confirmEmailText": "Saat profiiliisi merkin ”Sähköposti vahvistettu”.",
+    "account": "Tili",
+    "changePassword": "Vaihda salasana",
+    "setPassword": "Luo salasana",
+    "currentPassword": "Nykyinen salasana",
+    "passwordChanged": "Salasana vaihdettu. Muut laitteesi on kirjattu ulos.",
+    "changeEmail": "Vaihda sähköposti",
+    "newEmail": "Uusi sähköposti",
+    "emailCodeSent": "Lähetimme koodin osoitteeseen {{email}}. Syötä se vaihtaaksesi.",
+    "emailChanged": "Sähköpostisi on nyt {{email}}.",
+    "pause": "Keskeytä profiilini",
+    "pauseText": "Piilota profiilisi Löydä- ja Päivän valinnat -näkymistä. Matchisi ja keskustelusi säilyvät.",
+    "pausedBanner": "Profiilisi on tauolla. Kukaan uusi ei löydä sinua.",
+    "resume": "Jatka",
+    "downloadData": "Lataa tietoni",
+    "downloadText": "Saat kopion kaikista tiedoistasi tiedostona.",
+    "emailData": "Lähetä tietoni sähköpostiin",
+    "dataSent": "Matkalla osoitteeseen {{email}}.",
+    "sendCode": "Lähetä koodi"
   },
   "errors": {
     "generic": "Jokin meni pieleen. Yritä uudelleen.",
@@ -132,7 +156,7 @@
     "offline": "Qup Datingiin ei saada yhteyttä. Tarkista yhteys ja yritä uudelleen.",
     "codeWrong": "Koodi on väärä. Tarkista sähköposti ja yritä uudelleen.",
     "codeExpired": "Koodi on vanhentunut. Lähetä uusi.",
-    "emailNotVerified": "Vahvista ensin sähköpostiosoitteesi."
+    "sameEmail": "Tämä on jo sähköpostiosoitteesi."
   },
   "landing": {
     "subtitle": "Pyyhkäise, mätsää ja juttele lähelläsi olevien kanssa omalla kielelläsi.",
@@ -172,7 +196,9 @@
     "resetIgnore": "Jos et pyytänyt tätä, voit jättää viestin huomiotta. Salasanasi pysyy ennallaan.",
     "codeSubject": "{{code}} on Qup Dating -koodisi",
     "codeText": "Vahvista sähköpostiosoitteesi syöttämällä tämä koodi. Se on voimassa 30 minuuttia.",
-    "codeIgnore": "Jos et luonut tiliä Qup Datingiin, voit ohittaa tämän viestin."
+    "codeIgnore": "Jos et luonut tiliä Qup Datingiin, voit ohittaa tämän viestin.",
+    "exportSubject": "Qup Dating -tietosi",
+    "exportText": "Liitteenä on kopio tiedoistasi tiedostona (JSON). Se sisältää viestisi, joten säilytä se turvallisesti."
   },
   "legal": {
     "terms": "Käyttöehdot",
@@ -303,7 +329,7 @@
     "resend": "Lähetä uusi koodi",
     "resendIn": "Lähetä uusi koodi {{seconds}} s kuluttua",
     "resent": "Uusi koodi on matkalla.",
-    "otherAccount": "Käytä toista tiliä",
-    "spam": "Etkö löydä sitä? Tarkista roskapostikansio."
+    "spam": "Etkö löydä sitä? Tarkista roskapostikansio.",
+    "later": "Myöhemmin"
   }
 }

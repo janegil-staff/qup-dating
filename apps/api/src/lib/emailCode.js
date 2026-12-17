@@ -1,5 +1,5 @@
 // apps/api/src/lib/emailCode.js
-// Confirming the email address after sign-up: a 6-digit code by email. The database keeps only a hash of it
+// Confirming the email address (optional, earns a badge; also used when changing the email): a 6-digit code by email. The database keeps only a hash of it
 // (tied to the account), it works for 30 minutes, and 5 wrong tries use it up. No database here, so it's easy to test.
 import { createHash, randomInt } from "node:crypto";
 import { directionOf } from "@qup-dating/shared/languages";

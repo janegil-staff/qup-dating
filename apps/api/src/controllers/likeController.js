@@ -112,7 +112,7 @@ export async function received(req, res) {
   const skip = new Set([...decided, ...blocked, ...blockedBy].map(String));
   const waiting = sortReceived(likes.filter((l) => !skip.has(String(l.from)))).slice(0, 100);
 
-  const users = await User.find({ _id: { $in: waiting.map((l) => l.from) }, bannedAt: null, "photos.0": { $exists: true } }).lean();
+  const users = await User.find({ _id: { $in: waiting.map((l) => l.from) }, bannedAt: null, paused: { $ne: true }, "photos.0": { $exists: true } }).lean();
   const byId = new Map(users.map((u) => [String(u._id), u]));
   const people = waiting
     .filter((l) => byId.has(String(l.from)))

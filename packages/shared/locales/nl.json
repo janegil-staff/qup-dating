@@ -56,7 +56,8 @@
     "preferences": "Wie je wilt ontmoeten",
     "remove": "Verwijderen",
     "next": "Volgende: {{item}}",
-    "worldwide": "Mensen wereldwijd tonen"
+    "worldwide": "Mensen wereldwijd tonen",
+    "emailConfirmed": "E-mail bevestigd"
   },
   "gender": {
     "woman": "Vrouw",
@@ -101,14 +102,37 @@
   },
   "safety": {
     "report": "Melden",
-    "block": "Blokkeren"
+    "block": "Blokkeren",
+    "unmatch": "Match opheffen",
+    "unmatchTitle": "Match met {{name}} opheffen?",
+    "unmatchText": "De chat verdwijnt voor jullie allebei, en jullie zien elkaar niet meer."
   },
   "settings": {
     "language": "Taal",
     "theme": "Weergave",
     "themeSystem": "Automatisch",
     "themeLight": "Licht",
-    "themeDark": "Donker"
+    "themeDark": "Donker",
+    "confirmEmail": "Bevestig je e-mail",
+    "confirmEmailText": "Krijg de badge ‘E-mail bevestigd’ op je profiel.",
+    "account": "Account",
+    "changePassword": "Wachtwoord wijzigen",
+    "setPassword": "Wachtwoord instellen",
+    "currentPassword": "Huidig wachtwoord",
+    "passwordChanged": "Wachtwoord gewijzigd. Je andere apparaten zijn uitgelogd.",
+    "changeEmail": "E-mail wijzigen",
+    "newEmail": "Nieuw e-mailadres",
+    "emailCodeSent": "We hebben een code naar {{email}} gestuurd. Voer die in om over te stappen.",
+    "emailChanged": "Je e-mailadres is nu {{email}}.",
+    "pause": "Mijn profiel pauzeren",
+    "pauseText": "Verberg je profiel in Ontdekken en de selectie van vandaag. Je matches en chats blijven.",
+    "pausedBanner": "Je profiel is gepauzeerd. Niemand nieuw kan je vinden.",
+    "resume": "Hervatten",
+    "downloadData": "Mijn gegevens downloaden",
+    "downloadText": "Een kopie van alles wat we over je hebben, als bestand.",
+    "emailData": "Mijn gegevens mailen",
+    "dataSent": "Onderweg naar {{email}}.",
+    "sendCode": "Code sturen"
   },
   "errors": {
     "generic": "Er ging iets mis. Probeer het opnieuw.",
@@ -132,7 +156,7 @@
     "offline": "Qup Dating is niet bereikbaar. Controleer je verbinding en probeer het opnieuw.",
     "codeWrong": "Die code klopt niet. Check de e-mail en probeer het opnieuw.",
     "codeExpired": "De code is verlopen. Vraag een nieuwe aan.",
-    "emailNotVerified": "Bevestig eerst je e-mailadres."
+    "sameEmail": "Dat is al je e-mailadres."
   },
   "landing": {
     "subtitle": "Swipe, match en chat met mensen in de buurt, in je eigen taal.",
@@ -172,7 +196,9 @@
     "resetIgnore": "Heb je dit niet gevraagd? Dan kun je deze e-mail negeren. Je wachtwoord blijft hetzelfde.",
     "codeSubject": "{{code}} is je code voor Qup Dating",
     "codeText": "Voer deze code in om je e-mailadres te bevestigen. Hij werkt 30 minuten.",
-    "codeIgnore": "Heb je geen account bij Qup Dating aangemaakt? Dan kun je deze e-mail negeren."
+    "codeIgnore": "Heb je geen account bij Qup Dating aangemaakt? Dan kun je deze e-mail negeren.",
+    "exportSubject": "Je gegevens van Qup Dating",
+    "exportText": "In de bijlage zit een kopie van de gegevens die we over je hebben, als bestand (JSON). Er staan je berichten in, dus bewaar het goed."
   },
   "legal": {
     "terms": "Gebruiksvoorwaarden",
@@ -303,7 +329,7 @@
     "resend": "Nieuwe code sturen",
     "resendIn": "Nieuwe code over {{seconds}} s",
     "resent": "Er is een nieuwe code onderweg.",
-    "otherAccount": "Ander account gebruiken",
-    "spam": "Niet gevonden? Kijk in je spammap."
+    "spam": "Niet gevonden? Kijk in je spammap.",
+    "later": "Later"
   }
 }

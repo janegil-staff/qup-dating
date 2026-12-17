@@ -123,6 +123,7 @@ export default function Chat() {
     if (typing) theirTypingTimer.current = setTimeout(() => setOtherTyping(false), TYPING_IDLE_MS * 2);
   });
   useRealtime("read", ({ matchId, at }) => matchId === id && setOtherReadAt(at));
+  useRealtime("match:ended", ({ matchId }) => matchId === id && leave()); // they unmatched
   useRealtime("message:reaction", ({ matchId, messageId, reactions }) => {
     if (matchId === id) setMessages((items) => items.map((m) => (m.id === messageId ? { ...m, reactions } : m)));
   });
@@ -210,6 +211,16 @@ export default function Chat() {
     router.back();
   };
 
+  const leave = () => (router.canGoBack() ? router.back() : router.replace("/matches"));
+
+  // Unmatch: ends the match for both without blocking, after asking once
+  const [confirmUnmatch, setConfirmUnmatch] = useState(false);
+  const unmatch = async () => {
+    setConfirmUnmatch(false);
+    await api.unmatch(id).catch(() => {});
+    leave();
+  };
+
   const lastMine = [...messages].reverse().find((m) => m.mine);
   const seen = lastMine && otherReadAt && new Date(otherReadAt) >= new Date(lastMine.createdAt);
   const status = otherTyping ? t("chat.typing") : presenceKey(person) ? t(presenceKey(person)) : "";
@@ -260,11 +271,33 @@ export default function Chat() {
         </Pressable>
       </View>
       {menu && (
-        <Pressable onPress={block} style={styles.menu}>
-          <Ionicons name="ban-outline" size={20} color={colors.danger} />
-          <Text style={styles.menuText}>{t("safety.block")}</Text>
-        </Pressable>
+        <View style={styles.menu}>
+          <Pressable onPress={() => (setMenu(false), setConfirmUnmatch(true))} style={styles.menuItem} accessibilityRole="menuitem">
+            <Ionicons name="heart-dislike-outline" size={20} color={c.ink} />
+            <Text style={[styles.menuText, { color: c.ink }]}>{t("safety.unmatch")}</Text>
+          </Pressable>
+          <View style={styles.menuLine} />
+          <Pressable onPress={block} style={styles.menuItem} accessibilityRole="menuitem">
+            <Ionicons name="ban-outline" size={20} color={colors.danger} />
+            <Text style={styles.menuText}>{t("safety.block")}</Text>
+          </Pressable>
+        </View>
       )}
+      <Modal visible={confirmUnmatch} transparent animationType="fade" onRequestClose={() => setConfirmUnmatch(false)}>
+        <Pressable style={styles.dialogBackdrop} onPress={() => setConfirmUnmatch(false)}>
+          <Pressable style={styles.dialog} onPress={() => {}} accessibilityRole="alert">
+            {!!person?.photos?.[0] && <Image source={{ uri: person.photos[0] }} style={styles.dialogPhoto} />}
+            <Text style={styles.dialogTitle}>{t("safety.unmatchTitle", { name: person?.name ?? "" })}</Text>
+            <Text style={styles.dialogText}>{t("safety.unmatchText")}</Text>
+            <Pressable onPress={unmatch} style={styles.dialogPrimary} accessibilityRole="button">
+              <Text style={styles.dialogPrimaryText}>{t("safety.unmatch")}</Text>
+            </Pressable>
+            <Pressable onPress={() => setConfirmUnmatch(false)} style={styles.dialogSecondary} accessibilityRole="button">
+              <Text style={styles.dialogSecondaryText}>{t("account.cancel")}</Text>
+            </Pressable>
+          </Pressable>
+        </Pressable>
+      </Modal>
 
       <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === "ios" ? "padding" : undefined} keyboardVerticalOffset={10}>
         <FlatList
@@ -337,7 +370,18 @@ const makeStyles = (c) => ({
   onlineDot: { position: "absolute", bottom: 0, end: 0, width: 13, height: 13, borderRadius: 7, backgroundColor: "#10b981", borderWidth: 2, borderColor: colors.white },
   headerName: { fontFamily: fonts.semibold, fontSize: 17, color: c.ink },
   status: { fontFamily: fonts.regular, fontSize: 12, color: c.muted },
-  menu: { position: "absolute", top: 100, end: 16, zIndex: 10, flexDirection: "row", gap: 10, alignItems: "center", backgroundColor: c.surface, borderRadius: 14, paddingHorizontal: 16, paddingVertical: 12, elevation: 6, shadowColor: "#000", shadowOpacity: 0.15, shadowRadius: 12 },
+  menu: { position: "absolute", top: 100, end: 16, zIndex: 10, backgroundColor: c.surface, borderRadius: 14, paddingVertical: 4, minWidth: 190, borderWidth: 1, borderColor: c.line, elevation: 6, shadowColor: "#000", shadowOpacity: 0.15, shadowRadius: 12 },
+  menuItem: { flexDirection: "row", gap: 10, alignItems: "center", paddingHorizontal: 16, paddingVertical: 12 },
+  menuLine: { height: 1, backgroundColor: c.line, marginHorizontal: 12 },
+  dialogBackdrop: { flex: 1, backgroundColor: "rgba(10,2,8,0.6)", alignItems: "center", justifyContent: "center", padding: 24 },
+  dialog: { width: "100%", maxWidth: 360, backgroundColor: c.surface, borderRadius: 28, padding: 24, alignItems: "center", borderWidth: 1, borderColor: c.line },
+  dialogPhoto: { width: 64, height: 64, borderRadius: 32 },
+  dialogTitle: { fontFamily: fonts.bold, fontSize: 20, color: c.ink, textAlign: "center", marginTop: 14 },
+  dialogText: { fontFamily: fonts.regular, fontSize: 15, lineHeight: 21, color: c.inkSoft, textAlign: "center", marginTop: 6 },
+  dialogPrimary: { alignSelf: "stretch", backgroundColor: colors.rose, borderRadius: 999, paddingVertical: 14, alignItems: "center", marginTop: 22 },
+  dialogPrimaryText: { color: colors.white, fontFamily: fonts.semibold, fontSize: 16 },
+  dialogSecondary: { alignSelf: "stretch", borderRadius: 999, paddingVertical: 12, alignItems: "center", marginTop: 6 },
+  dialogSecondaryText: { color: c.muted, fontFamily: fonts.medium, fontSize: 15 },
   menuText: { fontFamily: fonts.medium, fontSize: 16, color: colors.danger },
   day: { textAlign: "center", fontFamily: fonts.medium, fontSize: 12, color: c.muted, marginTop: 14, marginBottom: 4 },
   bubble: { maxWidth: "80%", borderRadius: 22, paddingHorizontal: 16, paddingVertical: 10 },

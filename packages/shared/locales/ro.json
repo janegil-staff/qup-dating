@@ -56,7 +56,8 @@
     "preferences": "Pe cine vrei să cunoști",
     "remove": "Elimină",
     "next": "Următorul: {{item}}",
-    "worldwide": "Arată persoane din toată lumea"
+    "worldwide": "Arată persoane din toată lumea",
+    "emailConfirmed": "E-mail confirmat"
   },
   "gender": {
     "woman": "Femeie",
@@ -101,14 +102,37 @@
   },
   "safety": {
     "report": "Raportează",
-    "block": "Blochează"
+    "block": "Blochează",
+    "unmatch": "Anulează potrivirea",
+    "unmatchTitle": "Anulezi potrivirea cu {{name}}?",
+    "unmatchText": "Conversația dispare pentru amândoi și nu vă veți mai vedea."
   },
   "settings": {
     "language": "Limbă",
     "theme": "Aspect",
     "themeSystem": "Automat",
     "themeLight": "Luminos",
-    "themeDark": "Întunecat"
+    "themeDark": "Întunecat",
+    "confirmEmail": "Confirmă-ți e-mailul",
+    "confirmEmailText": "Primește insigna „E-mail confirmat” pe profil.",
+    "account": "Cont",
+    "changePassword": "Schimbă parola",
+    "setPassword": "Setează o parolă",
+    "currentPassword": "Parola actuală",
+    "passwordChanged": "Parola a fost schimbată. Celelalte dispozitive au fost deconectate.",
+    "changeEmail": "Schimbă e-mailul",
+    "newEmail": "E-mail nou",
+    "emailCodeSent": "Am trimis un cod la {{email}}. Introdu-l ca să schimbi.",
+    "emailChanged": "E-mailul tău este acum {{email}}.",
+    "pause": "Pune profilul pe pauză",
+    "pauseText": "Ascunde-ți profilul din Descoperă și Selecția de azi. Potrivirile și conversațiile rămân.",
+    "pausedBanner": "Profilul tău e pe pauză. Nimeni nou nu te poate găsi.",
+    "resume": "Reia",
+    "downloadData": "Descarcă datele mele",
+    "downloadText": "O copie a tot ce avem despre tine, ca fișier.",
+    "emailData": "Trimite-mi datele pe e-mail",
+    "dataSent": "În drum spre {{email}}.",
+    "sendCode": "Trimite codul"
   },
   "errors": {
     "generic": "Ceva n-a mers bine. Încearcă din nou.",
@@ -132,7 +156,7 @@
     "offline": "Nu se poate accesa Qup Dating. Verifică conexiunea și încearcă din nou.",
     "codeWrong": "Codul nu este corect. Verifică e-mailul și încearcă din nou.",
     "codeExpired": "Codul a expirat. Cere unul nou.",
-    "emailNotVerified": "Mai întâi confirmă-ți adresa de e-mail."
+    "sameEmail": "Aceasta este deja adresa ta de e-mail."
   },
   "landing": {
     "subtitle": "Glisează, potrivește-te și conversează cu oameni din apropiere, în limba ta.",
@@ -172,7 +196,9 @@
     "resetIgnore": "Dacă nu ai cerut asta, poți ignora acest e-mail. Parola ta rămâne aceeași.",
     "codeSubject": "{{code}} este codul tău Qup Dating",
     "codeText": "Introdu acest cod ca să îți confirmi adresa de e-mail. Este valabil 30 de minute.",
-    "codeIgnore": "Dacă nu ți-ai creat un cont pe Qup Dating, poți ignora acest e-mail."
+    "codeIgnore": "Dacă nu ți-ai creat un cont pe Qup Dating, poți ignora acest e-mail.",
+    "exportSubject": "Datele tale din Qup Dating",
+    "exportText": "Atașat găsești o copie a datelor pe care le avem despre tine, ca fișier (JSON). Conține mesajele tale, așa că păstreaz-o în siguranță."
   },
   "legal": {
     "terms": "Termeni de utilizare",
@@ -303,7 +329,7 @@
     "resend": "Trimite un cod nou",
     "resendIn": "Cod nou în {{seconds}} s",
     "resent": "Un cod nou e pe drum.",
-    "otherAccount": "Folosește alt cont",
-    "spam": "Nu-l găsești? Verifică dosarul de spam."
+    "spam": "Nu-l găsești? Verifică dosarul de spam.",
+    "later": "Mai târziu"
   }
 }

@@ -56,7 +56,8 @@
     "preferences": "Hvem du vil møde",
     "remove": "Fjern",
     "next": "Næste: {{item}}",
-    "worldwide": "Vis folk fra hele verden"
+    "worldwide": "Vis folk fra hele verden",
+    "emailConfirmed": "E-mail bekræftet"
   },
   "gender": {
     "woman": "Kvinde",
@@ -101,14 +102,37 @@
   },
   "safety": {
     "report": "Anmeld",
-    "block": "Bloker"
+    "block": "Bloker",
+    "unmatch": "Fjern match",
+    "unmatchTitle": "Fjern matchet med {{name}}?",
+    "unmatchText": "Chatten forsvinder for jer begge, og I ser ikke hinanden igen."
   },
   "settings": {
     "language": "Sprog",
     "theme": "Udseende",
     "themeSystem": "Automatisk",
     "themeLight": "Lyst",
-    "themeDark": "Mørkt"
+    "themeDark": "Mørkt",
+    "confirmEmail": "Bekræft din e-mail",
+    "confirmEmailText": "Få mærket “E-mail bekræftet” på din profil.",
+    "account": "Konto",
+    "changePassword": "Skift adgangskode",
+    "setPassword": "Opret en adgangskode",
+    "currentPassword": "Nuværende adgangskode",
+    "passwordChanged": "Adgangskoden er skiftet. Du er logget ud på andre enheder.",
+    "changeEmail": "Skift e-mail",
+    "newEmail": "Ny e-mail",
+    "emailCodeSent": "Vi har sendt en kode til {{email}}. Indtast den for at skifte.",
+    "emailChanged": "Din e-mail er nu {{email}}.",
+    "pause": "Sæt min profil på pause",
+    "pauseText": "Skjul din profil i Opdag og Dagens udvalgte. Dine matches og chats bliver.",
+    "pausedBanner": "Din profil er sat på pause. Ingen nye kan finde dig.",
+    "resume": "Fortsæt",
+    "downloadData": "Download mine data",
+    "downloadText": "Få en kopi af alt, vi har om dig, som en fil.",
+    "emailData": "Send mine data på e-mail",
+    "dataSent": "På vej til {{email}}.",
+    "sendCode": "Send kode"
   },
   "errors": {
     "generic": "Noget gik galt. Prøv igen.",
@@ -132,7 +156,7 @@
     "offline": "Kan ikke få forbindelse til Qup Dating. Tjek forbindelsen, og prøv igen.",
     "codeWrong": "Koden er forkert. Tjek e-mailen, og prøv igen.",
     "codeExpired": "Koden er udløbet. Send en ny.",
-    "emailNotVerified": "Bekræft din e-mailadresse først."
+    "sameEmail": "Det er allerede din e-mailadresse."
   },
   "landing": {
     "subtitle": "Swipe, match og chat med folk i nærheden, på dit eget sprog.",
@@ -172,7 +196,9 @@
     "resetIgnore": "Hvis det ikke var dig, kan du se bort fra denne e-mail. Din adgangskode forbliver den samme.",
     "codeSubject": "{{code}} er din kode til Qup Dating",
     "codeText": "Indtast koden for at bekræfte din e-mailadresse. Den virker i 30 minutter.",
-    "codeIgnore": "Hvis du ikke har oprettet en konto på Qup Dating, kan du se bort fra denne e-mail."
+    "codeIgnore": "Hvis du ikke har oprettet en konto på Qup Dating, kan du se bort fra denne e-mail.",
+    "exportSubject": "Dine data fra Qup Dating",
+    "exportText": "Vedhæftet er en kopi af de data, vi har om dig, som en fil (JSON). Den indeholder dine beskeder, så opbevar den sikkert."
   },
   "legal": {
     "terms": "Brugervilkår",
@@ -303,7 +329,7 @@
     "resend": "Send en ny kode",
     "resendIn": "Send en ny kode om {{seconds}} s",
     "resent": "En ny kode er på vej.",
-    "otherAccount": "Brug en anden konto",
-    "spam": "Kan du ikke finde den? Tjek spamfilteret."
+    "spam": "Kan du ikke finde den? Tjek spamfilteret.",
+    "later": "Senere"
   }
 }

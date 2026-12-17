@@ -154,3 +154,14 @@ export async function react(req, res) {
   }
   res.json({ reactions: reactionsFor(message.reactions, me) });
 }
+
+// POST /api/matches/:id/unmatch — ends the match for both, without blocking. The chat disappears for both;
+// they don't show up in each other's Discover again (their likes stay decided).
+export async function unmatch(req, res) {
+  if (!mongoose.isValidObjectId(req.params.id)) throw new HttpError(404, "errors.generic");
+  const match = await Match.findOneAndUpdate({ _id: req.params.id, users: req.user._id, endedAt: null }, { $set: { endedAt: new Date() } });
+  if (!match) throw new HttpError(404, "errors.generic");
+  const other = match.users.map(String).find((u) => u !== String(req.user._id));
+  if (other) emitToUser(other, "match:ended", { matchId: String(match._id) });
+  res.status(204).end();
+}

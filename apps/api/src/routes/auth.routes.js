@@ -17,7 +17,7 @@ router.post("/social/complete", limiter, validate(socialCompleteSchema), socialC
 router.post("/logout", logout);
 router.post("/forgot-password", emailLimiter, validate(forgotPasswordSchema), forgotPassword);
 router.post("/reset-password", limiter, validate(resetPasswordSchema), resetPassword);
-router.get("/me", requireSession, me); // also before the email is confirmed: the apps then show the code screen
+router.get("/me", requireSession, me);
 router.post("/verify-email", limiter, requireSession, validate(verifyEmailSchema), verifyEmail);
 router.post("/resend-code", emailLimiter, requireSession, resendCode);
 

@@ -56,7 +56,8 @@
     "preferences": "Siapa yang ingin kamu temui",
     "remove": "Hapus",
     "next": "Berikutnya: {{item}}",
-    "worldwide": "Tampilkan orang dari seluruh dunia"
+    "worldwide": "Tampilkan orang dari seluruh dunia",
+    "emailConfirmed": "Email terkonfirmasi"
   },
   "gender": {
     "woman": "Perempuan",
@@ -101,14 +102,37 @@
   },
   "safety": {
     "report": "Laporkan",
-    "block": "Blokir"
+    "block": "Blokir",
+    "unmatch": "Batalkan match",
+    "unmatchTitle": "Batalkan match dengan {{name}}?",
+    "unmatchText": "Obrolan akan hilang untuk kalian berdua, dan kalian tidak akan saling melihat lagi."
   },
   "settings": {
     "language": "Bahasa",
     "theme": "Tampilan",
     "themeSystem": "Otomatis",
     "themeLight": "Terang",
-    "themeDark": "Gelap"
+    "themeDark": "Gelap",
+    "confirmEmail": "Konfirmasi emailmu",
+    "confirmEmailText": "Dapatkan lencana “Email terkonfirmasi” di profilmu.",
+    "account": "Akun",
+    "changePassword": "Ubah kata sandi",
+    "setPassword": "Buat kata sandi",
+    "currentPassword": "Kata sandi saat ini",
+    "passwordChanged": "Kata sandi diubah. Perangkat lain sudah keluar.",
+    "changeEmail": "Ubah email",
+    "newEmail": "Email baru",
+    "emailCodeSent": "Kami mengirim kode ke {{email}}. Masukkan untuk mengganti.",
+    "emailChanged": "Email kamu sekarang {{email}}.",
+    "pause": "Jeda profilku",
+    "pauseText": "Sembunyikan profil dari Jelajahi dan Pilihan hari ini. Match dan obrolanmu tetap ada.",
+    "pausedBanner": "Profilmu sedang dijeda. Tidak ada orang baru yang bisa menemukanmu.",
+    "resume": "Lanjutkan",
+    "downloadData": "Unduh dataku",
+    "downloadText": "Salinan semua yang kami miliki tentangmu, dalam file.",
+    "emailData": "Kirim dataku lewat email",
+    "dataSent": "Sedang dikirim ke {{email}}.",
+    "sendCode": "Kirim kode"
   },
   "errors": {
     "generic": "Terjadi kesalahan. Silakan coba lagi.",
@@ -132,7 +156,7 @@
     "offline": "Tidak dapat terhubung ke Qup Dating. Periksa koneksimu dan coba lagi.",
     "codeWrong": "Kode itu salah. Cek email lalu coba lagi.",
     "codeExpired": "Kode sudah kedaluwarsa. Minta kode baru.",
-    "emailNotVerified": "Konfirmasi alamat email kamu dulu."
+    "sameEmail": "Itu sudah alamat emailmu."
   },
   "landing": {
     "subtitle": "Geser, temukan kecocokan, dan mengobrol dengan orang di dekatmu, dalam bahasamu sendiri.",
@@ -172,7 +196,9 @@
     "resetIgnore": "Jika bukan kamu yang meminta, abaikan email ini. Kata sandimu tetap sama.",
     "codeSubject": "{{code}} adalah kode Qup Dating kamu",
     "codeText": "Masukkan kode ini untuk mengonfirmasi alamat email kamu. Berlaku 30 menit.",
-    "codeIgnore": "Jika kamu tidak membuat akun di Qup Dating, abaikan email ini."
+    "codeIgnore": "Jika kamu tidak membuat akun di Qup Dating, abaikan email ini.",
+    "exportSubject": "Datamu dari Qup Dating",
+    "exportText": "Terlampir salinan data yang kami miliki tentangmu, dalam file (JSON). Isinya termasuk pesanmu, jadi simpan baik-baik."
   },
   "legal": {
     "terms": "Ketentuan penggunaan",
@@ -303,7 +329,7 @@
     "resend": "Kirim kode baru",
     "resendIn": "Kode baru dalam {{seconds}} dtk",
     "resent": "Kode baru sedang dikirim.",
-    "otherAccount": "Gunakan akun lain",
-    "spam": "Tidak ketemu? Cek folder spam."
+    "spam": "Tidak ketemu? Cek folder spam.",
+    "later": "Nanti"
   }
 }

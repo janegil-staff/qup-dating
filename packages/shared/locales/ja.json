@@ -56,7 +56,8 @@
     "preferences": "出会いたい人",
     "remove": "削除",
     "next": "次は：{{item}}",
-    "worldwide": "世界中の人を表示"
+    "worldwide": "世界中の人を表示",
+    "emailConfirmed": "メール確認済み"
   },
   "gender": {
     "woman": "女性",
@@ -101,14 +102,37 @@
   },
   "safety": {
     "report": "通報",
-    "block": "ブロック"
+    "block": "ブロック",
+    "unmatch": "マッチを解除",
+    "unmatchTitle": "{{name}}さんとのマッチを解除しますか？",
+    "unmatchText": "チャットはお互いに消え、今後お互いが表示されることはありません。"
   },
   "settings": {
     "language": "言語",
     "theme": "外観",
     "themeSystem": "自動",
     "themeLight": "ライト",
-    "themeDark": "ダーク"
+    "themeDark": "ダーク",
+    "confirmEmail": "メールアドレスを確認",
+    "confirmEmailText": "プロフィールに「メール確認済み」バッジが付きます。",
+    "account": "アカウント",
+    "changePassword": "パスワードを変更",
+    "setPassword": "パスワードを設定",
+    "currentPassword": "現在のパスワード",
+    "passwordChanged": "パスワードを変更しました。ほかの端末はログアウトされました。",
+    "changeEmail": "メールアドレスを変更",
+    "newEmail": "新しいメールアドレス",
+    "emailCodeSent": "{{email}} にコードを送りました。入力すると変更されます。",
+    "emailChanged": "メールアドレスを {{email}} に変更しました。",
+    "pause": "プロフィールを一時停止",
+    "pauseText": "さがす・今日のピックアップに表示されなくなります。マッチとチャットはそのままです。",
+    "pausedBanner": "プロフィールは一時停止中です。新しい人からは見つかりません。",
+    "resume": "再開する",
+    "downloadData": "データをダウンロード",
+    "downloadText": "あなたに関するすべてのデータのコピーをファイルで受け取れます。",
+    "emailData": "データをメールで受け取る",
+    "dataSent": "{{email}} に送信中です。",
+    "sendCode": "コードを送る"
   },
   "errors": {
     "generic": "問題が発生しました。もう一度お試しください。",
@@ -132,7 +156,7 @@
     "offline": "Qup Datingに接続できません。接続を確認して、もう一度お試しください。",
     "codeWrong": "コードが正しくありません。メールを確認して、もう一度お試しください。",
     "codeExpired": "コードの有効期限が切れました。新しいコードを送ってください。",
-    "emailNotVerified": "先にメールアドレスを確認してください。"
+    "sameEmail": "すでにお使いのメールアドレスです。"
   },
   "landing": {
     "subtitle": "近くにいる人と、自分の言語でスワイプ、マッチ、チャット。",
@@ -172,7 +196,9 @@
     "resetIgnore": "心当たりがない場合は、このメールを無視してください。パスワードは変更されません。",
     "codeSubject": "{{code}} はあなたのQup Datingコードです",
     "codeText": "メールアドレスを確認するには、このコードを入力してください。有効期間は30分です。",
-    "codeIgnore": "Qup Datingでアカウントを作成していない場合は、このメールを無視してください。"
+    "codeIgnore": "Qup Datingでアカウントを作成していない場合は、このメールを無視してください。",
+    "exportSubject": "Qup Datingのデータ",
+    "exportText": "あなたに関するデータのコピーをファイル（JSON）で添付しています。メッセージも含まれるため、大切に保管してください。"
   },
   "legal": {
     "terms": "利用規約",
@@ -303,7 +329,7 @@
     "resend": "新しいコードを送る",
     "resendIn": "{{seconds}}秒後に再送できます",
     "resent": "新しいコードを送りました。",
-    "otherAccount": "別のアカウントを使う",
-    "spam": "見つからない場合は、迷惑メールフォルダを確認してください。"
+    "spam": "見つからない場合は、迷惑メールフォルダを確認してください。",
+    "later": "あとで"
   }
 }
