@@ -5,7 +5,8 @@
   "nav": {
     "discover": "Objavuj",
     "matches": "Zhody",
-    "profile": "Profil"
+    "profile": "Profil",
+    "likes": "Lajky"
   },
   "auth": {
     "signIn": "Prihlásiť sa",
@@ -65,7 +66,10 @@
     "sendMessage": "Poslať správu",
     "keepSwiping": "Swipuj ďalej",
     "viewProfile": "Zobraziť celý profil",
-    "close": "Zavrieť"
+    "close": "Zavrieť",
+    "superLike": "Super Like",
+    "undo": "Späť",
+    "superLikedYou": "{{name}} vám dal(a) Super Like"
   },
   "chat": {
     "placeholder": "Napíš správu…",
@@ -98,7 +102,8 @@
     "photoUpload": "Fotku sa nepodarilo nahrať. Skús inú.",
     "banned": "Tento účet bol pozastavený.",
     "resetExpired": "Platnosť odkazu vypršala alebo už bol použitý. Požiadajte o nový.",
-    "wrongPassword": "Nesprávne heslo."
+    "wrongPassword": "Nesprávne heslo.",
+    "superLikeLimit": "Dnešné Super Like ste už vyčerpali. Nové budú zajtra."
   },
   "landing": {
     "subtitle": "Swipuj, matchuj a chatuj s ľuďmi v okolí, vo svojom jazyku.",
@@ -185,5 +190,10 @@
     "shortTermOpen": "Krátkodobo, otvorený dlhému",
     "newFriends": "Noví priatelia",
     "notSure": "Ešte neviem"
+  },
+  "likes": {
+    "title": "Páčite sa im",
+    "subtitle": "Dajte lajk späť a je to zhoda.",
+    "empty": "Keď sa niekomu zapáčite, objaví sa tu."
   }
 }

@@ -2,7 +2,7 @@
 // The Discover card: photos you tap through, the essentials over the photo, and an info button that opens
 // the full profile (ProfileDetails) in a sheet. Same design as the website.
 import { useEffect, useState } from "react";
-import { I18nManager, Image, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import { Animated, I18nManager, Image, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { LinearGradient } from "expo-linear-gradient";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { GOALS, INTERESTS } from "@qup-dating/shared/profile-options";
@@ -12,7 +12,10 @@ import { colors, fonts, gradients } from "../lib/theme";
 
 const languageName = (code) => LANGUAGES.find((l) => l.code === code)?.name ?? code;
 
-export function ProfileCard({ person, onInfo, onMore, stamp }) {
+const STAMPS = { like: "swipe.like", pass: "swipe.pass", superlike: "swipe.superLike" };
+
+/** stamp: "like" | "pass" | "superlike"; stampOpacity can be an Animated value that follows the drag. */
+export function ProfileCard({ person, onInfo, onMore, stamp, stampOpacity = 1 }) {
   const t = useT();
   const [index, setIndex] = useState(0);
   const photos = person.photos?.length ? person.photos : [null];
@@ -38,6 +41,12 @@ export function ProfileCard({ person, onInfo, onMore, stamp }) {
             ))}
           </View>
         </>
+      )}
+      {person.superLikedMe && (
+        <View style={styles.superBadge} pointerEvents="none">
+          <Ionicons name="star" size={14} color={colors.white} />
+          <Text style={styles.superBadgeText}>{t("swipe.superLikedYou", { name: person.name })}</Text>
+        </View>
       )}
       {onMore && (
         <Pressable onPress={onMore} hitSlop={10} style={styles.more} accessibilityLabel={`${t("safety.report")} / ${t("safety.block")}`}>
@@ -73,12 +82,18 @@ export function ProfileCard({ person, onInfo, onMore, stamp }) {
         </View>
       </LinearGradient>
 
-      {stamp && (
-        <View style={[styles.stamp, stamp === "like" ? styles.stampLike : styles.stampPass]} pointerEvents="none">
-          <Text style={[styles.stampText, { color: stamp === "like" ? colors.like : colors.rose }]}>{t(stamp === "like" ? "swipe.like" : "swipe.pass")}</Text>
-        </View>
-      )}
+      {stamp && <Stamp kind={stamp} opacity={stampOpacity} />}
     </View>
+  );
+}
+
+/** LIKE / NOPE / SUPER LIKE over the photo. opacity can be an Animated value that follows a drag. */
+export function Stamp({ kind, opacity = 1 }) {
+  const t = useT();
+  return (
+    <Animated.View style={[styles.stamp, stampStyles[kind], { opacity }]} pointerEvents="none">
+      <Text style={[styles.stampText, { color: stampColors[kind] }]}>{t(STAMPS[kind])}</Text>
+    </Animated.View>
   );
 }
 
@@ -220,6 +235,9 @@ const styles = StyleSheet.create({
   stamp: { position: "absolute", top: 54, borderWidth: 5, borderRadius: 12, paddingHorizontal: 12, paddingVertical: 2 },
   stampLike: { start: 22, borderColor: colors.like, transform: [{ rotate: "-12deg" }] },
   stampPass: { end: 22, borderColor: colors.rose, transform: [{ rotate: "12deg" }] },
+  stampSuper: { alignSelf: "center", top: undefined, bottom: 170, borderColor: colors.superLike, transform: [{ rotate: "-6deg" }] },
+  superBadge: { position: "absolute", top: 24, start: 14, flexDirection: "row", alignItems: "center", gap: 5, backgroundColor: colors.superLike, borderRadius: 999, paddingHorizontal: 11, paddingVertical: 6, maxWidth: "75%" },
+  superBadgeText: { color: colors.white, fontFamily: fonts.semibold, fontSize: 13 },
   stampText: { fontFamily: fonts.bold, fontSize: 36, letterSpacing: 2, textTransform: "uppercase" },
   detailPhoto: { width: "100%", aspectRatio: 4 / 5, backgroundColor: colors.plum },
   closeButton: { position: "absolute", bottom: -24, end: 20, width: 50, height: 50, borderRadius: 25, backgroundColor: colors.rose, alignItems: "center", justifyContent: "center", zIndex: 2 },
@@ -237,3 +255,6 @@ const styles = StyleSheet.create({
   promptA: { fontFamily: fonts.semibold, fontSize: 23, lineHeight: 30, color: colors.plum, textAlign: I18nManager.isRTL ? "right" : "left" },
   extraPhoto: { width: "100%", aspectRatio: 4 / 5, borderRadius: 22 },
 });
+
+const stampStyles = { like: styles.stampLike, pass: styles.stampPass, superlike: styles.stampSuper };
+const stampColors = { like: colors.like, pass: colors.rose, superlike: colors.superLike };

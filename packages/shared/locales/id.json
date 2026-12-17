@@ -5,7 +5,8 @@
   "nav": {
     "discover": "Jelajahi",
     "matches": "Kecocokan",
-    "profile": "Profil"
+    "profile": "Profil",
+    "likes": "Suka"
   },
   "auth": {
     "signIn": "Masuk",
@@ -65,7 +66,10 @@
     "sendMessage": "Kirim pesan",
     "keepSwiping": "Terus geser",
     "viewProfile": "Lihat profil lengkap",
-    "close": "Tutup"
+    "close": "Tutup",
+    "superLike": "Super Like",
+    "undo": "Urungkan",
+    "superLikedYou": "{{name}} memberimu Super Like"
   },
   "chat": {
     "placeholder": "Tulis pesan…",
@@ -98,7 +102,8 @@
     "photoUpload": "Foto tidak dapat diunggah. Coba foto lain.",
     "banned": "Akun ini telah ditangguhkan.",
     "resetExpired": "Tautan ini sudah kedaluwarsa atau sudah digunakan. Minta tautan baru.",
-    "wrongPassword": "Kata sandi salah."
+    "wrongPassword": "Kata sandi salah.",
+    "superLikeLimit": "Super Like hari ini sudah habis. Besok kamu dapat yang baru."
   },
   "landing": {
     "subtitle": "Geser, temukan kecocokan, dan mengobrol dengan orang di dekatmu, dalam bahasamu sendiri.",
@@ -185,5 +190,10 @@
     "shortTermOpen": "Jangka pendek, terbuka untuk jangka panjang",
     "newFriends": "Teman baru",
     "notSure": "Masih mencari tahu"
+  },
+  "likes": {
+    "title": "Menyukaimu",
+    "subtitle": "Sukai balik dan kalian match.",
+    "empty": "Saat seseorang menyukaimu, mereka muncul di sini."
   }
 }

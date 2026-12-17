@@ -5,7 +5,8 @@
   "nav": {
     "discover": "Otkrij",
     "matches": "Podudaranja",
-    "profile": "Profil"
+    "profile": "Profil",
+    "likes": "Lajkovi"
   },
   "auth": {
     "signIn": "Prijava",
@@ -65,7 +66,10 @@
     "sendMessage": "Pošalji poruku",
     "keepSwiping": "Nastavi listati",
     "viewProfile": "Pogledaj cijeli profil",
-    "close": "Zatvori"
+    "close": "Zatvori",
+    "superLike": "Super Like",
+    "undo": "Poništi",
+    "superLikedYou": "{{name}} ti je dao/la Super Like"
   },
   "chat": {
     "placeholder": "Napiši poruku…",
@@ -98,7 +102,8 @@
     "photoUpload": "Fotografiju nije moguće prenijeti. Pokušaj s drugom.",
     "banned": "Ovaj je račun suspendiran.",
     "resetExpired": "Ova je poveznica istekla ili je već iskorištena. Zatraži novu.",
-    "wrongPassword": "Pogrešna lozinka."
+    "wrongPassword": "Pogrešna lozinka.",
+    "superLikeLimit": "Iskoristio/la si današnje Super Likeove. Sutra dobivaš nove."
   },
   "landing": {
     "subtitle": "Listaj, spajaj se i dopisuj s ljudima u blizini, na svom jeziku.",
@@ -185,5 +190,10 @@
     "shortTermOpen": "Kratkoročno, otvoren/a za dugo",
     "newFriends": "Novi prijatelji",
     "notSure": "Još razmišljam"
+  },
+  "likes": {
+    "title": "Sviđaš im se",
+    "subtitle": "Lajkaj natrag i imate podudaranje.",
+    "empty": "Kad se nekome svidiš, pojavit će se ovdje."
   }
 }

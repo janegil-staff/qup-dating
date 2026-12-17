@@ -5,7 +5,8 @@
   "nav": {
     "discover": "Upptäck",
     "matches": "Matchningar",
-    "profile": "Profil"
+    "profile": "Profil",
+    "likes": "Gillar"
   },
   "auth": {
     "signIn": "Logga in",
@@ -65,7 +66,10 @@
     "sendMessage": "Skicka ett meddelande",
     "keepSwiping": "Fortsätt svepa",
     "viewProfile": "Se hela profilen",
-    "close": "Stäng"
+    "close": "Stäng",
+    "superLike": "Supergilla",
+    "undo": "Ångra",
+    "superLikedYou": "{{name}} supergillade dig"
   },
   "chat": {
     "placeholder": "Skriv ett meddelande …",
@@ -98,7 +102,8 @@
     "photoUpload": "Bilden kunde inte laddas upp. Prova en annan.",
     "banned": "Det här kontot har stängts av.",
     "resetExpired": "Länken har gått ut eller redan använts. Be om en ny.",
-    "wrongPassword": "Fel lösenord."
+    "wrongPassword": "Fel lösenord.",
+    "superLikeLimit": "Du har använt dagens supergillningar. Du får nya i morgon."
   },
   "landing": {
     "subtitle": "Svep, matcha och chatta med folk i närheten, på ditt eget språk.",
@@ -185,5 +190,10 @@
     "shortTermOpen": "Kortsiktigt, öppen för långt",
     "newFriends": "Nya vänner",
     "notSure": "Funderar fortfarande"
+  },
+  "likes": {
+    "title": "Gillar dig",
+    "subtitle": "Gilla tillbaka så blir det en match.",
+    "empty": "När någon gillar dig dyker de upp här."
   }
 }

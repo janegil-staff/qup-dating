@@ -5,7 +5,8 @@
   "nav": {
     "discover": "Avasta",
     "matches": "Sobivused",
-    "profile": "Profiil"
+    "profile": "Profiil",
+    "likes": "Meeldimised"
   },
   "auth": {
     "signIn": "Logi sisse",
@@ -65,7 +66,10 @@
     "sendMessage": "Saada sõnum",
     "keepSwiping": "Jätka libistamist",
     "viewProfile": "Vaata kogu profiili",
-    "close": "Sulge"
+    "close": "Sulge",
+    "superLike": "Supermeeldimine",
+    "undo": "Võta tagasi",
+    "superLikedYou": "{{name}} andis sulle supermeeldimise"
   },
   "chat": {
     "placeholder": "Kirjuta sõnum…",
@@ -98,7 +102,8 @@
     "photoUpload": "Fotot ei õnnestunud üles laadida. Proovi teist.",
     "banned": "See konto on peatatud.",
     "resetExpired": "See link on aegunud või juba kasutatud. Küsi uus.",
-    "wrongPassword": "Vale parool."
+    "wrongPassword": "Vale parool.",
+    "superLikeLimit": "Tänased supermeeldimised on kasutatud. Homme saad uued."
   },
   "landing": {
     "subtitle": "Libista, leia sobivusi ja vestle lähedal olevate inimestega oma keeles.",
@@ -185,5 +190,10 @@
     "shortTermOpen": "Lühiajaline, avatud pikale",
     "newFriends": "Uued sõbrad",
     "notSure": "Alles mõtlen"
+  },
+  "likes": {
+    "title": "Meeldid neile",
+    "subtitle": "Märgi vastu meeldivaks ja ongi sobivus.",
+    "empty": "Kui sa kellelegi meeldid, näed teda siin."
   }
 }

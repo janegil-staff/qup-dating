@@ -88,9 +88,12 @@ export const locationSchema = z.object({
   lng: z.number().min(-180).max(180),
 });
 
+export const LIKE_ACTIONS = ["like", "superlike", "pass"];
+export const SUPER_LIKES_PER_DAY = 3;
+
 export const likeSchema = z.object({
   to: objectId,
-  action: z.enum(["like", "pass"]),
+  action: z.enum(LIKE_ACTIONS),
 });
 
 export const messageSchema = z.object({

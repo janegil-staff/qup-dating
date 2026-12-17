@@ -5,7 +5,8 @@
   "nav": {
     "discover": "Khám phá",
     "matches": "Tương hợp",
-    "profile": "Hồ sơ"
+    "profile": "Hồ sơ",
+    "likes": "Lượt thích"
   },
   "auth": {
     "signIn": "Đăng nhập",
@@ -65,7 +66,10 @@
     "sendMessage": "Gửi tin nhắn",
     "keepSwiping": "Tiếp tục vuốt",
     "viewProfile": "Xem toàn bộ hồ sơ",
-    "close": "Đóng"
+    "close": "Đóng",
+    "superLike": "Siêu thích",
+    "undo": "Hoàn tác",
+    "superLikedYou": "{{name}} đã siêu thích bạn"
   },
   "chat": {
     "placeholder": "Viết tin nhắn…",
@@ -98,7 +102,8 @@
     "photoUpload": "Không thể tải ảnh lên. Hãy thử ảnh khác.",
     "banned": "Tài khoản này đã bị đình chỉ.",
     "resetExpired": "Liên kết này đã hết hạn hoặc đã được sử dụng. Hãy yêu cầu liên kết mới.",
-    "wrongPassword": "Sai mật khẩu."
+    "wrongPassword": "Sai mật khẩu.",
+    "superLikeLimit": "Bạn đã dùng hết lượt siêu thích hôm nay. Ngày mai sẽ có lượt mới."
   },
   "landing": {
     "subtitle": "Vuốt, tương hợp và trò chuyện với những người ở gần, bằng ngôn ngữ của bạn.",
@@ -185,5 +190,10 @@
     "shortTermOpen": "Ngắn hạn, cởi mở với lâu dài",
     "newFriends": "Bạn mới",
     "notSure": "Vẫn đang tìm hiểu"
+  },
+  "likes": {
+    "title": "Thích bạn",
+    "subtitle": "Thích lại để ghép đôi.",
+    "empty": "Khi ai đó thích bạn, họ sẽ xuất hiện ở đây."
   }
 }

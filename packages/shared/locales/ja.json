@@ -5,7 +5,8 @@
   "nav": {
     "discover": "見つける",
     "matches": "マッチ",
-    "profile": "プロフィール"
+    "profile": "プロフィール",
+    "likes": "いいね"
   },
   "auth": {
     "signIn": "ログイン",
@@ -65,7 +66,10 @@
     "sendMessage": "メッセージを送る",
     "keepSwiping": "スワイプを続ける",
     "viewProfile": "プロフィールをすべて見る",
-    "close": "閉じる"
+    "close": "閉じる",
+    "superLike": "スーパーいいね",
+    "undo": "元に戻す",
+    "superLikedYou": "{{name}}さんからスーパーいいね！"
   },
   "chat": {
     "placeholder": "メッセージを入力…",
@@ -98,7 +102,8 @@
     "photoUpload": "写真をアップロードできませんでした。別の写真をお試しください。",
     "banned": "このアカウントは停止されています。",
     "resetExpired": "このリンクは期限切れか、すでに使用されています。新しいリンクをリクエストしてください。",
-    "wrongPassword": "パスワードが違います。"
+    "wrongPassword": "パスワードが違います。",
+    "superLikeLimit": "今日のスーパーいいねは使い切りました。明日また使えます。"
   },
   "landing": {
     "subtitle": "近くにいる人と、自分の言語でスワイプ、マッチ、チャット。",
@@ -185,5 +190,10 @@
     "shortTermOpen": "短期希望、長期もOK",
     "newFriends": "新しい友達",
     "notSure": "まだ考え中"
+  },
+  "likes": {
+    "title": "あなたにいいね",
+    "subtitle": "いいねを返すとマッチします。",
+    "empty": "あなたにいいねした人がここに表示されます。"
   }
 }

@@ -118,6 +118,14 @@ they matched. Every decision can have a note that only admins see:
 
 Removing photos and banning close every open report about that person. The admin page is in English only.
 
+## Swiping
+
+Drag a card right to like, left to pass, or up to super like (or use the buttons; ← → work on the website).
+Everyone gets 3 super likes per 24 hours (`SUPER_LIKES_PER_DAY` in `packages/shared/src/schemas.js`); the person
+gets a push and sees "… super liked you" on your card. **Undo** brings back your last swipe, unless it became a
+match. **Likes You** (`/likes`) lists everyone who liked you and is waiting for an answer, super likes first, with
+a live count on the tab.
+
 ## Real-time chat and push
 
 The API runs Socket.IO next to Express (`apps/api/src/lib/realtime.js`): new messages and matches arrive

@@ -5,7 +5,8 @@
   "nav": {
     "discover": "Keşfet",
     "matches": "Eşleşmeler",
-    "profile": "Profil"
+    "profile": "Profil",
+    "likes": "Beğeniler"
   },
   "auth": {
     "signIn": "Giriş yap",
@@ -65,7 +66,10 @@
     "sendMessage": "Mesaj gönder",
     "keepSwiping": "Kaydırmaya devam et",
     "viewProfile": "Profilin tamamını gör",
-    "close": "Kapat"
+    "close": "Kapat",
+    "superLike": "Süper Beğeni",
+    "undo": "Geri al",
+    "superLikedYou": "{{name}} seni süper beğendi"
   },
   "chat": {
     "placeholder": "Bir mesaj yaz…",
@@ -98,7 +102,8 @@
     "photoUpload": "Fotoğraf yüklenemedi. Başka birini dene.",
     "banned": "Bu hesap askıya alındı.",
     "resetExpired": "Bu bağlantının süresi dolmuş ya da zaten kullanılmış. Yenisini iste.",
-    "wrongPassword": "Yanlış şifre."
+    "wrongPassword": "Yanlış şifre.",
+    "superLikeLimit": "Bugünkü süper beğenilerini kullandın. Yarın yenileri gelecek."
   },
   "landing": {
     "subtitle": "Yakınındaki insanlarla kendi dilinde kaydır, eşleş ve sohbet et.",
@@ -185,5 +190,10 @@
     "shortTermOpen": "Kısa süreli, uzuna açık",
     "newFriends": "Yeni arkadaşlar",
     "notSure": "Henüz karar vermedim"
+  },
+  "likes": {
+    "title": "Seni beğenenler",
+    "subtitle": "Sen de beğen, eşleşin.",
+    "empty": "Biri seni beğendiğinde burada görünür."
   }
 }

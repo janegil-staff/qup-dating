@@ -17,6 +17,14 @@ export function RealtimeProvider({ children }) {
   const socketRef = useRef(null);
   const [connected, setConnected] = useState(false);
   const [celebration, setCelebration] = useState(null);
+  const [likes, setLikes] = useState(0); // badge on the Likes tab
+
+  const refreshLikes = useCallback(() => {
+    api
+      .likesReceived()
+      .then((r) => setLikes(r.people.length))
+      .catch(() => {});
+  }, [api]);
 
   useEffect(() => {
     if (!me?.id) return;
@@ -24,11 +32,19 @@ export function RealtimeProvider({ children }) {
     socketRef.current = socket;
     socket.on("connect", () => setConnected(true));
     socket.on("disconnect", () => setConnected(false));
-    socket.on("match:new", (m) => setCelebration(m));
+    socket.on("match:new", (m) => {
+      setCelebration(m);
+      refreshLikes();
+    });
+    socket.on("like:new", refreshLikes);
+    refreshLikes();
 
     // Offline in the background (so pushes arrive), back online when the app returns
     const sub = AppState.addEventListener("change", (state) => {
-      if (state === "active" && !socket.connected) socket.connect();
+      if (state === "active" && !socket.connected) {
+        socket.connect();
+        refreshLikes();
+      }
       if (state === "background") socket.disconnect();
     });
 
@@ -57,7 +73,7 @@ export function RealtimeProvider({ children }) {
   }, []);
 
   return (
-    <RealtimeContext.Provider value={{ connected, emit, on, celebrate: setCelebration }}>
+    <RealtimeContext.Provider value={{ connected, emit, on, celebrate: setCelebration, likes, refreshLikes }}>
       {children}
       {celebration && <MatchCelebration match={celebration} me={me} onClose={() => setCelebration(null)} />}
     </RealtimeContext.Provider>

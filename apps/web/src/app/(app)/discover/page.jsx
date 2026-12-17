@@ -1,27 +1,64 @@
 // apps/web/src/app/(app)/discover/page.jsx
+// Drag the card: right like, left pass, up super like. Or use the buttons, or ← → on the keyboard.
 "use client";
 
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { errorKey } from "@qup-dating/shared/i18n";
 import { useT } from "@/lib/i18n-client";
 import { api } from "@/lib/api";
 import { useMe } from "@/lib/me";
 import { useRealtimeContext } from "@/lib/realtime";
 import { ProfileCard } from "@/components/profile/ProfileCard";
-import { HeartIcon, XIcon } from "@/components/profile/icons";
+import { HeartIcon, StarIcon, UndoIcon, XIcon } from "@/components/profile/icons";
 
 const LEAVE_MS = 320;
+const SWIPE = 110; // px to count as a swipe
+const STILL = { x: 0, y: 0, dragging: false };
+
+/** Which stamp a drag shows, and how strongly. */
+function dragStamp({ x, y }) {
+  if (x > 30 && x >= -y) return ["like", Math.min(1, (x - 30) / 80)];
+  if (x < -30 && -x >= -y) return ["pass", Math.min(1, (-x - 30) / 80)];
+  if (y < -30) return ["superlike", Math.min(1, (-y - 30) / 80)];
+  return [null, 0];
+}
+
+function flyOut(action, { x, y }) {
+  if (action === "like") return `translate(${Math.max(x, 0) + 720}px, ${y}px) rotate(28deg)`;
+  if (action === "pass") return `translate(${Math.min(x, 0) - 720}px, ${y}px) rotate(-28deg)`;
+  return `translate(${x}px, -1000px) rotate(${x / 18}deg)`;
+}
 
 export default function DiscoverPage() {
   const t = useT();
   const { me, setMe } = useMe();
   const realtime = useRealtimeContext();
   const [people, setPeople] = useState(null);
+  const [superLeft, setSuperLeft] = useState(null);
   const [expanded, setExpanded] = useState(false);
-  const [leaving, setLeaving] = useState(null); // "like" | "pass" while the card flies out
+  const [leaving, setLeaving] = useState(null); // "like" | "pass" | "superlike" while the card flies out
+  const [drag, setDrag] = useState(STILL);
+  const [last, setLast] = useState(null); // { person } of the last swipe, for Undo
+  const [toast, setToast] = useState("");
   const busy = useRef(false);
+  const pointer = useRef(null);
+  const dragRef = useRef(STILL);
+  const swallowClick = useRef(false);
 
-  const load = () => api.discover().then((r) => setPeople(r.people)).catch(() => setPeople([]));
+  const setDragBoth = (d) => {
+    dragRef.current = d;
+    setDrag(d);
+  };
+
+  const load = () =>
+    api
+      .discover()
+      .then((r) => {
+        setPeople(r.people);
+        setSuperLeft(r.superLikesLeft ?? null);
+      })
+      .catch(() => setPeople([]));
 
   useEffect(() => {
     // Ask for the location once so "near me" works
@@ -37,6 +74,12 @@ export default function DiscoverPage() {
     } else load();
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
+  useEffect(() => {
+    if (!toast) return;
+    const timer = setTimeout(() => setToast(""), 3500);
+    return () => clearTimeout(timer);
+  }, [toast]);
+
   const person = people?.[0];
   const upNext = people?.[1];
 
@@ -44,22 +87,51 @@ export default function DiscoverPage() {
     setPeople((p) => p.slice(1));
     setExpanded(false);
     setLeaving(null);
+    setDragBoth(STILL);
     busy.current = false;
   };
 
   const decide = useCallback(
     async (action) => {
       if (!person || busy.current) return;
+      if (action === "superlike" && superLeft === 0) {
+        setToast(t("errors.superLikeLimit"));
+        setDragBoth(STILL);
+        return;
+      }
       busy.current = true;
       setLeaving(action);
-      const request = (action === "like" ? api.like(person.id) : api.pass(person.id)).catch(() => null);
+      const call = action === "like" ? api.like : action === "superlike" ? api.superLike : api.pass;
+      const request = call(person.id).catch((error) => ({ error }));
       await new Promise((r) => setTimeout(r, LEAVE_MS));
+      const decided = person;
       next();
       const res = await request;
+      if (res?.error) {
+        // e.g. the super likes ran out on another device: put the card back
+        setPeople((p) => [decided, ...p]);
+        setToast(t(errorKey(res.error)));
+        if (res.error.code === "errors.superLikeLimit") setSuperLeft(0);
+        return;
+      }
+      if (res?.superLikesLeft != null) setSuperLeft(res.superLikesLeft);
+      setLast(res?.matched ? null : { person: decided });
       if (res?.matched) realtime?.celebrate(res);
     },
-    [person, realtime] // eslint-disable-line react-hooks/exhaustive-deps
+    [person, realtime, superLeft, t] // eslint-disable-line react-hooks/exhaustive-deps
   );
+
+  const undo = async () => {
+    if (!last || busy.current) return;
+    const { person: back } = last;
+    setLast(null);
+    try {
+      await api.undo(back.id);
+      setPeople((p) => [back, ...(p ?? [])]);
+    } catch (err) {
+      setToast(t(errorKey(err)));
+    }
+  };
 
   // ← pass, → like, ↑ open the profile, ↓ or Esc close it
   useEffect(() => {
@@ -76,13 +148,50 @@ export default function DiscoverPage() {
     return () => window.removeEventListener("keydown", onKey);
   }, [decide]);
 
+  // Dragging. A press that doesn't move stays a tap (photos, info button).
+  const onPointerDown = (e) => {
+    if (expanded || busy.current || (e.pointerType === "mouse" && e.button !== 0)) return;
+    pointer.current = { x: e.clientX, y: e.clientY, moved: false };
+  };
+  const onPointerMove = (e) => {
+    const p = pointer.current;
+    if (!p) return;
+    const x = e.clientX - p.x;
+    const y = e.clientY - p.y;
+    if (!p.moved) {
+      if (Math.hypot(x, y) < 8) return;
+      p.moved = true;
+      e.currentTarget.setPointerCapture?.(e.pointerId);
+    }
+    setDragBoth({ x, y, dragging: true });
+  };
+  const onPointerUp = () => {
+    const p = pointer.current;
+    pointer.current = null;
+    if (!p?.moved) return;
+    swallowClick.current = true;
+    setTimeout(() => (swallowClick.current = false), 0);
+    const { x, y } = dragRef.current;
+    if (x > SWIPE) decide("like");
+    else if (x < -SWIPE) decide("pass");
+    else if (y < -SWIPE && Math.abs(x) < -y) decide("superlike");
+    else setDragBoth(STILL);
+  };
+
   const safety = (fn) => async () => {
     await fn(person.id).catch(() => {});
     next();
   };
 
+  const [dragKind, dragStrength] = dragStamp(drag);
+  const cardStyle = leaving
+    ? { transform: flyOut(leaving, drag), opacity: 0, transition: `transform ${LEAVE_MS}ms ease-in, opacity ${LEAVE_MS}ms ease-in` }
+    : drag.dragging
+      ? { transform: `translate(${drag.x}px, ${drag.y}px) rotate(${drag.x / 18}deg)`, transition: "none" }
+      : { transform: "none", transition: "transform 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.2)" };
+
   return (
-    <div className="discover-stage flex min-h-[calc(100dvh-57px)] flex-col items-center px-4 pb-8 pt-6">
+    <div className="discover-stage flex min-h-[calc(100dvh-57px)] flex-col items-center overflow-hidden px-4 pb-8 pt-6">
       {!me.photos?.length && (
         <Link
           href="/profile"
@@ -104,53 +213,99 @@ export default function DiscoverPage() {
       )}
 
       {person && (
-        <>
-          <div className="card-size relative">
-            {upNext && !expanded && (
-              <div className="absolute inset-0 scale-[0.94] opacity-60 blur-[1px] transition-transform" aria-hidden>
-                <ProfileCard key={upNext.id} person={upNext} />
-              </div>
-            )}
-            <div key={person.id} className={`card-enter absolute inset-0 ${leaving ? `leave-${leaving}` : ""}`}>
-              <ProfileCard
-                person={person}
-                expanded={expanded}
-                onExpand={setExpanded}
-                stamp={leaving}
-                footer={
-                  <div className="flex justify-center gap-6 border-t border-petal px-5 py-5 text-sm text-plum/50">
-                    <button onClick={safety((id) => api.report(id, "other"))} className="hover:text-red-700">
-                      {t("safety.report")}
-                    </button>
-                    <button onClick={safety(api.block)} className="hover:text-red-700">
-                      {t("safety.block")}
-                    </button>
-                  </div>
-                }
-              />
+        <div className="card-size relative">
+          {upNext && !expanded && (
+            <div
+              className="absolute inset-0 transition-transform duration-300"
+              style={{ transform: `scale(${0.94 + 0.06 * Math.min(1, Math.hypot(drag.x, drag.y) / SWIPE)})`, opacity: 0.6 }}
+              aria-hidden
+            >
+              <ProfileCard key={upNext.id} person={upNext} />
             </div>
+          )}
+          <div
+            key={person.id}
+            className={`card-enter absolute inset-0 touch-none select-none ${drag.dragging ? "cursor-grabbing" : "cursor-grab"}`}
+            style={cardStyle}
+            onPointerDown={onPointerDown}
+            onPointerMove={onPointerMove}
+            onPointerUp={onPointerUp}
+            onPointerCancel={onPointerUp}
+            onClickCapture={(e) => {
+              if (swallowClick.current) {
+                e.stopPropagation();
+                e.preventDefault();
+              }
+            }}
+          >
+            <ProfileCard
+              person={person}
+              expanded={expanded}
+              onExpand={setExpanded}
+              stamp={leaving ?? dragKind}
+              stampOpacity={leaving ? 1 : dragStrength}
+              footer={
+                <div className="flex justify-center gap-6 border-t border-petal px-5 py-5 text-sm text-plum/50">
+                  <button onClick={safety((id) => api.report(id, "other"))} className="hover:text-red-700">
+                    {t("safety.report")}
+                  </button>
+                  <button onClick={safety(api.block)} className="hover:text-red-700">
+                    {t("safety.block")}
+                  </button>
+                </div>
+              }
+            />
           </div>
-
-          <div className="mt-6 flex items-center gap-8">
-            <button
-              onClick={() => decide("pass")}
-              className="action-button flex size-16 items-center justify-center rounded-full bg-white text-rose shadow-[0_10px_30px_-8px_rgba(0,0,0,0.5)]"
-              aria-label={t("swipe.pass")}
-              title={`${t("swipe.pass")} (←)`}
-            >
-              <XIcon className="size-7" />
-            </button>
-            <button
-              onClick={() => decide("like")}
-              className="action-button flex size-20 items-center justify-center rounded-full bg-linear-to-br from-[#ff5c8a] to-rose text-white shadow-[0_14px_36px_-8px_rgba(236,28,92,0.8)]"
-              aria-label={t("swipe.like")}
-              title={`${t("swipe.like")} (→)`}
-            >
-              <HeartIcon className="size-9" />
-            </button>
-          </div>
-        </>
+        </div>
       )}
+
+      {people && (
+        <div className="mt-6 flex items-center gap-5">
+          <RoundButton size="sm" label={t("swipe.undo")} onClick={undo} disabled={!last} className="bg-white/95 text-amber-500">
+            <UndoIcon className="size-5" />
+          </RoundButton>
+          <RoundButton size="md" label={t("swipe.pass")} hint="←" onClick={() => decide("pass")} disabled={!person} className="bg-white text-rose">
+            <XIcon className="size-7" />
+          </RoundButton>
+          <RoundButton size="sm" label={t("swipe.superLike")} onClick={() => decide("superlike")} disabled={!person} className="relative bg-white/95 text-sky-500">
+            <StarIcon className="size-6" />
+            {superLeft != null && (
+              <span className="absolute -end-1 -top-1 flex size-5 items-center justify-center rounded-full bg-sky-500 text-[11px] font-bold text-white tabular-nums ring-2 ring-[#17050f]">
+                {superLeft}
+              </span>
+            )}
+          </RoundButton>
+          <RoundButton
+            size="lg"
+            label={t("swipe.like")}
+            hint="→"
+            onClick={() => decide("like")}
+            disabled={!person}
+            className="bg-linear-to-br from-[#ff5c8a] to-rose text-white shadow-[0_14px_36px_-8px_rgba(236,28,92,0.8)]"
+          >
+            <HeartIcon className="size-9" />
+          </RoundButton>
+        </div>
+      )}
+
+      <div aria-live="polite" className="pointer-events-none fixed inset-x-0 bottom-8 flex justify-center px-4">
+        {toast && <p className="rounded-full bg-white px-5 py-2.5 text-center text-sm font-medium text-plum shadow-xl">{toast}</p>}
+      </div>
     </div>
+  );
+}
+
+function RoundButton({ size, label, hint, onClick, disabled, className, children }) {
+  const sizes = { sm: "size-12", md: "size-16", lg: "size-20" };
+  return (
+    <button
+      onClick={onClick}
+      disabled={disabled}
+      aria-label={label}
+      title={hint ? `${label} (${hint})` : label}
+      className={`action-button flex items-center justify-center rounded-full shadow-[0_10px_30px_-8px_rgba(0,0,0,0.5)] disabled:opacity-40 disabled:hover:scale-100 ${sizes[size]} ${className}`}
+    >
+      {children}
+    </button>
   );
 }

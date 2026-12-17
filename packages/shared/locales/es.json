@@ -5,7 +5,8 @@
   "nav": {
     "discover": "Descubrir",
     "matches": "Matches",
-    "profile": "Perfil"
+    "profile": "Perfil",
+    "likes": "Likes"
   },
   "auth": {
     "signIn": "Iniciar sesión",
@@ -65,7 +66,10 @@
     "sendMessage": "Enviar un mensaje",
     "keepSwiping": "Seguir deslizando",
     "viewProfile": "Ver el perfil completo",
-    "close": "Cerrar"
+    "close": "Cerrar",
+    "superLike": "Super Like",
+    "undo": "Deshacer",
+    "superLikedYou": "{{name}} te ha dado un Super Like"
   },
   "chat": {
     "placeholder": "Escribe un mensaje…",
@@ -98,7 +102,8 @@
     "photoUpload": "No se pudo subir la foto. Prueba con otra.",
     "banned": "Esta cuenta ha sido suspendida.",
     "resetExpired": "Este enlace ha caducado o ya se ha usado. Pide uno nuevo.",
-    "wrongPassword": "Contraseña incorrecta."
+    "wrongPassword": "Contraseña incorrecta.",
+    "superLikeLimit": "Ya usaste tus Super Likes de hoy. Mañana tendrás más."
   },
   "landing": {
     "subtitle": "Desliza, haz match y chatea con gente cerca de ti, en tu propio idioma.",
@@ -185,5 +190,10 @@
     "shortTermOpen": "Corto plazo, abierto a algo largo",
     "newFriends": "Nuevos amigos",
     "notSure": "Aún no lo sé"
+  },
+  "likes": {
+    "title": "Les gustas",
+    "subtitle": "Dale like y será un match.",
+    "empty": "Cuando le gustes a alguien, aparecerá aquí."
   }
 }

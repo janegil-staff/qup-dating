@@ -5,7 +5,8 @@
   "nav": {
     "discover": "Löydä",
     "matches": "Osumat",
-    "profile": "Profiili"
+    "profile": "Profiili",
+    "likes": "Tykkäykset"
   },
   "auth": {
     "signIn": "Kirjaudu sisään",
@@ -65,7 +66,10 @@
     "sendMessage": "Lähetä viesti",
     "keepSwiping": "Jatka pyyhkäisemistä",
     "viewProfile": "Näytä koko profiili",
-    "close": "Sulje"
+    "close": "Sulje",
+    "superLike": "Supertykkäys",
+    "undo": "Kumoa",
+    "superLikedYou": "{{name}} supertykkäsi sinusta"
   },
   "chat": {
     "placeholder": "Kirjoita viesti…",
@@ -98,7 +102,8 @@
     "photoUpload": "Kuvaa ei voitu ladata. Kokeile toista.",
     "banned": "Tämä tili on suljettu.",
     "resetExpired": "Linkki on vanhentunut tai jo käytetty. Pyydä uusi.",
-    "wrongPassword": "Väärä salasana."
+    "wrongPassword": "Väärä salasana.",
+    "superLikeLimit": "Olet käyttänyt tämän päivän supertykkäykset. Saat uusia huomenna."
   },
   "landing": {
     "subtitle": "Pyyhkäise, mätsää ja juttele lähelläsi olevien kanssa omalla kielelläsi.",
@@ -185,5 +190,10 @@
     "shortTermOpen": "Lyhyt suhde, avoin pitkälle",
     "newFriends": "Uusia ystäviä",
     "notSure": "Mietin vielä"
+  },
+  "likes": {
+    "title": "Tykkää sinusta",
+    "subtitle": "Tykkää takaisin, niin syntyy match.",
+    "empty": "Kun joku tykkää sinusta, hän näkyy täällä."
   }
 }

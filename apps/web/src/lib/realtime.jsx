@@ -14,6 +14,14 @@ export function RealtimeProvider({ me, children }) {
   const socketRef = useRef(null);
   const [connected, setConnected] = useState(false);
   const [celebration, setCelebration] = useState(null);
+  const [likes, setLikes] = useState(0); // for the badge on the Likes tab
+
+  const refreshLikes = useCallback(() => {
+    api
+      .likesReceived()
+      .then((r) => setLikes(r.people.length))
+      .catch(() => {});
+  }, []);
 
   useEffect(() => {
     if (!me) return;
@@ -21,7 +29,12 @@ export function RealtimeProvider({ me, children }) {
     socketRef.current = socket;
     socket.on("connect", () => setConnected(true));
     socket.on("disconnect", () => setConnected(false));
-    socket.on("match:new", (m) => setCelebration(m));
+    socket.on("match:new", (m) => {
+      setCelebration(m);
+      refreshLikes();
+    });
+    socket.on("like:new", refreshLikes);
+    refreshLikes();
     return () => {
       socket.disconnect();
       socketRef.current = null;
@@ -36,7 +49,7 @@ export function RealtimeProvider({ me, children }) {
   }, []);
 
   return (
-    <RealtimeContext.Provider value={{ connected, emit, on, celebrate: setCelebration }}>
+    <RealtimeContext.Provider value={{ connected, emit, on, celebrate: setCelebration, likes, refreshLikes }}>
       {children}
       {celebration && <MatchCelebration match={celebration} me={me} onClose={() => setCelebration(null)} />}
     </RealtimeContext.Provider>

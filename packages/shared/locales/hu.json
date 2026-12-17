@@ -5,7 +5,8 @@
   "nav": {
     "discover": "Felfedezés",
     "matches": "Párok",
-    "profile": "Profil"
+    "profile": "Profil",
+    "likes": "Kedvelések"
   },
   "auth": {
     "signIn": "Bejelentkezés",
@@ -65,7 +66,10 @@
     "sendMessage": "Üzenet küldése",
     "keepSwiping": "Lapozz tovább",
     "viewProfile": "Teljes profil megnyitása",
-    "close": "Bezárás"
+    "close": "Bezárás",
+    "superLike": "Szuperlájk",
+    "undo": "Visszavonás",
+    "superLikedYou": "{{name}} szuperlájkolt téged"
   },
   "chat": {
     "placeholder": "Írj egy üzenetet…",
@@ -98,7 +102,8 @@
     "photoUpload": "A fotót nem sikerült feltölteni. Próbálj ki egy másikat.",
     "banned": "Ezt a fiókot felfüggesztették.",
     "resetExpired": "Ez a link lejárt vagy már felhasználták. Kérj újat.",
-    "wrongPassword": "Hibás jelszó."
+    "wrongPassword": "Hibás jelszó.",
+    "superLikeLimit": "Elhasználtad a mai szuperlájkokat. Holnap újakat kapsz."
   },
   "landing": {
     "subtitle": "Lapozz, találj párt és csevegj a közeledben lévőkkel, a saját nyelveden.",
@@ -185,5 +190,10 @@
     "shortTermOpen": "Rövid táv, nyitott hosszúra",
     "newFriends": "Új barátok",
     "notSure": "Még nem tudom"
+  },
+  "likes": {
+    "title": "Kedvelnek",
+    "subtitle": "Kedveld vissza, és máris match.",
+    "empty": "Ha valaki kedvel, itt jelenik meg."
   }
 }

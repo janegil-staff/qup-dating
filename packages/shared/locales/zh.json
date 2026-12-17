@@ -5,7 +5,8 @@
   "nav": {
     "discover": "发现",
     "matches": "配对",
-    "profile": "个人资料"
+    "profile": "个人资料",
+    "likes": "喜欢"
   },
   "auth": {
     "signIn": "登录",
@@ -65,7 +66,10 @@
     "sendMessage": "发送消息",
     "keepSwiping": "继续滑动",
     "viewProfile": "查看完整资料",
-    "close": "关闭"
+    "close": "关闭",
+    "superLike": "超级喜欢",
+    "undo": "撤销",
+    "superLikedYou": "{{name}}超级喜欢你"
   },
   "chat": {
     "placeholder": "输入消息…",
@@ -98,7 +102,8 @@
     "photoUpload": "照片上传失败，请换一张试试。",
     "banned": "此账号已被停用。",
     "resetExpired": "该链接已过期或已被使用，请重新申请。",
-    "wrongPassword": "密码错误。"
+    "wrongPassword": "密码错误。",
+    "superLikeLimit": "今天的超级喜欢已用完，明天会有新的。"
   },
   "landing": {
     "subtitle": "用你自己的语言，与身边的人滑动、配对、聊天。",
@@ -185,5 +190,10 @@
     "shortTermOpen": "短期为主，也可长期",
     "newFriends": "交新朋友",
     "notSure": "还没想好"
+  },
+  "likes": {
+    "title": "喜欢你的人",
+    "subtitle": "回赞即可配对。",
+    "empty": "有人喜欢你时，会显示在这里。"
   }
 }

@@ -5,7 +5,8 @@
   "nav": {
     "discover": "Discover",
     "matches": "Matches",
-    "profile": "Profile"
+    "profile": "Profile",
+    "likes": "Likes"
   },
   "auth": {
     "signIn": "Sign in",
@@ -65,7 +66,10 @@
     "sendMessage": "Send a message",
     "keepSwiping": "Keep swiping",
     "viewProfile": "See full profile",
-    "close": "Close"
+    "close": "Close",
+    "superLike": "Super Like",
+    "undo": "Undo",
+    "superLikedYou": "{{name}} super liked you"
   },
   "chat": {
     "placeholder": "Write a message…",
@@ -98,7 +102,8 @@
     "photoUpload": "The photo couldn't be uploaded. Try another one.",
     "banned": "This account has been suspended.",
     "resetExpired": "This link has expired or has already been used. Ask for a new one.",
-    "wrongPassword": "Wrong password."
+    "wrongPassword": "Wrong password.",
+    "superLikeLimit": "You've used today's Super Likes. You get new ones tomorrow."
   },
   "landing": {
     "subtitle": "Swipe, match and chat with people near you, in your own language.",
@@ -185,5 +190,10 @@
     "shortTermOpen": "Short-term, open to long",
     "newFriends": "New friends",
     "notSure": "Still figuring it out"
+  },
+  "likes": {
+    "title": "Likes You",
+    "subtitle": "Like them back and it's a match.",
+    "empty": "When someone likes you, they show up here."
   }
 }

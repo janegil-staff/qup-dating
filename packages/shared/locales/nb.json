@@ -5,7 +5,8 @@
   "nav": {
     "discover": "Oppdag",
     "matches": "Matcher",
-    "profile": "Profil"
+    "profile": "Profil",
+    "likes": "Likes"
   },
   "auth": {
     "signIn": "Logg inn",
@@ -65,7 +66,10 @@
     "sendMessage": "Send en melding",
     "keepSwiping": "Fortsett å sveipe",
     "viewProfile": "Se hele profilen",
-    "close": "Lukk"
+    "close": "Lukk",
+    "superLike": "Superlike",
+    "undo": "Angre",
+    "superLikedYou": "{{name}} har superliket deg"
   },
   "chat": {
     "placeholder": "Skriv en melding …",
@@ -98,7 +102,8 @@
     "photoUpload": "Bildet kunne ikke lastes opp. Prøv et annet.",
     "banned": "Denne kontoen er utestengt.",
     "resetExpired": "Lenken er utløpt eller allerede brukt. Be om en ny.",
-    "wrongPassword": "Feil passord."
+    "wrongPassword": "Feil passord.",
+    "superLikeLimit": "Du har brukt dagens superlikes. Du får nye i morgen."
   },
   "landing": {
     "subtitle": "Sveip, match og chat med folk i nærheten, på ditt eget språk.",
@@ -185,5 +190,10 @@
     "shortTermOpen": "Kortvarig, åpen for lang",
     "newFriends": "Nye venner",
     "notSure": "Finner fortsatt ut av det"
+  },
+  "likes": {
+    "title": "Liker deg",
+    "subtitle": "Lik tilbake, så er det en match.",
+    "empty": "Når noen liker deg, dukker de opp her."
   }
 }

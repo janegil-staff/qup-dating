@@ -5,7 +5,8 @@
   "nav": {
     "discover": "Descoperă",
     "matches": "Potriviri",
-    "profile": "Profil"
+    "profile": "Profil",
+    "likes": "Aprecieri"
   },
   "auth": {
     "signIn": "Conectează-te",
@@ -65,7 +66,10 @@
     "sendMessage": "Trimite un mesaj",
     "keepSwiping": "Continuă să glisezi",
     "viewProfile": "Vezi tot profilul",
-    "close": "Închide"
+    "close": "Închide",
+    "superLike": "Super Like",
+    "undo": "Anulează",
+    "superLikedYou": "{{name}} ți-a dat un Super Like"
   },
   "chat": {
     "placeholder": "Scrie un mesaj…",
@@ -98,7 +102,8 @@
     "photoUpload": "Fotografia nu a putut fi încărcată. Încearcă alta.",
     "banned": "Acest cont a fost suspendat.",
     "resetExpired": "Acest link a expirat sau a fost deja folosit. Cere unul nou.",
-    "wrongPassword": "Parolă greșită."
+    "wrongPassword": "Parolă greșită.",
+    "superLikeLimit": "Ai folosit Super Like-urile de azi. Primești altele mâine."
   },
   "landing": {
     "subtitle": "Glisează, potrivește-te și conversează cu oameni din apropiere, în limba ta.",
@@ -185,5 +190,10 @@
     "shortTermOpen": "Pe termen scurt, deschis(ă) la lung",
     "newFriends": "Prieteni noi",
     "notSure": "Încă mă gândesc"
+  },
+  "likes": {
+    "title": "Te plac",
+    "subtitle": "Apreciază-i înapoi și e match.",
+    "empty": "Când cineva te place, apare aici."
   }
 }

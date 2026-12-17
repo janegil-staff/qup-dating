@@ -8,11 +8,18 @@ import { useEffect, useState } from "react";
 import { GOALS, INTERESTS } from "@qup-dating/shared/profile-options";
 import { LANGUAGES } from "@qup-dating/shared/languages";
 import { useT } from "@/lib/i18n-client";
-import { BriefcaseIcon, ChevronDownIcon, ChevronUpIcon, PinIcon, RulerIcon, SpeechIcon } from "./icons";
+import { BriefcaseIcon, ChevronDownIcon, ChevronUpIcon, PinIcon, RulerIcon, SpeechIcon, StarIcon } from "./icons";
 
 const languageName = (code) => LANGUAGES.find((l) => l.code === code)?.name ?? code;
 
-export function ProfileCard({ person, expanded, onExpand, stamp, footer, className = "" }) {
+const STAMPS = {
+  like: { key: "swipe.like", cls: "start-6 -rotate-12 border-emerald-400 text-emerald-400" },
+  pass: { key: "swipe.pass", cls: "end-6 rotate-12 border-rose text-rose" },
+  superlike: { key: "swipe.superLike", cls: "inset-x-0 mx-auto w-fit top-auto bottom-44 -rotate-6 border-sky-400 text-sky-400" },
+};
+
+/** stamp: "like" | "pass" | "superlike" shown over the photo; stampOpacity follows the drag. */
+export function ProfileCard({ person, expanded, onExpand, stamp, stampOpacity = 1, footer, className = "" }) {
   const t = useT();
   const [index, setIndex] = useState(0);
   const photos = person.photos?.length ? person.photos : [null];
@@ -53,6 +60,12 @@ export function ProfileCard({ person, expanded, onExpand, stamp, footer, classNa
                 ))}
               </div>
             </>
+          )}
+
+          {person.superLikedMe && (
+            <p className="pointer-events-none absolute start-4 top-7 flex items-center gap-1.5 rounded-full bg-sky-500 px-3 py-1.5 text-sm font-semibold text-white shadow-lg">
+              <StarIcon className="size-4" /> {t("swipe.superLikedYou", { name: person.name })}
+            </p>
           )}
 
           <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-linear-to-t from-black/85 via-black/45 to-transparent px-5 pb-5 pt-28 text-white">
@@ -101,11 +114,10 @@ export function ProfileCard({ person, expanded, onExpand, stamp, footer, classNa
 
       {stamp && (
         <span
-          className={`stamp pointer-events-none absolute top-14 rounded-xl border-[5px] px-3 py-1 text-4xl font-extrabold tracking-wider uppercase ${
-            stamp === "like" ? "start-6 -rotate-12 border-emerald-400 text-emerald-400" : "end-6 rotate-12 border-rose text-rose"
-          }`}
+          style={{ opacity: stampOpacity }}
+          className={`pointer-events-none absolute top-14 rounded-xl border-[5px] bg-black/10 px-3 py-1 text-4xl font-extrabold tracking-wider uppercase ${STAMPS[stamp].cls}`}
         >
-          {t(stamp === "like" ? "swipe.like" : "swipe.pass")}
+          {t(STAMPS[stamp].key)}
         </span>
       )}
     </article>

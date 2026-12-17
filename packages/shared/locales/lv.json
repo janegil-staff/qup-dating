@@ -5,7 +5,8 @@
   "nav": {
     "discover": "Atklāj",
     "matches": "Sakritības",
-    "profile": "Profils"
+    "profile": "Profils",
+    "likes": "Patīk"
   },
   "auth": {
     "signIn": "Pieslēgties",
@@ -65,7 +66,10 @@
     "sendMessage": "Sūtīt ziņu",
     "keepSwiping": "Turpini vilkt",
     "viewProfile": "Skatīt visu profilu",
-    "close": "Aizvērt"
+    "close": "Aizvērt",
+    "superLike": "Super patīk",
+    "undo": "Atsaukt",
+    "superLikedYou": "{{name}} jums iedeva super patīk"
   },
   "chat": {
     "placeholder": "Raksti ziņu…",
@@ -98,7 +102,8 @@
     "photoUpload": "Fotoattēlu neizdevās augšupielādēt. Mēģini citu.",
     "banned": "Šis konts ir apturēts.",
     "resetExpired": "Šī saite ir novecojusi vai jau izmantota. Pieprasiet jaunu.",
-    "wrongPassword": "Nepareiza parole."
+    "wrongPassword": "Nepareiza parole.",
+    "superLikeLimit": "Šodienas super patīk ir izlietoti. Rīt saņemsiet jaunus."
   },
   "landing": {
     "subtitle": "Velc, atrodi sakritības un tērzē ar cilvēkiem tuvumā savā valodā.",
@@ -185,5 +190,10 @@
     "shortTermOpen": "Īsas, atvērts(-a) ilgstošām",
     "newFriends": "Jauni draugi",
     "notSure": "Vēl nezinu"
+  },
+  "likes": {
+    "title": "Jūs patīkat",
+    "subtitle": "Atbildiet ar patīk, un būs pāris.",
+    "empty": "Kad kādam iepatiksieties, viņš parādīsies šeit."
   }
 }

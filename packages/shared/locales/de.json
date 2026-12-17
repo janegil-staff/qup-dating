@@ -5,7 +5,8 @@
   "nav": {
     "discover": "Entdecken",
     "matches": "Matches",
-    "profile": "Profil"
+    "profile": "Profil",
+    "likes": "Likes"
   },
   "auth": {
     "signIn": "Anmelden",
@@ -65,7 +66,10 @@
     "sendMessage": "Nachricht senden",
     "keepSwiping": "Weiter swipen",
     "viewProfile": "Ganzes Profil ansehen",
-    "close": "Schließen"
+    "close": "Schließen",
+    "superLike": "Super Like",
+    "undo": "Rückgängig",
+    "superLikedYou": "{{name}} hat dir ein Super Like gegeben"
   },
   "chat": {
     "placeholder": "Nachricht schreiben …",
@@ -98,7 +102,8 @@
     "photoUpload": "Das Foto konnte nicht hochgeladen werden. Versuche ein anderes.",
     "banned": "Dieses Konto wurde gesperrt.",
     "resetExpired": "Dieser Link ist abgelaufen oder wurde schon benutzt. Fordere einen neuen an.",
-    "wrongPassword": "Falsches Passwort."
+    "wrongPassword": "Falsches Passwort.",
+    "superLikeLimit": "Du hast deine Super Likes für heute verbraucht. Morgen gibt es neue."
   },
   "landing": {
     "subtitle": "Swipe, matche und chatte mit Menschen in deiner Nähe, in deiner eigenen Sprache.",
@@ -185,5 +190,10 @@
     "shortTermOpen": "Locker, offen für Festes",
     "newFriends": "Neue Freunde",
     "notSure": "Weiß ich noch nicht"
+  },
+  "likes": {
+    "title": "Mögen dich",
+    "subtitle": "Like zurück, und es ist ein Match.",
+    "empty": "Wenn dich jemand mag, erscheint die Person hier."
   }
 }

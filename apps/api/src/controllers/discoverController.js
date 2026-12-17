@@ -3,6 +3,8 @@ import { User } from "../models/User.js";
 import { Like } from "../models/Like.js";
 import { Block } from "../models/Block.js";
 import { publicProfile } from "../lib/serialize.js";
+import { superLikesUsed } from "./likeController.js";
+import { superLikesLeft } from "../lib/likes.js";
 
 const PAGE_SIZE = 20;
 
@@ -57,5 +59,14 @@ export async function discover(req, res) {
     people = await User.find(filter).sort({ lastActiveAt: -1 }).limit(PAGE_SIZE).lean();
   }
 
-  res.json({ people: people.map((p) => publicProfile(p, p.distance)) });
+  // Who among them super liked me (shown as a badge), and how many super likes I have left today
+  const [superLikedMe, used] = await Promise.all([
+    Like.find({ to: me._id, action: "superlike", from: { $in: people.map((p) => p._id) } }).distinct("from"),
+    superLikesUsed(me._id),
+  ]);
+  const starred = new Set(superLikedMe.map(String));
+  res.json({
+    people: people.map((p) => ({ ...publicProfile(p, p.distance), superLikedMe: starred.has(String(p._id)) })),
+    superLikesLeft: superLikesLeft(used),
+  });
 }

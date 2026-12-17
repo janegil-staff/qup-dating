@@ -5,7 +5,8 @@
   "nav": {
     "discover": "둘러보기",
     "matches": "매치",
-    "profile": "프로필"
+    "profile": "프로필",
+    "likes": "좋아요"
   },
   "auth": {
     "signIn": "로그인",
@@ -65,7 +66,10 @@
     "sendMessage": "메시지 보내기",
     "keepSwiping": "계속 스와이프하기",
     "viewProfile": "프로필 전체 보기",
-    "close": "닫기"
+    "close": "닫기",
+    "superLike": "슈퍼 좋아요",
+    "undo": "되돌리기",
+    "superLikedYou": "{{name}}님이 슈퍼 좋아요를 보냈어요"
   },
   "chat": {
     "placeholder": "메시지를 입력하세요…",
@@ -98,7 +102,8 @@
     "photoUpload": "사진을 업로드하지 못했어요. 다른 사진으로 시도해 보세요.",
     "banned": "이 계정은 정지되었습니다.",
     "resetExpired": "링크가 만료되었거나 이미 사용되었습니다. 새 링크를 요청하세요.",
-    "wrongPassword": "비밀번호가 올바르지 않습니다."
+    "wrongPassword": "비밀번호가 올바르지 않습니다.",
+    "superLikeLimit": "오늘의 슈퍼 좋아요를 모두 사용했어요. 내일 다시 받을 수 있어요."
   },
   "landing": {
     "subtitle": "가까이 있는 사람들과 내 언어로 스와이프하고, 매치하고, 채팅하세요.",
@@ -185,5 +190,10 @@
     "shortTermOpen": "단기, 장기도 괜찮아요",
     "newFriends": "새로운 친구",
     "notSure": "아직 고민 중"
+  },
+  "likes": {
+    "title": "나를 좋아요한 사람",
+    "subtitle": "좋아요를 보내면 매치돼요.",
+    "empty": "누군가 나를 좋아요하면 여기에 표시돼요."
   }
 }

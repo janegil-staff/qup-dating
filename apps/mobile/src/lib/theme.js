@@ -14,6 +14,8 @@ export const colors = {
   danger: "#dc2626",
   night: "#17050f", // Discover's dark stage
   like: "#34d399",
+  superLike: "#0ea5e9",
+  undo: "#f59e0b",
   // older names used around the app
   brand: "#ec1c5c",
   brandDark: "#c9124a",

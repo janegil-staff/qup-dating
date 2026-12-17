@@ -5,7 +5,8 @@
   "nav": {
     "discover": "Odkrywaj",
     "matches": "Dopasowania",
-    "profile": "Profil"
+    "profile": "Profil",
+    "likes": "Polubienia"
   },
   "auth": {
     "signIn": "Zaloguj się",
@@ -65,7 +66,10 @@
     "sendMessage": "Wyślij wiadomość",
     "keepSwiping": "Przesuwaj dalej",
     "viewProfile": "Zobacz cały profil",
-    "close": "Zamknij"
+    "close": "Zamknij",
+    "superLike": "Super Like",
+    "undo": "Cofnij",
+    "superLikedYou": "{{name}} dał(a) Ci Super Like"
   },
   "chat": {
     "placeholder": "Napisz wiadomość…",
@@ -98,7 +102,8 @@
     "photoUpload": "Nie udało się przesłać zdjęcia. Spróbuj innego.",
     "banned": "To konto zostało zawieszone.",
     "resetExpired": "Ten link wygasł lub został już użyty. Poproś o nowy.",
-    "wrongPassword": "Nieprawidłowe hasło."
+    "wrongPassword": "Nieprawidłowe hasło.",
+    "superLikeLimit": "Wykorzystano dzisiejsze Super Like. Nowe będą jutro."
   },
   "landing": {
     "subtitle": "Przesuwaj, dopasowuj się i rozmawiaj z ludźmi w pobliżu, w swoim języku.",
@@ -185,5 +190,10 @@
     "shortTermOpen": "Krótki, otwarty na stały",
     "newFriends": "Nowi znajomi",
     "notSure": "Jeszcze nie wiem"
+  },
+  "likes": {
+    "title": "Lubią Cię",
+    "subtitle": "Polub w odpowiedzi i macie parę.",
+    "empty": "Gdy ktoś Cię polubi, pojawi się tutaj."
   }
 }

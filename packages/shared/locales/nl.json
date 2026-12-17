@@ -5,7 +5,8 @@
   "nav": {
     "discover": "Ontdekken",
     "matches": "Matches",
-    "profile": "Profiel"
+    "profile": "Profiel",
+    "likes": "Likes"
   },
   "auth": {
     "signIn": "Inloggen",
@@ -65,7 +66,10 @@
     "sendMessage": "Stuur een bericht",
     "keepSwiping": "Blijf swipen",
     "viewProfile": "Bekijk het hele profiel",
-    "close": "Sluiten"
+    "close": "Sluiten",
+    "superLike": "Super Like",
+    "undo": "Ongedaan maken",
+    "superLikedYou": "{{name}} gaf je een Super Like"
   },
   "chat": {
     "placeholder": "Schrijf een bericht…",
@@ -98,7 +102,8 @@
     "photoUpload": "De foto kon niet worden geüpload. Probeer een andere.",
     "banned": "Dit account is geschorst.",
     "resetExpired": "Deze link is verlopen of al gebruikt. Vraag een nieuwe aan.",
-    "wrongPassword": "Verkeerd wachtwoord."
+    "wrongPassword": "Verkeerd wachtwoord.",
+    "superLikeLimit": "Je hebt je Super Likes van vandaag gebruikt. Morgen krijg je nieuwe."
   },
   "landing": {
     "subtitle": "Swipe, match en chat met mensen in de buurt, in je eigen taal.",
@@ -185,5 +190,10 @@
     "shortTermOpen": "Kort, open voor vast",
     "newFriends": "Nieuwe vrienden",
     "notSure": "Weet ik nog niet"
+  },
+  "likes": {
+    "title": "Vinden jou leuk",
+    "subtitle": "Like terug en het is een match.",
+    "empty": "Als iemand je leuk vindt, zie je die hier."
   }
 }

@@ -5,7 +5,8 @@
   "nav": {
     "discover": "Atrask",
     "matches": "Poros",
-    "profile": "Profilis"
+    "profile": "Profilis",
+    "likes": "Patiktukai"
   },
   "auth": {
     "signIn": "Prisijungti",
@@ -65,7 +66,10 @@
     "sendMessage": "Siųsti žinutę",
     "keepSwiping": "Brauk toliau",
     "viewProfile": "Žiūrėti visą profilį",
-    "close": "Uždaryti"
+    "close": "Uždaryti",
+    "superLike": "Super patiktukas",
+    "undo": "Atšaukti",
+    "superLikedYou": "{{name}} jums skyrė super patiktuką"
   },
   "chat": {
     "placeholder": "Rašyk žinutę…",
@@ -98,7 +102,8 @@
     "photoUpload": "Nuotraukos įkelti nepavyko. Pabandyk kitą.",
     "banned": "Ši paskyra sustabdyta.",
     "resetExpired": "Ši nuoroda nebegalioja arba jau panaudota. Paprašykite naujos.",
-    "wrongPassword": "Neteisingas slaptažodis."
+    "wrongPassword": "Neteisingas slaptažodis.",
+    "superLikeLimit": "Šiandienos super patiktukus išnaudojote. Rytoj gausite naujų."
   },
   "landing": {
     "subtitle": "Brauk, rask porą ir kalbėkis su žmonėmis netoliese savo kalba.",
@@ -185,5 +190,10 @@
     "shortTermOpen": "Trumpų, atviras(-a) ilgalaikiams",
     "newFriends": "Naujų draugų",
     "notSure": "Dar nežinau"
+  },
+  "likes": {
+    "title": "Jums patinkate",
+    "subtitle": "Atsakykite patiktuku ir bus pora.",
+    "empty": "Kai kam nors patiksite, jis atsiras čia."
   }
 }

@@ -5,7 +5,8 @@
   "nav": {
     "discover": "Descobrir",
     "matches": "Matches",
-    "profile": "Perfil"
+    "profile": "Perfil",
+    "likes": "Curtidas"
   },
   "auth": {
     "signIn": "Entrar",
@@ -65,7 +66,10 @@
     "sendMessage": "Enviar mensagem",
     "keepSwiping": "Continuar deslizando",
     "viewProfile": "Ver o perfil completo",
-    "close": "Fechar"
+    "close": "Fechar",
+    "superLike": "Super Like",
+    "undo": "Desfazer",
+    "superLikedYou": "{{name}} te deu um Super Like"
   },
   "chat": {
     "placeholder": "Escreva uma mensagem…",
@@ -98,7 +102,8 @@
     "photoUpload": "Não foi possível enviar a foto. Tente outra.",
     "banned": "Esta conta foi suspensa.",
     "resetExpired": "Este link expirou ou já foi usado. Peça um novo.",
-    "wrongPassword": "Senha incorreta."
+    "wrongPassword": "Senha incorreta.",
+    "superLikeLimit": "Você já usou os Super Likes de hoje. Amanhã tem mais."
   },
   "landing": {
     "subtitle": "Deslize, dê match e converse com pessoas perto de você, no seu idioma.",
@@ -185,5 +190,10 @@
     "shortTermOpen": "Algo curto, aberto a sério",
     "newFriends": "Novos amigos",
     "notSure": "Ainda estou decidindo"
+  },
+  "likes": {
+    "title": "Curtiram você",
+    "subtitle": "Curta de volta e é match.",
+    "empty": "Quando alguém curtir você, aparece aqui."
   }
 }

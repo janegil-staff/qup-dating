@@ -52,6 +52,9 @@ export function createApi({ baseUrl = "", getToken } = {}) {
     discover: () => request("GET", "/discover"),
     like: (to) => request("POST", "/likes", { to, action: "like" }),
     pass: (to) => request("POST", "/likes", { to, action: "pass" }),
+    superLike: (to) => request("POST", "/likes", { to, action: "superlike" }),
+    undo: (to) => request("DELETE", `/likes/${to}`),
+    likesReceived: () => request("GET", "/likes/received"),
 
     // Matches + chat
     matches: () => request("GET", "/matches"),

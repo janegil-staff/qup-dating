@@ -5,7 +5,8 @@
   "nav": {
     "discover": "Udforsk",
     "matches": "Matches",
-    "profile": "Profil"
+    "profile": "Profil",
+    "likes": "Likes"
   },
   "auth": {
     "signIn": "Log ind",
@@ -65,7 +66,10 @@
     "sendMessage": "Send en besked",
     "keepSwiping": "Bliv ved med at swipe",
     "viewProfile": "Se hele profilen",
-    "close": "Luk"
+    "close": "Luk",
+    "superLike": "Superlike",
+    "undo": "Fortryd",
+    "superLikedYou": "{{name}} har superliket dig"
   },
   "chat": {
     "placeholder": "Skriv en besked …",
@@ -98,7 +102,8 @@
     "photoUpload": "Billedet kunne ikke uploades. Prøv et andet.",
     "banned": "Denne konto er blevet suspenderet.",
     "resetExpired": "Linket er udløbet eller allerede brugt. Bed om et nyt.",
-    "wrongPassword": "Forkert adgangskode."
+    "wrongPassword": "Forkert adgangskode.",
+    "superLikeLimit": "Du har brugt dagens superlikes. Du får nye i morgen."
   },
   "landing": {
     "subtitle": "Swipe, match og chat med folk i nærheden, på dit eget sprog.",
@@ -185,5 +190,10 @@
     "shortTermOpen": "Kortvarigt, åben for langt",
     "newFriends": "Nye venner",
     "notSure": "Finder stadig ud af det"
+  },
+  "likes": {
+    "title": "Kan lide dig",
+    "subtitle": "Synes godt om dem tilbage, så er det et match.",
+    "empty": "Når nogen kan lide dig, dukker de op her."
   }
 }
