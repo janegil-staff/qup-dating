@@ -2,14 +2,30 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { usePathname, useRouter } from "next/navigation";
+import { useCallback, useEffect, useState } from "react";
+import { CountsContext } from "@/components/admin/counts";
 import { api } from "@/lib/api";
 
 // Admin area: only for accounts made admin with `npm run admin -- email` in apps/api. English only.
 export default function AdminLayout({ children }) {
   const router = useRouter();
+  const pathname = usePathname();
   const [me, setMe] = useState(null);
+  const [counts, setCounts] = useState(null);
+  const refreshCounts = useCallback(() => {
+    api
+      .adminSummary()
+      .then(setCounts)
+      .catch(() => {});
+  }, []);
+  useEffect(() => {
+    if (me?.isAdmin) refreshCounts();
+  }, [me?.isAdmin, pathname, refreshCounts]);
+  const tabs = [
+    { href: "/admin", label: "Reports", count: counts?.open },
+    { href: "/admin/verifications", label: "Verifications", count: counts?.verifications },
+  ];
 
   useEffect(() => {
     api
@@ -25,7 +41,24 @@ export default function AdminLayout({ children }) {
           <Link href="/discover" className="font-extrabold text-brand-600">
             ♥ Qup
           </Link>
-          <span className="text-sm font-semibold text-slate-900">Moderation</span>
+          <nav className="flex gap-1" aria-label="Moderation">
+            {tabs.map((tab) => {
+              const active = tab.href === "/admin" ? pathname === "/admin" : pathname.startsWith(tab.href);
+              return (
+                <Link
+                  key={tab.href}
+                  href={tab.href}
+                  aria-current={active ? "page" : undefined}
+                  className={`flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium ${active ? "bg-slate-900 text-white" : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"}`}
+                >
+                  {tab.label}
+                  {tab.count > 0 && (
+                    <span className={`rounded-full px-1.5 text-xs tabular-nums ${active ? "bg-white/20" : "bg-slate-200 text-slate-700"}`}>{tab.count}</span>
+                  )}
+                </Link>
+              );
+            })}
+          </nav>
           <span className="ms-auto hidden text-sm text-slate-500 sm:inline">{me?.name}</span>
           <Link href="/discover" className="rounded-lg px-3 py-1.5 text-sm font-medium text-slate-600 hover:bg-slate-100 hover:text-slate-900">
             Back to the app
@@ -43,7 +76,7 @@ export default function AdminLayout({ children }) {
           </p>
         </div>
       ) : (
-        children
+        <CountsContext.Provider value={refreshCounts}>{children}</CountsContext.Provider>
       )}
     </div>
   );

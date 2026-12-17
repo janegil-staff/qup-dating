@@ -8,8 +8,8 @@ import { ImageManipulator, SaveFormat } from "expo-image-manipulator";
 const MAX_SIDE = 1600;
 
 /** Returns what uploadSigned sends as the file (a File on web, a JPEG data URI on phones), or null if cancelled. */
-export async function pickPhoto(options = {}) {
-  const result = await ImagePicker.launchImageLibraryAsync({ mediaTypes: ["images"], quality: 1, ...options });
+export async function pickPhoto({ camera = false, ...options } = {}) {
+  const result = camera ? await takeSelfie(options) : await ImagePicker.launchImageLibraryAsync({ mediaTypes: ["images"], quality: 1, ...options });
   if (result.canceled || !result.assets?.length) return null;
   const asset = result.assets[0];
 
@@ -30,3 +30,16 @@ export async function pickPhoto(options = {}) {
 
 /** In development builds, adds the technical reason to an error text, so a failed upload can be traced. */
 export const withDetail = (text, err) => (__DEV__ && err?.detail ? `${text}\n(${err.detail})` : text);
+
+/** The front camera. Where there is none (the iOS Simulator, a desktop browser), the photo library instead. */
+async function takeSelfie(options) {
+  const library = () => ImagePicker.launchImageLibraryAsync({ mediaTypes: ["images"], quality: 1, ...options });
+  if (Platform.OS === "web") return library();
+  const { granted } = await ImagePicker.requestCameraPermissionsAsync();
+  if (!granted) return library();
+  try {
+    return await ImagePicker.launchCameraAsync({ mediaTypes: ["images"], quality: 1, cameraType: ImagePicker.CameraType.front, ...options });
+  } catch {
+    return library();
+  }
+}

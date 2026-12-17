@@ -118,7 +118,9 @@
     "banned": "Denne kontoen er utestengt.",
     "resetExpired": "Lenken er utløpt eller allerede brukt. Be om en ny.",
     "wrongPassword": "Feil passord.",
-    "superLikeLimit": "Du har brukt dagens superlikes. Du får nye i morgen."
+    "superLikeLimit": "Du har brukt dagens superlikes. Du får nye i morgen.",
+    "verifyNeedsPhoto": "Legg til et profilbilde først.",
+    "verifyExpired": "Det tok for lang tid. Start på nytt for å få en ny positur."
   },
   "landing": {
     "subtitle": "Sveip, match og chat med folk i nærheten, på ditt eget språk.",
@@ -212,5 +214,31 @@
     "empty": "Når noen liker deg, dukker de opp her.",
     "likedPrompt": "Likte svaret ditt",
     "likedPhoto": "Likte bildet ditt"
+  },
+  "verify": {
+    "title": "Verifisert profil",
+    "badge": "Verifisert",
+    "intro": "Vis at du er deg. Ta en selfie der du gjør en positur, så sammenligner vi den med bildene dine.",
+    "start": "Bli verifisert",
+    "copyPose": "Gjør denne posituren i en selfie",
+    "takeSelfie": "Ta en selfie",
+    "retake": "Ta på nytt",
+    "send": "Send til kontroll",
+    "pending": "Takk! Vi sjekker selfien din. Det tar vanligvis under et døgn.",
+    "approved": "Du er verifisert. Profilen din viser det blå merket.",
+    "rejected": "Selfien din ble ikke godkjent",
+    "tryAgain": "Prøv igjen",
+    "privacy": "Bare teamet vårt ser selfien. Den slettes så snart den er sjekket.",
+    "reasonPose": "Posituren stemte ikke med den vi ba om.",
+    "reasonFace": "Ansiktet ditt synes ikke tydelig.",
+    "reasonMatch": "Det lignet ikke personen på bildene dine.",
+    "poseThumbsUp": "Tommel opp",
+    "posePeace": "Fredstegn",
+    "poseWave": "Vink til kameraet",
+    "posePointUp": "Pek opp",
+    "poseOkSign": "OK-tegn",
+    "poseFist": "Knyttneve ved kinnet",
+    "pushApproved": "Du er verifisert ✓",
+    "pushRejected": "Selfien din ble ikke godkjent"
   }
 }

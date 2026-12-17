@@ -118,7 +118,9 @@
     "banned": "Bu hesap askıya alındı.",
     "resetExpired": "Bu bağlantının süresi dolmuş ya da zaten kullanılmış. Yenisini iste.",
     "wrongPassword": "Yanlış şifre.",
-    "superLikeLimit": "Bugünkü süper beğenilerini kullandın. Yarın yenileri gelecek."
+    "superLikeLimit": "Bugünkü süper beğenilerini kullandın. Yarın yenileri gelecek.",
+    "verifyNeedsPhoto": "Önce bir profil fotoğrafı ekle.",
+    "verifyExpired": "Çok uzun sürdü. Yeni bir poz için baştan başla."
   },
   "landing": {
     "subtitle": "Yakınındaki insanlarla kendi dilinde kaydır, eşleş ve sohbet et.",
@@ -212,5 +214,31 @@
     "empty": "Biri seni beğendiğinde burada görünür.",
     "likedPrompt": "Cevabını beğendi",
     "likedPhoto": "Fotoğrafını beğendi"
+  },
+  "verify": {
+    "title": "Doğrulanmış profil",
+    "badge": "Doğrulandı",
+    "intro": "Gerçekten sen olduğunu göster. Bir pozu taklit eden bir selfie çek, biz de fotoğraflarınla karşılaştıralım.",
+    "start": "Doğrulan",
+    "copyPose": "Bu pozu bir selfie'de yap",
+    "takeSelfie": "Selfie çek",
+    "retake": "Yeniden çek",
+    "send": "İncelemeye gönder",
+    "pending": "Teşekkürler! Selfie'ni inceliyoruz. Genellikle bir günden kısa sürer.",
+    "approved": "Doğrulandın. Profilinde mavi tik görünüyor.",
+    "rejected": "Selfie'n onaylanmadı",
+    "tryAgain": "Tekrar dene",
+    "privacy": "Selfie'yi yalnızca ekibimiz görür. İncelendikten hemen sonra silinir.",
+    "reasonPose": "Poz istediğimizle uyuşmuyordu.",
+    "reasonFace": "Yüzün net görünmüyordu.",
+    "reasonMatch": "Fotoğraflarındaki kişiye benzemiyordu.",
+    "poseThumbsUp": "Başparmak yukarı",
+    "posePeace": "Barış işareti",
+    "poseWave": "Kameraya el salla",
+    "posePointUp": "Yukarıyı göster",
+    "poseOkSign": "OK işareti",
+    "poseFist": "Yanağının yanında yumruk",
+    "pushApproved": "Doğrulandın ✓",
+    "pushRejected": "Selfie'n onaylanmadı"
   }
 }

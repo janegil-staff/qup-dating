@@ -3,6 +3,7 @@
 "use client";
 /* eslint-disable @next/next/no-img-element */
 
+import { VerifiedBadge } from "@/components/profile/VerifiedBadge";
 import { useEffect, useState } from "react";
 import { GOALS } from "@qup-dating/shared/profile-options";
 import { useT } from "@/lib/i18n-client";
@@ -71,8 +72,11 @@ export default function LikesPage() {
                   </span>
                 )}
                 <span className="absolute inset-x-3 bottom-14 text-white">
-                  <span className="block text-xl font-bold leading-tight">
-                    {p.name} <span className="font-light">{p.age}</span>
+                  <span className="flex items-center gap-1.5 text-xl font-bold leading-tight">
+                    <span className="truncate">
+                      {p.name} <span className="font-light">{p.age}</span>
+                    </span>
+                    <VerifiedBadge person={p} className="size-5" />
                   </span>
                   {p.quote || p.comment ? (
                     <span className="mt-1 block truncate rounded-full bg-white/20 px-2.5 py-1 text-xs font-medium backdrop-blur">

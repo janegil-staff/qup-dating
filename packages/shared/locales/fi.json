@@ -118,7 +118,9 @@
     "banned": "Tämä tili on suljettu.",
     "resetExpired": "Linkki on vanhentunut tai jo käytetty. Pyydä uusi.",
     "wrongPassword": "Väärä salasana.",
-    "superLikeLimit": "Olet käyttänyt tämän päivän supertykkäykset. Saat uusia huomenna."
+    "superLikeLimit": "Olet käyttänyt tämän päivän supertykkäykset. Saat uusia huomenna.",
+    "verifyNeedsPhoto": "Lisää ensin profiilikuva.",
+    "verifyExpired": "Se kesti liian kauan. Aloita alusta saadaksesi uuden asennon."
   },
   "landing": {
     "subtitle": "Pyyhkäise, mätsää ja juttele lähelläsi olevien kanssa omalla kielelläsi.",
@@ -212,5 +214,31 @@
     "empty": "Kun joku tykkää sinusta, hän näkyy täällä.",
     "likedPrompt": "Tykkäsi vastauksestasi",
     "likedPhoto": "Tykkäsi kuvastasi"
+  },
+  "verify": {
+    "title": "Vahvistettu profiili",
+    "badge": "Vahvistettu",
+    "intro": "Näytä, että olet oikeasti sinä. Ota selfie annetussa asennossa, niin vertaamme sitä kuviisi.",
+    "start": "Vahvista profiili",
+    "copyPose": "Tee tämä asento selfiessä",
+    "takeSelfie": "Ota selfie",
+    "retake": "Ota uudelleen",
+    "send": "Lähetä tarkistettavaksi",
+    "pending": "Kiitos! Tarkistamme selfiesi. Se kestää yleensä alle vuorokauden.",
+    "approved": "Profiilisi on vahvistettu. Siinä näkyy sininen merkki.",
+    "rejected": "Selfietäsi ei hyväksytty",
+    "tryAgain": "Yritä uudelleen",
+    "privacy": "Vain tiimimme näkee selfien. Se poistetaan heti tarkistuksen jälkeen.",
+    "reasonPose": "Asento ei vastannut pyydettyä.",
+    "reasonFace": "Kasvosi eivät näkyneet selvästi.",
+    "reasonMatch": "Et näyttänyt samalta kuin kuvissasi.",
+    "poseThumbsUp": "Peukku ylös",
+    "posePeace": "Rauhanmerkki",
+    "poseWave": "Vilkuta kameralle",
+    "posePointUp": "Osoita ylös",
+    "poseOkSign": "OK-merkki",
+    "poseFist": "Nyrkki posken vieressä",
+    "pushApproved": "Profiilisi on vahvistettu ✓",
+    "pushRejected": "Selfietäsi ei hyväksytty"
   }
 }

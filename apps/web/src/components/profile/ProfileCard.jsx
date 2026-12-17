@@ -4,6 +4,7 @@
 "use client";
 /* eslint-disable @next/next/no-img-element */
 
+import { VerifiedBadge } from "./VerifiedBadge";
 import { useEffect, useState } from "react";
 import { GOALS, INTERESTS } from "@qup-dating/shared/profile-options";
 import { LANGUAGES } from "@qup-dating/shared/languages";
@@ -74,6 +75,7 @@ export function ProfileCard({ person, expanded, onExpand, stamp, stampOpacity = 
                 <h2 className="flex items-baseline gap-2.5">
                   <span className="truncate text-4xl font-bold tracking-tight">{person.name}</span>
                   <span className="text-3xl font-light">{person.age}</span>
+                  <VerifiedBadge person={person} className="size-7" />
                 </h2>
                 <div className="mt-2 flex flex-wrap gap-1.5">
                   {person.goal && (
@@ -182,6 +184,7 @@ export function ProfileDetails({ person, onLikeItem }) {
         <h2 className="flex items-baseline gap-2.5">
           <span className="text-3xl font-bold tracking-tight">{person.name}</span>
           <span className="text-2xl font-light text-ink/70">{person.age}</span>
+          <VerifiedBadge person={person} />
         </h2>
         {person.distanceKm != null && (
           <p className="mt-1 flex items-center gap-1 text-ink/60">

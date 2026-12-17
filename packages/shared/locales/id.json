@@ -118,7 +118,9 @@
     "banned": "Akun ini telah ditangguhkan.",
     "resetExpired": "Tautan ini sudah kedaluwarsa atau sudah digunakan. Minta tautan baru.",
     "wrongPassword": "Kata sandi salah.",
-    "superLikeLimit": "Super Like hari ini sudah habis. Besok kamu dapat yang baru."
+    "superLikeLimit": "Super Like hari ini sudah habis. Besok kamu dapat yang baru.",
+    "verifyNeedsPhoto": "Tambahkan foto profil dulu.",
+    "verifyExpired": "Terlalu lama. Mulai lagi untuk mendapat pose baru."
   },
   "landing": {
     "subtitle": "Geser, temukan kecocokan, dan mengobrol dengan orang di dekatmu, dalam bahasamu sendiri.",
@@ -212,5 +214,31 @@
     "empty": "Saat seseorang menyukaimu, mereka muncul di sini.",
     "likedPrompt": "Menyukai jawabanmu",
     "likedPhoto": "Menyukai fotomu"
+  },
+  "verify": {
+    "title": "Profil terverifikasi",
+    "badge": "Terverifikasi",
+    "intro": "Tunjukkan bahwa ini benar-benar kamu. Ambil selfie dengan meniru sebuah pose, lalu kami cocokkan dengan fotomu.",
+    "start": "Verifikasi sekarang",
+    "copyPose": "Tiru pose ini dalam selfie",
+    "takeSelfie": "Ambil selfie",
+    "retake": "Ulangi",
+    "send": "Kirim untuk ditinjau",
+    "pending": "Terima kasih! Kami sedang memeriksa selfie-mu. Biasanya kurang dari sehari.",
+    "approved": "Kamu sudah terverifikasi. Profilmu menampilkan centang biru.",
+    "rejected": "Selfie-mu tidak disetujui",
+    "tryAgain": "Coba lagi",
+    "privacy": "Hanya tim kami yang melihat selfie. Selfie dihapus begitu selesai diperiksa.",
+    "reasonPose": "Posenya tidak sesuai dengan yang diminta.",
+    "reasonFace": "Wajahmu tidak terlihat jelas.",
+    "reasonMatch": "Tidak terlihat seperti orang di fotomu.",
+    "poseThumbsUp": "Jempol ke atas",
+    "posePeace": "Tanda damai",
+    "poseWave": "Lambaikan tangan ke kamera",
+    "posePointUp": "Tunjuk ke atas",
+    "poseOkSign": "Tanda OK",
+    "poseFist": "Kepalan di samping pipi",
+    "pushApproved": "Kamu sudah terverifikasi ✓",
+    "pushRejected": "Selfie-mu tidak disetujui"
   }
 }

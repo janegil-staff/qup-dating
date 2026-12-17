@@ -118,7 +118,9 @@
     "banned": "Questo account è stato sospeso.",
     "resetExpired": "Questo link è scaduto o è già stato usato. Richiedine uno nuovo.",
     "wrongPassword": "Password errata.",
-    "superLikeLimit": "Hai usato i Super Like di oggi. Domani ne avrai di nuovi."
+    "superLikeLimit": "Hai usato i Super Like di oggi. Domani ne avrai di nuovi.",
+    "verifyNeedsPhoto": "Aggiungi prima una foto profilo.",
+    "verifyExpired": "Ci hai messo troppo. Ricomincia per avere una nuova posa."
   },
   "landing": {
     "subtitle": "Scorri, fai match e chatta con persone vicine a te, nella tua lingua.",
@@ -212,5 +214,31 @@
     "empty": "Quando piaci a qualcuno, lo vedi qui.",
     "likedPrompt": "Ha messo like alla tua risposta",
     "likedPhoto": "Ha messo like alla tua foto"
+  },
+  "verify": {
+    "title": "Profilo verificato",
+    "badge": "Verificato",
+    "intro": "Dimostra di essere davvero tu. Scatta un selfie imitando una posa e lo confrontiamo con le tue foto.",
+    "start": "Fatti verificare",
+    "copyPose": "Imita questa posa in un selfie",
+    "takeSelfie": "Scatta un selfie",
+    "retake": "Rifai",
+    "send": "Invia per la verifica",
+    "pending": "Grazie! Stiamo controllando il tuo selfie. Di solito ci vuole meno di un giorno.",
+    "approved": "Sei verificato/a. Il tuo profilo mostra la spunta blu.",
+    "rejected": "Il tuo selfie non è stato approvato",
+    "tryAgain": "Riprova",
+    "privacy": "Solo il nostro team vede il selfie. Viene eliminato appena controllato.",
+    "reasonPose": "La posa non corrispondeva a quella richiesta.",
+    "reasonFace": "Il tuo viso non era ben visibile.",
+    "reasonMatch": "Non somigliava alla persona nelle tue foto.",
+    "poseThumbsUp": "Pollice in su",
+    "posePeace": "Segno di pace",
+    "poseWave": "Saluta la fotocamera",
+    "posePointUp": "Indica in alto",
+    "poseOkSign": "Segno OK",
+    "poseFist": "Pugno vicino alla guancia",
+    "pushApproved": "Sei verificato/a ✓",
+    "pushRejected": "Il tuo selfie non è stato approvato"
   }
 }

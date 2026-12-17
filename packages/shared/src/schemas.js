@@ -137,6 +137,21 @@ export const reportSchema = z.object({
 });
 
 // Admin: handling a report
+// Verified profiles: a selfie copying a pose the API picks, checked by an admin against the profile photos
+/** Poses someone may be asked to copy, with an emoji showing it. Texts: verify.pose<Key> */
+export const VERIFY_POSES = { thumbsUp: "👍", peace: "✌️", wave: "👋", pointUp: "☝️", okSign: "👌", fist: "✊" };
+export const VERIFY_POSE_KEYS = Object.keys(VERIFY_POSES);
+/** Why a selfie was turned down. Texts: verify.reason<Key> */
+export const VERIFY_REASONS = ["pose", "face", "match"];
+export const VERIFY_STATUSES = ["none", "pending", "approved", "rejected"];
+
+export const verifySubmitSchema = z.object({ publicId: z.string().min(1).max(200) }).strict();
+
+export const verifyDecisionSchema = z
+  .object({ action: z.enum(["approve", "reject"]), reason: z.enum(VERIFY_REASONS).optional() })
+  .strict()
+  .refine((d) => d.action === "approve" || d.reason, { message: "errors.required", path: ["reason"] });
+
 export const resolveReportSchema = z.object({
   action: z.enum(REPORT_ACTIONS),
   note: z.string().trim().max(1000).optional(),

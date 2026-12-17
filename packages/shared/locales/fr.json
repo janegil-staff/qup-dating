@@ -118,7 +118,9 @@
     "banned": "Ce compte a été suspendu.",
     "resetExpired": "Ce lien a expiré ou a déjà été utilisé. Demandes-en un nouveau.",
     "wrongPassword": "Mot de passe incorrect.",
-    "superLikeLimit": "Tu as utilisé tes Super Likes du jour. Tu en auras de nouveaux demain."
+    "superLikeLimit": "Tu as utilisé tes Super Likes du jour. Tu en auras de nouveaux demain.",
+    "verifyNeedsPhoto": "Ajoute d'abord une photo de profil.",
+    "verifyExpired": "C'était trop long. Recommence pour obtenir une nouvelle pose."
   },
   "landing": {
     "subtitle": "Swipez, matchez et discutez avec des gens près de chez vous, dans votre langue.",
@@ -212,5 +214,31 @@
     "empty": "Quand quelqu'un te like, il apparaît ici.",
     "likedPrompt": "A aimé ta réponse",
     "likedPhoto": "A aimé ta photo"
+  },
+  "verify": {
+    "title": "Profil vérifié",
+    "badge": "Vérifié",
+    "intro": "Montre que tu es bien toi. Prends un selfie en imitant une pose, et nous le comparons à tes photos.",
+    "start": "Me faire vérifier",
+    "copyPose": "Imite cette pose dans un selfie",
+    "takeSelfie": "Prendre un selfie",
+    "retake": "Reprendre",
+    "send": "Envoyer pour vérification",
+    "pending": "Merci ! Nous vérifions ton selfie. Cela prend généralement moins d'une journée.",
+    "approved": "Tu es vérifié(e). Ton profil affiche la coche bleue.",
+    "rejected": "Ton selfie n'a pas été validé",
+    "tryAgain": "Réessayer",
+    "privacy": "Seule notre équipe voit le selfie. Il est supprimé dès qu'il a été vérifié.",
+    "reasonPose": "La pose ne correspondait pas à celle demandée.",
+    "reasonFace": "Ton visage n'était pas bien visible.",
+    "reasonMatch": "Ça ne ressemblait pas à la personne sur tes photos.",
+    "poseThumbsUp": "Pouce levé",
+    "posePeace": "Signe de paix",
+    "poseWave": "Salue la caméra",
+    "posePointUp": "Pointe vers le haut",
+    "poseOkSign": "Signe OK",
+    "poseFist": "Poing contre la joue",
+    "pushApproved": "Tu es vérifié(e) ✓",
+    "pushRejected": "Ton selfie n'a pas été validé"
   }
 }

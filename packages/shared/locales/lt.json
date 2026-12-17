@@ -118,7 +118,9 @@
     "banned": "Ši paskyra sustabdyta.",
     "resetExpired": "Ši nuoroda nebegalioja arba jau panaudota. Paprašykite naujos.",
     "wrongPassword": "Neteisingas slaptažodis.",
-    "superLikeLimit": "Šiandienos super patiktukus išnaudojote. Rytoj gausite naujų."
+    "superLikeLimit": "Šiandienos super patiktukus išnaudojote. Rytoj gausite naujų.",
+    "verifyNeedsPhoto": "Pirmiausia pridėkite profilio nuotrauką.",
+    "verifyExpired": "Užtruko per ilgai. Pradėkite iš naujo ir gausite naują pozą."
   },
   "landing": {
     "subtitle": "Brauk, rask porą ir kalbėkis su žmonėmis netoliese savo kalba.",
@@ -212,5 +214,31 @@
     "empty": "Kai kam nors patiksite, jis atsiras čia.",
     "likedPrompt": "Patiko jūsų atsakymas",
     "likedPhoto": "Patiko jūsų nuotrauka"
+  },
+  "verify": {
+    "title": "Patvirtintas profilis",
+    "badge": "Patvirtinta",
+    "intro": "Parodykite, kad tai tikrai jūs. Nusifotografuokite asmenukę nurodyta poza, o mes ją palyginsime su jūsų nuotraukomis.",
+    "start": "Patvirtinti profilį",
+    "copyPose": "Atkartokite šią pozą asmenukėje",
+    "takeSelfie": "Fotografuoti asmenukę",
+    "retake": "Iš naujo",
+    "send": "Siųsti patikrinti",
+    "pending": "Ačiū! Tikriname jūsų asmenukę. Paprastai tai užtrunka mažiau nei parą.",
+    "approved": "Jūsų profilis patvirtintas. Jame matosi mėlyna varnelė.",
+    "rejected": "Jūsų asmenukė nepatvirtinta",
+    "tryAgain": "Bandyti dar kartą",
+    "privacy": "Asmenukę mato tik mūsų komanda. Ji ištrinama iškart po patikrinimo.",
+    "reasonPose": "Poza nesutapo su prašyta.",
+    "reasonFace": "Jūsų veidas buvo prastai matomas.",
+    "reasonMatch": "Nebuvo panašu į žmogų jūsų nuotraukose.",
+    "poseThumbsUp": "Nykštys aukštyn",
+    "posePeace": "Taikos ženklas",
+    "poseWave": "Pamojuokite kamerai",
+    "posePointUp": "Parodykite aukštyn",
+    "poseOkSign": "OK ženklas",
+    "poseFist": "Kumštis prie skruosto",
+    "pushApproved": "Jūsų profilis patvirtintas ✓",
+    "pushRejected": "Jūsų asmenukė nepatvirtinta"
   }
 }

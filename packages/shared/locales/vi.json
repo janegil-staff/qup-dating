@@ -118,7 +118,9 @@
     "banned": "Tài khoản này đã bị đình chỉ.",
     "resetExpired": "Liên kết này đã hết hạn hoặc đã được sử dụng. Hãy yêu cầu liên kết mới.",
     "wrongPassword": "Sai mật khẩu.",
-    "superLikeLimit": "Bạn đã dùng hết lượt siêu thích hôm nay. Ngày mai sẽ có lượt mới."
+    "superLikeLimit": "Bạn đã dùng hết lượt siêu thích hôm nay. Ngày mai sẽ có lượt mới.",
+    "verifyNeedsPhoto": "Hãy thêm ảnh hồ sơ trước.",
+    "verifyExpired": "Mất quá nhiều thời gian. Hãy bắt đầu lại để nhận tư thế mới."
   },
   "landing": {
     "subtitle": "Vuốt, tương hợp và trò chuyện với những người ở gần, bằng ngôn ngữ của bạn.",
@@ -212,5 +214,31 @@
     "empty": "Khi ai đó thích bạn, họ sẽ xuất hiện ở đây.",
     "likedPrompt": "Đã thích câu trả lời của bạn",
     "likedPhoto": "Đã thích ảnh của bạn"
+  },
+  "verify": {
+    "title": "Hồ sơ đã xác minh",
+    "badge": "Đã xác minh",
+    "intro": "Cho mọi người thấy đúng là bạn. Chụp một tấm selfie theo tư thế được yêu cầu, chúng tôi sẽ so với ảnh của bạn.",
+    "start": "Xác minh ngay",
+    "copyPose": "Làm tư thế này trong ảnh selfie",
+    "takeSelfie": "Chụp selfie",
+    "retake": "Chụp lại",
+    "send": "Gửi để duyệt",
+    "pending": "Cảm ơn! Chúng tôi đang kiểm tra ảnh selfie. Thường mất chưa đến một ngày.",
+    "approved": "Bạn đã được xác minh. Hồ sơ của bạn có dấu tích xanh.",
+    "rejected": "Ảnh selfie của bạn không được duyệt",
+    "tryAgain": "Thử lại",
+    "privacy": "Chỉ đội ngũ của chúng tôi xem ảnh selfie. Ảnh bị xoá ngay sau khi kiểm tra.",
+    "reasonPose": "Tư thế không khớp với yêu cầu.",
+    "reasonFace": "Khuôn mặt bạn không rõ.",
+    "reasonMatch": "Trông không giống người trong ảnh của bạn.",
+    "poseThumbsUp": "Giơ ngón cái",
+    "posePeace": "Dấu hiệu hoà bình",
+    "poseWave": "Vẫy tay với máy ảnh",
+    "posePointUp": "Chỉ lên trên",
+    "poseOkSign": "Dấu OK",
+    "poseFist": "Nắm tay cạnh má",
+    "pushApproved": "Bạn đã được xác minh ✓",
+    "pushRejected": "Ảnh selfie của bạn không được duyệt"
   }
 }

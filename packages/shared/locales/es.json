@@ -118,7 +118,9 @@
     "banned": "Esta cuenta ha sido suspendida.",
     "resetExpired": "Este enlace ha caducado o ya se ha usado. Pide uno nuevo.",
     "wrongPassword": "Contraseña incorrecta.",
-    "superLikeLimit": "Ya usaste tus Super Likes de hoy. Mañana tendrás más."
+    "superLikeLimit": "Ya usaste tus Super Likes de hoy. Mañana tendrás más.",
+    "verifyNeedsPhoto": "Primero añade una foto de perfil.",
+    "verifyExpired": "Tardaste demasiado. Empieza de nuevo para obtener otra pose."
   },
   "landing": {
     "subtitle": "Desliza, haz match y chatea con gente cerca de ti, en tu propio idioma.",
@@ -212,5 +214,31 @@
     "empty": "Cuando le gustes a alguien, aparecerá aquí.",
     "likedPrompt": "Le gustó tu respuesta",
     "likedPhoto": "Le gustó tu foto"
+  },
+  "verify": {
+    "title": "Perfil verificado",
+    "badge": "Verificado",
+    "intro": "Demuestra que eres tú. Hazte un selfie imitando una pose y lo comparamos con tus fotos.",
+    "start": "Verificarme",
+    "copyPose": "Imita esta pose en un selfie",
+    "takeSelfie": "Hacer un selfie",
+    "retake": "Repetir",
+    "send": "Enviar a revisión",
+    "pending": "¡Gracias! Estamos revisando tu selfie. Suele tardar menos de un día.",
+    "approved": "Estás verificado/a. Tu perfil muestra el check azul.",
+    "rejected": "Tu selfie no fue aprobado",
+    "tryAgain": "Intentar de nuevo",
+    "privacy": "Solo nuestro equipo ve el selfie. Se borra en cuanto se revisa.",
+    "reasonPose": "La pose no coincidía con la que pedimos.",
+    "reasonFace": "No se veía bien tu cara.",
+    "reasonMatch": "No se parecía a la persona de tus fotos.",
+    "poseThumbsUp": "Pulgar arriba",
+    "posePeace": "Signo de paz",
+    "poseWave": "Saluda a la cámara",
+    "posePointUp": "Señala hacia arriba",
+    "poseOkSign": "Signo de OK",
+    "poseFist": "Puño junto a la mejilla",
+    "pushApproved": "Estás verificado/a ✓",
+    "pushRejected": "Tu selfie no fue aprobado"
   }
 }

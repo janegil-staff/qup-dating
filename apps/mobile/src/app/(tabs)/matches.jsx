@@ -1,4 +1,5 @@
 // apps/mobile/src/app/(tabs)/matches.jsx
+import { VerifiedBadge } from "../../components/VerifiedBadge";
 import { useCallback, useState } from "react";
 import { ActivityIndicator, FlatList, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -101,7 +102,7 @@ export default function Matches() {
             <View style={{ flex: 1, gap: 3 }}>
               <View style={styles.rowTop}>
                 <Text numberOfLines={1} style={[styles.name, m.unread > 0 && { fontFamily: fonts.bold }]}>
-                  {m.person.name}
+                  {m.person.name} <VerifiedBadge person={m.person} size={15} />
                 </Text>
                 <Text style={[styles.time, m.unread > 0 && { color: colors.rose, fontFamily: fonts.semibold }]}>{timeAgo(m.lastMessage.createdAt, locale)}</Text>
               </View>

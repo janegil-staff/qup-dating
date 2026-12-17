@@ -20,10 +20,10 @@ export function signUpload(cloudinary, userId, now = Date.now()) {
 export const randomId = () => randomBytes(9).toString("base64url");
 
 /** A signed upload to exactly this public id, shown in this Cloudinary folder. */
-export function signUploadTo(cloudinary, publicId, assetFolder, now = Date.now()) {
+export function signUploadTo(cloudinary, publicId, assetFolder, now = Date.now(), extra = {}) {
   const { cloud_name: cloudName, api_key: apiKey, api_secret: apiSecret } = cloudinary.config();
   const timestamp = Math.floor(now / 1000);
-  const params = { public_id: publicId, asset_folder: assetFolder, timestamp };
+  const params = { public_id: publicId, asset_folder: assetFolder, timestamp, ...extra }; // extra: e.g. { type }
   return {
     uploadUrl: `https://api.cloudinary.com/v1_1/${cloudName}/image/upload`,
     apiKey,

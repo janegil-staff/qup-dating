@@ -26,6 +26,7 @@ import { LanguageSelect } from "@/components/LanguageSelect";
 import { PhotoGrid } from "@/components/PhotoGrid";
 import { DeleteAccount } from "@/components/DeleteAccount";
 import { ProfileCard } from "@/components/profile/ProfileCard";
+import { Verify } from "@/components/profile/Verify";
 import { XIcon } from "@/components/profile/icons";
 import { useMe } from "@/lib/me";
 import { useTheme } from "@/lib/theme";
@@ -94,6 +95,8 @@ export default function ProfilePage() {
       <Card>
         <PhotoGrid me={me} setMe={setMe} />
       </Card>
+
+      <Verify me={me} setMe={setMe} />
 
       <form id="profile-form" onSubmit={save} className="space-y-5">
         <Card title={t("profile.bio")}>

@@ -55,3 +55,14 @@ export const UndoIcon = (p) => (
     <path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11" {...line} strokeWidth={2.4} />
   </svg>
 );
+
+/** The blue check of a verified profile. */
+export const VerifiedIcon = (p) => (
+  <svg viewBox="0 0 24 24" aria-hidden="true" {...p}>
+    <path
+      d="M12 1.8l2.4 1.8 3-.2.9 2.9 2.5 1.7-.9 2.9.9 2.9-2.5 1.7-.9 2.9-3-.2L12 22.2l-2.4-1.8-3 .2-.9-2.9-2.5-1.7.9-2.9-.9-2.9 2.5-1.7.9-2.9 3 .2Z"
+      fill="#1d9bf0"
+    />
+    <path d="m7.8 12.2 2.8 2.8 5.6-5.8" fill="none" stroke="#fff" strokeWidth={2.4} strokeLinecap="round" strokeLinejoin="round" />
+  </svg>
+);

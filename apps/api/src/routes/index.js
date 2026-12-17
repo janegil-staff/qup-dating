@@ -11,6 +11,7 @@ import realtime from "./realtime.routes.js";
 import admin from "./admin.routes.js";
 import account from "./account.routes.js";
 import gifs from "./gifs.routes.js";
+import verification from "./verification.routes.js";
 
 const router = Router();
 
@@ -25,6 +26,7 @@ router.use("/photos", photos);
 router.use("/admin", admin);
 router.use("/account", account);
 router.use("/gifs", gifs);
+router.use("/verification", verification);
 router.use("/", realtime);
 
 export default router;

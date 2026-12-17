@@ -9,6 +9,7 @@ import { GOALS, INTERESTS } from "@qup-dating/shared/profile-options";
 import { LANGUAGES } from "@qup-dating/shared/languages";
 import { useT } from "../lib/i18n";
 import { colors, fonts, gradients } from "../lib/theme";
+import { VerifiedBadge } from "./VerifiedBadge";
 import { useColors, useStyles } from "../lib/themeMode";
 
 const languageName = (code) => LANGUAGES.find((l) => l.code === code)?.name ?? code;
@@ -60,7 +61,8 @@ export function ProfileCard({ person, onInfo, onMore, stamp, stampOpacity = 1 })
           <View style={{ flex: 1, gap: 8 }} pointerEvents="none">
             <Text style={styles.nameLine} numberOfLines={1}>
               <Text style={styles.name}>{person.name} </Text>
-              <Text style={styles.age}>{person.age}</Text>
+              <Text style={styles.age}>{person.age} </Text>
+              <VerifiedBadge person={person} size={26} />
             </Text>
             <View style={styles.chips}>
               {person.goal && <Glass text={`${GOALS[person.goal]} ${t(`goal.${person.goal}`)}`} />}
@@ -156,7 +158,8 @@ export function ProfileDetails({ person, footer, header, onClose, onLikeItem }) 
         <View>
           <Text style={styles.nameLine}>
             <Text style={[styles.name, { color: c.ink, fontSize: 30 }]}>{person.name} </Text>
-            <Text style={[styles.age, { color: c.muted, fontSize: 24 }]}>{person.age}</Text>
+            <Text style={[styles.age, { color: c.muted, fontSize: 24 }]}>{person.age} </Text>
+            <VerifiedBadge person={person} size={24} />
           </Text>
           {person.distanceKm != null && <Text style={[styles.distance, d.distance]}>{t("profile.distanceAway", { km: person.distanceKm })}</Text>}
         </View>

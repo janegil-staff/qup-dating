@@ -118,7 +118,9 @@
     "banned": "Ovaj je račun suspendiran.",
     "resetExpired": "Ova je poveznica istekla ili je već iskorištena. Zatraži novu.",
     "wrongPassword": "Pogrešna lozinka.",
-    "superLikeLimit": "Iskoristio/la si današnje Super Likeove. Sutra dobivaš nove."
+    "superLikeLimit": "Iskoristio/la si današnje Super Likeove. Sutra dobivaš nove.",
+    "verifyNeedsPhoto": "Najprije dodaj profilnu fotografiju.",
+    "verifyExpired": "Trajalo je predugo. Kreni ispočetka za novu pozu."
   },
   "landing": {
     "subtitle": "Listaj, spajaj se i dopisuj s ljudima u blizini, na svom jeziku.",
@@ -212,5 +214,31 @@
     "empty": "Kad se nekome svidiš, pojavit će se ovdje.",
     "likedPrompt": "Svidio se tvoj odgovor",
     "likedPhoto": "Svidjela se tvoja fotografija"
+  },
+  "verify": {
+    "title": "Potvrđeni profil",
+    "badge": "Potvrđeno",
+    "intro": "Pokaži da si stvarno ti. Snimi selfie u zadanoj pozi, a mi ćemo ga usporediti s tvojim fotografijama.",
+    "start": "Potvrdi profil",
+    "copyPose": "Napravi ovu pozu na selfiju",
+    "takeSelfie": "Snimi selfie",
+    "retake": "Ponovo",
+    "send": "Pošalji na provjeru",
+    "pending": "Hvala! Provjeravamo tvoj selfie. Obično traje manje od jednog dana.",
+    "approved": "Potvrđen/a si. Tvoj profil prikazuje plavu kvačicu.",
+    "rejected": "Tvoj selfie nije odobren",
+    "tryAgain": "Pokušaj ponovo",
+    "privacy": "Selfie vidi samo naš tim. Briše se čim se provjeri.",
+    "reasonPose": "Poza se nije podudarala s traženom.",
+    "reasonFace": "Lice ti se nije jasno vidjelo.",
+    "reasonMatch": "Nije sličilo osobi s tvojih fotografija.",
+    "poseThumbsUp": "Palac gore",
+    "posePeace": "Znak mira",
+    "poseWave": "Mahni kameri",
+    "posePointUp": "Pokaži prema gore",
+    "poseOkSign": "Znak OK",
+    "poseFist": "Šaka uz obraz",
+    "pushApproved": "Potvrđen/a si ✓",
+    "pushRejected": "Tvoj selfie nije odobren"
   }
 }

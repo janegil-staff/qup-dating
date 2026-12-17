@@ -1,9 +1,9 @@
 // apps/api/src/routes/admin.routes.js
 import { Router } from "express";
-import { resolveReportSchema } from "@qup-dating/shared/schemas";
+import { resolveReportSchema, verifyDecisionSchema } from "@qup-dating/shared/schemas";
 import { validate } from "../middleware/validate.js";
 import { requireAdmin, requireAuth } from "../middleware/auth.js";
-import { getReport, listReports, resolveReport, summary, unban } from "../controllers/adminController.js";
+import { decideVerification, getReport, listReports, listVerifications, resolveReport, summary, unban } from "../controllers/adminController.js";
 
 const router = Router();
 
@@ -13,5 +13,7 @@ router.get("/reports", listReports);
 router.get("/reports/:id", getReport);
 router.post("/reports/:id/resolve", validate(resolveReportSchema), resolveReport);
 router.post("/users/:id/unban", unban);
+router.get("/verifications", listVerifications);
+router.post("/verifications/:id", validate(verifyDecisionSchema), decideVerification);
 
 export default router;

@@ -118,7 +118,9 @@
     "banned": "이 계정은 정지되었습니다.",
     "resetExpired": "링크가 만료되었거나 이미 사용되었습니다. 새 링크를 요청하세요.",
     "wrongPassword": "비밀번호가 올바르지 않습니다.",
-    "superLikeLimit": "오늘의 슈퍼 좋아요를 모두 사용했어요. 내일 다시 받을 수 있어요."
+    "superLikeLimit": "오늘의 슈퍼 좋아요를 모두 사용했어요. 내일 다시 받을 수 있어요.",
+    "verifyNeedsPhoto": "먼저 프로필 사진을 추가하세요.",
+    "verifyExpired": "시간이 너무 오래 걸렸어요. 새 포즈를 받으려면 다시 시작하세요."
   },
   "landing": {
     "subtitle": "가까이 있는 사람들과 내 언어로 스와이프하고, 매치하고, 채팅하세요.",
@@ -212,5 +214,31 @@
     "empty": "누군가 나를 좋아요하면 여기에 표시돼요.",
     "likedPrompt": "내 답변을 좋아해요",
     "likedPhoto": "내 사진을 좋아해요"
+  },
+  "verify": {
+    "title": "인증된 프로필",
+    "badge": "인증됨",
+    "intro": "진짜 본인임을 보여주세요. 지정된 포즈로 셀카를 찍으면 사진과 비교해 드려요.",
+    "start": "인증받기",
+    "copyPose": "이 포즈로 셀카를 찍어주세요",
+    "takeSelfie": "셀카 찍기",
+    "retake": "다시 찍기",
+    "send": "검토 요청",
+    "pending": "감사합니다! 셀카를 확인하고 있어요. 보통 하루 안에 끝나요.",
+    "approved": "인증되었어요. 프로필에 파란 체크가 표시돼요.",
+    "rejected": "셀카가 승인되지 않았어요",
+    "tryAgain": "다시 시도",
+    "privacy": "셀카는 운영팀만 볼 수 있으며 확인 후 바로 삭제돼요.",
+    "reasonPose": "요청한 포즈와 달랐어요.",
+    "reasonFace": "얼굴이 잘 보이지 않았어요.",
+    "reasonMatch": "사진 속 사람과 달라 보였어요.",
+    "poseThumbsUp": "엄지 척",
+    "posePeace": "브이",
+    "poseWave": "카메라에 손 흔들기",
+    "posePointUp": "위를 가리키기",
+    "poseOkSign": "OK 사인",
+    "poseFist": "볼 옆에 주먹",
+    "pushApproved": "인증되었어요 ✓",
+    "pushRejected": "셀카가 승인되지 않았어요"
   }
 }

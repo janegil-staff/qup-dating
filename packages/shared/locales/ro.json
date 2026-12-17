@@ -118,7 +118,9 @@
     "banned": "Acest cont a fost suspendat.",
     "resetExpired": "Acest link a expirat sau a fost deja folosit. Cere unul nou.",
     "wrongPassword": "Parolă greșită.",
-    "superLikeLimit": "Ai folosit Super Like-urile de azi. Primești altele mâine."
+    "superLikeLimit": "Ai folosit Super Like-urile de azi. Primești altele mâine.",
+    "verifyNeedsPhoto": "Adaugă mai întâi o fotografie de profil.",
+    "verifyExpired": "A durat prea mult. Începe din nou ca să primești o altă poză."
   },
   "landing": {
     "subtitle": "Glisează, potrivește-te și conversează cu oameni din apropiere, în limba ta.",
@@ -212,5 +214,31 @@
     "empty": "Când cineva te place, apare aici.",
     "likedPrompt": "Ți-a apreciat răspunsul",
     "likedPhoto": "Ți-a apreciat fotografia"
+  },
+  "verify": {
+    "title": "Profil verificat",
+    "badge": "Verificat",
+    "intro": "Arată că ești chiar tu. Fă un selfie imitând o poză, iar noi îl comparăm cu fotografiile tale.",
+    "start": "Verifică-te",
+    "copyPose": "Imită această poză într-un selfie",
+    "takeSelfie": "Fă un selfie",
+    "retake": "Refă",
+    "send": "Trimite la verificare",
+    "pending": "Mulțumim! Îți verificăm selfie-ul. De obicei durează mai puțin de o zi.",
+    "approved": "Ești verificat(ă). Profilul tău arată bifa albastră.",
+    "rejected": "Selfie-ul tău nu a fost aprobat",
+    "tryAgain": "Încearcă din nou",
+    "privacy": "Doar echipa noastră vede selfie-ul. Este șters imediat după verificare.",
+    "reasonPose": "Poza nu se potrivea cu cea cerută.",
+    "reasonFace": "Fața ta nu se vedea clar.",
+    "reasonMatch": "Nu semăna cu persoana din fotografiile tale.",
+    "poseThumbsUp": "Degetul mare sus",
+    "posePeace": "Semnul păcii",
+    "poseWave": "Fă cu mâna spre cameră",
+    "posePointUp": "Arată în sus",
+    "poseOkSign": "Semnul OK",
+    "poseFist": "Pumnul lângă obraz",
+    "pushApproved": "Ești verificat(ă) ✓",
+    "pushRejected": "Selfie-ul tău nu a fost aprobat"
   }
 }

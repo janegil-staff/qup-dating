@@ -13,6 +13,7 @@ import { useRealtime, useRealtimeContext } from "../../lib/realtime";
 import { colors, fonts, gradients, shadow } from "../../lib/theme";
 import { ProfileDetails } from "../../components/ProfileCard";
 import { Quote } from "../../components/Quote";
+import { VerifiedBadge } from "../../components/VerifiedBadge";
 import { useColors, useStyles } from "../../lib/themeMode";
 
 const align = { textAlign: I18nManager.isRTL ? "right" : "left" };
@@ -91,7 +92,8 @@ export default function Likes() {
                 )}
                 <View style={styles.tileInfo}>
                   <Text style={[styles.tileName, align]} numberOfLines={1}>
-                    {p.name} <Text style={styles.tileAge}>{p.age}</Text>
+                    {p.name} <Text style={styles.tileAge}>{p.age} </Text>
+                    <VerifiedBadge person={p} size={17} />
                   </Text>
                   {p.quote || p.comment ? (
                     <Text style={[styles.tileComment, align]} numberOfLines={1}>

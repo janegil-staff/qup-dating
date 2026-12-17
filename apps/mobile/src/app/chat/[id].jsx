@@ -17,6 +17,7 @@ import { useColors, useStyles } from "../../lib/themeMode";
 import { pickPhoto, withDetail } from "../../lib/pickPhoto";
 import { sendChatPhoto } from "@qup-dating/shared/api";
 import { ChatMessage } from "../../components/ChatMessage";
+import { VerifiedBadge } from "../../components/VerifiedBadge";
 import { GifPicker } from "../../components/GifPicker";
 
 const TYPING_IDLE_MS = 3000;
@@ -250,7 +251,7 @@ export default function Chat() {
         )}
         <View style={{ flex: 1 }}>
           <Text style={styles.headerName} numberOfLines={1}>
-            {person?.name ?? ""}
+            {person?.name ?? ""} <VerifiedBadge person={person} size={16} />
           </Text>
           {!!status && <Text style={[styles.status, (otherTyping || person?.online) && { color: otherTyping ? colors.rose : "#059669" }]}>{status}</Text>}
         </View>

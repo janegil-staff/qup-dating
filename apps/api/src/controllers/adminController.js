@@ -10,11 +10,14 @@ import { Message } from "../models/Message.js";
 import { HttpError } from "../lib/HttpError.js";
 import { ownsPublicId } from "../lib/photos.js";
 import { cloudinaryConfigured } from "../lib/seedPhotos.js";
-import { disconnectUser } from "../lib/realtime.js";
+import { disconnectUser, emitToUser } from "../lib/realtime.js";
+import { pushTo } from "../lib/chat.js";
+import { SELFIE_TYPE, decided, reasonKey, reviewView, selfieUrl, verificationView } from "../lib/verification.js";
 import { conversationView, personCard, personDetail, reportView, resolution, resolvedScope } from "../lib/moderation.js";
 
 const LIST_LIMIT = 100;
 const MESSAGE_LIMIT = 200;
+const PENDING = { "verification.status": "pending", bannedAt: null };
 const PERSON_FIELDS = "name email photos bannedAt banReason birthDate gender bio locale createdAt lastActiveAt";
 
 /** Loads users by id into a Map (deleted accounts are simply missing). */
@@ -32,12 +35,13 @@ function validId(id) {
 // GET /api/admin/summary
 export async function summary(req, res) {
   const weekAgo = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000);
-  const [open, handledThisWeek, banned] = await Promise.all([
+  const [open, handledThisWeek, banned, verifications] = await Promise.all([
     Report.countDocuments({ status: "open" }),
     Report.countDocuments({ status: { $ne: "open" }, handledAt: { $gte: weekAgo } }),
     User.countDocuments({ bannedAt: { $ne: null } }),
+    User.countDocuments(PENDING),
   ]);
-  res.json({ open, handledThisWeek, banned });
+  res.json({ open, handledThisWeek, banned, verifications });
 }
 
 // GET /api/admin/reports?status=open|dismissed|actioned
@@ -129,4 +133,38 @@ export async function unban(req, res) {
   const user = await User.findByIdAndUpdate(validId(req.params.id), { $set: { bannedAt: null, banReason: null } }, { returnDocument: "after" }).lean();
   if (!user) throw new HttpError(404, "errors.generic");
   res.json({ person: personDetail(user) });
+}
+
+// GET /api/admin/verifications — selfies waiting for review, oldest first
+export async function listVerifications(req, res) {
+  const [users, total] = await Promise.all([
+    User.find(PENDING).sort({ "verification.submittedAt": 1 }).limit(LIST_LIMIT).select("name birthDate photos verification createdAt").lean(),
+    User.countDocuments(PENDING),
+  ]);
+  res.json({ total, people: users.map((u) => reviewView(u, (selfie) => selfieUrl(cloudinary, selfie))) });
+}
+
+// POST /api/admin/verifications/:id — { action: "approve" | "reject", reason? }. The selfie is deleted either way.
+export async function decideVerification(req, res) {
+  const user = await User.findById(validId(req.params.id));
+  if (!user) throw new HttpError(404, "errors.generic");
+  if (user.verification?.status !== "pending") throw new HttpError(409, "errors.generic"); // someone else got there first
+
+  const selfie = user.verification.selfie;
+  user.verification = decided(user.verification, req.body, req.user._id);
+  await user.save();
+  if (selfie?.publicId && cloudinaryConfigured()) {
+    await cloudinary.uploader.destroy(selfie.publicId, { type: SELFIE_TYPE, invalidate: true }).catch(() => {});
+  }
+
+  const id = String(user._id);
+  const approved = req.body.action === "approve";
+  emitToUser(id, "verification:update", verificationView(user.verification));
+  pushTo(id, (t) => ({
+    title: t(approved ? "verify.pushApproved" : "verify.pushRejected"),
+    body: t(approved ? "verify.approved" : reasonKey(req.body.reason)),
+    data: { type: "verification" },
+  })).catch(() => {});
+
+  res.json({ remaining: await User.countDocuments(PENDING) });
 }

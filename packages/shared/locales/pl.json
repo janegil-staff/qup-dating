@@ -118,7 +118,9 @@
     "banned": "To konto zostało zawieszone.",
     "resetExpired": "Ten link wygasł lub został już użyty. Poproś o nowy.",
     "wrongPassword": "Nieprawidłowe hasło.",
-    "superLikeLimit": "Wykorzystano dzisiejsze Super Like. Nowe będą jutro."
+    "superLikeLimit": "Wykorzystano dzisiejsze Super Like. Nowe będą jutro.",
+    "verifyNeedsPhoto": "Najpierw dodaj zdjęcie profilowe.",
+    "verifyExpired": "Trwało to za długo. Zacznij od nowa, aby dostać nową pozę."
   },
   "landing": {
     "subtitle": "Przesuwaj, dopasowuj się i rozmawiaj z ludźmi w pobliżu, w swoim języku.",
@@ -212,5 +214,31 @@
     "empty": "Gdy ktoś Cię polubi, pojawi się tutaj.",
     "likedPrompt": "Polubił(a) Twoją odpowiedź",
     "likedPhoto": "Polubił(a) Twoje zdjęcie"
+  },
+  "verify": {
+    "title": "Zweryfikowany profil",
+    "badge": "Zweryfikowany",
+    "intro": "Pokaż, że to naprawdę Ty. Zrób selfie w podanej pozie, a my porównamy je z Twoimi zdjęciami.",
+    "start": "Zweryfikuj się",
+    "copyPose": "Zrób selfie w tej pozie",
+    "takeSelfie": "Zrób selfie",
+    "retake": "Powtórz",
+    "send": "Wyślij do sprawdzenia",
+    "pending": "Dziękujemy! Sprawdzamy Twoje selfie. Zwykle trwa to mniej niż dobę.",
+    "approved": "Jesteś zweryfikowany(a). Twój profil ma niebieski znaczek.",
+    "rejected": "Twoje selfie nie zostało zatwierdzone",
+    "tryAgain": "Spróbuj ponownie",
+    "privacy": "Selfie widzi tylko nasz zespół. Usuwamy je zaraz po sprawdzeniu.",
+    "reasonPose": "Poza nie zgadzała się z tą, o którą prosiliśmy.",
+    "reasonFace": "Twoja twarz nie była dobrze widoczna.",
+    "reasonMatch": "Nie przypominało osoby z Twoich zdjęć.",
+    "poseThumbsUp": "Kciuk w górę",
+    "posePeace": "Znak pokoju",
+    "poseWave": "Pomachaj do aparatu",
+    "posePointUp": "Wskaż w górę",
+    "poseOkSign": "Znak OK",
+    "poseFist": "Pięść przy policzku",
+    "pushApproved": "Jesteś zweryfikowany(a) ✓",
+    "pushRejected": "Twoje selfie nie zostało zatwierdzone"
   }
 }

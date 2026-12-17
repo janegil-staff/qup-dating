@@ -149,6 +149,13 @@ gets a push and sees "… super liked you" on your card. **Undo** brings back yo
 match. **Likes You** (`/likes`) lists everyone who liked you and is waiting for an answer, super likes first, with
 a live count on the tab.
 
+**Verified profiles**: on the profile page, "Get verified" gives a random pose (👍 ✌️ 👋 ☝️ 👌 ✊). The person takes a
+selfie copying it (front camera in the app; the iOS Simulator falls back to the photo library). It goes straight to
+Cloudinary as an *authenticated* image, which only signed links can show, so only the admin page sees it. Admins
+review the queue at `/admin/verifications`: approve, or reject with a reason. The selfie is deleted either way, and
+the person gets a push and a live update. Verified people get a blue check everywhere their name is shown.
+Seed data: 2 in 5 profiles are verified and 5 are waiting for review (their own photo stands in for the selfie).
+
 **Liking a prompt or photo** (Hinge-style): in the full profile every prompt and extra photo has a heart. The like
 can carry a comment (up to 140 characters). The other person sees what you liked and your comment in Likes You,
 and if you match, the chat starts with it (a copy of the prompt or photo is kept, in case they change it later).

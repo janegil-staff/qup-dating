@@ -7,6 +7,7 @@ import { api } from "@/lib/api";
 import { ReportQueue } from "@/components/admin/ReportQueue";
 import { ReportDetail } from "@/components/admin/ReportDetail";
 import { OUTCOMES, TABS, plural } from "@/components/admin/labels";
+import { useAdminCounts } from "@/components/admin/counts";
 
 export default function AdminPage() {
   return (
@@ -21,6 +22,7 @@ const STATUSES = TABS.map((t) => t.status);
 function Reports() {
   const router = useRouter();
   const params = useSearchParams();
+  const refreshCounts = useAdminCounts();
   const status = STATUSES.includes(params.get("status")) ? params.get("status") : "open";
   const selectedId = params.get("r");
 
@@ -96,6 +98,7 @@ function Reports() {
       setDetail(res);
       setNotice(`${OUTCOMES[action]}${res.closed > 1 ? `, ${plural(res.closed, "report")} closed` : ""}.`);
       const next = await loadList();
+      refreshCounts();
       // Straight on to the next report in the queue
       if (status === "open") {
         const at = before.findIndex((r) => r.id === detail.report.id);

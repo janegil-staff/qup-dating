@@ -2,6 +2,7 @@
 // Builds test data for local development. Pure: no database, same output for the same seed number,
 // so it can be unit tested. scripts/seed.js writes it to MongoDB through lib/seedStore.js.
 import { GOAL_KEYS, INTEREST_KEYS } from "@qup-dating/shared/profile-options";
+import { VERIFY_POSE_KEYS } from "@qup-dating/shared/schemas";
 
 export const SEED_PASSWORD = "qupdating123";
 export const TEST_EMAIL = "test@qup.no";
@@ -242,6 +243,8 @@ export function buildSeedData({ now = new Date(), center = OSLO, likersOfTest = 
       languages: [...new Set([locale, ...(rand() < 0.7 ? ["en"] : []), ...(locale !== "nb" && rand() < 0.4 ? ["nb"] : [])])],
       location: offset(center, km, rand() * 2 * Math.PI),
       photos: [photoUrl],
+      // 2 in 5 verified, 1 in 10 waiting for review, so the badge and the admin queue have something to show
+      verification: i % 5 < 2 ? { status: "approved" } : i % 10 === 2 ? { status: "pending", pose: VERIFY_POSE_KEYS[i % VERIFY_POSE_KEYS.length], selfie: { url: photoUrl }, submittedAt: new Date(now.getTime() - (i + 1) * 3_600_000) } : { status: "none" },
       lastActiveAt: new Date(now.getTime() - Math.floor(rand() * 7 * 24 * 60) * 60_000),
       fitsTest,
     };

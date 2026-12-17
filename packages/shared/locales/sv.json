@@ -118,7 +118,9 @@
     "banned": "Det här kontot har stängts av.",
     "resetExpired": "Länken har gått ut eller redan använts. Be om en ny.",
     "wrongPassword": "Fel lösenord.",
-    "superLikeLimit": "Du har använt dagens supergillningar. Du får nya i morgon."
+    "superLikeLimit": "Du har använt dagens supergillningar. Du får nya i morgon.",
+    "verifyNeedsPhoto": "Lägg till en profilbild först.",
+    "verifyExpired": "Det tog för lång tid. Börja om för att få en ny pose."
   },
   "landing": {
     "subtitle": "Svep, matcha och chatta med folk i närheten, på ditt eget språk.",
@@ -212,5 +214,31 @@
     "empty": "När någon gillar dig dyker de upp här.",
     "likedPrompt": "Gillade ditt svar",
     "likedPhoto": "Gillade din bild"
+  },
+  "verify": {
+    "title": "Verifierad profil",
+    "badge": "Verifierad",
+    "intro": "Visa att du är du. Ta en selfie där du gör en pose, så jämför vi den med dina bilder.",
+    "start": "Bli verifierad",
+    "copyPose": "Gör den här posen i en selfie",
+    "takeSelfie": "Ta en selfie",
+    "retake": "Ta om",
+    "send": "Skicka för granskning",
+    "pending": "Tack! Vi granskar din selfie. Det tar oftast mindre än ett dygn.",
+    "approved": "Du är verifierad. Din profil visar den blå bocken.",
+    "rejected": "Din selfie godkändes inte",
+    "tryAgain": "Försök igen",
+    "privacy": "Bara vårt team ser selfien. Den raderas så fort den är granskad.",
+    "reasonPose": "Posen matchade inte den vi bad om.",
+    "reasonFace": "Ditt ansikte syntes inte tydligt.",
+    "reasonMatch": "Det liknade inte personen på dina bilder.",
+    "poseThumbsUp": "Tummen upp",
+    "posePeace": "Fredstecken",
+    "poseWave": "Vinka mot kameran",
+    "posePointUp": "Peka uppåt",
+    "poseOkSign": "OK-tecken",
+    "poseFist": "Knytnäve vid kinden",
+    "pushApproved": "Du är verifierad ✓",
+    "pushRejected": "Din selfie godkändes inte"
   }
 }

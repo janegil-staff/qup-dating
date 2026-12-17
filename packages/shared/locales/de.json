@@ -118,7 +118,9 @@
     "banned": "Dieses Konto wurde gesperrt.",
     "resetExpired": "Dieser Link ist abgelaufen oder wurde schon benutzt. Fordere einen neuen an.",
     "wrongPassword": "Falsches Passwort.",
-    "superLikeLimit": "Du hast deine Super Likes für heute verbraucht. Morgen gibt es neue."
+    "superLikeLimit": "Du hast deine Super Likes für heute verbraucht. Morgen gibt es neue.",
+    "verifyNeedsPhoto": "Füge zuerst ein Profilfoto hinzu.",
+    "verifyExpired": "Das hat zu lange gedauert. Fang neu an, um eine neue Pose zu bekommen."
   },
   "landing": {
     "subtitle": "Swipe, matche und chatte mit Menschen in deiner Nähe, in deiner eigenen Sprache.",
@@ -212,5 +214,31 @@
     "empty": "Wenn dich jemand mag, erscheint die Person hier.",
     "likedPrompt": "Mag deine Antwort",
     "likedPhoto": "Mag dein Foto"
+  },
+  "verify": {
+    "title": "Verifiziertes Profil",
+    "badge": "Verifiziert",
+    "intro": "Zeig, dass du wirklich du bist. Mach ein Selfie mit einer bestimmten Pose, und wir vergleichen es mit deinen Fotos.",
+    "start": "Verifizieren lassen",
+    "copyPose": "Mach diese Pose in einem Selfie",
+    "takeSelfie": "Selfie aufnehmen",
+    "retake": "Neu aufnehmen",
+    "send": "Zur Prüfung senden",
+    "pending": "Danke! Wir prüfen dein Selfie. Das dauert meist weniger als einen Tag.",
+    "approved": "Du bist verifiziert. Dein Profil zeigt den blauen Haken.",
+    "rejected": "Dein Selfie wurde nicht bestätigt",
+    "tryAgain": "Erneut versuchen",
+    "privacy": "Nur unser Team sieht das Selfie. Es wird gelöscht, sobald es geprüft ist.",
+    "reasonPose": "Die Pose passte nicht zu der angefragten.",
+    "reasonFace": "Dein Gesicht war nicht gut zu sehen.",
+    "reasonMatch": "Es sah nicht aus wie die Person auf deinen Fotos.",
+    "poseThumbsUp": "Daumen hoch",
+    "posePeace": "Peace-Zeichen",
+    "poseWave": "Wink in die Kamera",
+    "posePointUp": "Nach oben zeigen",
+    "poseOkSign": "OK-Zeichen",
+    "poseFist": "Faust an der Wange",
+    "pushApproved": "Du bist verifiziert ✓",
+    "pushRejected": "Dein Selfie wurde nicht bestätigt"
   }
 }

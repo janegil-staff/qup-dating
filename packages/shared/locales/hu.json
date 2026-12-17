@@ -118,7 +118,9 @@
     "banned": "Ezt a fiókot felfüggesztették.",
     "resetExpired": "Ez a link lejárt vagy már felhasználták. Kérj újat.",
     "wrongPassword": "Hibás jelszó.",
-    "superLikeLimit": "Elhasználtad a mai szuperlájkokat. Holnap újakat kapsz."
+    "superLikeLimit": "Elhasználtad a mai szuperlájkokat. Holnap újakat kapsz.",
+    "verifyNeedsPhoto": "Először adj hozzá egy profilképet.",
+    "verifyExpired": "Ez túl sokáig tartott. Kezdd újra egy új pózért."
   },
   "landing": {
     "subtitle": "Lapozz, találj párt és csevegj a közeledben lévőkkel, a saját nyelveden.",
@@ -212,5 +214,31 @@
     "empty": "Ha valaki kedvel, itt jelenik meg.",
     "likedPrompt": "Kedvelte a válaszodat",
     "likedPhoto": "Kedvelte a fotódat"
+  },
+  "verify": {
+    "title": "Ellenőrzött profil",
+    "badge": "Ellenőrzött",
+    "intro": "Mutasd meg, hogy tényleg te vagy. Készíts egy szelfit egy megadott pózban, és összevetjük a fotóiddal.",
+    "start": "Ellenőrzés kérése",
+    "copyPose": "Csináld ezt a pózt egy szelfin",
+    "takeSelfie": "Szelfi készítése",
+    "retake": "Újra",
+    "send": "Küldés ellenőrzésre",
+    "pending": "Köszönjük! Ellenőrizzük a szelfidet. Ez általában kevesebb mint egy nap.",
+    "approved": "Ellenőrzött vagy. A profilodon megjelenik a kék pipa.",
+    "rejected": "A szelfidet nem fogadtuk el",
+    "tryAgain": "Próbáld újra",
+    "privacy": "A szelfit csak a csapatunk látja. Ellenőrzés után azonnal töröljük.",
+    "reasonPose": "A póz nem egyezett a kérttel.",
+    "reasonFace": "Az arcod nem látszott jól.",
+    "reasonMatch": "Nem hasonlított a fotóidon lévő személyre.",
+    "poseThumbsUp": "Hüvelykujj fel",
+    "posePeace": "Békejel",
+    "poseWave": "Integess a kamerának",
+    "posePointUp": "Mutass felfelé",
+    "poseOkSign": "OK-jel",
+    "poseFist": "Ököl az arcod mellett",
+    "pushApproved": "Ellenőrzött vagy ✓",
+    "pushRejected": "A szelfidet nem fogadtuk el"
   }
 }

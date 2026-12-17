@@ -1,6 +1,7 @@
 // apps/web/src/app/(app)/matches/[id]/page.jsx
 "use client";
 
+import { VerifiedBadge } from "@/components/profile/VerifiedBadge";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { Fragment, useCallback, useEffect, useRef, useState } from "react";
@@ -185,7 +186,10 @@ export default function ChatPage() {
           {person.online && <span className="absolute bottom-0 end-0 size-3 rounded-full bg-emerald-500 ring-2 ring-white" />}
         </span>
         <span className="min-w-0 flex-1">
-          <span className="block truncate font-semibold">{person.name}</span>
+          <span className="flex min-w-0 items-center gap-1 font-semibold">
+            <span className="truncate">{person.name}</span>
+            <VerifiedBadge person={person} className="size-4.5" />
+          </span>
           <span className={`block text-xs ${person.online ? "text-emerald-600" : "text-muted"}`}>
             {otherTyping ? <span className="text-brand-600">{t("chat.typing")}</span> : person.online ? t("chat.online") : person.lastActiveAt ? t("chat.lastActive", { time: timeAgo(person.lastActiveAt, locale) }) : ""}
           </span>

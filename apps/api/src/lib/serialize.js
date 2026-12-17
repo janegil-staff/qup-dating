@@ -1,5 +1,6 @@
 // apps/api/src/lib/serialize.js
 import { ageFrom } from "@qup-dating/shared/schemas";
+import { verificationView } from "./verification.js";
 
 /** What other people may see about a user. */
 export function publicProfile(user, distanceMeters) {
@@ -18,6 +19,7 @@ export function publicProfile(user, distanceMeters) {
     goal: user.goal ?? null,
     languages: [...(user.languages ?? [])],
     lastActiveAt: user.lastActiveAt ?? null,
+    verified: user.verification?.status === "approved",
   };
 }
 
@@ -35,5 +37,6 @@ export function privateProfile(user) {
     locale: user.locale,
     hasLocation: Boolean(user.location?.coordinates?.length),
     isAdmin: user.role === "admin",
+    verification: verificationView(user.verification),
   };
 }

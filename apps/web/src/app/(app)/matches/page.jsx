@@ -1,6 +1,7 @@
 // apps/web/src/app/(app)/matches/page.jsx
 "use client";
 
+import { VerifiedBadge } from "@/components/profile/VerifiedBadge";
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { timeAgo } from "@qup-dating/shared/realtime";
@@ -91,7 +92,10 @@ export default function MatchesPage() {
                   </span>
                   <span className="min-w-0 flex-1">
                     <span className="flex items-baseline justify-between gap-3">
-                      <span className={`truncate ${m.unread ? "font-bold" : "font-semibold"}`}>{m.person.name}</span>
+                      <span className={`flex min-w-0 items-center gap-1 ${m.unread ? "font-bold" : "font-semibold"}`}>
+                        <span className="truncate">{m.person.name}</span>
+                        <VerifiedBadge person={m.person} className="size-4" />
+                      </span>
                       <span className={`shrink-0 text-xs ${m.unread ? "font-semibold text-brand-600" : "text-muted"}`}>
                         {timeAgo(m.lastMessage.createdAt, locale)}
                       </span>

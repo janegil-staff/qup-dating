@@ -37,3 +37,11 @@ export function day(date) {
 }
 
 export const plural = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
+
+// Verifications
+export const POSES = { thumbsUp: "Thumbs up", peace: "Peace sign", wave: "Wave at the camera", pointUp: "Point up", okSign: "OK sign", fist: "Fist next to the cheek" };
+export const VERIFY_REJECTIONS = [
+  { reason: "pose", label: "Wrong pose" },
+  { reason: "face", label: "Face not clear" },
+  { reason: "match", label: "Not the same person" },
+];

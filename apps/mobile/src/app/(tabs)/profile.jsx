@@ -28,6 +28,7 @@ import { useAuth } from "../../lib/auth";
 import { colors, fonts, gradients } from "../../lib/theme";
 import { PrimaryButton } from "../../components/ui";
 import { PhotoGrid } from "../../components/PhotoGrid";
+import { Verify } from "../../components/Verify";
 import { unregisterPush } from "../../lib/push";
 import { LanguagePicker } from "../../components/LanguagePicker";
 import { LegalLinks } from "../../components/LegalLinks";
@@ -132,6 +133,8 @@ export default function Profile() {
         </View>
 
         <PhotoGrid />
+
+        <Verify />
 
         <Card title={t("profile.bio")}>
           <TextInput style={styles.input} value={form.name} onChangeText={(name) => set({ name })} maxLength={50} placeholder={t("auth.name")} placeholderTextColor={c.muted} />

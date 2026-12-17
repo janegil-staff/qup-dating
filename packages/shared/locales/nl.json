@@ -118,7 +118,9 @@
     "banned": "Dit account is geschorst.",
     "resetExpired": "Deze link is verlopen of al gebruikt. Vraag een nieuwe aan.",
     "wrongPassword": "Verkeerd wachtwoord.",
-    "superLikeLimit": "Je hebt je Super Likes van vandaag gebruikt. Morgen krijg je nieuwe."
+    "superLikeLimit": "Je hebt je Super Likes van vandaag gebruikt. Morgen krijg je nieuwe.",
+    "verifyNeedsPhoto": "Voeg eerst een profielfoto toe.",
+    "verifyExpired": "Dat duurde te lang. Begin opnieuw voor een nieuwe pose."
   },
   "landing": {
     "subtitle": "Swipe, match en chat met mensen in de buurt, in je eigen taal.",
@@ -212,5 +214,31 @@
     "empty": "Als iemand je leuk vindt, zie je die hier.",
     "likedPrompt": "Vond je antwoord leuk",
     "likedPhoto": "Vond je foto leuk"
+  },
+  "verify": {
+    "title": "Geverifieerd profiel",
+    "badge": "Geverifieerd",
+    "intro": "Laat zien dat je echt jij bent. Maak een selfie in een bepaalde pose en wij vergelijken die met je foto's.",
+    "start": "Laat je verifiëren",
+    "copyPose": "Doe deze pose na in een selfie",
+    "takeSelfie": "Selfie maken",
+    "retake": "Opnieuw",
+    "send": "Verstuur ter controle",
+    "pending": "Bedankt! We bekijken je selfie. Dat duurt meestal minder dan een dag.",
+    "approved": "Je bent geverifieerd. Je profiel toont het blauwe vinkje.",
+    "rejected": "Je selfie is niet goedgekeurd",
+    "tryAgain": "Opnieuw proberen",
+    "privacy": "Alleen ons team ziet de selfie. Hij wordt verwijderd zodra hij is gecontroleerd.",
+    "reasonPose": "De pose kwam niet overeen met de gevraagde.",
+    "reasonFace": "Je gezicht was niet goed te zien.",
+    "reasonMatch": "Het leek niet op de persoon op je foto's.",
+    "poseThumbsUp": "Duim omhoog",
+    "posePeace": "Peace-teken",
+    "poseWave": "Zwaai naar de camera",
+    "posePointUp": "Wijs omhoog",
+    "poseOkSign": "OK-teken",
+    "poseFist": "Vuist naast je wang",
+    "pushApproved": "Je bent geverifieerd ✓",
+    "pushRejected": "Je selfie is niet goedgekeurd"
   }
 }

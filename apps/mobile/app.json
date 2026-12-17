@@ -106,7 +106,8 @@
       [
         "expo-image-picker",
         {
-          "photosPermission": "Qup Dating needs access to your photos so you can add them to your profile."
+          "photosPermission": "Qup Dating needs access to your photos so you can add them to your profile.",
+          "cameraPermission": "Qup Dating uses the camera for the selfie that verifies your profile."
         }
       ],
       [

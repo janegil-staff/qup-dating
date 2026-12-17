@@ -1,6 +1,6 @@
 // apps/api/src/models/User.js
 import mongoose from "mongoose";
-import { GENDERS } from "@qup-dating/shared/schemas";
+import { GENDERS, VERIFY_POSE_KEYS, VERIFY_REASONS, VERIFY_STATUSES } from "@qup-dating/shared/schemas";
 import { LOCALE_CODES } from "@qup-dating/shared/languages";
 import { GOAL_KEYS, INTEREST_KEYS, PROMPTS } from "@qup-dating/shared/profile-options";
 
@@ -18,6 +18,21 @@ const photoSchema = new mongoose.Schema({ url: { type: String, required: true },
 
 // A profile prompt: one of the questions in PROMPTS and the person's answer
 const promptSchema = new mongoose.Schema({ key: { type: String, enum: PROMPTS, required: true }, answer: { type: String, required: true, maxlength: 150 } }, { _id: false });
+
+// Verified profile. The selfie is kept only while it waits for review (seed data uses a plain url).
+const verificationSchema = new mongoose.Schema(
+  {
+    status: { type: String, enum: VERIFY_STATUSES, default: "none" },
+    pose: { type: String, enum: [...VERIFY_POSE_KEYS, null], default: null },
+    startedAt: Date, // when the pose was handed out; the selfie must follow within an hour
+    selfie: { publicId: String, version: Number, url: String },
+    submittedAt: Date,
+    reviewedAt: Date,
+    reviewedBy: { type: mongoose.Schema.Types.ObjectId, ref: "User" },
+    reason: { type: String, enum: [...VERIFY_REASONS, null], default: null },
+  },
+  { _id: false }
+);
 
 const userSchema = new mongoose.Schema(
   {
@@ -44,6 +59,7 @@ const userSchema = new mongoose.Schema(
     lastActiveAt: { type: Date, default: Date.now },
     pushTokens: { type: [String], default: [], select: false }, // Expo push tokens, one per device
     role: { type: String, enum: ["user", "admin"], default: "user" }, // admins handle reports (npm run admin)
+    verification: { type: verificationSchema, default: () => ({}) },
     bannedAt: { type: Date, default: null }, // banned people can't sign in and are hidden everywhere
     banReason: { type: String, default: null },
     sessionVersion: { type: Number, default: 0 }, // part of every session token; +1 signs out all devices
@@ -55,6 +71,7 @@ const userSchema = new mongoose.Schema(
 );
 
 userSchema.index({ location: "2dsphere" });
+userSchema.index({ "verification.status": 1, "verification.submittedAt": 1 }); // the admin's review queue
 
 // Older seed data stored each photo as a plain URL string. Mongoose would silently drop those when loading a
 // user (so a match showed no photo), so turn them into { url } before the document is built.

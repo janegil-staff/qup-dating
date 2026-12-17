@@ -118,7 +118,9 @@
     "banned": "Šis konts ir apturēts.",
     "resetExpired": "Šī saite ir novecojusi vai jau izmantota. Pieprasiet jaunu.",
     "wrongPassword": "Nepareiza parole.",
-    "superLikeLimit": "Šodienas super patīk ir izlietoti. Rīt saņemsiet jaunus."
+    "superLikeLimit": "Šodienas super patīk ir izlietoti. Rīt saņemsiet jaunus.",
+    "verifyNeedsPhoto": "Vispirms pievieno profila attēlu.",
+    "verifyExpired": "Tas aizņēma pārāk ilgu laiku. Sāc no jauna, lai saņemtu jaunu pozu."
   },
   "landing": {
     "subtitle": "Velc, atrodi sakritības un tērzē ar cilvēkiem tuvumā savā valodā.",
@@ -212,5 +214,31 @@
     "empty": "Kad kādam iepatiksieties, viņš parādīsies šeit.",
     "likedPrompt": "Patika jūsu atbilde",
     "likedPhoto": "Patika jūsu foto"
+  },
+  "verify": {
+    "title": "Apstiprināts profils",
+    "badge": "Apstiprināts",
+    "intro": "Parādi, ka tas tiešām esi tu. Uzņem pašbildi norādītajā pozā, un mēs to salīdzināsim ar tavām fotogrāfijām.",
+    "start": "Apstiprināt profilu",
+    "copyPose": "Atkārto šo pozu pašbildē",
+    "takeSelfie": "Uzņemt pašbildi",
+    "retake": "Vēlreiz",
+    "send": "Sūtīt pārbaudei",
+    "pending": "Paldies! Mēs pārbaudām tavu pašbildi. Parasti tas aizņem mazāk nekā dienu.",
+    "approved": "Tavs profils ir apstiprināts. Tajā redzama zilā atzīme.",
+    "rejected": "Tava pašbilde netika apstiprināta",
+    "tryAgain": "Mēģināt vēlreiz",
+    "privacy": "Pašbildi redz tikai mūsu komanda. Tā tiek dzēsta uzreiz pēc pārbaudes.",
+    "reasonPose": "Poza neatbilda pieprasītajai.",
+    "reasonFace": "Tava seja nebija skaidri redzama.",
+    "reasonMatch": "Tas nelīdzinājās cilvēkam tavās fotogrāfijās.",
+    "poseThumbsUp": "Īkšķis augšā",
+    "posePeace": "Miera zīme",
+    "poseWave": "Pamāj kamerai",
+    "posePointUp": "Norādi uz augšu",
+    "poseOkSign": "OK zīme",
+    "poseFist": "Dūre pie vaiga",
+    "pushApproved": "Tavs profils ir apstiprināts ✓",
+    "pushRejected": "Tava pašbilde netika apstiprināta"
   }
 }

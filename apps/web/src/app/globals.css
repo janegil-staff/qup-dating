@@ -185,3 +185,12 @@ article a[href^="mailto:"] {
   to { transform: none; opacity: 1; }
 }
 @media (prefers-reduced-motion: reduce) { .pop-in { animation: none; } }
+
+/* The pose emoji in the verification dialog moves a little, to catch the eye */
+@keyframes pose-wiggle {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-8deg); }
+  75% { transform: rotate(8deg); }
+}
+.pose-wiggle { display: inline-block; animation: pose-wiggle 1.6s ease-in-out 2; }
+@media (prefers-reduced-motion: reduce) { .pose-wiggle { animation: none; } }

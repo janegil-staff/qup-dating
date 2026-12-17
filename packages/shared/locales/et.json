@@ -118,7 +118,9 @@
     "banned": "See konto on peatatud.",
     "resetExpired": "See link on aegunud või juba kasutatud. Küsi uus.",
     "wrongPassword": "Vale parool.",
-    "superLikeLimit": "Tänased supermeeldimised on kasutatud. Homme saad uued."
+    "superLikeLimit": "Tänased supermeeldimised on kasutatud. Homme saad uued.",
+    "verifyNeedsPhoto": "Lisa kõigepealt profiilipilt.",
+    "verifyExpired": "See võttis liiga kaua. Alusta uuesti, et saada uus poos."
   },
   "landing": {
     "subtitle": "Libista, leia sobivusi ja vestle lähedal olevate inimestega oma keeles.",
@@ -212,5 +214,31 @@
     "empty": "Kui sa kellelegi meeldid, näed teda siin.",
     "likedPrompt": "Meeldis sinu vastus",
     "likedPhoto": "Meeldis sinu foto"
+  },
+  "verify": {
+    "title": "Kinnitatud profiil",
+    "badge": "Kinnitatud",
+    "intro": "Näita, et see oled päriselt sina. Tee etteantud poosis selfie ja me võrdleme seda sinu fotodega.",
+    "start": "Kinnita profiil",
+    "copyPose": "Tee see poos selfiel",
+    "takeSelfie": "Tee selfie",
+    "retake": "Uuesti",
+    "send": "Saada kontrolli",
+    "pending": "Aitäh! Kontrollime sinu selfiet. Tavaliselt võtab see vähem kui ööpäeva.",
+    "approved": "Sinu profiil on kinnitatud. Sellel on sinine linnuke.",
+    "rejected": "Sinu selfiet ei kinnitatud",
+    "tryAgain": "Proovi uuesti",
+    "privacy": "Selfiet näeb ainult meie meeskond. See kustutatakse kohe pärast kontrolli.",
+    "reasonPose": "Poos ei vastanud palutule.",
+    "reasonFace": "Su nägu ei olnud selgelt näha.",
+    "reasonMatch": "See ei sarnanenud sinu fotodel oleva inimesega.",
+    "poseThumbsUp": "Pöial püsti",
+    "posePeace": "Rahumärk",
+    "poseWave": "Lehvita kaamerale",
+    "posePointUp": "Näita üles",
+    "poseOkSign": "OK-märk",
+    "poseFist": "Rusikas põse kõrval",
+    "pushApproved": "Sinu profiil on kinnitatud ✓",
+    "pushRejected": "Sinu selfiet ei kinnitatud"
   }
 }

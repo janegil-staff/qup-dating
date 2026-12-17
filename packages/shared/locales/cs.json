@@ -118,7 +118,9 @@
     "banned": "Tento účet byl pozastaven.",
     "resetExpired": "Platnost odkazu vypršela nebo už byl použit. Požádejte o nový.",
     "wrongPassword": "Nesprávné heslo.",
-    "superLikeLimit": "Dnešní Super Like jste už vyčerpali. Nové budou zítra."
+    "superLikeLimit": "Dnešní Super Like jste už vyčerpali. Nové budou zítra.",
+    "verifyNeedsPhoto": "Nejdřív přidejte profilovou fotku.",
+    "verifyExpired": "Trvalo to příliš dlouho. Začněte znovu a dostanete novou pózu."
   },
   "landing": {
     "subtitle": "Swipuj, matchuj a chatuj s lidmi poblíž, ve svém jazyce.",
@@ -212,5 +214,31 @@
     "empty": "Když se někomu zalíbíte, objeví se tady.",
     "likedPrompt": "Líbí se mu/jí vaše odpověď",
     "likedPhoto": "Líbí se mu/jí vaše fotka"
+  },
+  "verify": {
+    "title": "Ověřený profil",
+    "badge": "Ověřeno",
+    "intro": "Ukažte, že jste to opravdu vy. Udělejte selfie v dané póze a my ho porovnáme s vašimi fotkami.",
+    "start": "Ověřit se",
+    "copyPose": "Udělejte tuto pózu na selfie",
+    "takeSelfie": "Udělat selfie",
+    "retake": "Znovu",
+    "send": "Odeslat ke kontrole",
+    "pending": "Děkujeme! Kontrolujeme vaše selfie. Obvykle to trvá méně než den.",
+    "approved": "Jste ověřeni. Váš profil ukazuje modrou fajfku.",
+    "rejected": "Vaše selfie nebylo schváleno",
+    "tryAgain": "Zkusit znovu",
+    "privacy": "Selfie vidí jen náš tým. Po kontrole ho smažeme.",
+    "reasonPose": "Póza neodpovídala té, o kterou jsme žádali.",
+    "reasonFace": "Váš obličej nebyl dobře vidět.",
+    "reasonMatch": "Nevypadalo to jako osoba na vašich fotkách.",
+    "poseThumbsUp": "Palec nahoru",
+    "posePeace": "Znak míru",
+    "poseWave": "Zamávejte do foťáku",
+    "posePointUp": "Ukažte nahoru",
+    "poseOkSign": "Znak OK",
+    "poseFist": "Pěst u tváře",
+    "pushApproved": "Jste ověřeni ✓",
+    "pushRejected": "Vaše selfie nebylo schváleno"
   }
 }

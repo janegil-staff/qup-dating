@@ -13,6 +13,7 @@ import { chatFolder } from "../lib/chatMedia.js";
 import { cloudinaryConfigured } from "../lib/seedPhotos.js";
 import { disconnectUser, emitToUser } from "../lib/realtime.js";
 import { SESSION_COOKIE, sessionCookieOptions } from "../lib/token.js";
+import { SELFIE_TYPE, verifyFolder } from "../lib/verification.js";
 
 // DELETE /api/account — { password }. Required by the App Store and Google Play.
 export async function deleteAccount(req, res) {
@@ -26,6 +27,8 @@ export async function deleteAccount(req, res) {
     await Promise.all(uploaded.map((id) => cloudinary.uploader.destroy(id, { invalidate: true }).catch(() => {})));
     // Photos sent in those chats, by either person, went with the messages
     await Promise.all(matchIds.map((id) => cloudinary.api.delete_resources_by_prefix(`${chatFolder(id)}/`).catch(() => {})));
+    // A verification selfie still waiting for review
+    await cloudinary.api.delete_resources_by_prefix(`${verifyFolder(user._id)}/`, { type: SELFIE_TYPE }).catch(() => {});
   }
   for (const peer of peers) emitToUser(peer, "match:ended", { userId: String(user._id) });
   disconnectUser(user._id);
