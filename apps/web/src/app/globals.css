@@ -203,3 +203,11 @@ article a[href^="mailto:"] {
 }
 .pose-wiggle { display: inline-block; animation: pose-wiggle 1.6s ease-in-out 2; }
 @media (prefers-reduced-motion: reduce) { .pose-wiggle { animation: none; } }
+
+/* The date of birth picker slides up from the bottom on phones, and pops in on wider screens */
+@keyframes sheet-up {
+  from { transform: translateY(40px); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+.sheet-up { animation: sheet-up 0.26s cubic-bezier(0.2, 0.9, 0.3, 1) both; }
+@media (prefers-reduced-motion: reduce) { .sheet-up { animation: none; } }

@@ -14,7 +14,7 @@
     "email": "El. paštas",
     "password": "Slaptažodis",
     "name": "Vardas",
-    "birthDate": "Gimimo data (MMMM-MM-DD)",
+    "birthDate": "Gimimo data",
     "noAccount": "Esi naujas? Sukurk paskyrą",
     "haveAccount": "Jau turi paskyrą? Prisijunk",
     "signOut": "Atsijungti",
@@ -281,5 +281,11 @@
     "passed": "Praleista",
     "empty": "Šiuo metu atrankos nėra. Užsuk rytoj.",
     "tip": "Pridėk į profilį pomėgius ir ko ieškai, kad atranka būtų geresnė."
+  },
+  "date": {
+    "done": "Atlikta",
+    "day": "Diena",
+    "month": "Mėnuo",
+    "year": "Metai"
   }
 }

@@ -14,7 +14,7 @@
     "email": "Correo electrónico",
     "password": "Contraseña",
     "name": "Nombre",
-    "birthDate": "Fecha de nacimiento (AAAA-MM-DD)",
+    "birthDate": "Fecha de nacimiento",
     "noAccount": "¿Eres nuevo? Crea una cuenta",
     "haveAccount": "¿Ya tienes una cuenta? Inicia sesión",
     "signOut": "Cerrar sesión",
@@ -281,5 +281,11 @@
     "passed": "Descartado",
     "empty": "No hay selección ahora mismo. Vuelve mañana.",
     "tip": "Añade intereses y lo que buscas a tu perfil para una mejor selección."
+  },
+  "date": {
+    "done": "Listo",
+    "day": "Día",
+    "month": "Mes",
+    "year": "Año"
   }
 }

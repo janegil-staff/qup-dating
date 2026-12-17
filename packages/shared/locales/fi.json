@@ -14,7 +14,7 @@
     "email": "Sähköposti",
     "password": "Salasana",
     "name": "Etunimi",
-    "birthDate": "Syntymäaika (VVVV-KK-PP)",
+    "birthDate": "Syntymäaika",
     "noAccount": "Uusi täällä? Luo tili",
     "haveAccount": "Onko sinulla jo tili? Kirjaudu sisään",
     "signOut": "Kirjaudu ulos",
@@ -281,5 +281,11 @@
     "passed": "Ohitettu",
     "empty": "Ei valintoja juuri nyt. Katso uudelleen huomenna.",
     "tip": "Lisää profiiliisi kiinnostuksen kohteita ja mitä etsit, niin saat parempia valintoja."
+  },
+  "date": {
+    "done": "Valmis",
+    "day": "Päivä",
+    "month": "Kuukausi",
+    "year": "Vuosi"
   }
 }

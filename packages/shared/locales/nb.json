@@ -14,7 +14,7 @@
     "email": "E-post",
     "password": "Passord",
     "name": "Fornavn",
-    "birthDate": "Fødselsdato (ÅÅÅÅ-MM-DD)",
+    "birthDate": "Fødselsdato",
     "noAccount": "Ny her? Opprett en konto",
     "haveAccount": "Har du allerede en konto? Logg inn",
     "signOut": "Logg ut",
@@ -281,5 +281,11 @@
     "passed": "Hoppet over",
     "empty": "Ingen akkurat nå. Se innom igjen i morgen.",
     "tip": "Legg til interesser og hva du ser etter i profilen din for bedre forslag."
+  },
+  "date": {
+    "done": "Ferdig",
+    "day": "Dag",
+    "month": "Måned",
+    "year": "År"
   }
 }

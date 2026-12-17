@@ -14,7 +14,7 @@
     "email": "E-mail",
     "password": "Parolă",
     "name": "Prenume",
-    "birthDate": "Data nașterii (AAAA-LL-ZZ)",
+    "birthDate": "Data nașterii",
     "noAccount": "Ești nou aici? Creează un cont",
     "haveAccount": "Ai deja un cont? Conectează-te",
     "signOut": "Deconectează-te",
@@ -281,5 +281,11 @@
     "passed": "Sărit",
     "empty": "Nicio selecție acum. Revino mâine.",
     "tip": "Adaugă interese și ce cauți în profil pentru o selecție mai bună."
+  },
+  "date": {
+    "done": "Gata",
+    "day": "Zi",
+    "month": "Lună",
+    "year": "An"
   }
 }

@@ -14,7 +14,7 @@
     "email": "E-mail",
     "password": "Hasło",
     "name": "Imię",
-    "birthDate": "Data urodzenia (RRRR-MM-DD)",
+    "birthDate": "Data urodzenia",
     "noAccount": "Jesteś tu nowy? Utwórz konto",
     "haveAccount": "Masz już konto? Zaloguj się",
     "signOut": "Wyloguj się",
@@ -281,5 +281,11 @@
     "passed": "Pominięto",
     "empty": "Na razie brak propozycji. Zajrzyj jutro.",
     "tip": "Dodaj zainteresowania i to, czego szukasz, do profilu, aby dostawać lepsze propozycje."
+  },
+  "date": {
+    "done": "Gotowe",
+    "day": "Dzień",
+    "month": "Miesiąc",
+    "year": "Rok"
   }
 }

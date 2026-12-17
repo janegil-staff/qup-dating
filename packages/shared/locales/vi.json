@@ -14,7 +14,7 @@
     "email": "Email",
     "password": "Mật khẩu",
     "name": "Tên",
-    "birthDate": "Ngày sinh (YYYY-MM-DD)",
+    "birthDate": "Ngày sinh",
     "noAccount": "Bạn mới đến? Tạo tài khoản",
     "haveAccount": "Đã có tài khoản? Đăng nhập",
     "signOut": "Đăng xuất",
@@ -281,5 +281,11 @@
     "passed": "Đã bỏ qua",
     "empty": "Hiện chưa có gợi ý. Hãy quay lại vào ngày mai.",
     "tip": "Thêm sở thích và điều bạn đang tìm vào hồ sơ để có gợi ý tốt hơn."
+  },
+  "date": {
+    "done": "Xong",
+    "day": "Ngày",
+    "month": "Tháng",
+    "year": "Năm"
   }
 }

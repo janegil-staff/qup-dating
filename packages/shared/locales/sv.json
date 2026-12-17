@@ -14,7 +14,7 @@
     "email": "E-post",
     "password": "Lösenord",
     "name": "Förnamn",
-    "birthDate": "Födelsedatum (ÅÅÅÅ-MM-DD)",
+    "birthDate": "Födelsedatum",
     "noAccount": "Ny här? Skapa ett konto",
     "haveAccount": "Har du redan ett konto? Logga in",
     "signOut": "Logga ut",
@@ -281,5 +281,11 @@
     "passed": "Hoppade över",
     "empty": "Inga just nu. Titta in igen i morgon.",
     "tip": "Lägg till intressen och vad du söker i din profil för bättre förslag."
+  },
+  "date": {
+    "done": "Klar",
+    "day": "Dag",
+    "month": "Månad",
+    "year": "År"
   }
 }

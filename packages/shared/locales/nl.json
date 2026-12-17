@@ -14,7 +14,7 @@
     "email": "E-mail",
     "password": "Wachtwoord",
     "name": "Voornaam",
-    "birthDate": "Geboortedatum (JJJJ-MM-DD)",
+    "birthDate": "Geboortedatum",
     "noAccount": "Nieuw hier? Maak een account aan",
     "haveAccount": "Heb je al een account? Log in",
     "signOut": "Uitloggen",
@@ -281,5 +281,11 @@
     "passed": "Overgeslagen",
     "empty": "Nu geen selectie. Kom morgen terug.",
     "tip": "Voeg interesses en wat je zoekt toe aan je profiel voor een betere selectie."
+  },
+  "date": {
+    "done": "Klaar",
+    "day": "Dag",
+    "month": "Maand",
+    "year": "Jaar"
   }
 }

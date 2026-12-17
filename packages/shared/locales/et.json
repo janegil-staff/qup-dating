@@ -14,7 +14,7 @@
     "email": "E-post",
     "password": "Parool",
     "name": "Eesnimi",
-    "birthDate": "Sünnikuupäev (AAAA-KK-PP)",
+    "birthDate": "Sünnikuupäev",
     "noAccount": "Oled siin uus? Loo konto",
     "haveAccount": "Sul on juba konto? Logi sisse",
     "signOut": "Logi välja",
@@ -281,5 +281,11 @@
     "passed": "Vahele jäetud",
     "empty": "Praegu valikut pole. Vaata homme uuesti.",
     "tip": "Lisa profiili huvid ja see, mida otsid, et saada paremaid valikuid."
+  },
+  "date": {
+    "done": "Valmis",
+    "day": "Päev",
+    "month": "Kuu",
+    "year": "Aasta"
   }
 }

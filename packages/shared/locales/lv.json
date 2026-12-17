@@ -14,7 +14,7 @@
     "email": "E-pasts",
     "password": "Parole",
     "name": "Vārds",
-    "birthDate": "Dzimšanas datums (GGGG-MM-DD)",
+    "birthDate": "Dzimšanas datums",
     "noAccount": "Esi jauns? Izveido kontu",
     "haveAccount": "Jau ir konts? Pieslēdzies",
     "signOut": "Atslēgties",
@@ -281,5 +281,11 @@
     "passed": "Izlaists",
     "empty": "Pašlaik izlases nav. Ieskaties rīt.",
     "tip": "Pievieno profilam intereses un to, ko meklē, lai izlase būtu labāka."
+  },
+  "date": {
+    "done": "Gatavs",
+    "day": "Diena",
+    "month": "Mēnesis",
+    "year": "Gads"
   }
 }

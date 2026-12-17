@@ -14,7 +14,7 @@
     "email": "电子邮箱",
     "password": "密码",
     "name": "名字",
-    "birthDate": "出生日期（YYYY-MM-DD）",
+    "birthDate": "出生日期",
     "noAccount": "新用户？创建账号",
     "haveAccount": "已有账号？登录",
     "signOut": "退出登录",
@@ -281,5 +281,11 @@
     "passed": "已跳过",
     "empty": "暂时没有精选，明天再来看看。",
     "tip": "在个人资料中添加兴趣和你在寻找什么，获得更合适的精选。"
+  },
+  "date": {
+    "done": "完成",
+    "day": "日",
+    "month": "月",
+    "year": "年"
   }
 }

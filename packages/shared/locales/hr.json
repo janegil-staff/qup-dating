@@ -14,7 +14,7 @@
     "email": "E-pošta",
     "password": "Lozinka",
     "name": "Ime",
-    "birthDate": "Datum rođenja (GGGG-MM-DD)",
+    "birthDate": "Datum rođenja",
     "noAccount": "Novi si ovdje? Izradi račun",
     "haveAccount": "Već imaš račun? Prijavi se",
     "signOut": "Odjava",
@@ -281,5 +281,11 @@
     "passed": "Preskočeno",
     "empty": "Trenutno nema odabira. Navrati sutra.",
     "tip": "Dodaj interese i što tražiš u profil za bolji odabir."
+  },
+  "date": {
+    "done": "Gotovo",
+    "day": "Dan",
+    "month": "Mjesec",
+    "year": "Godina"
   }
 }

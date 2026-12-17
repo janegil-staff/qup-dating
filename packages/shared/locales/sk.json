@@ -14,7 +14,7 @@
     "email": "E-mail",
     "password": "Heslo",
     "name": "Meno",
-    "birthDate": "Dátum narodenia (RRRR-MM-DD)",
+    "birthDate": "Dátum narodenia",
     "noAccount": "Si tu nový? Vytvor si účet",
     "haveAccount": "Už máš účet? Prihlás sa",
     "signOut": "Odhlásiť sa",
@@ -281,5 +281,11 @@
     "passed": "Preskočené",
     "empty": "Teraz žiadny výber. Skúste zajtra.",
     "tip": "Pridajte do profilu záujmy a čo hľadáte, a výber bude lepší."
+  },
+  "date": {
+    "done": "Hotovo",
+    "day": "Deň",
+    "month": "Mesiac",
+    "year": "Rok"
   }
 }

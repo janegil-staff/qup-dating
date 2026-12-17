@@ -9,7 +9,6 @@ import { useI18n } from "@/lib/i18n-client";
 import { api } from "@/lib/api";
 import {
   AlertIcon,
-  CalendarIcon,
   EyeIcon,
   EyeOffIcon,
   LockIcon,
@@ -17,6 +16,7 @@ import {
   UserIcon,
 } from "@/components/auth/AuthIcons";
 import { GOOGLE_CLIENT_ID, GoogleButton } from "@/components/auth/GoogleButton";
+import { BirthDatePicker } from "@/components/auth/BirthDatePicker";
 
 export function AuthForm({ mode }) {
   const { t, locale } = useI18n();
@@ -138,18 +138,11 @@ export function AuthForm({ mode }) {
         </p>
       )}
       {signUp && (
-        <Field
-          icon={CalendarIcon}
+        <BirthDatePicker
           label={t("auth.birthDate")}
-          hint={t("auth.birthDate")}
-        >
-          <input
-            type="date"
-            value={form.birthDate}
-            onChange={set("birthDate")}
-            required
-          />
-        </Field>
+          value={form.birthDate}
+          onChange={(birthDate) => setForm((f) => ({ ...f, birthDate }))}
+        />
       )}
 
       {error && <FormError>{error}</FormError>}
@@ -212,18 +205,7 @@ function FinishSignup({ start, onDone, onBack }) {
           placeholder={t("auth.name")}
         />
       </Field>
-      <Field
-        icon={CalendarIcon}
-        label={t("auth.birthDate")}
-        hint={t("auth.birthDate")}
-      >
-        <input
-          type="date"
-          value={birthDate}
-          onChange={(e) => setBirthDate(e.target.value)}
-          required
-        />
-      </Field>
+      <BirthDatePicker label={t("auth.birthDate")} value={birthDate} onChange={setBirthDate} />
       {error && <FormError>{error}</FormError>}
       <Agreement t={t} />
       <SubmitButton disabled={busy}>{t("auth.finish")}</SubmitButton>

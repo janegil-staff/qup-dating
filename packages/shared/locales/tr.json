@@ -14,7 +14,7 @@
     "email": "E-posta",
     "password": "Şifre",
     "name": "Ad",
-    "birthDate": "Doğum tarihi (YYYY-AA-GG)",
+    "birthDate": "Doğum tarihi",
     "noAccount": "Yeni misin? Hesap oluştur",
     "haveAccount": "Zaten hesabın var mı? Giriş yap",
     "signOut": "Çıkış yap",
@@ -281,5 +281,11 @@
     "passed": "Geçildi",
     "empty": "Şu an seçim yok. Yarın tekrar bak.",
     "tip": "Daha iyi seçimler için profiline ilgi alanlarını ve ne aradığını ekle."
+  },
+  "date": {
+    "done": "Bitti",
+    "day": "Gün",
+    "month": "Ay",
+    "year": "Yıl"
   }
 }

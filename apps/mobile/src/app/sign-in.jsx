@@ -22,6 +22,7 @@ import { useColors, useStyles } from "../lib/themeMode";
 import { Field, Logo, PrimaryButton } from "../components/ui";
 import { Agreement } from "../components/LegalLinks";
 import { SocialButtons } from "../components/SocialButtons";
+import { BirthDateField } from "../components/BirthDateField";
 import { withDetail } from "../lib/pickPhoto";
 
 export default function SignIn() {
@@ -144,12 +145,10 @@ export default function SignIn() {
                 onChangeText={set("name")}
                 autoComplete="given-name"
               />
-              <Field
-                icon="calendar-outline"
+              <BirthDateField
                 placeholder={t("auth.birthDate")}
                 value={form.birthDate}
-                onChangeText={set("birthDate")}
-                keyboardType="numbers-and-punctuation"
+                onChange={set("birthDate")}
               />
               {!!error && (
                 <View style={styles.error}>
@@ -225,12 +224,10 @@ export default function SignIn() {
                   </Pressable>
                 )}
                 {signUp && (
-                  <Field
-                    icon="calendar-outline"
+                  <BirthDateField
                     placeholder={t("auth.birthDate")}
                     value={form.birthDate}
-                    onChangeText={set("birthDate")}
-                    keyboardType="numbers-and-punctuation"
+                    onChange={set("birthDate")}
                   />
                 )}
                 {!!error && (

@@ -14,7 +14,7 @@
     "email": "Email",
     "password": "Password",
     "name": "First name",
-    "birthDate": "Date of birth (YYYY-MM-DD)",
+    "birthDate": "Date of birth",
     "noAccount": "New here? Create an account",
     "haveAccount": "Already have an account? Sign in",
     "signOut": "Sign out",
@@ -281,5 +281,11 @@
     "passed": "Passed",
     "empty": "No picks right now. Check back tomorrow.",
     "tip": "Add interests and what you're looking for to your profile to get better picks."
+  },
+  "date": {
+    "done": "Done",
+    "day": "Day",
+    "month": "Month",
+    "year": "Year"
   }
 }

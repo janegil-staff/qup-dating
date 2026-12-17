@@ -14,7 +14,7 @@
     "email": "Email",
     "password": "Kata sandi",
     "name": "Nama depan",
-    "birthDate": "Tanggal lahir (YYYY-MM-DD)",
+    "birthDate": "Tanggal lahir",
     "noAccount": "Baru di sini? Buat akun",
     "haveAccount": "Sudah punya akun? Masuk",
     "signOut": "Keluar",
@@ -281,5 +281,11 @@
     "passed": "Dilewati",
     "empty": "Belum ada pilihan. Cek lagi besok.",
     "tip": "Tambahkan minat dan apa yang kamu cari ke profil untuk pilihan yang lebih baik."
+  },
+  "date": {
+    "done": "Selesai",
+    "day": "Hari",
+    "month": "Bulan",
+    "year": "Tahun"
   }
 }
