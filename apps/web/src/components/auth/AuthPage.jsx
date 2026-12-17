@@ -1,5 +1,6 @@
 // apps/web/src/components/auth/AuthPage.jsx
-// Shared layout for /sign-in and /sign-up: photo with the slogan on one side, the form on the other.
+// Shared layout for /sign-in, /sign-up, /forgot-password and /reset-password: photo with the slogan on one
+// side, the form on the other. Pass children (and titleKey/textKey) for a form other than sign in / sign up.
 import Image from "next/image";
 import Link from "next/link";
 import { MESSAGES } from "@qup-dating/shared/messages";
@@ -17,7 +18,7 @@ function Wordmark({ light = false, className = "" }) {
   );
 }
 
-export async function AuthPage({ mode }) {
+export async function AuthPage({ mode, titleKey, textKey, children }) {
   const { locale } = await getLocale();
   const t = createT(MESSAGES[locale]);
   const signUp = mode === "signUp";
@@ -46,11 +47,9 @@ export async function AuthPage({ mode }) {
 
         <div className="mx-auto flex w-full max-w-md flex-1 flex-col justify-center py-10">
           <HeartLogo className="mx-auto h-12 w-14" />
-          <h1 className="mt-4 text-center text-4xl font-semibold tracking-tight">{t(signUp ? "auth.signUp" : "auth.signIn")}</h1>
-          <p className="mt-2 text-center text-lg text-plum/60 [word-break:auto-phrase]">{t("app.tagline")}</p>
-          <div className="mt-9">
-            <AuthForm mode={mode} />
-          </div>
+          <h1 className="mt-4 text-center text-4xl font-semibold tracking-tight text-balance">{t(titleKey ?? (signUp ? "auth.signUp" : "auth.signIn"))}</h1>
+          <p className="mt-2 text-center text-lg text-plum/60 text-pretty [word-break:auto-phrase]">{t(textKey ?? "app.tagline")}</p>
+          <div className="mt-9">{children ?? <AuthForm mode={mode} />}</div>
         </div>
 
         <p className="text-center text-sm text-plum/45">© {new Date().getFullYear()} Qup DA, Oslo</p>

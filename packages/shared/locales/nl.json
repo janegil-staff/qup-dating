@@ -16,7 +16,16 @@
     "birthDate": "Geboortedatum (JJJJ-MM-DD)",
     "noAccount": "Nieuw hier? Maak een account aan",
     "haveAccount": "Heb je al een account? Log in",
-    "signOut": "Uitloggen"
+    "signOut": "Uitloggen",
+    "forgot": "Wachtwoord vergeten?",
+    "resetTitle": "Wachtwoord opnieuw instellen",
+    "resetText": "Vul je e-mailadres in en we sturen je een link om een nieuw wachtwoord te kiezen.",
+    "sendLink": "Link versturen",
+    "linkSent": "Als er een account met dit e-mailadres is, is er een link onderweg. Kijk in je inbox en spammap.",
+    "newPasswordTitle": "Kies een nieuw wachtwoord",
+    "newPassword": "Nieuw wachtwoord",
+    "savePassword": "Wachtwoord opslaan",
+    "backToSignIn": "Terug naar inloggen"
   },
   "profile": {
     "bio": "Over mij",
@@ -69,7 +78,9 @@
     "required": "Dit veld is verplicht.",
     "photoLimit": "Je kunt maximaal 6 foto's hebben.",
     "photoUpload": "De foto kon niet worden geüpload. Probeer een andere.",
-    "banned": "Dit account is geschorst."
+    "banned": "Dit account is geschorst.",
+    "resetExpired": "Deze link is verlopen of al gebruikt. Vraag een nieuwe aan.",
+    "wrongPassword": "Verkeerd wachtwoord."
   },
   "landing": {
     "subtitle": "Swipe, match en chat met mensen in de buurt, in je eigen taal.",
@@ -92,5 +103,20 @@
     "delete": "Verwijderen",
     "needOne": "Voeg een foto toe zodat anderen je kunnen zien bij Ontdekken.",
     "uploading": "Uploaden…"
+  },
+  "account": {
+    "delete": "Account verwijderen",
+    "deleteTitle": "Je account verwijderen?",
+    "deleteText": "Je profiel, foto's, matches en berichten worden definitief verwijderd. Dit kan niet ongedaan worden gemaakt.",
+    "confirmPassword": "Je wachtwoord",
+    "deleteForever": "Mijn account verwijderen",
+    "cancel": "Annuleren"
+  },
+  "email": {
+    "resetSubject": "Stel je Qup Dating-wachtwoord opnieuw in",
+    "resetHello": "Hoi {{name}},",
+    "resetText": "We kregen een verzoek om het wachtwoord van je account opnieuw in te stellen. De link werkt één uur.",
+    "resetButton": "Kies een nieuw wachtwoord",
+    "resetIgnore": "Heb je dit niet gevraagd? Dan kun je deze e-mail negeren. Je wachtwoord blijft hetzelfde."
   }
 }

@@ -16,7 +16,16 @@
     "birthDate": "Datum rođenja (GGGG-MM-DD)",
     "noAccount": "Novi si ovdje? Izradi račun",
     "haveAccount": "Već imaš račun? Prijavi se",
-    "signOut": "Odjava"
+    "signOut": "Odjava",
+    "forgot": "Zaboravljena lozinka?",
+    "resetTitle": "Ponovno postavi lozinku",
+    "resetText": "Upiši svoju e-poštu i poslat ćemo ti poveznicu za odabir nove lozinke.",
+    "sendLink": "Pošalji poveznicu",
+    "linkSent": "Ako postoji račun s ovom e-poštom, poveznica je na putu. Provjeri ulaznu poštu i neželjenu poštu.",
+    "newPasswordTitle": "Odaberi novu lozinku",
+    "newPassword": "Nova lozinka",
+    "savePassword": "Spremi lozinku",
+    "backToSignIn": "Natrag na prijavu"
   },
   "profile": {
     "bio": "O meni",
@@ -69,7 +78,9 @@
     "required": "Ovo je polje obavezno.",
     "photoLimit": "Možeš imati do 6 fotografija.",
     "photoUpload": "Fotografiju nije moguće prenijeti. Pokušaj s drugom.",
-    "banned": "Ovaj je račun suspendiran."
+    "banned": "Ovaj je račun suspendiran.",
+    "resetExpired": "Ova je poveznica istekla ili je već iskorištena. Zatraži novu.",
+    "wrongPassword": "Pogrešna lozinka."
   },
   "landing": {
     "subtitle": "Listaj, spajaj se i dopisuj s ljudima u blizini, na svom jeziku.",
@@ -92,5 +103,20 @@
     "delete": "Izbriši",
     "needOne": "Dodaj fotografiju kako bi te drugi vidjeli u Otkrij.",
     "uploading": "Prijenos…"
+  },
+  "account": {
+    "delete": "Izbriši račun",
+    "deleteTitle": "Izbrisati tvoj račun?",
+    "deleteText": "Tvoj profil, fotografije, podudaranja i poruke trajno se brišu. To se ne može poništiti.",
+    "confirmPassword": "Tvoja lozinka",
+    "deleteForever": "Izbriši moj račun",
+    "cancel": "Odustani"
+  },
+  "email": {
+    "resetSubject": "Ponovno postavi lozinku za Qup Dating",
+    "resetHello": "Bok {{name}},",
+    "resetText": "Primili smo zahtjev za ponovno postavljanje lozinke tvog računa. Poveznica vrijedi jedan sat.",
+    "resetButton": "Odaberi novu lozinku",
+    "resetIgnore": "Ako to nisi bio ti, zanemari ovu poruku. Tvoja lozinka ostaje ista."
   }
 }

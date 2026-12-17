@@ -16,7 +16,16 @@
     "birthDate": "Data urodzenia (RRRR-MM-DD)",
     "noAccount": "Jesteś tu nowy? Utwórz konto",
     "haveAccount": "Masz już konto? Zaloguj się",
-    "signOut": "Wyloguj się"
+    "signOut": "Wyloguj się",
+    "forgot": "Nie pamiętasz hasła?",
+    "resetTitle": "Zresetuj hasło",
+    "resetText": "Wpisz swój e-mail, a wyślemy Ci link do ustawienia nowego hasła.",
+    "sendLink": "Wyślij link",
+    "linkSent": "Jeśli istnieje konto z tym adresem, link jest już w drodze. Sprawdź skrzynkę odbiorczą i spam.",
+    "newPasswordTitle": "Ustaw nowe hasło",
+    "newPassword": "Nowe hasło",
+    "savePassword": "Zapisz hasło",
+    "backToSignIn": "Wróć do logowania"
   },
   "profile": {
     "bio": "O mnie",
@@ -69,7 +78,9 @@
     "required": "To pole jest wymagane.",
     "photoLimit": "Możesz mieć maksymalnie 6 zdjęć.",
     "photoUpload": "Nie udało się przesłać zdjęcia. Spróbuj innego.",
-    "banned": "To konto zostało zawieszone."
+    "banned": "To konto zostało zawieszone.",
+    "resetExpired": "Ten link wygasł lub został już użyty. Poproś o nowy.",
+    "wrongPassword": "Nieprawidłowe hasło."
   },
   "landing": {
     "subtitle": "Przesuwaj, dopasowuj się i rozmawiaj z ludźmi w pobliżu, w swoim języku.",
@@ -92,5 +103,20 @@
     "delete": "Usuń",
     "needOne": "Dodaj zdjęcie, aby inni mogli zobaczyć cię w Odkrywaj.",
     "uploading": "Przesyłanie…"
+  },
+  "account": {
+    "delete": "Usuń konto",
+    "deleteTitle": "Usunąć konto?",
+    "deleteText": "Twój profil, zdjęcia, pary i wiadomości zostaną trwale usunięte. Tego nie można cofnąć.",
+    "confirmPassword": "Twoje hasło",
+    "deleteForever": "Usuń moje konto",
+    "cancel": "Anuluj"
+  },
+  "email": {
+    "resetSubject": "Zresetuj hasło do Qup Dating",
+    "resetHello": "Cześć {{name}},",
+    "resetText": "Otrzymaliśmy prośbę o zresetowanie hasła do Twojego konta. Link działa przez godzinę.",
+    "resetButton": "Ustaw nowe hasło",
+    "resetIgnore": "Jeśli to nie Ty, zignoruj tę wiadomość. Twoje hasło pozostanie bez zmian."
   }
 }

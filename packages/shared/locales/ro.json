@@ -16,7 +16,16 @@
     "birthDate": "Data nașterii (AAAA-LL-ZZ)",
     "noAccount": "Ești nou aici? Creează un cont",
     "haveAccount": "Ai deja un cont? Conectează-te",
-    "signOut": "Deconectează-te"
+    "signOut": "Deconectează-te",
+    "forgot": "Ai uitat parola?",
+    "resetTitle": "Resetează parola",
+    "resetText": "Introdu adresa de e-mail și îți trimitem un link pentru a alege o parolă nouă.",
+    "sendLink": "Trimite linkul",
+    "linkSent": "Dacă există un cont cu acest e-mail, linkul este pe drum. Verifică inboxul și folderul spam.",
+    "newPasswordTitle": "Alege o parolă nouă",
+    "newPassword": "Parolă nouă",
+    "savePassword": "Salvează parola",
+    "backToSignIn": "Înapoi la conectare"
   },
   "profile": {
     "bio": "Despre mine",
@@ -69,7 +78,9 @@
     "required": "Acest câmp este obligatoriu.",
     "photoLimit": "Poți avea până la 6 fotografii.",
     "photoUpload": "Fotografia nu a putut fi încărcată. Încearcă alta.",
-    "banned": "Acest cont a fost suspendat."
+    "banned": "Acest cont a fost suspendat.",
+    "resetExpired": "Acest link a expirat sau a fost deja folosit. Cere unul nou.",
+    "wrongPassword": "Parolă greșită."
   },
   "landing": {
     "subtitle": "Glisează, potrivește-te și conversează cu oameni din apropiere, în limba ta.",
@@ -92,5 +103,20 @@
     "delete": "Șterge",
     "needOne": "Adaugă o fotografie ca ceilalți să te vadă în Descoperă.",
     "uploading": "Se încarcă…"
+  },
+  "account": {
+    "delete": "Șterge contul",
+    "deleteTitle": "Ștergi contul?",
+    "deleteText": "Profilul, fotografiile, potrivirile și mesajele tale vor fi șterse definitiv. Acțiunea nu poate fi anulată.",
+    "confirmPassword": "Parola ta",
+    "deleteForever": "Șterge-mi contul",
+    "cancel": "Anulează"
+  },
+  "email": {
+    "resetSubject": "Resetează-ți parola Qup Dating",
+    "resetHello": "Bună, {{name}},",
+    "resetText": "Am primit o cerere de resetare a parolei contului tău. Linkul funcționează o oră.",
+    "resetButton": "Alege o parolă nouă",
+    "resetIgnore": "Dacă nu ai cerut asta, poți ignora acest e-mail. Parola ta rămâne aceeași."
   }
 }

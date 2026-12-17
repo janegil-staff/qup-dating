@@ -16,7 +16,16 @@
     "birthDate": "Date de naissance (AAAA-MM-JJ)",
     "noAccount": "Nouveau ici ? Créez un compte",
     "haveAccount": "Vous avez déjà un compte ? Connectez-vous",
-    "signOut": "Se déconnecter"
+    "signOut": "Se déconnecter",
+    "forgot": "Mot de passe oublié ?",
+    "resetTitle": "Réinitialiser le mot de passe",
+    "resetText": "Saisis ton e-mail et nous t'enverrons un lien pour choisir un nouveau mot de passe.",
+    "sendLink": "Envoyer le lien",
+    "linkSent": "S'il existe un compte avec cet e-mail, un lien est en route. Vérifie ta boîte de réception et tes spams.",
+    "newPasswordTitle": "Choisis un nouveau mot de passe",
+    "newPassword": "Nouveau mot de passe",
+    "savePassword": "Enregistrer le mot de passe",
+    "backToSignIn": "Retour à la connexion"
   },
   "profile": {
     "bio": "À propos de moi",
@@ -69,7 +78,9 @@
     "required": "Ce champ est obligatoire.",
     "photoLimit": "Vous pouvez avoir jusqu'à 6 photos.",
     "photoUpload": "La photo n'a pas pu être envoyée. Essayez-en une autre.",
-    "banned": "Ce compte a été suspendu."
+    "banned": "Ce compte a été suspendu.",
+    "resetExpired": "Ce lien a expiré ou a déjà été utilisé. Demandes-en un nouveau.",
+    "wrongPassword": "Mot de passe incorrect."
   },
   "landing": {
     "subtitle": "Swipez, matchez et discutez avec des gens près de chez vous, dans votre langue.",
@@ -92,5 +103,20 @@
     "delete": "Supprimer",
     "needOne": "Ajoutez une photo pour que les autres vous voient dans Découvrir.",
     "uploading": "Envoi en cours…"
+  },
+  "account": {
+    "delete": "Supprimer le compte",
+    "deleteTitle": "Supprimer ton compte ?",
+    "deleteText": "Ton profil, tes photos, tes matchs et tes messages seront supprimés définitivement. C'est irréversible.",
+    "confirmPassword": "Ton mot de passe",
+    "deleteForever": "Supprimer mon compte",
+    "cancel": "Annuler"
+  },
+  "email": {
+    "resetSubject": "Réinitialise ton mot de passe Qup Dating",
+    "resetHello": "Bonjour {{name}},",
+    "resetText": "Nous avons reçu une demande de réinitialisation du mot de passe de ton compte. Le lien est valable une heure.",
+    "resetButton": "Choisir un nouveau mot de passe",
+    "resetIgnore": "Si ce n'était pas toi, tu peux ignorer cet e-mail. Ton mot de passe reste le même."
   }
 }

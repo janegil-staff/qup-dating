@@ -16,7 +16,16 @@
     "birthDate": "Doğum tarihi (YYYY-AA-GG)",
     "noAccount": "Yeni misin? Hesap oluştur",
     "haveAccount": "Zaten hesabın var mı? Giriş yap",
-    "signOut": "Çıkış yap"
+    "signOut": "Çıkış yap",
+    "forgot": "Şifreni mi unuttun?",
+    "resetTitle": "Şifreni sıfırla",
+    "resetText": "E-postanı gir, yeni bir şifre seçmen için sana bir bağlantı gönderelim.",
+    "sendLink": "Bağlantı gönder",
+    "linkSent": "Bu e-postayla bir hesap varsa bağlantı yolda. Gelen kutunu ve spam klasörünü kontrol et.",
+    "newPasswordTitle": "Yeni bir şifre seç",
+    "newPassword": "Yeni şifre",
+    "savePassword": "Şifreyi kaydet",
+    "backToSignIn": "Girişe dön"
   },
   "profile": {
     "bio": "Hakkımda",
@@ -69,7 +78,9 @@
     "required": "Bu alan zorunludur.",
     "photoLimit": "En fazla 6 fotoğrafın olabilir.",
     "photoUpload": "Fotoğraf yüklenemedi. Başka birini dene.",
-    "banned": "Bu hesap askıya alındı."
+    "banned": "Bu hesap askıya alındı.",
+    "resetExpired": "Bu bağlantının süresi dolmuş ya da zaten kullanılmış. Yenisini iste.",
+    "wrongPassword": "Yanlış şifre."
   },
   "landing": {
     "subtitle": "Yakınındaki insanlarla kendi dilinde kaydır, eşleş ve sohbet et.",
@@ -92,5 +103,20 @@
     "delete": "Sil",
     "needOne": "Başkalarının seni Keşfet'te görebilmesi için bir fotoğraf ekle.",
     "uploading": "Yükleniyor…"
+  },
+  "account": {
+    "delete": "Hesabı sil",
+    "deleteTitle": "Hesabın silinsin mi?",
+    "deleteText": "Profilin, fotoğrafların, eşleşmelerin ve mesajların kalıcı olarak silinir. Bu geri alınamaz.",
+    "confirmPassword": "Şifren",
+    "deleteForever": "Hesabımı sil",
+    "cancel": "İptal"
+  },
+  "email": {
+    "resetSubject": "Qup Dating şifreni sıfırla",
+    "resetHello": "Merhaba {{name}},",
+    "resetText": "Hesabının şifresini sıfırlama isteği aldık. Bağlantı bir saat geçerlidir.",
+    "resetButton": "Yeni bir şifre seç",
+    "resetIgnore": "Bunu sen istemediysen bu e-postayı yok sayabilirsin. Şifren aynı kalır."
   }
 }

@@ -16,7 +16,16 @@
     "birthDate": "Data di nascita (AAAA-MM-GG)",
     "noAccount": "Sei nuovo? Crea un account",
     "haveAccount": "Hai già un account? Accedi",
-    "signOut": "Esci"
+    "signOut": "Esci",
+    "forgot": "Password dimenticata?",
+    "resetTitle": "Reimposta la password",
+    "resetText": "Inserisci la tua email e ti invieremo un link per scegliere una nuova password.",
+    "sendLink": "Invia link",
+    "linkSent": "Se esiste un account con questa email, il link è in arrivo. Controlla la posta in arrivo e lo spam.",
+    "newPasswordTitle": "Scegli una nuova password",
+    "newPassword": "Nuova password",
+    "savePassword": "Salva password",
+    "backToSignIn": "Torna all'accesso"
   },
   "profile": {
     "bio": "Su di me",
@@ -69,7 +78,9 @@
     "required": "Questo campo è obbligatorio.",
     "photoLimit": "Puoi avere fino a 6 foto.",
     "photoUpload": "Impossibile caricare la foto. Provane un'altra.",
-    "banned": "Questo account è stato sospeso."
+    "banned": "Questo account è stato sospeso.",
+    "resetExpired": "Questo link è scaduto o è già stato usato. Richiedine uno nuovo.",
+    "wrongPassword": "Password errata."
   },
   "landing": {
     "subtitle": "Scorri, fai match e chatta con persone vicine a te, nella tua lingua.",
@@ -92,5 +103,20 @@
     "delete": "Elimina",
     "needOne": "Aggiungi una foto così gli altri possono vederti in Scopri.",
     "uploading": "Caricamento…"
+  },
+  "account": {
+    "delete": "Elimina account",
+    "deleteTitle": "Eliminare il tuo account?",
+    "deleteText": "Profilo, foto, match e messaggi verranno eliminati per sempre. Non si può annullare.",
+    "confirmPassword": "La tua password",
+    "deleteForever": "Elimina il mio account",
+    "cancel": "Annulla"
+  },
+  "email": {
+    "resetSubject": "Reimposta la tua password di Qup Dating",
+    "resetHello": "Ciao {{name}},",
+    "resetText": "Abbiamo ricevuto una richiesta di reimpostare la password del tuo account. Il link è valido per un'ora.",
+    "resetButton": "Scegli una nuova password",
+    "resetIgnore": "Se non sei stato tu, ignora questa email. La tua password resta la stessa."
   }
 }

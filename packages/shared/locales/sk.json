@@ -16,7 +16,16 @@
     "birthDate": "Dátum narodenia (RRRR-MM-DD)",
     "noAccount": "Si tu nový? Vytvor si účet",
     "haveAccount": "Už máš účet? Prihlás sa",
-    "signOut": "Odhlásiť sa"
+    "signOut": "Odhlásiť sa",
+    "forgot": "Zabudnuté heslo?",
+    "resetTitle": "Obnoviť heslo",
+    "resetText": "Zadajte svoj e-mail a pošleme vám odkaz na nastavenie nového hesla.",
+    "sendLink": "Poslať odkaz",
+    "linkSent": "Ak existuje účet s týmto e-mailom, odkaz je na ceste. Skontrolujte doručenú poštu aj spam.",
+    "newPasswordTitle": "Zvoľte nové heslo",
+    "newPassword": "Nové heslo",
+    "savePassword": "Uložiť heslo",
+    "backToSignIn": "Späť na prihlásenie"
   },
   "profile": {
     "bio": "O mne",
@@ -69,7 +78,9 @@
     "required": "Toto pole je povinné.",
     "photoLimit": "Môžeš mať najviac 6 fotiek.",
     "photoUpload": "Fotku sa nepodarilo nahrať. Skús inú.",
-    "banned": "Tento účet bol pozastavený."
+    "banned": "Tento účet bol pozastavený.",
+    "resetExpired": "Platnosť odkazu vypršala alebo už bol použitý. Požiadajte o nový.",
+    "wrongPassword": "Nesprávne heslo."
   },
   "landing": {
     "subtitle": "Swipuj, matchuj a chatuj s ľuďmi v okolí, vo svojom jazyku.",
@@ -92,5 +103,20 @@
     "delete": "Vymazať",
     "needOne": "Pridaj fotku, aby ťa ostatní videli v Objavuj.",
     "uploading": "Nahráva sa…"
+  },
+  "account": {
+    "delete": "Odstrániť účet",
+    "deleteTitle": "Odstrániť váš účet?",
+    "deleteText": "Váš profil, fotky, zhody a správy budú natrvalo odstránené. Nedá sa to vrátiť späť.",
+    "confirmPassword": "Vaše heslo",
+    "deleteForever": "Odstrániť môj účet",
+    "cancel": "Zrušiť"
+  },
+  "email": {
+    "resetSubject": "Obnovte si heslo do Qup Dating",
+    "resetHello": "Dobrý deň, {{name}},",
+    "resetText": "Dostali sme žiadosť o obnovenie hesla k vášmu účtu. Odkaz platí jednu hodinu.",
+    "resetButton": "Zvoliť nové heslo",
+    "resetIgnore": "Ak ste o to nežiadali, môžete tento e-mail ignorovať. Vaše heslo zostane rovnaké."
   }
 }

@@ -31,10 +31,12 @@ export const birthDateSchema = z
   .refine((v) => ageFrom(v) >= MIN_AGE, "errors.mustBe18")
   .refine((v) => ageFrom(v) <= 120, "errors.generic");
 
+const newPassword = z.string().min(8, "errors.passwordShort").max(128, "errors.generic");
+
 export const registerSchema = z.object({
   name,
   email,
-  password: z.string().min(8, "errors.passwordShort").max(128, "errors.generic"),
+  password: newPassword,
   birthDate: birthDateSchema,
   locale: z.enum(LOCALE_CODES).default("en"),
 });
@@ -43,6 +45,16 @@ export const loginSchema = z.object({
   email,
   password: z.string().min(1, "errors.required"),
 });
+
+// Forgot password → email with a link → /reset-password?token=…
+export const forgotPasswordSchema = z.object({ email });
+export const resetPasswordSchema = z.object({
+  token: z.string().min(20, "errors.resetExpired").max(200, "errors.resetExpired"),
+  password: newPassword,
+});
+
+// Deleting your account asks for your password again
+export const deleteAccountSchema = z.object({ password: z.string({ error: "errors.required" }).min(1, "errors.required") });
 
 export const profileSchema = z
   .object({

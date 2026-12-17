@@ -16,7 +16,16 @@
     "birthDate": "Sünnikuupäev (AAAA-KK-PP)",
     "noAccount": "Oled siin uus? Loo konto",
     "haveAccount": "Sul on juba konto? Logi sisse",
-    "signOut": "Logi välja"
+    "signOut": "Logi välja",
+    "forgot": "Unustasid parooli?",
+    "resetTitle": "Lähtesta parool",
+    "resetText": "Sisesta oma e-post ja saadame sulle lingi uue parooli valimiseks.",
+    "sendLink": "Saada link",
+    "linkSent": "Kui selle e-postiga konto on olemas, on link teel. Vaata postkasti ja rämpsposti.",
+    "newPasswordTitle": "Vali uus parool",
+    "newPassword": "Uus parool",
+    "savePassword": "Salvesta parool",
+    "backToSignIn": "Tagasi sisselogimisse"
   },
   "profile": {
     "bio": "Minust",
@@ -69,7 +78,9 @@
     "required": "See väli on kohustuslik.",
     "photoLimit": "Sul võib olla kuni 6 fotot.",
     "photoUpload": "Fotot ei õnnestunud üles laadida. Proovi teist.",
-    "banned": "See konto on peatatud."
+    "banned": "See konto on peatatud.",
+    "resetExpired": "See link on aegunud või juba kasutatud. Küsi uus.",
+    "wrongPassword": "Vale parool."
   },
   "landing": {
     "subtitle": "Libista, leia sobivusi ja vestle lähedal olevate inimestega oma keeles.",
@@ -92,5 +103,20 @@
     "delete": "Kustuta",
     "needOne": "Lisa foto, et teised näeksid sind vaates Avasta.",
     "uploading": "Üleslaadimine…"
+  },
+  "account": {
+    "delete": "Kustuta konto",
+    "deleteTitle": "Kas kustutada konto?",
+    "deleteText": "Sinu profiil, fotod, sobivused ja sõnumid kustutatakse jäädavalt. Seda ei saa tagasi võtta.",
+    "confirmPassword": "Sinu parool",
+    "deleteForever": "Kustuta minu konto",
+    "cancel": "Tühista"
+  },
+  "email": {
+    "resetSubject": "Lähtesta oma Qup Datingu parool",
+    "resetHello": "Tere, {{name}}!",
+    "resetText": "Saime palve lähtestada sinu konto parool. Link kehtib ühe tunni.",
+    "resetButton": "Vali uus parool",
+    "resetIgnore": "Kui see polnud sina, võid selle kirja tähelepanuta jätta. Sinu parool jääb samaks."
   }
 }

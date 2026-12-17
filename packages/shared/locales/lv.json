@@ -16,7 +16,16 @@
     "birthDate": "Dzimšanas datums (GGGG-MM-DD)",
     "noAccount": "Esi jauns? Izveido kontu",
     "haveAccount": "Jau ir konts? Pieslēdzies",
-    "signOut": "Atslēgties"
+    "signOut": "Atslēgties",
+    "forgot": "Aizmirsāt paroli?",
+    "resetTitle": "Atiestatīt paroli",
+    "resetText": "Ievadiet e-pastu, un mēs nosūtīsim saiti jaunas paroles izvēlei.",
+    "sendLink": "Sūtīt saiti",
+    "linkSent": "Ja ir konts ar šo e-pastu, saite jau ir ceļā. Pārbaudiet iesūtni un mēstules.",
+    "newPasswordTitle": "Izvēlieties jaunu paroli",
+    "newPassword": "Jaunā parole",
+    "savePassword": "Saglabāt paroli",
+    "backToSignIn": "Atpakaļ uz pieteikšanos"
   },
   "profile": {
     "bio": "Par mani",
@@ -69,7 +78,9 @@
     "required": "Šis lauks ir obligāts.",
     "photoLimit": "Tev var būt līdz 6 fotoattēliem.",
     "photoUpload": "Fotoattēlu neizdevās augšupielādēt. Mēģini citu.",
-    "banned": "Šis konts ir apturēts."
+    "banned": "Šis konts ir apturēts.",
+    "resetExpired": "Šī saite ir novecojusi vai jau izmantota. Pieprasiet jaunu.",
+    "wrongPassword": "Nepareiza parole."
   },
   "landing": {
     "subtitle": "Velc, atrodi sakritības un tērzē ar cilvēkiem tuvumā savā valodā.",
@@ -92,5 +103,20 @@
     "delete": "Dzēst",
     "needOne": "Pievieno fotoattēlu, lai citi tevi redzētu sadaļā Atklāj.",
     "uploading": "Augšupielādē…"
+  },
+  "account": {
+    "delete": "Dzēst kontu",
+    "deleteTitle": "Dzēst jūsu kontu?",
+    "deleteText": "Jūsu profils, fotoattēli, atbilstības un ziņas tiks neatgriezeniski dzēstas. To nevar atsaukt.",
+    "confirmPassword": "Jūsu parole",
+    "deleteForever": "Dzēst manu kontu",
+    "cancel": "Atcelt"
+  },
+  "email": {
+    "resetSubject": "Atiestatiet savu Qup Dating paroli",
+    "resetHello": "Sveiki, {{name}}!",
+    "resetText": "Saņēmām pieprasījumu atiestatīt jūsu konta paroli. Saite darbojas vienu stundu.",
+    "resetButton": "Izvēlēties jaunu paroli",
+    "resetIgnore": "Ja to nepieprasījāt jūs, varat šo e-pastu ignorēt. Jūsu parole paliek nemainīga."
   }
 }

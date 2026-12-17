@@ -16,7 +16,16 @@
     "birthDate": "Gimimo data (MMMM-MM-DD)",
     "noAccount": "Esi naujas? Sukurk paskyrą",
     "haveAccount": "Jau turi paskyrą? Prisijunk",
-    "signOut": "Atsijungti"
+    "signOut": "Atsijungti",
+    "forgot": "Pamiršote slaptažodį?",
+    "resetTitle": "Atkurti slaptažodį",
+    "resetText": "Įveskite el. paštą ir atsiųsime nuorodą naujam slaptažodžiui pasirinkti.",
+    "sendLink": "Siųsti nuorodą",
+    "linkSent": "Jei yra paskyra su šiuo el. paštu, nuoroda jau siunčiama. Patikrinkite gautuosius ir šlamštą.",
+    "newPasswordTitle": "Pasirinkite naują slaptažodį",
+    "newPassword": "Naujas slaptažodis",
+    "savePassword": "Išsaugoti slaptažodį",
+    "backToSignIn": "Grįžti į prisijungimą"
   },
   "profile": {
     "bio": "Apie mane",
@@ -69,7 +78,9 @@
     "required": "Šis laukas privalomas.",
     "photoLimit": "Gali turėti iki 6 nuotraukų.",
     "photoUpload": "Nuotraukos įkelti nepavyko. Pabandyk kitą.",
-    "banned": "Ši paskyra sustabdyta."
+    "banned": "Ši paskyra sustabdyta.",
+    "resetExpired": "Ši nuoroda nebegalioja arba jau panaudota. Paprašykite naujos.",
+    "wrongPassword": "Neteisingas slaptažodis."
   },
   "landing": {
     "subtitle": "Brauk, rask porą ir kalbėkis su žmonėmis netoliese savo kalba.",
@@ -92,5 +103,20 @@
     "delete": "Ištrinti",
     "needOne": "Pridėk nuotrauką, kad kiti matytų tave skiltyje Atrask.",
     "uploading": "Įkeliama…"
+  },
+  "account": {
+    "delete": "Ištrinti paskyrą",
+    "deleteTitle": "Ištrinti paskyrą?",
+    "deleteText": "Jūsų profilis, nuotraukos, poros ir žinutės bus ištrinti visam laikui. To atšaukti negalima.",
+    "confirmPassword": "Jūsų slaptažodis",
+    "deleteForever": "Ištrinti mano paskyrą",
+    "cancel": "Atšaukti"
+  },
+  "email": {
+    "resetSubject": "Atkurkite Qup Dating slaptažodį",
+    "resetHello": "Sveiki, {{name}},",
+    "resetText": "Gavome prašymą atkurti jūsų paskyros slaptažodį. Nuoroda galioja vieną valandą.",
+    "resetButton": "Pasirinkti naują slaptažodį",
+    "resetIgnore": "Jei to neprašėte, galite nekreipti dėmesio į šį laišką. Jūsų slaptažodis nepasikeis."
   }
 }

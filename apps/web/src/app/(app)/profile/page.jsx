@@ -8,6 +8,7 @@ import { useT } from "@/lib/i18n-client";
 import { api } from "@/lib/api";
 import { LanguageSelect } from "@/components/LanguageSelect";
 import { PhotoGrid } from "@/components/PhotoGrid";
+import { DeleteAccount } from "@/components/DeleteAccount";
 import { useMe } from "@/lib/me";
 
 const input = "w-full rounded-xl border border-slate-200 px-3 py-2.5 outline-none focus:border-brand-500";
@@ -95,6 +96,7 @@ export default function ProfilePage() {
         <span className="text-sm text-slate-500">{status}</span>
       </div>
     </form>
+    <DeleteAccount />
     </div>
   );
 }

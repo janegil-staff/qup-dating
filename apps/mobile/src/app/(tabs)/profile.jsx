@@ -97,6 +97,9 @@ export default function Profile() {
       <Pressable onPress={logout}>
         <Text style={styles.signOut}>{t("auth.signOut")}</Text>
       </Pressable>
+      <Pressable onPress={() => router.push("/delete-account")} accessibilityRole="button">
+        <Text style={styles.delete}>{t("account.delete")}</Text>
+      </Pressable>
     </ScrollView>
     </SafeAreaView>
   );
@@ -131,4 +134,5 @@ const styles = StyleSheet.create({
   chipText: { color: colors.text, fontFamily: fonts.medium },
   status: { textAlign: "center", color: colors.muted, fontFamily: fonts.medium },
   signOut: { textAlign: "center", color: colors.muted, paddingVertical: 8, fontFamily: fonts.medium },
+  delete: { textAlign: "center", color: colors.danger, paddingVertical: 8, fontFamily: fonts.medium },
 });

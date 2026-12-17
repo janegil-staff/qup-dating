@@ -16,7 +16,16 @@
     "birthDate": "Tanggal lahir (YYYY-MM-DD)",
     "noAccount": "Baru di sini? Buat akun",
     "haveAccount": "Sudah punya akun? Masuk",
-    "signOut": "Keluar"
+    "signOut": "Keluar",
+    "forgot": "Lupa kata sandi?",
+    "resetTitle": "Atur ulang kata sandi",
+    "resetText": "Masukkan email kamu dan kami akan mengirim tautan untuk memilih kata sandi baru.",
+    "sendLink": "Kirim tautan",
+    "linkSent": "Jika ada akun dengan email ini, tautan sedang dikirim. Periksa kotak masuk dan folder spam.",
+    "newPasswordTitle": "Pilih kata sandi baru",
+    "newPassword": "Kata sandi baru",
+    "savePassword": "Simpan kata sandi",
+    "backToSignIn": "Kembali ke masuk"
   },
   "profile": {
     "bio": "Tentang saya",
@@ -69,7 +78,9 @@
     "required": "Kolom ini wajib diisi.",
     "photoLimit": "Kamu bisa punya hingga 6 foto.",
     "photoUpload": "Foto tidak dapat diunggah. Coba foto lain.",
-    "banned": "Akun ini telah ditangguhkan."
+    "banned": "Akun ini telah ditangguhkan.",
+    "resetExpired": "Tautan ini sudah kedaluwarsa atau sudah digunakan. Minta tautan baru.",
+    "wrongPassword": "Kata sandi salah."
   },
   "landing": {
     "subtitle": "Geser, temukan kecocokan, dan mengobrol dengan orang di dekatmu, dalam bahasamu sendiri.",
@@ -92,5 +103,20 @@
     "delete": "Hapus",
     "needOne": "Tambahkan foto agar orang lain bisa melihatmu di Jelajahi.",
     "uploading": "Mengunggah…"
+  },
+  "account": {
+    "delete": "Hapus akun",
+    "deleteTitle": "Hapus akunmu?",
+    "deleteText": "Profil, foto, match, dan pesanmu akan dihapus selamanya. Ini tidak dapat dibatalkan.",
+    "confirmPassword": "Kata sandimu",
+    "deleteForever": "Hapus akun saya",
+    "cancel": "Batal"
+  },
+  "email": {
+    "resetSubject": "Atur ulang kata sandi Qup Dating kamu",
+    "resetHello": "Hai {{name}},",
+    "resetText": "Kami menerima permintaan untuk mengatur ulang kata sandi akunmu. Tautan ini berlaku selama satu jam.",
+    "resetButton": "Pilih kata sandi baru",
+    "resetIgnore": "Jika bukan kamu yang meminta, abaikan email ini. Kata sandimu tetap sama."
   }
 }

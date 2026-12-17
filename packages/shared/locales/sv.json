@@ -16,7 +16,16 @@
     "birthDate": "Födelsedatum (ÅÅÅÅ-MM-DD)",
     "noAccount": "Ny här? Skapa ett konto",
     "haveAccount": "Har du redan ett konto? Logga in",
-    "signOut": "Logga ut"
+    "signOut": "Logga ut",
+    "forgot": "Glömt lösenordet?",
+    "resetTitle": "Återställ lösenordet",
+    "resetText": "Ange din e-post så skickar vi en länk där du kan välja ett nytt lösenord.",
+    "sendLink": "Skicka länk",
+    "linkSent": "Om det finns ett konto med den här e-posten är en länk på väg. Kolla inkorgen och skräpposten.",
+    "newPasswordTitle": "Välj ett nytt lösenord",
+    "newPassword": "Nytt lösenord",
+    "savePassword": "Spara lösenord",
+    "backToSignIn": "Tillbaka till inloggning"
   },
   "profile": {
     "bio": "Om mig",
@@ -69,7 +78,9 @@
     "required": "Det här fältet måste fyllas i.",
     "photoLimit": "Du kan ha upp till 6 bilder.",
     "photoUpload": "Bilden kunde inte laddas upp. Prova en annan.",
-    "banned": "Det här kontot har stängts av."
+    "banned": "Det här kontot har stängts av.",
+    "resetExpired": "Länken har gått ut eller redan använts. Be om en ny.",
+    "wrongPassword": "Fel lösenord."
   },
   "landing": {
     "subtitle": "Svep, matcha och chatta med folk i närheten, på ditt eget språk.",
@@ -92,5 +103,20 @@
     "delete": "Radera",
     "needOne": "Lägg till en bild så att andra kan se dig i Upptäck.",
     "uploading": "Laddar upp …"
+  },
+  "account": {
+    "delete": "Radera konto",
+    "deleteTitle": "Radera ditt konto?",
+    "deleteText": "Din profil, dina bilder, matchningar och meddelanden raderas för gott. Det går inte att ångra.",
+    "confirmPassword": "Ditt lösenord",
+    "deleteForever": "Radera mitt konto",
+    "cancel": "Avbryt"
+  },
+  "email": {
+    "resetSubject": "Återställ ditt lösenord för Qup Dating",
+    "resetHello": "Hej {{name}},",
+    "resetText": "Vi har fått en begäran om att återställa lösenordet för ditt konto. Länken fungerar i en timme.",
+    "resetButton": "Välj ett nytt lösenord",
+    "resetIgnore": "Om det inte var du kan du strunta i det här mejlet. Ditt lösenord förblir detsamma."
   }
 }

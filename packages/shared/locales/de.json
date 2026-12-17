@@ -16,7 +16,16 @@
     "birthDate": "Geburtsdatum (JJJJ-MM-TT)",
     "noAccount": "Neu hier? Konto erstellen",
     "haveAccount": "Schon ein Konto? Anmelden",
-    "signOut": "Abmelden"
+    "signOut": "Abmelden",
+    "forgot": "Passwort vergessen?",
+    "resetTitle": "Passwort zurücksetzen",
+    "resetText": "Gib deine E-Mail-Adresse ein, und wir schicken dir einen Link, um ein neues Passwort zu wählen.",
+    "sendLink": "Link senden",
+    "linkSent": "Wenn es ein Konto mit dieser E-Mail gibt, ist ein Link unterwegs. Sieh in deinem Posteingang und im Spam nach.",
+    "newPasswordTitle": "Neues Passwort wählen",
+    "newPassword": "Neues Passwort",
+    "savePassword": "Passwort speichern",
+    "backToSignIn": "Zurück zur Anmeldung"
   },
   "profile": {
     "bio": "Über mich",
@@ -69,7 +78,9 @@
     "required": "Dieses Feld ist erforderlich.",
     "photoLimit": "Du kannst bis zu 6 Fotos haben.",
     "photoUpload": "Das Foto konnte nicht hochgeladen werden. Versuche ein anderes.",
-    "banned": "Dieses Konto wurde gesperrt."
+    "banned": "Dieses Konto wurde gesperrt.",
+    "resetExpired": "Dieser Link ist abgelaufen oder wurde schon benutzt. Fordere einen neuen an.",
+    "wrongPassword": "Falsches Passwort."
   },
   "landing": {
     "subtitle": "Swipe, matche und chatte mit Menschen in deiner Nähe, in deiner eigenen Sprache.",
@@ -92,5 +103,20 @@
     "delete": "Löschen",
     "needOne": "Füge ein Foto hinzu, damit andere dich unter Entdecken sehen.",
     "uploading": "Wird hochgeladen …"
+  },
+  "account": {
+    "delete": "Konto löschen",
+    "deleteTitle": "Dein Konto löschen?",
+    "deleteText": "Dein Profil, deine Fotos, Matches und Nachrichten werden endgültig gelöscht. Das lässt sich nicht rückgängig machen.",
+    "confirmPassword": "Dein Passwort",
+    "deleteForever": "Mein Konto löschen",
+    "cancel": "Abbrechen"
+  },
+  "email": {
+    "resetSubject": "Setze dein Passwort für Qup Dating zurück",
+    "resetHello": "Hallo {{name}},",
+    "resetText": "Wir haben eine Anfrage erhalten, das Passwort für dein Konto zurückzusetzen. Der Link ist eine Stunde gültig.",
+    "resetButton": "Neues Passwort wählen",
+    "resetIgnore": "Wenn du das nicht warst, kannst du diese E-Mail ignorieren. Dein Passwort bleibt unverändert."
   }
 }

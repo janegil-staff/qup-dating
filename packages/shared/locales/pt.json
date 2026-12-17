@@ -16,7 +16,16 @@
     "birthDate": "Data de nascimento (AAAA-MM-DD)",
     "noAccount": "Novo por aqui? Crie uma conta",
     "haveAccount": "Já tem uma conta? Entre",
-    "signOut": "Sair"
+    "signOut": "Sair",
+    "forgot": "Esqueceu a senha?",
+    "resetTitle": "Redefinir a senha",
+    "resetText": "Digite seu e-mail e enviaremos um link para você escolher uma nova senha.",
+    "sendLink": "Enviar link",
+    "linkSent": "Se houver uma conta com este e-mail, um link está a caminho. Confira sua caixa de entrada e o spam.",
+    "newPasswordTitle": "Escolha uma nova senha",
+    "newPassword": "Nova senha",
+    "savePassword": "Salvar senha",
+    "backToSignIn": "Voltar para o login"
   },
   "profile": {
     "bio": "Sobre mim",
@@ -69,7 +78,9 @@
     "required": "Este campo é obrigatório.",
     "photoLimit": "Você pode ter até 6 fotos.",
     "photoUpload": "Não foi possível enviar a foto. Tente outra.",
-    "banned": "Esta conta foi suspensa."
+    "banned": "Esta conta foi suspensa.",
+    "resetExpired": "Este link expirou ou já foi usado. Peça um novo.",
+    "wrongPassword": "Senha incorreta."
   },
   "landing": {
     "subtitle": "Deslize, dê match e converse com pessoas perto de você, no seu idioma.",
@@ -92,5 +103,20 @@
     "delete": "Excluir",
     "needOne": "Adicione uma foto para que outras pessoas vejam você em Descobrir.",
     "uploading": "Enviando…"
+  },
+  "account": {
+    "delete": "Excluir conta",
+    "deleteTitle": "Excluir sua conta?",
+    "deleteText": "Seu perfil, fotos, matches e mensagens serão apagados para sempre. Isso não pode ser desfeito.",
+    "confirmPassword": "Sua senha",
+    "deleteForever": "Excluir minha conta",
+    "cancel": "Cancelar"
+  },
+  "email": {
+    "resetSubject": "Redefina sua senha do Qup Dating",
+    "resetHello": "Olá, {{name}},",
+    "resetText": "Recebemos um pedido para redefinir a senha da sua conta. O link funciona por uma hora.",
+    "resetButton": "Escolher uma nova senha",
+    "resetIgnore": "Se não foi você, ignore este e-mail. Sua senha continua a mesma."
   }
 }

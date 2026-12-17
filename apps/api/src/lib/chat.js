@@ -28,8 +28,12 @@ export async function markRead(matchId, userId) {
   return at;
 }
 
-/** Exists and isn't banned. */
-export const allowed = async (userId) => Boolean(await User.exists({ _id: userId, bannedAt: null }));
+/** Exists, isn't banned, and (for session tokens) the session wasn't signed out by a password reset. */
+export async function allowed(userId, version = null) {
+  const filter = { _id: userId, bannedAt: null };
+  if (version != null) filter.sessionVersion = version === 0 ? { $in: [0, null] } : version; // older accounts have no field
+  return Boolean(await User.exists(filter));
+}
 
 export const touch = (userId) => User.updateOne({ _id: userId }, { $set: { lastActiveAt: new Date() } });
 

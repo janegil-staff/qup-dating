@@ -16,7 +16,16 @@
     "birthDate": "Születési dátum (ÉÉÉÉ-HH-NN)",
     "noAccount": "Új vagy itt? Hozz létre egy fiókot",
     "haveAccount": "Már van fiókod? Jelentkezz be",
-    "signOut": "Kijelentkezés"
+    "signOut": "Kijelentkezés",
+    "forgot": "Elfelejtetted a jelszót?",
+    "resetTitle": "Jelszó visszaállítása",
+    "resetText": "Add meg az e-mail-címed, és küldünk egy linket, amellyel új jelszót választhatsz.",
+    "sendLink": "Link küldése",
+    "linkSent": "Ha van fiók ezzel az e-mail-címmel, a link már úton van. Nézd meg a beérkezett üzeneteket és a spamet.",
+    "newPasswordTitle": "Válassz új jelszót",
+    "newPassword": "Új jelszó",
+    "savePassword": "Jelszó mentése",
+    "backToSignIn": "Vissza a bejelentkezéshez"
   },
   "profile": {
     "bio": "Rólam",
@@ -69,7 +78,9 @@
     "required": "Ez a mező kötelező.",
     "photoLimit": "Legfeljebb 6 fotód lehet.",
     "photoUpload": "A fotót nem sikerült feltölteni. Próbálj ki egy másikat.",
-    "banned": "Ezt a fiókot felfüggesztették."
+    "banned": "Ezt a fiókot felfüggesztették.",
+    "resetExpired": "Ez a link lejárt vagy már felhasználták. Kérj újat.",
+    "wrongPassword": "Hibás jelszó."
   },
   "landing": {
     "subtitle": "Lapozz, találj párt és csevegj a közeledben lévőkkel, a saját nyelveden.",
@@ -92,5 +103,20 @@
     "delete": "Törlés",
     "needOne": "Adj hozzá egy fotót, hogy mások lássanak a Felfedezésben.",
     "uploading": "Feltöltés…"
+  },
+  "account": {
+    "delete": "Fiók törlése",
+    "deleteTitle": "Törlöd a fiókodat?",
+    "deleteText": "A profilod, a fotóid, a párjaid és az üzeneteid véglegesen törlődnek. Ez nem vonható vissza.",
+    "confirmPassword": "A jelszavad",
+    "deleteForever": "Fiókom törlése",
+    "cancel": "Mégse"
+  },
+  "email": {
+    "resetSubject": "Állítsd vissza a Qup Dating-jelszavad",
+    "resetHello": "Szia {{name}}!",
+    "resetText": "Kérést kaptunk a fiókod jelszavának visszaállítására. A link egy óráig érvényes.",
+    "resetButton": "Új jelszó választása",
+    "resetIgnore": "Ha nem te kérted, hagyd figyelmen kívül ezt az e-mailt. A jelszavad nem változik."
   }
 }

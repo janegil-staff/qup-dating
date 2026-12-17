@@ -16,7 +16,16 @@
     "birthDate": "Date of birth (YYYY-MM-DD)",
     "noAccount": "New here? Create an account",
     "haveAccount": "Already have an account? Sign in",
-    "signOut": "Sign out"
+    "signOut": "Sign out",
+    "forgot": "Forgot password?",
+    "resetTitle": "Reset your password",
+    "resetText": "Enter your email and we'll send you a link to choose a new password.",
+    "sendLink": "Send link",
+    "linkSent": "If there's an account with this email, a link is on its way. Check your inbox and spam folder.",
+    "newPasswordTitle": "Choose a new password",
+    "newPassword": "New password",
+    "savePassword": "Save password",
+    "backToSignIn": "Back to sign in"
   },
   "profile": {
     "bio": "About me",
@@ -69,7 +78,9 @@
     "required": "This field is required.",
     "photoLimit": "You can have up to 6 photos.",
     "photoUpload": "The photo couldn't be uploaded. Try another one.",
-    "banned": "This account has been suspended."
+    "banned": "This account has been suspended.",
+    "resetExpired": "This link has expired or has already been used. Ask for a new one.",
+    "wrongPassword": "Wrong password."
   },
   "landing": {
     "subtitle": "Swipe, match and chat with people near you, in your own language.",
@@ -92,5 +103,20 @@
     "delete": "Delete",
     "needOne": "Add a photo so other people can see you in Discover.",
     "uploading": "Uploading…"
+  },
+  "account": {
+    "delete": "Delete account",
+    "deleteTitle": "Delete your account?",
+    "deleteText": "Your profile, photos, matches and messages are deleted for good. This can't be undone.",
+    "confirmPassword": "Your password",
+    "deleteForever": "Delete my account",
+    "cancel": "Cancel"
+  },
+  "email": {
+    "resetSubject": "Reset your Qup Dating password",
+    "resetHello": "Hi {{name}},",
+    "resetText": "We got a request to reset the password for your account. The link works for one hour.",
+    "resetButton": "Choose a new password",
+    "resetIgnore": "If you didn't ask for this, you can ignore this email. Your password stays the same."
   }
 }

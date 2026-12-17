@@ -33,6 +33,7 @@ export default function MatchesPage() {
     })
   );
   useRealtime("match:new", () => load());
+  useRealtime("match:ended", () => load()); // someone deleted their account
   useRealtime("presence", ({ userId, online, lastActiveAt }) =>
     setMatches((list) => list?.map((m) => (m.person.id === userId ? { ...m, person: { ...m.person, online, lastActiveAt } } : m)))
   );

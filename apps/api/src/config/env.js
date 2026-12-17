@@ -16,4 +16,9 @@ export const env = {
     .split(",")
     .map((s) => s.trim())
     .filter(Boolean),
+  // The website, for links in emails (password reset)
+  webUrl: (process.env.WEB_URL ?? "http://localhost:3000").replace(/\/$/, ""),
+  // Email through Resend (resend.com). Without a key, emails are printed in the API's console instead.
+  resendApiKey: process.env.RESEND_API_KEY ?? "",
+  mailFrom: process.env.MAIL_FROM ?? "Qup Dating <onboarding@resend.dev>",
 };

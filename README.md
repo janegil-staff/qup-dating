@@ -63,6 +63,27 @@ Both commands refuse to run with `NODE_ENV=production`.
 To add a text: add the key to `en.json` and every other locale file. `npm test` fails if a language is
 missing a key or drops a `{{placeholder}}`.
 
+## Password reset and deleting an account
+
+**Forgot password** (website and app) emails a link in the person's own language. The link opens
+`/reset-password` on the website, works once and for one hour, and signs out every other device. The API only
+stores a hash of the token. The answer is the same whether the email has an account or not.
+
+Email goes through [Resend](https://resend.com) (free plan: 3,000 emails a month, 100 a day). In `apps/api/.env`:
+
+```bash
+WEB_URL=https://your-website.example         # where the links in emails point
+RESEND_API_KEY=re_...                        # resend.com → API Keys
+MAIL_FROM=Qup Dating <noreply@qupda.com>     # a domain you have verified in Resend
+```
+
+Without `RESEND_API_KEY` the email is printed in the API's console instead, so you can copy the link while
+developing. Until your domain is verified, Resend's `onboarding@resend.dev` sender only delivers to your own address.
+
+**Delete account** (at the bottom of the profile, website and app) asks for the password, then deletes the
+profile, uploaded photos on Cloudinary, likes, blocks, matches and every message in them. Reports stay, so
+admins can still handle them; they show "Deleted account". Apple and Google require this in the app.
+
 ## Admin: handling reports
 
 Reports from the app land at `/admin` on the website, for accounts with the admin role:
@@ -115,4 +136,5 @@ cookie is first-party). The app stores it in SecureStore and sends `Authorizatio
 
 Apple and Google expect apps where people talk to each other to have reporting, blocking and moderation.
 Report and Block are in the app and API (reporting also blocks), and admins handle reports at `/admin`.
+People can delete their account in the app. Both stores also need a privacy policy URL.
 Automatic photo moderation (e.g. Cloudinary's add-ons) is still to come.

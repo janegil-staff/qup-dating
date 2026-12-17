@@ -69,6 +69,11 @@ export default function SignIn() {
               onChangeText={set("password")}
               autoComplete={signUp ? "new-password" : "current-password"}
             />
+            {!signUp && (
+              <Pressable onPress={() => router.push({ pathname: "/forgot-password", params: { email: form.email } })} hitSlop={8} style={styles.forgot}>
+                <Text style={styles.forgotText}>{t("auth.forgot")}</Text>
+              </Pressable>
+            )}
             {signUp && (
               <Field
                 icon="calendar-outline"
@@ -112,5 +117,7 @@ const styles = StyleSheet.create({
   form: { gap: 14, marginTop: 28 },
   error: { flexDirection: "row", gap: 8, alignItems: "center", backgroundColor: "#fdecec", borderRadius: 12, padding: 12 },
   errorText: { flex: 1, color: colors.danger, fontFamily: fonts.medium, fontSize: 14 },
+  forgot: { alignSelf: "flex-end", marginTop: -4 },
+  forgotText: { color: colors.muted, fontFamily: fonts.medium, fontSize: 14 },
   switch: { color: colors.rose, fontFamily: fonts.semibold, fontSize: 15, textAlign: "center", marginTop: 22 },
 });

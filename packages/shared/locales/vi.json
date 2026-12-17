@@ -16,7 +16,16 @@
     "birthDate": "Ngày sinh (YYYY-MM-DD)",
     "noAccount": "Bạn mới đến? Tạo tài khoản",
     "haveAccount": "Đã có tài khoản? Đăng nhập",
-    "signOut": "Đăng xuất"
+    "signOut": "Đăng xuất",
+    "forgot": "Quên mật khẩu?",
+    "resetTitle": "Đặt lại mật khẩu",
+    "resetText": "Nhập email của bạn, chúng tôi sẽ gửi liên kết để bạn chọn mật khẩu mới.",
+    "sendLink": "Gửi liên kết",
+    "linkSent": "Nếu có tài khoản dùng email này, liên kết đang được gửi đến. Hãy kiểm tra hộp thư đến và thư rác.",
+    "newPasswordTitle": "Chọn mật khẩu mới",
+    "newPassword": "Mật khẩu mới",
+    "savePassword": "Lưu mật khẩu",
+    "backToSignIn": "Quay lại đăng nhập"
   },
   "profile": {
     "bio": "Giới thiệu về tôi",
@@ -69,7 +78,9 @@
     "required": "Trường này là bắt buộc.",
     "photoLimit": "Bạn có thể có tối đa 6 ảnh.",
     "photoUpload": "Không thể tải ảnh lên. Hãy thử ảnh khác.",
-    "banned": "Tài khoản này đã bị đình chỉ."
+    "banned": "Tài khoản này đã bị đình chỉ.",
+    "resetExpired": "Liên kết này đã hết hạn hoặc đã được sử dụng. Hãy yêu cầu liên kết mới.",
+    "wrongPassword": "Sai mật khẩu."
   },
   "landing": {
     "subtitle": "Vuốt, tương hợp và trò chuyện với những người ở gần, bằng ngôn ngữ của bạn.",
@@ -92,5 +103,20 @@
     "delete": "Xóa",
     "needOne": "Thêm một ảnh để người khác có thể thấy bạn trong Khám phá.",
     "uploading": "Đang tải lên…"
+  },
+  "account": {
+    "delete": "Xóa tài khoản",
+    "deleteTitle": "Xóa tài khoản của bạn?",
+    "deleteText": "Hồ sơ, ảnh, các lượt ghép đôi và tin nhắn của bạn sẽ bị xóa vĩnh viễn. Không thể hoàn tác.",
+    "confirmPassword": "Mật khẩu của bạn",
+    "deleteForever": "Xóa tài khoản của tôi",
+    "cancel": "Hủy"
+  },
+  "email": {
+    "resetSubject": "Đặt lại mật khẩu Qup Dating của bạn",
+    "resetHello": "Chào {{name}},",
+    "resetText": "Chúng tôi nhận được yêu cầu đặt lại mật khẩu cho tài khoản của bạn. Liên kết có hiệu lực trong một giờ.",
+    "resetButton": "Chọn mật khẩu mới",
+    "resetIgnore": "Nếu không phải bạn yêu cầu, hãy bỏ qua email này. Mật khẩu của bạn vẫn giữ nguyên."
   }
 }

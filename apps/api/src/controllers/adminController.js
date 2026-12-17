@@ -126,7 +126,7 @@ export async function resolveReport(req, res) {
 
 // POST /api/admin/users/:id/unban — lets them sign in again (ended matches stay ended)
 export async function unban(req, res) {
-  const user = await User.findByIdAndUpdate(validId(req.params.id), { $set: { bannedAt: null, banReason: null } }, { new: true }).lean();
+  const user = await User.findByIdAndUpdate(validId(req.params.id), { $set: { bannedAt: null, banReason: null } }, { returnDocument: "after" }).lean();
   if (!user) throw new HttpError(404, "errors.generic");
   res.json({ person: personDetail(user) });
 }

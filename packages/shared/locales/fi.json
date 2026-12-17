@@ -16,7 +16,16 @@
     "birthDate": "Syntymäaika (VVVV-KK-PP)",
     "noAccount": "Uusi täällä? Luo tili",
     "haveAccount": "Onko sinulla jo tili? Kirjaudu sisään",
-    "signOut": "Kirjaudu ulos"
+    "signOut": "Kirjaudu ulos",
+    "forgot": "Unohditko salasanan?",
+    "resetTitle": "Nollaa salasana",
+    "resetText": "Anna sähköpostiosoitteesi, niin lähetämme linkin uuden salasanan valitsemiseen.",
+    "sendLink": "Lähetä linkki",
+    "linkSent": "Jos tällä sähköpostilla on tili, linkki on matkalla. Tarkista saapuneet ja roskaposti.",
+    "newPasswordTitle": "Valitse uusi salasana",
+    "newPassword": "Uusi salasana",
+    "savePassword": "Tallenna salasana",
+    "backToSignIn": "Takaisin kirjautumiseen"
   },
   "profile": {
     "bio": "Tietoa minusta",
@@ -69,7 +78,9 @@
     "required": "Tämä kenttä on pakollinen.",
     "photoLimit": "Voit lisätä enintään 6 kuvaa.",
     "photoUpload": "Kuvaa ei voitu ladata. Kokeile toista.",
-    "banned": "Tämä tili on suljettu."
+    "banned": "Tämä tili on suljettu.",
+    "resetExpired": "Linkki on vanhentunut tai jo käytetty. Pyydä uusi.",
+    "wrongPassword": "Väärä salasana."
   },
   "landing": {
     "subtitle": "Pyyhkäise, mätsää ja juttele lähelläsi olevien kanssa omalla kielelläsi.",
@@ -92,5 +103,20 @@
     "delete": "Poista",
     "needOne": "Lisää kuva, jotta muut näkevät sinut Löydä-näkymässä.",
     "uploading": "Ladataan…"
+  },
+  "account": {
+    "delete": "Poista tili",
+    "deleteTitle": "Poistetaanko tilisi?",
+    "deleteText": "Profiilisi, kuvasi, matchisi ja viestisi poistetaan pysyvästi. Tätä ei voi perua.",
+    "confirmPassword": "Salasanasi",
+    "deleteForever": "Poista tilini",
+    "cancel": "Peruuta"
+  },
+  "email": {
+    "resetSubject": "Nollaa Qup Dating -salasanasi",
+    "resetHello": "Hei {{name}},",
+    "resetText": "Saimme pyynnön nollata tilisi salasanan. Linkki toimii tunnin ajan.",
+    "resetButton": "Valitse uusi salasana",
+    "resetIgnore": "Jos et pyytänyt tätä, voit jättää viestin huomiotta. Salasanasi pysyy ennallaan."
   }
 }

@@ -1,0 +1,32 @@
+// apps/api/src/controllers/accountController.js
+import bcrypt from "bcryptjs";
+import { v2 as cloudinary } from "cloudinary";
+import { User } from "../models/User.js";
+import { Like } from "../models/Like.js";
+import { Match } from "../models/Match.js";
+import { Message } from "../models/Message.js";
+import { Block } from "../models/Block.js";
+import { HttpError } from "../lib/HttpError.js";
+import { deleteUserData } from "../lib/account.js";
+import { ownsPublicId } from "../lib/photos.js";
+import { cloudinaryConfigured } from "../lib/seedPhotos.js";
+import { disconnectUser, emitToUser } from "../lib/realtime.js";
+import { SESSION_COOKIE, sessionCookieOptions } from "../lib/token.js";
+
+// DELETE /api/account — { password }. Required by the App Store and Google Play.
+export async function deleteAccount(req, res) {
+  const user = await User.findById(req.user._id).select("+passwordHash");
+  if (!user || !(await bcrypt.compare(req.body.password, user.passwordHash))) throw new HttpError(401, "errors.wrongPassword");
+
+  const uploaded = user.photos.map((p) => p.publicId).filter((id) => id && ownsPublicId(user._id, id));
+  const { peers } = await deleteUserData({ User, Like, Match, Message, Block }, user._id);
+
+  if (cloudinaryConfigured()) {
+    await Promise.all(uploaded.map((id) => cloudinary.uploader.destroy(id, { invalidate: true }).catch(() => {})));
+  }
+  for (const peer of peers) emitToUser(peer, "match:ended", { userId: String(user._id) });
+  disconnectUser(user._id);
+
+  res.clearCookie(SESSION_COOKIE, { ...sessionCookieOptions, maxAge: undefined });
+  res.status(204).end();
+}

@@ -16,7 +16,16 @@
     "birthDate": "Fødselsdato (ÅÅÅÅ-MM-DD)",
     "noAccount": "Ny her? Opprett en konto",
     "haveAccount": "Har du allerede en konto? Logg inn",
-    "signOut": "Logg ut"
+    "signOut": "Logg ut",
+    "forgot": "Glemt passordet?",
+    "resetTitle": "Tilbakestill passordet",
+    "resetText": "Skriv inn e-posten din, så sender vi deg en lenke for å velge nytt passord.",
+    "sendLink": "Send lenke",
+    "linkSent": "Hvis det finnes en konto med denne e-posten, er en lenke på vei. Sjekk innboksen og søppelpost.",
+    "newPasswordTitle": "Velg nytt passord",
+    "newPassword": "Nytt passord",
+    "savePassword": "Lagre passord",
+    "backToSignIn": "Tilbake til innlogging"
   },
   "profile": {
     "bio": "Om meg",
@@ -69,7 +78,9 @@
     "required": "Dette feltet må fylles ut.",
     "photoLimit": "Du kan ha opptil 6 bilder.",
     "photoUpload": "Bildet kunne ikke lastes opp. Prøv et annet.",
-    "banned": "Denne kontoen er utestengt."
+    "banned": "Denne kontoen er utestengt.",
+    "resetExpired": "Lenken er utløpt eller allerede brukt. Be om en ny.",
+    "wrongPassword": "Feil passord."
   },
   "landing": {
     "subtitle": "Sveip, match og chat med folk i nærheten, på ditt eget språk.",
@@ -92,5 +103,20 @@
     "delete": "Slett",
     "needOne": "Legg til et bilde så andre kan se deg i Oppdag.",
     "uploading": "Laster opp …"
+  },
+  "account": {
+    "delete": "Slett konto",
+    "deleteTitle": "Slette kontoen din?",
+    "deleteText": "Profilen, bildene, matchene og meldingene dine slettes for godt. Dette kan ikke angres.",
+    "confirmPassword": "Passordet ditt",
+    "deleteForever": "Slett kontoen min",
+    "cancel": "Avbryt"
+  },
+  "email": {
+    "resetSubject": "Tilbakestill passordet ditt på Qup Dating",
+    "resetHello": "Hei {{name}},",
+    "resetText": "Vi har fått en forespørsel om å tilbakestille passordet for kontoen din. Lenken virker i én time.",
+    "resetButton": "Velg nytt passord",
+    "resetIgnore": "Hvis det ikke var deg, kan du se bort fra denne e-posten. Passordet ditt forblir det samme."
   }
 }

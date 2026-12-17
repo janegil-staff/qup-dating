@@ -35,6 +35,9 @@ const userSchema = new mongoose.Schema(
     role: { type: String, enum: ["user", "admin"], default: "user" }, // admins handle reports (npm run admin)
     bannedAt: { type: Date, default: null }, // banned people can't sign in and are hidden everywhere
     banReason: { type: String, default: null },
+    sessionVersion: { type: Number, default: 0 }, // part of every session token; +1 signs out all devices
+    resetTokenHash: { type: String, select: false }, // SHA-256 of the emailed reset token, never the token itself
+    resetTokenExpires: { type: Date, select: false },
     seed: { type: Boolean, default: false, index: true }, // test data from scripts/seed.js
   },
   { timestamps: true }

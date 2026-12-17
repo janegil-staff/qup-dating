@@ -3,7 +3,7 @@
 // Every signed-in device joins the room "user:<id>", so emitToUser reaches all of that person's devices.
 // Database lookups are passed in, so this can be tested without MongoDB.
 import { Server } from "socket.io";
-import { verifyToken } from "./token.js";
+import { readToken } from "./token.js";
 
 let io = null;
 const sockets = new Map(); // userId → number of open connections
@@ -19,14 +19,16 @@ export const disconnectUser = (userId) => io?.in(`user:${userId}`).disconnectSoc
  *   peersOf(userId)               → ids of everyone userId has a match with (they see the online dot)
  *   markRead(matchId, userId)     → Date the chat was read
  *   touch(userId)                 → saves lastActiveAt when the last device disconnects
- *   allowed(userId)               → false for banned or deleted accounts (optional)
+ *   allowed(userId, version)      → false for banned or deleted accounts, or an old session (optional).
+ *                                   version is null for short-lived real-time tokens.
  */
 export function initRealtime(httpServer, { corsOrigins = [], otherInMatch, peersOf, markRead, touch, allowed = async () => true }) {
   io = new Server(httpServer, { cors: { origin: corsOrigins, credentials: true } });
 
   io.use(async (socket, next) => {
-    const userId = verifyToken(socket.handshake.auth?.token, { realtime: true });
-    if (!userId || !(await allowed(userId).catch(() => false))) return next(new Error("unauthorized"));
+    const session = readToken(socket.handshake.auth?.token, { realtime: true });
+    const userId = session?.userId;
+    if (!userId || !(await allowed(userId, session.realtime ? null : session.version).catch(() => false))) return next(new Error("unauthorized"));
     socket.data.userId = userId;
     next();
   });

@@ -16,7 +16,16 @@
     "birthDate": "Datum narození (RRRR-MM-DD)",
     "noAccount": "Jsi tu nový? Vytvoř si účet",
     "haveAccount": "Už máš účet? Přihlas se",
-    "signOut": "Odhlásit se"
+    "signOut": "Odhlásit se",
+    "forgot": "Zapomenuté heslo?",
+    "resetTitle": "Obnovit heslo",
+    "resetText": "Zadejte svůj e-mail a pošleme vám odkaz pro nastavení nového hesla.",
+    "sendLink": "Poslat odkaz",
+    "linkSent": "Pokud existuje účet s tímto e-mailem, odkaz je na cestě. Zkontrolujte doručenou poštu i spam.",
+    "newPasswordTitle": "Zvolte nové heslo",
+    "newPassword": "Nové heslo",
+    "savePassword": "Uložit heslo",
+    "backToSignIn": "Zpět na přihlášení"
   },
   "profile": {
     "bio": "O mně",
@@ -69,7 +78,9 @@
     "required": "Toto pole je povinné.",
     "photoLimit": "Můžeš mít až 6 fotek.",
     "photoUpload": "Fotku se nepodařilo nahrát. Zkus jinou.",
-    "banned": "Tento účet byl pozastaven."
+    "banned": "Tento účet byl pozastaven.",
+    "resetExpired": "Platnost odkazu vypršela nebo už byl použit. Požádejte o nový.",
+    "wrongPassword": "Nesprávné heslo."
   },
   "landing": {
     "subtitle": "Swipuj, matchuj a chatuj s lidmi poblíž, ve svém jazyce.",
@@ -92,5 +103,20 @@
     "delete": "Smazat",
     "needOne": "Přidej fotku, aby tě ostatní viděli v Objevuj.",
     "uploading": "Nahrávání…"
+  },
+  "account": {
+    "delete": "Smazat účet",
+    "deleteTitle": "Smazat váš účet?",
+    "deleteText": "Váš profil, fotky, shody a zprávy budou trvale smazány. Nelze to vrátit zpět.",
+    "confirmPassword": "Vaše heslo",
+    "deleteForever": "Smazat můj účet",
+    "cancel": "Zrušit"
+  },
+  "email": {
+    "resetSubject": "Obnovte si heslo k Qup Dating",
+    "resetHello": "Dobrý den, {{name}},",
+    "resetText": "Obdrželi jsme žádost o obnovení hesla k vašemu účtu. Odkaz platí jednu hodinu.",
+    "resetButton": "Zvolit nové heslo",
+    "resetIgnore": "Pokud jste o to nežádali, můžete tento e-mail ignorovat. Vaše heslo zůstane stejné."
   }
 }

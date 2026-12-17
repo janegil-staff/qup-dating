@@ -5,7 +5,8 @@ import { env } from "../config/env.js";
 export const SESSION_COOKIE = "qd_session";
 const MAX_AGE_DAYS = 30;
 
-export const signToken = (userId) => jwt.sign({ sub: String(userId) }, env.jwtSecret, { expiresIn: `${MAX_AGE_DAYS}d` });
+/** Session token. `version` is the user's sessionVersion: raising it (password reset) signs out every old session. */
+export const signToken = (userId, version = 0) => jwt.sign({ sub: String(userId), v: version }, env.jwtSecret, { expiresIn: `${MAX_AGE_DAYS}d` });
 
 /**
  * Short-lived token for the real-time connection. The website's session cookie belongs to the website's
@@ -13,16 +14,19 @@ export const signToken = (userId) => jwt.sign({ sub: String(userId) }, env.jwtSe
  */
 export const signRealtimeToken = (userId) => jwt.sign({ sub: String(userId), typ: "rt" }, env.jwtSecret, { expiresIn: "10m" });
 
-/** The user id in a valid token, or null. Real-time tokens only count where `realtime` is true. */
-export function verifyToken(token, { realtime = false } = {}) {
+/** { userId, version } from a valid token, or null. Real-time tokens only count where `realtime` is true. */
+export function readToken(token, { realtime = false } = {}) {
   try {
     const claims = jwt.verify(token, env.jwtSecret);
     if (claims.typ === "rt" && !realtime) return null;
-    return claims.sub;
+    return { userId: claims.sub, version: claims.v ?? 0, realtime: claims.typ === "rt" };
   } catch {
     return null;
   }
 }
+
+/** The user id in a valid token, or null. */
+export const verifyToken = (token, options) => readToken(token, options)?.userId ?? null;
 
 export const sessionCookieOptions = {
   httpOnly: true,

@@ -16,7 +16,16 @@
     "birthDate": "Fecha de nacimiento (AAAA-MM-DD)",
     "noAccount": "¿Eres nuevo? Crea una cuenta",
     "haveAccount": "¿Ya tienes una cuenta? Inicia sesión",
-    "signOut": "Cerrar sesión"
+    "signOut": "Cerrar sesión",
+    "forgot": "¿Olvidaste tu contraseña?",
+    "resetTitle": "Restablecer la contraseña",
+    "resetText": "Escribe tu correo y te enviaremos un enlace para elegir una contraseña nueva.",
+    "sendLink": "Enviar enlace",
+    "linkSent": "Si hay una cuenta con este correo, el enlace va de camino. Revisa tu bandeja de entrada y el spam.",
+    "newPasswordTitle": "Elige una contraseña nueva",
+    "newPassword": "Contraseña nueva",
+    "savePassword": "Guardar contraseña",
+    "backToSignIn": "Volver a iniciar sesión"
   },
   "profile": {
     "bio": "Sobre mí",
@@ -69,7 +78,9 @@
     "required": "Este campo es obligatorio.",
     "photoLimit": "Puedes tener hasta 6 fotos.",
     "photoUpload": "No se pudo subir la foto. Prueba con otra.",
-    "banned": "Esta cuenta ha sido suspendida."
+    "banned": "Esta cuenta ha sido suspendida.",
+    "resetExpired": "Este enlace ha caducado o ya se ha usado. Pide uno nuevo.",
+    "wrongPassword": "Contraseña incorrecta."
   },
   "landing": {
     "subtitle": "Desliza, haz match y chatea con gente cerca de ti, en tu propio idioma.",
@@ -92,5 +103,20 @@
     "delete": "Eliminar",
     "needOne": "Añade una foto para que otras personas te vean en Descubrir.",
     "uploading": "Subiendo…"
+  },
+  "account": {
+    "delete": "Eliminar cuenta",
+    "deleteTitle": "¿Eliminar tu cuenta?",
+    "deleteText": "Tu perfil, tus fotos, tus matches y tus mensajes se borran para siempre. No se puede deshacer.",
+    "confirmPassword": "Tu contraseña",
+    "deleteForever": "Eliminar mi cuenta",
+    "cancel": "Cancelar"
+  },
+  "email": {
+    "resetSubject": "Restablece tu contraseña de Qup Dating",
+    "resetHello": "Hola, {{name}}:",
+    "resetText": "Hemos recibido una solicitud para restablecer la contraseña de tu cuenta. El enlace funciona durante una hora.",
+    "resetButton": "Elegir una contraseña nueva",
+    "resetIgnore": "Si no lo pediste tú, puedes ignorar este correo. Tu contraseña no cambia."
   }
 }

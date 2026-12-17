@@ -16,7 +16,16 @@
     "birthDate": "Fødselsdato (ÅÅÅÅ-MM-DD)",
     "noAccount": "Ny her? Opret en konto",
     "haveAccount": "Har du allerede en konto? Log ind",
-    "signOut": "Log ud"
+    "signOut": "Log ud",
+    "forgot": "Glemt adgangskoden?",
+    "resetTitle": "Nulstil din adgangskode",
+    "resetText": "Skriv din e-mail, så sender vi dig et link til at vælge en ny adgangskode.",
+    "sendLink": "Send link",
+    "linkSent": "Hvis der findes en konto med denne e-mail, er et link på vej. Tjek din indbakke og spam.",
+    "newPasswordTitle": "Vælg en ny adgangskode",
+    "newPassword": "Ny adgangskode",
+    "savePassword": "Gem adgangskode",
+    "backToSignIn": "Tilbage til log ind"
   },
   "profile": {
     "bio": "Om mig",
@@ -69,7 +78,9 @@
     "required": "Dette felt skal udfyldes.",
     "photoLimit": "Du kan have op til 6 billeder.",
     "photoUpload": "Billedet kunne ikke uploades. Prøv et andet.",
-    "banned": "Denne konto er blevet suspenderet."
+    "banned": "Denne konto er blevet suspenderet.",
+    "resetExpired": "Linket er udløbet eller allerede brugt. Bed om et nyt.",
+    "wrongPassword": "Forkert adgangskode."
   },
   "landing": {
     "subtitle": "Swipe, match og chat med folk i nærheden, på dit eget sprog.",
@@ -92,5 +103,20 @@
     "delete": "Slet",
     "needOne": "Tilføj et billede, så andre kan se dig i Udforsk.",
     "uploading": "Uploader …"
+  },
+  "account": {
+    "delete": "Slet konto",
+    "deleteTitle": "Slet din konto?",
+    "deleteText": "Din profil, dine billeder, matches og beskeder slettes for altid. Det kan ikke fortrydes.",
+    "confirmPassword": "Din adgangskode",
+    "deleteForever": "Slet min konto",
+    "cancel": "Annuller"
+  },
+  "email": {
+    "resetSubject": "Nulstil din adgangskode til Qup Dating",
+    "resetHello": "Hej {{name}},",
+    "resetText": "Vi har modtaget en anmodning om at nulstille adgangskoden til din konto. Linket virker i en time.",
+    "resetButton": "Vælg en ny adgangskode",
+    "resetIgnore": "Hvis det ikke var dig, kan du se bort fra denne e-mail. Din adgangskode forbliver den samme."
   }
 }

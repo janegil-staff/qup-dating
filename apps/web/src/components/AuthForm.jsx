@@ -67,28 +67,21 @@ export function AuthForm({ mode }) {
           placeholder={t("auth.password")}
         />
       </Field>
+      {!signUp && (
+        <p className="-mt-1 text-end">
+          <Link href="/forgot-password" className="text-sm font-medium text-plum/60 underline-offset-4 hover:text-rose hover:underline">
+            {t("auth.forgot")}
+          </Link>
+        </p>
+      )}
       {signUp && (
         <Field icon={CalendarIcon} label={t("auth.birthDate")} hint={t("auth.birthDate")}>
           <input type="date" value={form.birthDate} onChange={set("birthDate")} required />
         </Field>
       )}
 
-      {error && (
-        <p role="alert" className="flex items-center gap-2 rounded-2xl bg-red-50 px-4 py-3 text-sm font-medium text-red-700">
-          <AlertIcon className="size-5 shrink-0" />
-          {error}
-        </p>
-      )}
-
-      <button
-        disabled={busy}
-        className="flex w-full items-center justify-center gap-2 rounded-full bg-linear-to-r from-[#ff4f86] to-rose py-4 text-lg font-semibold text-white shadow-[0_12px_30px_-10px_rgba(236,28,92,0.7)] transition hover:to-rose-dark disabled:opacity-60"
-      >
-        {t(signUp ? "auth.signUp" : "auth.signIn")}
-        <span aria-hidden="true" className="inline-block rtl:-scale-x-100">
-          →
-        </span>
-      </button>
+      {error && <FormError>{error}</FormError>}
+      <SubmitButton disabled={busy}>{t(signUp ? "auth.signUp" : "auth.signIn")}</SubmitButton>
 
       <p className="pt-2 text-center">
         <Link href={signUp ? "/sign-in" : "/sign-up"} className="font-semibold text-rose underline-offset-4 hover:underline">
@@ -99,8 +92,31 @@ export function AuthForm({ mode }) {
   );
 }
 
+export function FormError({ children }) {
+  return (
+    <p role="alert" className="flex items-center gap-2 rounded-2xl bg-red-50 px-4 py-3 text-sm font-medium text-red-700">
+      <AlertIcon className="size-5 shrink-0" />
+      {children}
+    </p>
+  );
+}
+
+export function SubmitButton({ children, disabled }) {
+  return (
+    <button
+      disabled={disabled}
+      className="flex w-full items-center justify-center gap-2 rounded-full bg-linear-to-r from-[#ff4f86] to-rose py-4 text-lg font-semibold text-white shadow-[0_12px_30px_-10px_rgba(236,28,92,0.7)] transition hover:to-rose-dark disabled:opacity-60"
+    >
+      {children}
+      <span aria-hidden="true" className="inline-block rtl:-scale-x-100">
+        →
+      </span>
+    </button>
+  );
+}
+
 /** Input with an icon in front. The label is for screen readers; the placeholder shows it visually. */
-function Field({ icon: Icon, label, hint, after, children }) {
+export function Field({ icon: Icon, label, hint, after, children }) {
   return (
     <label className="block">
       <span className={hint ? "mb-1.5 block ps-1 text-sm font-medium text-plum/60" : "sr-only"}>{label}</span>

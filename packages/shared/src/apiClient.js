@@ -40,6 +40,9 @@ export function createApi({ baseUrl = "", getToken } = {}) {
     login: (input) => request("POST", "/auth/login", input),
     logout: () => request("POST", "/auth/logout"),
     me: () => request("GET", "/auth/me"),
+    forgotPassword: (email) => request("POST", "/auth/forgot-password", { email }),
+    resetPassword: (token, password) => request("POST", "/auth/reset-password", { token, password }),
+    deleteAccount: (password) => request("DELETE", "/account", { password }),
 
     // Profile
     updateProfile: (patch) => request("PUT", "/profile", patch),

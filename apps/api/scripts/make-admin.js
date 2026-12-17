@@ -15,7 +15,7 @@ if (!email) {
 
 await connectDb();
 try {
-  const user = await User.findOneAndUpdate({ email }, { $set: { role: remove ? "user" : "admin" } }, { new: true });
+  const user = await User.findOneAndUpdate({ email }, { $set: { role: remove ? "user" : "admin" } }, { returnDocument: "after" });
   if (!user) {
     console.error(`No account with ${email}. Sign up first, then run this again.`);
     process.exitCode = 1;
