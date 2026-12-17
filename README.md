@@ -64,6 +64,19 @@ Both commands refuse to run with `NODE_ENV=production`.
 To add a text: add the key to `en.json` and every other locale file. `npm test` fails if a language is
 missing a key or drops a `{{placeholder}}`.
 
+## Development build (instead of Expo Go)
+
+Google and Apple sign-in, and other native modules, don't work in Expo Go. A development build is your own
+"Expo Go" with them included: install it once, then work as before (scan the QR code from `npm run dev:mobile`, save,
+reload). Rebuild only when a native package is added.
+
+```bash
+cd apps/mobile
+eas device:create                                   # once per iPhone: registers it for internal builds
+eas build --profile development --platform all      # gives install links/QR codes for both phones
+npx expo start --dev-client                         # then open the installed app and scan
+```
+
 ## Sign in with Google and Apple
 
 "Continue with Google" on the website and in the app, and "Sign in with Apple" on iPhone (App Store guideline 4.8 asks for

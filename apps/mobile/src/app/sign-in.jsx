@@ -22,6 +22,7 @@ import { colors, fonts } from "../lib/theme";
 import { Field, Logo, PrimaryButton } from "../components/ui";
 import { Agreement } from "../components/LegalLinks";
 import { SocialButtons } from "../components/SocialButtons";
+import { withDetail } from "../lib/pickPhoto";
 
 export default function SignIn() {
   const { t, locale } = useI18n();
@@ -52,7 +53,8 @@ export default function SignIn() {
         router.replace("/discover");
       }
     } catch (err) {
-      setError(t(errorKey(err)));
+      // Our API said no. Development builds show the status: 503 = client IDs not set on the API, 401 = token refused.
+      setError(withDetail(t(errorKey(err)), { detail: `${input.provider} → API ${err?.status ?? "?"} ${err?.code ?? err?.message ?? ""}` }));
     } finally {
       setBusy(false);
     }

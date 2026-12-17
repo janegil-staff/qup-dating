@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { v2 as cloudinary } from "cloudinary";
 import { messageSchema, reactionSchema, REACTIONS } from "@qup-dating/shared/schemas";
 import { createApp } from "../src/app.js";
-import { chatFolder, isKlipyUrl, klipySearch, ownsChatPhoto, parseKlipy, reactionsFor, signChatUpload } from "../src/lib/chatMedia.js";
+import { chatFolder, isKlipyUrl, klipyCustomerId, klipySearch, ownsChatPhoto, parseKlipy, reactionsFor, signChatUpload } from "../src/lib/chatMedia.js";
 
 const MATCH = "m".repeat(24);
 const ME = "a".repeat(24);
@@ -106,4 +106,13 @@ test("GIF search, photo signing and reactions need a session", async () => {
   for (const [method, path] of [["GET", "/gifs?q=cat"], ["POST", `/matches/${MATCH}/photo-sign`], ["POST", `/matches/${MATCH}/messages/${"x".repeat(24)}/reaction`]]) {
     assert.equal((await fetch(`${base}${path}`, { method })).status, 401, path);
   }
+});
+
+test("KLIPY gets a stable code per person that doesn't reveal the account", () => {
+  const a = klipyCustomerId("64b7f0c2a1b2c3d4e5f60718", "secret-1");
+  assert.equal(a, klipyCustomerId("64b7f0c2a1b2c3d4e5f60718", "secret-1"), "the same person, the same code");
+  assert.match(a, /^[0-9a-f]{32}$/);
+  assert.equal(a.includes("64b7f0c2"), false, "the account ID isn't in it");
+  assert.notEqual(a, klipyCustomerId("64b7f0c2a1b2c3d4e5f60719", "secret-1"), "another person, another code");
+  assert.notEqual(a, klipyCustomerId("64b7f0c2a1b2c3d4e5f60718", "secret-2"), "can't be worked out without the secret");
 });

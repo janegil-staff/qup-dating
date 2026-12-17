@@ -6,6 +6,7 @@ import { Image, Pressable, StyleSheet, Text, View } from "react-native";
 import { useI18n } from "../lib/i18n";
 import { colors, fonts } from "../lib/theme";
 import { appleAvailable, appleToken, googleAvailable, googleToken } from "../lib/socialSignIn";
+import { withDetail } from "../lib/pickPhoto";
 
 export function SocialButtons({ signUp, onToken, onError, disabled }) {
   const { t } = useI18n();
@@ -20,8 +21,10 @@ export function SocialButtons({ signUp, onToken, onError, disabled }) {
     try {
       const result = await get();
       if (result) onToken({ provider, ...result });
-    } catch {
-      onError(t("errors.socialFailed"));
+    } catch (err) {
+      // Google/Apple itself failed (not our API). Development builds show why.
+      console.warn(`${provider} sign-in failed:`, err?.code ?? "", err?.message ?? err);
+      onError(withDetail(t("errors.socialFailed"), { detail: `${provider}: ${[err?.code, err?.message].filter(Boolean).join(" ") || String(err)}` }));
     }
   };
 

@@ -15,7 +15,12 @@
       "usesAppleSignIn": true
     },
     "android": {
-      "package": "com.qup.dating"
+      "package": "com.qup.dating",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon-foreground.png",
+        "backgroundImage": "./assets/adaptive-icon-background.png",
+        "monochromeImage": "./assets/adaptive-icon-monochrome.png"
+      }
     },
     "plugins": [
       "expo-router",
@@ -120,10 +125,33 @@
           "color": "#ec1c5c"
         }
       ],
-      "expo-apple-authentication"
+      "expo-apple-authentication",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 120,
+          "backgroundColor": "#160b12",
+          "dark": {
+            "image": "./assets/splash-icon.png",
+            "backgroundColor": "#160b12"
+          }
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": false
-    }
+    },
+    "extra": {
+      "router": {
+        "asyncRoutes": {
+          "web": true
+        }
+      },
+      "eas": {
+        "projectId": "1a96e46b-ce15-4928-9896-83c7d3a136b7"
+      }
+    },
+    "icon": "./assets/icon.png"
   }
 }

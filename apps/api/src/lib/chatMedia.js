@@ -2,6 +2,7 @@
 // Photos and GIFs in chats. Photos are uploaded straight to Cloudinary into the chat's own folder, with the
 // sender's id in the name, so we can check who sent what. GIFs come from KLIPY (klipy.com) through our API,
 // so the key stays on the server. Nothing here talks to a database, so it's easy to test.
+import { createHmac } from "node:crypto";
 import { randomId, signUploadTo } from "./photos.js";
 
 export const CHATS_FOLDER = "qup-dating/chats";
@@ -66,3 +67,11 @@ export async function klipySearch({ apiKey, q, page = 1, perPage = 24, locale, c
 
 /** What both people see of the reactions on a message: { emoji, mine } each. */
 export const reactionsFor = (reactions = [], userId) => reactions.map((r) => ({ emoji: r.emoji, mine: String(r.user) === String(userId) }));
+
+/**
+ * The ID KLIPY gets for someone: an HMAC of their user ID with a server secret. The same person always gets the same
+ * ID (so KLIPY can keep their recent GIFs), but without the secret it can't be traced back to an account.
+ */
+export function klipyCustomerId(userId, secret) {
+  return createHmac("sha256", secret).update(`klipy:${userId}`).digest("hex").slice(0, 32);
+}

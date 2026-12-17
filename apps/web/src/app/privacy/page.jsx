@@ -168,8 +168,8 @@ const sections = [
             Cloudinary: stores and delivers photos. Verification selfies are stored so that only signed links our moderators get can show them.
           </li>
           <li>
-            KLIPY: GIF search in the chat. Your search words, the language of the app and the internal ID of your account (not your name or email) go
-            to KLIPY through our server. The GIFs themselves load from KLIPY, so KLIPY sees your device&apos;s IP address when one is shown.
+            KLIPY: GIF search in the chat. Your search words, the language of the app and a code that stays the same for you but can&apos;t be traced
+            back to your account (not your name, email or account ID) go to KLIPY through our server. The GIFs themselves load from KLIPY, so KLIPY sees your device&apos;s IP address when one is shown.
           </li>
           <li>Resend: sends emails, such as password reset links.</li>
           <li>Expo, Apple and Google: deliver push notifications to your phone.</li>
