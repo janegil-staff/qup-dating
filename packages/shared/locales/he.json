@@ -82,7 +82,13 @@
     "lastActive": "פעיל/ה {{time}}",
     "newMatches": "התאמות חדשות",
     "messages": "הודעות",
-    "sayHi": "תגידו שלום ל{{name}} 👋"
+    "sayHi": "תגידו שלום ל{{name}} 👋",
+    "photo": "תמונה",
+    "addPhoto": "שליחת תמונה",
+    "gif": "GIF",
+    "searchGifs": "חיפוש GIF",
+    "noGifs": "לא נמצאו GIF.",
+    "react": "תגובה"
   },
   "safety": {
     "report": "דיווח",

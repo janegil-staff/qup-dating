@@ -1,4 +1,6 @@
 // apps/api/src/controllers/matchController.js
+import mongoose from "mongoose";
+import { v2 as cloudinary } from "cloudinary";
 import { Match } from "../models/Match.js";
 import { Message } from "../models/Message.js";
 import { HttpError } from "../lib/HttpError.js";
@@ -6,6 +8,8 @@ import { publicProfile } from "../lib/serialize.js";
 import { emitToUser, isOnline } from "../lib/realtime.js";
 import { markRead, pushTo } from "../lib/chat.js";
 import { preview } from "../lib/push.js";
+import { chatPhotoUrl, isKlipyUrl, ownsChatPhoto, reactionsFor, signChatUpload } from "../lib/chatMedia.js";
+import { cloudinaryConfigured } from "../lib/seedPhotos.js";
 
 async function findMyMatch(req, populate = false) {
   let q = Match.findOne({ _id: req.params.id, users: req.user._id, endedAt: null });
@@ -19,10 +23,16 @@ const otherUser = (match, myId) => match.users.find((u) => String(u._id ?? u) !=
 
 const toMessage = (m, myId) => ({
   id: String(m._id),
-  text: m.text,
+  kind: m.kind ?? "text",
+  text: m.text ?? "",
+  media: m.media?.url ? { url: m.media.url, width: m.media.width, height: m.media.height } : null,
+  reactions: reactionsFor(m.reactions, myId),
   mine: String(m.from) === String(myId),
   createdAt: m.createdAt,
 });
+
+/** What a chat list or notification shows for a message: the text, or "📷 Photo" / "GIF". */
+const summary = (kind, text, t) => (kind === "photo" ? `📷 ${t("chat.photo")}` : kind === "gif" ? "GIF" : preview(text));
 
 const personWithPresence = (user) => ({ ...publicProfile(user), online: isOnline(user._id) });
 
@@ -40,8 +50,8 @@ export async function listMatches(req, res) {
       return {
         id: String(m._id),
         person: personWithPresence(other),
-        lastMessage: m.lastMessage?.text
-          ? { text: m.lastMessage.text, mine: String(m.lastMessage.from) === String(me), createdAt: m.lastMessage.createdAt }
+        lastMessage: m.lastMessage?.createdAt
+          ? { text: m.lastMessage.text ?? "", kind: m.lastMessage.kind ?? "text", mine: String(m.lastMessage.from) === String(me), createdAt: m.lastMessage.createdAt }
           : null,
         unread,
         createdAt: m.createdAt,
@@ -68,22 +78,44 @@ export async function listMessages(req, res) {
   });
 }
 
-// POST /api/matches/:id/messages — { text }; delivered live, or as a push notification
+/** Checks a GIF or uploaded photo and turns it into what the message stores. */
+async function mediaFor(body, match, me) {
+  if (body.gif) {
+    if (!isKlipyUrl(body.gif.url)) throw new HttpError(400, "errors.generic");
+    return { kind: "gif", media: { url: body.gif.url, width: body.gif.width, height: body.gif.height } };
+  }
+  if (body.photo) {
+    if (!ownsChatPhoto(match._id, me._id, body.photo) || !cloudinaryConfigured()) throw new HttpError(403, "errors.photoUpload");
+    let resource;
+    try {
+      resource = await cloudinary.api.resource(body.photo, { resource_type: "image" });
+    } catch {
+      throw new HttpError(400, "errors.photoUpload");
+    }
+    return {
+      kind: "photo",
+      media: { url: chatPhotoUrl(cloudinary, body.photo, resource.version), width: resource.width, height: resource.height, publicId: body.photo },
+    };
+  }
+  return { kind: "text", text: body.text };
+}
+
+// POST /api/matches/:id/messages — { text } | { gif } | { photo }; delivered live, or as a push notification
 export async function sendMessage(req, res) {
   const match = await findMyMatch(req);
   const me = req.user;
   const otherId = String(otherUser(match, me._id));
-  const message = await Message.create({ match: match._id, from: me._id, text: req.body.text });
+  const message = await Message.create({ match: match._id, from: me._id, ...(await mediaFor(req.body, match, me)) });
 
   match.lastMessageAt = message.createdAt;
-  match.lastMessage = { text: message.text, from: me._id, createdAt: message.createdAt };
+  match.lastMessage = { text: message.text, kind: message.kind, from: me._id, createdAt: message.createdAt };
   match.lastReadAt.set(String(me._id), message.createdAt);
   await match.save();
 
   const matchId = String(match._id);
   emitToUser(otherId, "message:new", { matchId, message: toMessage(message, otherId) });
   emitToUser(String(me._id), "message:new", { matchId, message: toMessage(message, me._id) }); // your other devices
-  pushTo(otherId, () => ({ title: me.name, body: preview(message.text), data: { url: `/chat/${matchId}`, matchId } })).catch(() => {});
+  pushTo(otherId, (t) => ({ title: me.name, body: summary(message.kind, message.text, t), data: { url: `/chat/${matchId}`, matchId } })).catch(() => {});
 
   res.status(201).json({ message: toMessage(message, me._id) });
 }
@@ -94,4 +126,30 @@ export async function readMatch(req, res) {
   const at = await markRead(match._id, req.user._id);
   emitToUser(String(otherUser(match, req.user._id)), "read", { matchId: String(match._id), userId: String(req.user._id), at });
   res.json({ at });
+}
+
+// POST /api/matches/:id/photo-sign — permission to upload one photo to this chat
+export async function chatPhotoSign(req, res) {
+  if (!cloudinaryConfigured()) throw new HttpError(503, "errors.photoUpload");
+  const match = await findMyMatch(req);
+  res.json(signChatUpload(cloudinary, match._id, req.user._id));
+}
+
+// POST /api/matches/:id/messages/:messageId/reaction — { emoji } sets your reaction, { emoji: null } removes it
+export async function react(req, res) {
+  const match = await findMyMatch(req);
+  if (!mongoose.isValidObjectId(req.params.messageId)) throw new HttpError(404, "errors.generic");
+  const message = await Message.findOne({ _id: req.params.messageId, match: match._id });
+  if (!message) throw new HttpError(404, "errors.generic");
+
+  const me = String(req.user._id);
+  message.reactions = message.reactions.filter((r) => String(r.user) !== me);
+  if (req.body.emoji) message.reactions.push({ user: req.user._id, emoji: req.body.emoji });
+  await message.save();
+
+  const matchId = String(match._id);
+  for (const userId of match.users.map(String)) {
+    emitToUser(userId, "message:reaction", { matchId, messageId: String(message._id), reactions: reactionsFor(message.reactions, userId) });
+  }
+  res.json({ reactions: reactionsFor(message.reactions, me) });
 }

@@ -82,7 +82,13 @@
     "lastActive": "Actif {{time}}",
     "newMatches": "Nouveaux matchs",
     "messages": "Messages",
-    "sayHi": "Dites bonjour à {{name}} 👋"
+    "sayHi": "Dites bonjour à {{name}} 👋",
+    "photo": "Photo",
+    "addPhoto": "Envoyer une photo",
+    "gif": "GIF",
+    "searchGifs": "Rechercher des GIF",
+    "noGifs": "Aucun GIF trouvé.",
+    "react": "Réagir"
   },
   "safety": {
     "report": "Signaler",

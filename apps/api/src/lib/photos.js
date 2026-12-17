@@ -14,13 +14,16 @@ export const ownsPublicId = (userId, publicId) =>
 
 /** Everything the client needs for one signed upload to Cloudinary. */
 export function signUpload(cloudinary, userId, now = Date.now()) {
+  return signUploadTo(cloudinary, `${userFolder(userId)}/${randomId()}`, userFolder(userId), now);
+}
+
+export const randomId = () => randomBytes(9).toString("base64url");
+
+/** A signed upload to exactly this public id, shown in this Cloudinary folder. */
+export function signUploadTo(cloudinary, publicId, assetFolder, now = Date.now()) {
   const { cloud_name: cloudName, api_key: apiKey, api_secret: apiSecret } = cloudinary.config();
   const timestamp = Math.floor(now / 1000);
-  const params = {
-    public_id: `${userFolder(userId)}/${randomBytes(9).toString("base64url")}`,
-    asset_folder: userFolder(userId),
-    timestamp,
-  };
+  const params = { public_id: publicId, asset_folder: assetFolder, timestamp };
   return {
     uploadUrl: `https://api.cloudinary.com/v1_1/${cloudName}/image/upload`,
     apiKey,

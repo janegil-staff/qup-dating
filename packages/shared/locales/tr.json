@@ -82,7 +82,13 @@
     "lastActive": "{{time}} aktifti",
     "newMatches": "Yeni eşleşmeler",
     "messages": "Mesajlar",
-    "sayHi": "{{name}} ile merhabalaş 👋"
+    "sayHi": "{{name}} ile merhabalaş 👋",
+    "photo": "Fotoğraf",
+    "addPhoto": "Fotoğraf gönder",
+    "gif": "GIF",
+    "searchGifs": "GIF ara",
+    "noGifs": "GIF bulunamadı.",
+    "react": "Tepki ver"
   },
   "safety": {
     "report": "Bildir",

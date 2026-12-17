@@ -82,7 +82,13 @@
     "lastActive": "Hoạt động {{time}}",
     "newMatches": "Tương hợp mới",
     "messages": "Tin nhắn",
-    "sayHi": "Chào {{name}} một tiếng 👋"
+    "sayHi": "Chào {{name}} một tiếng 👋",
+    "photo": "Ảnh",
+    "addPhoto": "Gửi ảnh",
+    "gif": "GIF",
+    "searchGifs": "Tìm GIF",
+    "noGifs": "Không tìm thấy GIF.",
+    "react": "Bày tỏ cảm xúc"
   },
   "safety": {
     "report": "Báo cáo",

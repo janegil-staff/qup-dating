@@ -9,6 +9,7 @@ import { Block } from "../models/Block.js";
 import { HttpError } from "../lib/HttpError.js";
 import { deleteUserData } from "../lib/account.js";
 import { ownsPublicId } from "../lib/photos.js";
+import { chatFolder } from "../lib/chatMedia.js";
 import { cloudinaryConfigured } from "../lib/seedPhotos.js";
 import { disconnectUser, emitToUser } from "../lib/realtime.js";
 import { SESSION_COOKIE, sessionCookieOptions } from "../lib/token.js";
@@ -19,10 +20,12 @@ export async function deleteAccount(req, res) {
   if (!user || !(await bcrypt.compare(req.body.password, user.passwordHash))) throw new HttpError(401, "errors.wrongPassword");
 
   const uploaded = user.photos.map((p) => p.publicId).filter((id) => id && ownsPublicId(user._id, id));
-  const { peers } = await deleteUserData({ User, Like, Match, Message, Block }, user._id);
+  const { peers, matchIds } = await deleteUserData({ User, Like, Match, Message, Block }, user._id);
 
   if (cloudinaryConfigured()) {
     await Promise.all(uploaded.map((id) => cloudinary.uploader.destroy(id, { invalidate: true }).catch(() => {})));
+    // Photos sent in those chats, by either person, went with the messages
+    await Promise.all(matchIds.map((id) => cloudinary.api.delete_resources_by_prefix(`${chatFolder(id)}/`).catch(() => {})));
   }
   for (const peer of peers) emitToUser(peer, "match:ended", { userId: String(user._id) });
   disconnectUser(user._id);

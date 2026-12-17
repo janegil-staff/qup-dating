@@ -82,7 +82,13 @@
     "lastActive": "Активен {{time}}",
     "newMatches": "Нови съвпадения",
     "messages": "Съобщения",
-    "sayHi": "Кажи здрасти на {{name}} 👋"
+    "sayHi": "Кажи здрасти на {{name}} 👋",
+    "photo": "Снимка",
+    "addPhoto": "Изпрати снимка",
+    "gif": "GIF",
+    "searchGifs": "Търси GIF",
+    "noGifs": "Няма намерени GIF.",
+    "react": "Реагирай"
   },
   "safety": {
     "report": "Докладвай",

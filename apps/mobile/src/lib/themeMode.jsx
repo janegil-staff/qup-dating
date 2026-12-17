@@ -1,5 +1,5 @@
 // apps/mobile/src/lib/themeMode.jsx
-// Light and dark theme. "system" follows the phone; the choice is saved on the device.
+// Light and dark theme, dark by default. "system" follows the phone; the choice is saved on the device.
 //   const c = useColors();                  → the palette for the current theme
 //   const styles = useStyles(makeStyles);   → makeStyles(c) made once per theme
 import { createContext, useContext, useEffect, useState } from "react";
@@ -8,6 +8,7 @@ import { colors } from "./theme";
 import { storage } from "./storage";
 
 const KEY = "theme";
+export const DEFAULT_THEME = "dark";
 
 export const palettes = {
   light: { canvas: "#fdf0f3", surface: "#ffffff", surface2: "#f8f4f6", tint: "#fdf0f3", line: "#f1dde4", ink: "#2d0a24", inkSoft: "#4d3a46", muted: "#7a6573" },
@@ -18,22 +19,22 @@ const themes = {
   dark: { ...colors, ...palettes.dark, dark: true },
 };
 
-const ThemeContext = createContext({ mode: "system", resolved: "light", setMode: () => {} });
+const ThemeContext = createContext({ mode: DEFAULT_THEME, resolved: "dark", setMode: () => {} });
 
 export function ThemeProvider({ children }) {
   const system = useColorScheme();
-  const [mode, setModeState] = useState("system");
+  const [mode, setModeState] = useState(DEFAULT_THEME);
 
   useEffect(() => {
     storage
       .get(KEY)
-      .then((saved) => (saved === "light" || saved === "dark") && setModeState(saved))
+      .then((saved) => ["light", "dark", "system"].includes(saved) && setModeState(saved))
       .catch(() => {});
   }, []);
 
   const setMode = (next) => {
     setModeState(next);
-    (next === "system" ? storage.remove(KEY) : storage.set(KEY, next)).catch(() => {});
+    storage.set(KEY, next).catch(() => {});
   };
 
   const resolved = mode === "system" ? (system === "dark" ? "dark" : "light") : mode;

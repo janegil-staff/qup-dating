@@ -82,7 +82,13 @@
     "lastActive": "Aktív volt: {{time}}",
     "newMatches": "Új párok",
     "messages": "Üzenetek",
-    "sayHi": "Köszönj {{name}} felhasználónak 👋"
+    "sayHi": "Köszönj {{name}} felhasználónak 👋",
+    "photo": "Fotó",
+    "addPhoto": "Fotó küldése",
+    "gif": "GIF",
+    "searchGifs": "GIF-ek keresése",
+    "noGifs": "Nincs találat.",
+    "react": "Reagálás"
   },
   "safety": {
     "report": "Jelentés",

@@ -82,7 +82,13 @@
     "lastActive": "{{time}} सक्रिय थे",
     "newMatches": "नए मैच",
     "messages": "संदेश",
-    "sayHi": "{{name}} को हाय कहें 👋"
+    "sayHi": "{{name}} को हाय कहें 👋",
+    "photo": "फ़ोटो",
+    "addPhoto": "फ़ोटो भेजें",
+    "gif": "GIF",
+    "searchGifs": "GIF खोजें",
+    "noGifs": "कोई GIF नहीं मिला।",
+    "react": "प्रतिक्रिया दें"
   },
   "safety": {
     "report": "रिपोर्ट करें",

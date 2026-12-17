@@ -82,7 +82,13 @@
     "lastActive": "Actief {{time}}",
     "newMatches": "Nieuwe matches",
     "messages": "Berichten",
-    "sayHi": "Zeg hoi tegen {{name}} 👋"
+    "sayHi": "Zeg hoi tegen {{name}} 👋",
+    "photo": "Foto",
+    "addPhoto": "Foto sturen",
+    "gif": "GIF",
+    "searchGifs": "GIF's zoeken",
+    "noGifs": "Geen GIF's gevonden.",
+    "react": "Reageren"
   },
   "safety": {
     "report": "Melden",

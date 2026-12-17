@@ -82,7 +82,13 @@
     "lastActive": "Був(ла) у мережі {{time}}",
     "newMatches": "Нові пари",
     "messages": "Повідомлення",
-    "sayHi": "Привітайся з {{name}} 👋"
+    "sayHi": "Привітайся з {{name}} 👋",
+    "photo": "Фото",
+    "addPhoto": "Надіслати фото",
+    "gif": "GIF",
+    "searchGifs": "Пошук GIF",
+    "noGifs": "GIF не знайдено.",
+    "react": "Реакція"
   },
   "safety": {
     "report": "Поскаржитися",

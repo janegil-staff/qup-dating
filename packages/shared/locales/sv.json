@@ -82,7 +82,13 @@
     "lastActive": "Aktiv {{time}}",
     "newMatches": "Nya matchningar",
     "messages": "Meddelanden",
-    "sayHi": "Säg hej till {{name}} 👋"
+    "sayHi": "Säg hej till {{name}} 👋",
+    "photo": "Bild",
+    "addPhoto": "Skicka en bild",
+    "gif": "GIF",
+    "searchGifs": "Sök GIF:ar",
+    "noGifs": "Inga GIF:ar hittades.",
+    "react": "Reagera"
   },
   "safety": {
     "report": "Rapportera",

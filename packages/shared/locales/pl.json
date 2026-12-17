@@ -82,7 +82,13 @@
     "lastActive": "Aktywność {{time}}",
     "newMatches": "Nowe dopasowania",
     "messages": "Wiadomości",
-    "sayHi": "Przywitaj się z {{name}} 👋"
+    "sayHi": "Przywitaj się z {{name}} 👋",
+    "photo": "Zdjęcie",
+    "addPhoto": "Wyślij zdjęcie",
+    "gif": "GIF",
+    "searchGifs": "Szukaj GIF-ów",
+    "noGifs": "Nie znaleziono GIF-ów.",
+    "react": "Zareaguj"
   },
   "safety": {
     "report": "Zgłoś",

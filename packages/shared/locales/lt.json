@@ -82,7 +82,13 @@
     "lastActive": "Aktyvus {{time}}",
     "newMatches": "Naujos poros",
     "messages": "Žinutės",
-    "sayHi": "Pasisveikink su {{name}} 👋"
+    "sayHi": "Pasisveikink su {{name}} 👋",
+    "photo": "Nuotrauka",
+    "addPhoto": "Siųsti nuotrauką",
+    "gif": "GIF",
+    "searchGifs": "Ieškoti GIF",
+    "noGifs": "GIF nerasta.",
+    "react": "Reaguoti"
   },
   "safety": {
     "report": "Pranešti",

@@ -5,7 +5,10 @@ const messageSchema = new mongoose.Schema(
   {
     match: { type: mongoose.Schema.Types.ObjectId, ref: "Match", required: true },
     from: { type: mongoose.Schema.Types.ObjectId, ref: "User", required: true },
-    text: { type: String, required: true, maxlength: 2000 },
+    kind: { type: String, enum: ["text", "photo", "gif"], default: "text" },
+    text: { type: String, default: "", maxlength: 2000 },
+    media: { url: String, width: Number, height: Number, publicId: String }, // photo or GIF
+    reactions: { type: [{ _id: false, user: { type: mongoose.Schema.Types.ObjectId, ref: "User" }, emoji: String }], default: [] }, // one per person
   },
   { timestamps: true }
 );

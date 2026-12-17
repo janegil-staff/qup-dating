@@ -82,7 +82,13 @@
     "lastActive": "{{time}}活跃",
     "newMatches": "新配对",
     "messages": "消息",
-    "sayHi": "跟 {{name}} 打个招呼 👋"
+    "sayHi": "跟 {{name}} 打个招呼 👋",
+    "photo": "照片",
+    "addPhoto": "发送照片",
+    "gif": "GIF",
+    "searchGifs": "搜索 GIF",
+    "noGifs": "没有找到 GIF。",
+    "react": "回应"
   },
   "safety": {
     "report": "举报",

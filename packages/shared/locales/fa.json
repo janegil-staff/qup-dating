@@ -82,7 +82,13 @@
     "lastActive": "فعال {{time}}",
     "newMatches": "هم‌خوانی‌های جدید",
     "messages": "پیام‌ها",
-    "sayHi": "به {{name}} سلام کن 👋"
+    "sayHi": "به {{name}} سلام کن 👋",
+    "photo": "عکس",
+    "addPhoto": "ارسال عکس",
+    "gif": "GIF",
+    "searchGifs": "جست‌وجوی GIF",
+    "noGifs": "هیچ GIF پیدا نشد.",
+    "react": "واکنش"
   },
   "safety": {
     "report": "گزارش",

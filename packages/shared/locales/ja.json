@@ -82,7 +82,13 @@
     "lastActive": "{{time}}にアクティブ",
     "newMatches": "新しいマッチ",
     "messages": "メッセージ",
-    "sayHi": "{{name}}さんに挨拶しよう 👋"
+    "sayHi": "{{name}}さんに挨拶しよう 👋",
+    "photo": "写真",
+    "addPhoto": "写真を送る",
+    "gif": "GIF",
+    "searchGifs": "GIFを検索",
+    "noGifs": "GIFが見つかりません。",
+    "react": "リアクション"
   },
   "safety": {
     "report": "通報",

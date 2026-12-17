@@ -1,6 +1,6 @@
 // apps/mobile/src/app/chat/[id].jsx
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Animated, AppState, Easing, FlatList, I18nManager, KeyboardAvoidingView, Platform, Pressable, StyleSheet, Text, TextInput, View } from "react-native";
+import { ActivityIndicator, Animated, AppState, Easing, FlatList, I18nManager, Image, Modal, KeyboardAvoidingView, Platform, Pressable, StyleSheet, Text, TextInput, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { LinearGradient } from "expo-linear-gradient";
 import Ionicons from "@expo/vector-icons/Ionicons";
@@ -14,6 +14,10 @@ import { clock } from "../../lib/time";
 import { colors, fonts, gradients } from "../../lib/theme";
 import { Avatar } from "../../components/Avatar";
 import { useColors, useStyles } from "../../lib/themeMode";
+import * as ImagePicker from "expo-image-picker";
+import { sendChatPhoto } from "@qup-dating/shared/api";
+import { ChatMessage } from "../../components/ChatMessage";
+import { GifPicker } from "../../components/GifPicker";
 
 const TYPING_IDLE_MS = 3000;
 
@@ -69,10 +73,16 @@ export default function Chat() {
   const [text, setText] = useState("");
   const [error, setError] = useState("");
   const [menu, setMenu] = useState(false);
+  const [picking, setPicking] = useState(null); // message id with the reaction bar open
+  const [gifsEnabled, setGifsEnabled] = useState(false);
+  const [gifOpen, setGifOpen] = useState(false);
+  const [uploading, setUploading] = useState(false);
+  const [photo, setPhoto] = useState(null);
   const list = useRef(null);
   const typingTimer = useRef(null);
   const typingSent = useRef(false);
   const theirTypingTimer = useRef(null);
+  const scrolledOnce = useRef(false);
   const seenIds = useRef(new Set()); // only animate bubbles that arrive after opening the chat
 
   const add = (items) => setMessages((prev) => [...prev, ...items.filter((m) => !prev.some((p) => p.id === m.id))]);
@@ -86,6 +96,8 @@ export default function Chat() {
       setOtherReadAt(r.otherReadAt);
       setMessages(r.messages);
       markRead();
+      // Rows are measured one by one, so scroll again once they have all been laid out
+      for (const ms of [80, 300]) setTimeout(() => list.current?.scrollToEnd({ animated: false }), ms);
     } catch {
       router.back();
     }
@@ -110,6 +122,16 @@ export default function Chat() {
     if (typing) theirTypingTimer.current = setTimeout(() => setOtherTyping(false), TYPING_IDLE_MS * 2);
   });
   useRealtime("read", ({ matchId, at }) => matchId === id && setOtherReadAt(at));
+  useRealtime("message:reaction", ({ matchId, messageId, reactions }) => {
+    if (matchId === id) setMessages((items) => items.map((m) => (m.id === messageId ? { ...m, reactions } : m)));
+  });
+
+  useEffect(() => {
+    api
+      .gifsEnabled()
+      .then(setGifsEnabled)
+      .catch(() => {});
+  }, [api]);
   useRealtime("presence", ({ userId, online, lastActiveAt }) => setPerson((p) => (p && p.id === userId ? { ...p, online, lastActiveAt } : p)));
 
   const setTyping = (typing) => {
@@ -139,6 +161,45 @@ export default function Chat() {
     }
   };
 
+  const sendGif = async (gif) => {
+    setGifOpen(false);
+    setError("");
+    try {
+      const { message } = await api.sendGif(id, { id: gif.id, ...gif.gif });
+      add([message]);
+    } catch (err) {
+      setError(t(errorKey(err)));
+    }
+  };
+
+  const sendPhoto = async () => {
+    const result = await ImagePicker.launchImageLibraryAsync({ mediaTypes: ["images"], quality: 0.85 });
+    if (result.canceled || !result.assets?.length) return;
+    const asset = result.assets[0];
+    // The web build gets a real File; iOS/Android send the file by its uri
+    const file = Platform.OS === "web" && asset.file ? asset.file : { uri: asset.uri, name: asset.fileName ?? "photo.jpg", type: asset.mimeType ?? "image/jpeg" };
+    setUploading(true);
+    setError("");
+    try {
+      const { message } = await sendChatPhoto(api, id, file);
+      add([message]);
+    } catch (err) {
+      setError(t(errorKey(err)));
+    } finally {
+      setUploading(false);
+    }
+  };
+
+  const react = async (m, emoji) => {
+    setPicking(null);
+    const others = (m.reactions ?? []).filter((r) => !r.mine);
+    setMessages((items) => items.map((x) => (x.id === m.id ? { ...x, reactions: emoji ? [...others, { emoji, mine: true }] : others } : x)));
+    try {
+      const { reactions } = await api.react(id, m.id, emoji);
+      setMessages((items) => items.map((x) => (x.id === m.id ? { ...x, reactions } : x)));
+    } catch {}
+  };
+
   const block = async () => {
     setMenu(false);
     await api.block(person.id).catch(() => {});
@@ -159,15 +220,7 @@ export default function Chat() {
       <View>
         {newDay && <Text style={styles.day}>{dayLabel(m.createdAt, locale)}</Text>}
         <Wrap style={{ marginTop: grouped ? 3 : 10, alignItems: m.mine ? "flex-end" : "flex-start" }}>
-          {m.mine ? (
-            <LinearGradient colors={gradients.rose} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={[styles.bubble, styles.mine]}>
-              <Text style={[styles.bubbleText, { color: colors.white }]}>{m.text}</Text>
-            </LinearGradient>
-          ) : (
-            <View style={[styles.bubble, styles.theirs]}>
-              <Text style={styles.bubbleText}>{m.text}</Text>
-            </View>
-          )}
+          <ChatMessage m={m} picking={picking === m.id} onPick={setPicking} onReact={react} onOpenPhoto={setPhoto} />
           {!grouped || index === messages.length - 1 ? <Text style={styles.time}>{clock(m.createdAt, locale)}</Text> : null}
         </Wrap>
         {m === lastMine && seen && (
@@ -215,7 +268,11 @@ export default function Chat() {
           data={messages}
           keyExtractor={(m) => m.id}
           contentContainerStyle={{ padding: 16, paddingBottom: 8, flexGrow: 1 }}
-          onContentSizeChange={() => list.current?.scrollToEnd({ animated: true })}
+          onContentSizeChange={() => {
+            // Jump to the newest message when the chat opens; glide for new ones after that
+            list.current?.scrollToEnd({ animated: scrolledOnce.current });
+            if (messages.length) scrolledOnce.current = true;
+          }}
           renderItem={renderItem}
           ListEmptyComponent={
             person && (
@@ -235,6 +292,14 @@ export default function Chat() {
         />
         {!!error && <Text style={styles.error}>{error}</Text>}
         <View style={styles.composer}>
+          <Pressable onPress={sendPhoto} disabled={uploading} hitSlop={6} accessibilityLabel={t("chat.addPhoto")} style={styles.tool}>
+            {uploading ? <ActivityIndicator color={colors.rose} /> : <Ionicons name="image-outline" size={26} color={colors.rose} />}
+          </Pressable>
+          {gifsEnabled && (
+            <Pressable onPress={() => setGifOpen(true)} hitSlop={6} accessibilityLabel={t("chat.searchGifs")} style={styles.gifButton}>
+              <Text style={styles.gifText}>GIF</Text>
+            </Pressable>
+          )}
           <TextInput
             value={text}
             onChangeText={onType}
@@ -251,6 +316,13 @@ export default function Chat() {
           </Pressable>
         </View>
       </KeyboardAvoidingView>
+
+      <GifPicker visible={gifOpen} onPick={sendGif} onClose={() => setGifOpen(false)} />
+      <Modal visible={!!photo} transparent animationType="fade" onRequestClose={() => setPhoto(null)}>
+        <Pressable style={styles.viewer} onPress={() => setPhoto(null)} accessibilityLabel={t("swipe.close")}>
+          {photo && <Image source={{ uri: photo }} style={styles.viewerImage} resizeMode="contain" />}
+        </Pressable>
+      </Modal>
     </SafeAreaView>
   );
 }
@@ -275,7 +347,12 @@ const makeStyles = (c) => ({
   hello: { flex: 1, alignItems: "center", justifyContent: "center", gap: 14, paddingVertical: 40 },
   helloText: { fontFamily: fonts.medium, fontSize: 17, color: c.muted, textAlign: "center" },
   error: { color: colors.danger, paddingHorizontal: 16, fontFamily: fonts.medium },
-  composer: { flexDirection: "row", alignItems: "flex-end", gap: 10, paddingHorizontal: 12, paddingVertical: 10, backgroundColor: c.surface, borderTopWidth: 1, borderColor: c.line },
+  tool: { height: 44, justifyContent: "center", paddingHorizontal: 2 },
+  gifButton: { height: 28, marginBottom: 8, paddingHorizontal: 6, borderRadius: 7, borderWidth: 2, borderColor: colors.rose, justifyContent: "center" },
+  gifText: { fontFamily: fonts.bold, fontSize: 11, letterSpacing: 0.5, color: colors.rose },
+  viewer: { flex: 1, backgroundColor: "rgba(0,0,0,0.9)", alignItems: "center", justifyContent: "center", padding: 16 },
+  viewerImage: { width: "100%", height: "100%" },
+  composer: { flexDirection: "row", alignItems: "flex-end", gap: 8, paddingHorizontal: 12, paddingVertical: 10, backgroundColor: c.surface, borderTopWidth: 1, borderColor: c.line },
   input: { flex: 1, maxHeight: 120, backgroundColor: c.tint, borderRadius: 24, paddingHorizontal: 18, paddingTop: 12, paddingBottom: 12, fontSize: 16, fontFamily: fonts.regular, color: c.ink, textAlign: I18nManager.isRTL ? "right" : "left" },
   send: { width: 46, height: 46, borderRadius: 23, alignItems: "center", justifyContent: "center" },
 });

@@ -82,7 +82,13 @@
     "lastActive": "Aktivan {{time}}",
     "newMatches": "Nova podudaranja",
     "messages": "Poruke",
-    "sayHi": "Pozdravi {{name}} 👋"
+    "sayHi": "Pozdravi {{name}} 👋",
+    "photo": "Fotografija",
+    "addPhoto": "Pošalji fotografiju",
+    "gif": "GIF",
+    "searchGifs": "Traži GIF-ove",
+    "noGifs": "Nema pronađenih GIF-ova.",
+    "react": "Reagiraj"
   },
   "safety": {
     "report": "Prijavi korisnika",

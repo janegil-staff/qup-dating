@@ -21,4 +21,6 @@ export const env = {
   // Email through Resend (resend.com). Without a key, emails are printed in the API's console instead.
   resendApiKey: process.env.RESEND_API_KEY ?? "",
   mailFrom: process.env.MAIL_FROM ?? "Qup Dating <onboarding@resend.dev>",
+  // GIFs in chat (free key at partner.klipy.com). Without it, the GIF button doesn't show.
+  klipyApiKey: process.env.KLIPY_API_KEY ?? "",
 };

@@ -82,7 +82,13 @@
     "lastActive": "Aktiivinen {{time}}",
     "newMatches": "Uudet osumat",
     "messages": "Viestit",
-    "sayHi": "Sano hei käyttäjälle {{name}} 👋"
+    "sayHi": "Sano hei käyttäjälle {{name}} 👋",
+    "photo": "Kuva",
+    "addPhoto": "Lähetä kuva",
+    "gif": "GIF",
+    "searchGifs": "Hae GIFejä",
+    "noGifs": "GIFejä ei löytynyt.",
+    "react": "Reagoi"
   },
   "safety": {
     "report": "Ilmoita",

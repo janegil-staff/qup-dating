@@ -82,7 +82,13 @@
     "lastActive": "كان نشطًا {{time}}",
     "newMatches": "توافقات جديدة",
     "messages": "الرسائل",
-    "sayHi": "قل مرحبًا لـ {{name}} 👋"
+    "sayHi": "قل مرحبًا لـ {{name}} 👋",
+    "photo": "صورة",
+    "addPhoto": "إرسال صورة",
+    "gif": "GIF",
+    "searchGifs": "ابحث عن صور GIF",
+    "noGifs": "لم يتم العثور على صور GIF.",
+    "react": "تفاعل"
   },
   "safety": {
     "report": "إبلاغ",

@@ -3,18 +3,19 @@
 
 import { createContext, useContext, useEffect, useState } from "react";
 
-// "system" follows the computer's setting; the choice is remembered in this browser.
+// Dark by default. "system" follows the computer's setting; the choice is remembered in this browser.
 const KEY = "qd-theme";
-const ThemeContext = createContext({ mode: "system", resolved: "light", setMode: () => {} });
+export const DEFAULT_THEME = "dark";
+const ThemeContext = createContext({ mode: DEFAULT_THEME, resolved: "dark", setMode: () => {} });
 
 export function ThemeProvider({ children, className = "" }) {
-  const [mode, setModeState] = useState("system");
+  const [mode, setModeState] = useState(DEFAULT_THEME);
   const [systemDark, setSystemDark] = useState(false);
 
   useEffect(() => {
     try {
       const saved = localStorage.getItem(KEY);
-      if (saved === "light" || saved === "dark") setModeState(saved);
+      if (saved === "light" || saved === "dark" || saved === "system") setModeState(saved);
     } catch {}
     const media = window.matchMedia("(prefers-color-scheme: dark)");
     setSystemDark(media.matches);
@@ -26,8 +27,7 @@ export function ThemeProvider({ children, className = "" }) {
   const setMode = (next) => {
     setModeState(next);
     try {
-      if (next === "system") localStorage.removeItem(KEY);
-      else localStorage.setItem(KEY, next);
+      localStorage.setItem(KEY, next);
     } catch {}
   };
 

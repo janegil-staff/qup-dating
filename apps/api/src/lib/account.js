@@ -19,5 +19,5 @@ export async function deleteUserData({ User, Like, Match, Message, Block }, user
     Block.deleteMany({ $or: [{ from: userId }, { to: userId }] }),
   ]);
   await User.deleteOne({ _id: userId });
-  return { peers, matches: matchIds.length };
+  return { peers, matches: matchIds.length, matchIds };
 }

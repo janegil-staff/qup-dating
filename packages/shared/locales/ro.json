@@ -82,7 +82,13 @@
     "lastActive": "Activ {{time}}",
     "newMatches": "Potriviri noi",
     "messages": "Mesaje",
-    "sayHi": "Salută-l pe {{name}} 👋"
+    "sayHi": "Salută-l pe {{name}} 👋",
+    "photo": "Fotografie",
+    "addPhoto": "Trimite o fotografie",
+    "gif": "GIF",
+    "searchGifs": "Caută GIF-uri",
+    "noGifs": "Nu s-au găsit GIF-uri.",
+    "react": "Reacționează"
   },
   "safety": {
     "report": "Raportează",

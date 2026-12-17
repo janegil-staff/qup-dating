@@ -10,6 +10,9 @@ import { useI18n } from "@/lib/i18n-client";
 import { useRealtime, useRealtimeContext } from "@/lib/realtime";
 import { api } from "@/lib/api";
 import { Avatar } from "@/components/Avatar";
+import { Message } from "@/components/chat/Message";
+import { GifPicker } from "@/components/chat/GifPicker";
+import { sendChatPhoto } from "@qup-dating/shared/api";
 
 const TYPING_IDLE_MS = 3000;
 
@@ -25,6 +28,11 @@ export default function ChatPage() {
   const [text, setText] = useState("");
   const [error, setError] = useState("");
   const [menu, setMenu] = useState(false);
+  const [gifsEnabled, setGifsEnabled] = useState(false);
+  const [gifOpen, setGifOpen] = useState(false);
+  const [uploading, setUploading] = useState(false);
+  const [photo, setPhoto] = useState(null); // full-size photo being viewed
+  const fileInput = useRef(null);
   const bottom = useRef(null);
   const typingTimer = useRef(null);
   const typingSent = useRef(false);
@@ -53,6 +61,13 @@ export default function ChatPage() {
   }, [load, realtime?.connected]); // reload after a reconnect, in case something was missed
 
   useEffect(() => {
+    api
+      .gifsEnabled()
+      .then(setGifsEnabled)
+      .catch(() => {});
+  }, []);
+
+  useEffect(() => {
     document.addEventListener("visibilitychange", markRead);
     return () => document.removeEventListener("visibilitychange", markRead);
   }, [markRead]);
@@ -72,6 +87,9 @@ export default function ChatPage() {
     if (typing) theirTypingTimer.current = setTimeout(() => setOtherTyping(false), TYPING_IDLE_MS * 2);
   });
   useRealtime("read", ({ matchId, at }) => matchId === id && setOtherReadAt(at));
+  useRealtime("message:reaction", ({ matchId, messageId, reactions }) => {
+    if (matchId === id) setMessages((list) => list.map((m) => (m.id === messageId ? { ...m, reactions } : m)));
+  });
   useRealtime("presence", ({ userId, online, lastActiveAt }) =>
     setPerson((p) => (p && p.id === userId ? { ...p, online, lastActiveAt } : p))
   );
@@ -106,6 +124,42 @@ export default function ChatPage() {
       setText(body);
       setError(t(errorKey(err)));
     }
+  };
+
+  const sendGif = async (gif) => {
+    setGifOpen(false);
+    setError("");
+    try {
+      const { message } = await api.sendGif(id, gif.gif ? { id: gif.id, ...gif.gif } : gif);
+      add([message]);
+    } catch (err) {
+      setError(t(errorKey(err)));
+    }
+  };
+
+  const sendPhoto = async (file) => {
+    if (!file) return;
+    setUploading(true);
+    setError("");
+    try {
+      const { message } = await sendChatPhoto(api, id, file);
+      add([message]);
+    } catch (err) {
+      setError(t(errorKey(err)));
+    } finally {
+      setUploading(false);
+      if (fileInput.current) fileInput.current.value = "";
+    }
+  };
+
+  const react = async (m, emoji) => {
+    // show it at once; the server's answer (and the live event) confirm it
+    const others = (m.reactions ?? []).filter((r) => !r.mine);
+    setMessages((list) => list.map((x) => (x.id === m.id ? { ...x, reactions: emoji ? [...others, { emoji, mine: true }] : others } : x)));
+    try {
+      const { reactions } = await api.react(id, m.id, emoji);
+      setMessages((list) => list.map((x) => (x.id === m.id ? { ...x, reactions } : x)));
+    } catch {}
   };
 
   const block = async () => {
@@ -164,17 +218,13 @@ export default function ChatPage() {
               {newDay && (
                 <p className="py-3 text-center text-xs font-medium text-muted">{dayLabel(m.createdAt, locale)}</p>
               )}
-              <div className={`bubble-in flex ${m.mine ? "justify-end" : "justify-start"} ${grouped ? "" : "pt-1.5"}`}>
-                <p
-                  title={new Date(m.createdAt).toLocaleTimeString(locale, { hour: "2-digit", minute: "2-digit" })}
-                  className={`max-w-[75%] whitespace-pre-wrap break-words px-4 py-2.5 text-[15px] leading-snug ${
-                    m.mine
-                      ? "rounded-3xl rounded-ee-lg bg-gradient-to-br from-[#ff4f86] to-[#ec1c5c] text-white shadow-[0_6px_16px_-8px_rgba(236,28,92,0.7)]"
-                      : "rounded-3xl rounded-es-lg bg-surface text-ink shadow-sm ring-1 ring-line"
-                  }`}
-                >
-                  {m.text}
-                </p>
+              <div className={`bubble-in flex flex-col ${grouped ? "" : "pt-1.5"}`}>
+                <Message
+                  m={m}
+                  time={new Date(m.createdAt).toLocaleTimeString(locale, { hour: "2-digit", minute: "2-digit" })}
+                  onReact={react}
+                  onOpenPhoto={setPhoto}
+                />
               </div>
               {m === lastMine && seen && (
                 <p className="flex items-center justify-end gap-1.5 pe-1 text-xs text-muted">
@@ -200,7 +250,38 @@ export default function ChatPage() {
       </div>
 
       {error && <p className="px-4 pt-2 text-sm text-red-600">{error}</p>}
-      <form onSubmit={send} className="flex items-center gap-2 border-t border-line bg-surface p-3">
+      {gifOpen && <GifPicker onPick={sendGif} onClose={() => setGifOpen(false)} />}
+      <form onSubmit={send} className="flex items-center gap-1.5 border-t border-line bg-surface p-3">
+        <input ref={fileInput} type="file" accept="image/*" hidden onChange={(e) => sendPhoto(e.target.files?.[0])} />
+        <button
+          type="button"
+          onClick={() => fileInput.current?.click()}
+          disabled={uploading}
+          aria-label={t("chat.addPhoto")}
+          title={t("chat.addPhoto")}
+          className="flex size-11 shrink-0 items-center justify-center rounded-full text-brand-600 transition hover:bg-tint disabled:opacity-50"
+        >
+          {uploading ? (
+            <span className="size-5 animate-spin rounded-full border-2 border-brand-600 border-t-transparent" />
+          ) : (
+            <svg viewBox="0 0 24 24" className="size-6" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" aria-hidden>
+              <rect x="3" y="5" width="18" height="14" rx="3" />
+              <circle cx="9" cy="10" r="1.8" />
+              <path d="m21 16-5.5-5.5L6 19" />
+            </svg>
+          )}
+        </button>
+        {gifsEnabled && (
+          <button
+            type="button"
+            onClick={() => setGifOpen(!gifOpen)}
+            aria-label={t("chat.searchGifs")}
+            aria-expanded={gifOpen}
+            className={`flex h-8 shrink-0 items-center rounded-lg px-2 text-xs font-extrabold tracking-wide ring-2 transition ${gifOpen ? "bg-brand-600 text-white ring-brand-600" : "text-brand-600 ring-brand-600/70 hover:bg-tint"}`}
+          >
+            GIF
+          </button>
+        )}
         <input
           value={text}
           onChange={(e) => onType(e.target.value)}
@@ -218,6 +299,13 @@ export default function ChatPage() {
           </svg>
         </button>
       </form>
+
+      {photo && (
+        <button type="button" onClick={() => setPhoto(null)} className="fixed inset-0 z-50 flex cursor-zoom-out items-center justify-center bg-black/85 p-6" aria-label={t("swipe.close")}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={photo} alt="" className="max-h-full max-w-full rounded-2xl object-contain shadow-2xl" />
+        </button>
+      )}
     </div>
   );
 }

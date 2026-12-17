@@ -82,7 +82,13 @@
     "lastActive": "Ενεργός {{time}}",
     "newMatches": "Νέα ταιριάσματα",
     "messages": "Μηνύματα",
-    "sayHi": "Πες γεια στον/στην {{name}} 👋"
+    "sayHi": "Πες γεια στον/στην {{name}} 👋",
+    "photo": "Φωτογραφία",
+    "addPhoto": "Στείλε φωτογραφία",
+    "gif": "GIF",
+    "searchGifs": "Αναζήτηση GIF",
+    "noGifs": "Δεν βρέθηκαν GIF.",
+    "react": "Αντίδραση"
   },
   "safety": {
     "report": "Αναφορά",

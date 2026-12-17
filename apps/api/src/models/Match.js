@@ -7,7 +7,7 @@ const matchSchema = new mongoose.Schema(
     users: { type: [{ type: mongoose.Schema.Types.ObjectId, ref: "User" }], required: true },
     pairKey: { type: String, required: true, unique: true },
     lastMessageAt: { type: Date, default: null },
-    lastMessage: { text: String, from: { type: mongoose.Schema.Types.ObjectId, ref: "User" }, createdAt: Date },
+    lastMessage: { text: String, kind: String, from: { type: mongoose.Schema.Types.ObjectId, ref: "User" }, createdAt: Date },
     lastReadAt: { type: Map, of: Date, default: {} }, // userId → when they last read this chat
     endedAt: { type: Date, default: null }, // set when one of them blocks or reports
   },

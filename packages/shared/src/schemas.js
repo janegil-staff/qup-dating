@@ -97,9 +97,23 @@ export const likeSchema = z.object({
   action: z.enum(LIKE_ACTIONS),
 });
 
-export const messageSchema = z.object({
-  text: z.string().trim().min(1, "errors.required").max(2000, "errors.generic"),
+// A chat message is exactly one of: text, a GIF from the picker, or a photo uploaded with chatPhotoSign
+export const REACTIONS = ["❤️", "😂", "😮", "😢", "👍", "🔥"];
+const gif = z.object({
+  id: z.string().max(200).optional(),
+  url: z.string().url().max(600),
+  width: z.number().int().min(1).max(5000),
+  height: z.number().int().min(1).max(5000),
 });
+export const messageSchema = z
+  .object({
+    text: z.string().trim().max(2000, "errors.generic").optional(),
+    gif: gif.optional(),
+    photo: z.string().min(1).max(200).optional(),
+  })
+  .refine((m) => [m.text, m.gif, m.photo].filter(Boolean).length === 1, "errors.required");
+
+export const reactionSchema = z.object({ emoji: z.enum(REACTIONS).nullable() });
 
 // Photos are uploaded straight to Cloudinary, then added by their public id
 export const photoAddSchema = z.object({ publicId: z.string().min(1).max(200) });

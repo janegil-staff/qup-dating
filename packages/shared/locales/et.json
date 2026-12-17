@@ -82,7 +82,13 @@
     "lastActive": "Aktiivne {{time}}",
     "newMatches": "Uued sobivused",
     "messages": "Sõnumid",
-    "sayHi": "Ütle {{name}} tere 👋"
+    "sayHi": "Ütle {{name}} tere 👋",
+    "photo": "Foto",
+    "addPhoto": "Saada foto",
+    "gif": "GIF",
+    "searchGifs": "Otsi GIF-e",
+    "noGifs": "GIF-e ei leitud.",
+    "react": "Reageeri"
   },
   "safety": {
     "report": "Teata",

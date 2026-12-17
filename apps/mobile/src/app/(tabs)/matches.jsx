@@ -108,7 +108,7 @@ export default function Matches() {
               <View style={styles.rowTop}>
                 <Text numberOfLines={1} style={[styles.preview, m.unread > 0 && { color: c.ink, fontFamily: fonts.medium }]}>
                   {m.lastMessage.mine ? "✓ " : ""}
-                  {m.lastMessage.text}
+                  {m.lastMessage.kind === "photo" ? `📷 ${t("chat.photo")}` : m.lastMessage.kind === "gif" ? "GIF" : m.lastMessage.text}
                 </Text>
                 {m.unread > 0 && (
                   <View style={styles.badge}>

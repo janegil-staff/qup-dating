@@ -82,7 +82,13 @@
     "lastActive": "Aktívny {{time}}",
     "newMatches": "Nové zhody",
     "messages": "Správy",
-    "sayHi": "Pozdrav {{name}} 👋"
+    "sayHi": "Pozdrav {{name}} 👋",
+    "photo": "Fotka",
+    "addPhoto": "Poslať fotku",
+    "gif": "GIF",
+    "searchGifs": "Hľadať GIFy",
+    "noGifs": "Nenašli sa žiadne GIFy.",
+    "react": "Reagovať"
   },
   "safety": {
     "report": "Nahlásiť",

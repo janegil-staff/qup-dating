@@ -82,7 +82,13 @@
     "lastActive": "Aktif {{time}}",
     "newMatches": "Kecocokan baru",
     "messages": "Pesan",
-    "sayHi": "Sapa {{name}} 👋"
+    "sayHi": "Sapa {{name}} 👋",
+    "photo": "Foto",
+    "addPhoto": "Kirim foto",
+    "gif": "GIF",
+    "searchGifs": "Cari GIF",
+    "noGifs": "GIF tidak ditemukan.",
+    "react": "Beri reaksi"
   },
   "safety": {
     "report": "Laporkan",

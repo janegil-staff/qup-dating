@@ -35,6 +35,7 @@ export function createApi({ baseUrl = "", getToken } = {}) {
   }
 
   return {
+    request, // for helpers below that build their own calls
     // Auth
     register: (input) => request("POST", "/auth/register", input),
     login: (input) => request("POST", "/auth/login", input),
@@ -61,6 +62,11 @@ export function createApi({ baseUrl = "", getToken } = {}) {
     messages: (matchId, after) =>
       request("GET", `/matches/${matchId}/messages${after ? `?after=${encodeURIComponent(after)}` : ""}`),
     sendMessage: (matchId, text) => request("POST", `/matches/${matchId}/messages`, { text }),
+    sendGif: (matchId, gif) => request("POST", `/matches/${matchId}/messages`, { gif }),
+    react: (matchId, messageId, emoji) => request("POST", `/matches/${matchId}/messages/${messageId}/reaction`, { emoji }),
+    chatPhotoSign: (matchId) => request("POST", `/matches/${matchId}/photo-sign`),
+    gifs: (q = "", page = 1) => request("GET", `/gifs?q=${encodeURIComponent(q)}&page=${page}`),
+    gifsEnabled: () => request("GET", "/gifs?probe=1").then((r) => r.enabled),
     markRead: (matchId) => request("POST", `/matches/${matchId}/read`),
 
     // Real-time + push
@@ -92,8 +98,8 @@ export function createApi({ baseUrl = "", getToken } = {}) {
  * profile. Returns { user }.
  * `file` is a File/Blob on the web, or { uri, name, type } in React Native.
  */
-export async function uploadPhoto(api, file) {
-  const s = await api.photoSign();
+/** Uploads straight to Cloudinary with a signature from the API. Returns the public id. */
+async function uploadSigned(s, file) {
   const form = new FormData();
   form.append("file", file);
   form.append("api_key", s.apiKey);
@@ -101,7 +107,6 @@ export async function uploadPhoto(api, file) {
   form.append("public_id", s.public_id);
   form.append("asset_folder", s.asset_folder);
   form.append("signature", s.signature);
-
   let res;
   try {
     res = await fetch(s.uploadUrl, { method: "POST", body: form });
@@ -109,5 +114,17 @@ export async function uploadPhoto(api, file) {
     throw new ApiError(0, "errors.photoUpload");
   }
   if (!res.ok) throw new ApiError(res.status, "errors.photoUpload");
-  return api.addPhoto(s.public_id);
+  return s.public_id;
+}
+
+/** Sends a photo in a chat. `file` as for uploadPhoto. Returns { message }. */
+export async function sendChatPhoto(api, matchId, file) {
+  const s = await api.chatPhotoSign(matchId);
+  const photo = await uploadSigned(s, file);
+  return api.request("POST", `/matches/${matchId}/messages`, { photo });
+}
+
+export async function uploadPhoto(api, file) {
+  const s = await api.photoSign();
+  return api.addPhoto(await uploadSigned(s, file));
 }

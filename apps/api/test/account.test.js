@@ -104,7 +104,7 @@ test("deleteUserData removes likes, blocks, every match with all its messages, a
   assert.deepEqual(q.Block, { $or: [{ from: ME }, { to: ME }] });
   assert.deepEqual(q["User.one"], { _id: ME });
   assert.equal(calls.at(-1)[0], "User.one", "the user goes last, after everything that points at them");
-  assert.deepEqual(r, { peers: ["p1"], matches: 2 });
+  assert.deepEqual(r, { peers: ["p1"], matches: 2, matchIds: ["m1", "m2"] });
 });
 
 // ---- HTTP, with database calls replaced by stand-ins

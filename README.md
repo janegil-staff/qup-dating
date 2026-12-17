@@ -118,9 +118,20 @@ they matched. Every decision can have a note that only admins see:
 
 Removing photos and banning close every open report about that person. The admin page is in English only.
 
+## Photos, GIFs and reactions in chat
+
+- **Photos** are uploaded straight to Cloudinary into the chat's folder (`qup-dating/chats/<matchId>`), with the
+  sender's id in the name, so the API can check who sent what. Deleting an account deletes the photos in its chats.
+- **GIFs** come from [KLIPY](https://partner.klipy.com) (free; Tenor's API closed in June 2026 and GIPHY's costs
+  money). The search goes through the API, so the key stays on the server: set `KLIPY_API_KEY` in
+  `apps/api/.env`. Without it the GIF button doesn't show. Only GIFs served by KLIPY are accepted.
+- **Reactions**: ❤️ 😂 😮 😢 👍 🔥, one per person per message. Double-tap (app) or double-click (website) for ❤️,
+  long-press or hover for the rest. Both people see them live.
+
 ## Light and dark mode
 
-Profile → Appearance: Automatic (follows the phone or computer), Light or Dark, saved on the device. The
+Profile → Appearance: Dark (the default), Automatic (follows the phone or computer) or Light, saved on the
+device. Change the default with `DEFAULT_THEME` in `apps/web/src/lib/theme.jsx` and `apps/mobile/src/lib/themeMode.jsx`. The
 signed-in screens use theme colors instead of fixed ones:
 
 - Website: `bg-canvas`, `bg-surface`, `bg-surface-2`, `bg-tint`, `border-line`, `text-ink`, `text-ink-soft`,

@@ -10,6 +10,7 @@ import photos from "./photos.routes.js";
 import realtime from "./realtime.routes.js";
 import admin from "./admin.routes.js";
 import account from "./account.routes.js";
+import gifs from "./gifs.routes.js";
 
 const router = Router();
 
@@ -23,6 +24,7 @@ router.use("/safety", safety);
 router.use("/photos", photos);
 router.use("/admin", admin);
 router.use("/account", account);
+router.use("/gifs", gifs);
 router.use("/", realtime);
 
 export default router;

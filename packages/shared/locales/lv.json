@@ -82,7 +82,13 @@
     "lastActive": "Aktīvs {{time}}",
     "newMatches": "Jaunas sakritības",
     "messages": "Ziņas",
-    "sayHi": "Pasveicini {{name}} 👋"
+    "sayHi": "Pasveicini {{name}} 👋",
+    "photo": "Foto",
+    "addPhoto": "Sūtīt foto",
+    "gif": "GIF",
+    "searchGifs": "Meklēt GIF",
+    "noGifs": "Nav atrasts neviens GIF.",
+    "react": "Reaģēt"
   },
   "safety": {
     "report": "Ziņot",
