@@ -266,5 +266,19 @@
     "today": "Aktīvs(-a) šodien",
     "yesterday": "Aktīvs(-a) vakar",
     "week": "Aktīvs(-a) šonedēļ"
+  },
+  "picks": {
+    "title": "Šodienas izlase",
+    "subtitle": "Daži cilvēki, kas tev labi der, izvēlēti tev. Katru dienu jauni.",
+    "newIn": "Jauni pēc {{hours}} h",
+    "newSoon": "Drīz jauni",
+    "inCommon": "Kopīgs: {{interest}}",
+    "inCommonMore": "Kopīgs: {{interest}} +{{more}}",
+    "sameGoal": "Tāds pats mērķis",
+    "nearby": "Tuvu tev",
+    "liked": "Patīk",
+    "passed": "Izlaists",
+    "empty": "Pašlaik izlases nav. Ieskaties rīt.",
+    "tip": "Pievieno profilam intereses un to, ko meklē, lai izlase būtu labāka."
   }
 }

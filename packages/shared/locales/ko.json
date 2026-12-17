@@ -266,5 +266,19 @@
     "today": "오늘 활동",
     "yesterday": "어제 활동",
     "week": "이번 주 활동"
+  },
+  "picks": {
+    "title": "오늘의 추천",
+    "subtitle": "나와 잘 맞는 몇 명을 골랐어요. 매일 새로 바뀌어요.",
+    "newIn": "{{hours}}시간 후 새 추천",
+    "newSoon": "곧 새 추천",
+    "inCommon": "공통점: {{interest}}",
+    "inCommonMore": "공통점: {{interest}} +{{more}}",
+    "sameGoal": "같은 목표",
+    "nearby": "가까이 있어요",
+    "liked": "좋아요함",
+    "passed": "건너뜀",
+    "empty": "지금은 추천이 없어요. 내일 다시 확인하세요.",
+    "tip": "프로필에 관심사와 찾는 관계를 추가하면 더 잘 맞는 추천을 받을 수 있어요."
   }
 }

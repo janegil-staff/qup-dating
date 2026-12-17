@@ -266,5 +266,19 @@
     "today": "Aktyvus(-i) šiandien",
     "yesterday": "Aktyvus(-i) vakar",
     "week": "Aktyvus(-i) šią savaitę"
+  },
+  "picks": {
+    "title": "Šiandienos atranka",
+    "subtitle": "Keli tau tinkantys žmonės, atrinkti tau. Kasdien nauji.",
+    "newIn": "Nauji po {{hours}} val.",
+    "newSoon": "Netrukus nauji",
+    "inCommon": "Bendra: {{interest}}",
+    "inCommonMore": "Bendra: {{interest}} +{{more}}",
+    "sameGoal": "Tas pats tikslas",
+    "nearby": "Netoli tavęs",
+    "liked": "Patinka",
+    "passed": "Praleista",
+    "empty": "Šiuo metu atrankos nėra. Užsuk rytoj.",
+    "tip": "Pridėk į profilį pomėgius ir ko ieškai, kad atranka būtų geresnė."
   }
 }

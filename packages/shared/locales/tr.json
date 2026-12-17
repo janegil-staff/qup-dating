@@ -266,5 +266,19 @@
     "today": "Bugün aktif",
     "yesterday": "Dün aktif",
     "week": "Bu hafta aktif"
+  },
+  "picks": {
+    "title": "Günün seçimleri",
+    "subtitle": "Sana iyi uyan birkaç kişi, senin için seçildi. Her gün yenileri.",
+    "newIn": "{{hours}} sa sonra yenileri",
+    "newSoon": "Yakında yenileri",
+    "inCommon": "Ortak: {{interest}}",
+    "inCommonMore": "Ortak: {{interest}} +{{more}}",
+    "sameGoal": "Seninle aynı hedef",
+    "nearby": "Sana yakın",
+    "liked": "Beğenildi",
+    "passed": "Geçildi",
+    "empty": "Şu an seçim yok. Yarın tekrar bak.",
+    "tip": "Daha iyi seçimler için profiline ilgi alanlarını ve ne aradığını ekle."
   }
 }

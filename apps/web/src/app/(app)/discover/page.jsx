@@ -10,7 +10,7 @@ import { api } from "@/lib/api";
 import { useMe } from "@/lib/me";
 import { useRealtimeContext } from "@/lib/realtime";
 import { ProfileCard } from "@/components/profile/ProfileCard";
-import { HeartIcon, PinIcon, StarIcon, UndoIcon, XIcon } from "@/components/profile/icons";
+import { HeartIcon, PinIcon, SparklesIcon, StarIcon, UndoIcon, XIcon } from "@/components/profile/icons";
 import { LikeComment } from "@/components/profile/LikeComment";
 import { LocationPicker } from "@/components/LocationPicker";
 
@@ -205,6 +205,16 @@ export default function DiscoverPage() {
 
   return (
     <div className="discover-stage flex min-h-[calc(100dvh-57px)] flex-col items-center overflow-hidden px-4 pb-8 pt-6">
+      {me.hasLocation && (
+        <Link
+          href="/picks"
+          className="mb-4 flex items-center gap-2 rounded-full bg-white/10 py-2 pe-4 ps-3 text-sm font-semibold text-white ring-1 ring-white/20 backdrop-blur transition hover:bg-white/15"
+        >
+          <SparklesIcon className="size-5 text-[#ff7aa2]" />
+          {t("picks.title")}
+          <span aria-hidden="true" className="text-white/60 rtl:-scale-x-100">›</span>
+        </Link>
+      )}
       {!me.photos?.length && (
         <Link
           href="/profile"

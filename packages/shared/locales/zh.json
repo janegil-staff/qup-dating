@@ -266,5 +266,19 @@
     "today": "今天活跃",
     "yesterday": "昨天活跃",
     "week": "本周活跃"
+  },
+  "picks": {
+    "title": "今日精选",
+    "subtitle": "为你挑选的几位合拍的人，每天更新。",
+    "newIn": "{{hours}} 小时后更新",
+    "newSoon": "即将更新",
+    "inCommon": "共同点：{{interest}}",
+    "inCommonMore": "共同点：{{interest}} +{{more}}",
+    "sameGoal": "目标相同",
+    "nearby": "离你很近",
+    "liked": "已喜欢",
+    "passed": "已跳过",
+    "empty": "暂时没有精选，明天再来看看。",
+    "tip": "在个人资料中添加兴趣和你在寻找什么，获得更合适的精选。"
   }
 }

@@ -266,5 +266,19 @@
     "today": "Aktiivinen tänään",
     "yesterday": "Aktiivinen eilen",
     "week": "Aktiivinen tällä viikolla"
+  },
+  "picks": {
+    "title": "Päivän valinnat",
+    "subtitle": "Muutama sinulle hyvin sopiva ihminen, valittu sinulle. Uudet joka päivä.",
+    "newIn": "Uudet {{hours}} tunnin päästä",
+    "newSoon": "Uudet tulossa pian",
+    "inCommon": "Yhteistä: {{interest}}",
+    "inCommonMore": "Yhteistä: {{interest}} +{{more}}",
+    "sameGoal": "Sama tavoite kuin sinulla",
+    "nearby": "Lähellä sinua",
+    "liked": "Tykätty",
+    "passed": "Ohitettu",
+    "empty": "Ei valintoja juuri nyt. Katso uudelleen huomenna.",
+    "tip": "Lisää profiiliisi kiinnostuksen kohteita ja mitä etsit, niin saat parempia valintoja."
   }
 }

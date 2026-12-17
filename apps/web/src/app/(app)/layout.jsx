@@ -38,7 +38,7 @@ export default function AppLayout({ children }) {
     );
 
   const tabs = [
-    { href: "/discover", label: t("nav.discover") },
+    { href: "/discover", label: t("nav.discover"), also: "/picks" },
     { href: "/likes", label: t("nav.likes"), badge: true },
     { href: "/matches", label: t("nav.matches") },
     { href: "/profile", label: t("nav.profile") },
@@ -60,7 +60,7 @@ export default function AppLayout({ children }) {
                 key={tab.href}
                 href={tab.href}
                 className={`flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-medium ${
-                  pathname.startsWith(tab.href) ? "bg-brand-600 text-white" : "text-ink-soft hover:bg-tint"
+                  pathname.startsWith(tab.href) || (tab.also && pathname.startsWith(tab.also)) ? "bg-brand-600 text-white" : "text-ink-soft hover:bg-tint"
                 }`}
               >
                 {tab.label}

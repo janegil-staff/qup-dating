@@ -266,5 +266,19 @@
     "today": "Ma aktív",
     "yesterday": "Tegnap aktív",
     "week": "Ezen a héten aktív"
+  },
+  "picks": {
+    "title": "Mai válogatás",
+    "subtitle": "Néhány hozzád illő ember, neked válogatva. Minden nap újak.",
+    "newIn": "Újak {{hours}} óra múlva",
+    "newSoon": "Hamarosan újak",
+    "inCommon": "Közös: {{interest}}",
+    "inCommonMore": "Közös: {{interest}} +{{more}}",
+    "sameGoal": "Ugyanaz a cél",
+    "nearby": "Közel hozzád",
+    "liked": "Kedvelve",
+    "passed": "Kihagyva",
+    "empty": "Most nincs válogatás. Nézz vissza holnap.",
+    "tip": "Adj meg érdeklődési köröket és hogy mit keresel a profilodban a jobb válogatásért."
   }
 }

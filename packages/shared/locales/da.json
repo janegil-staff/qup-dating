@@ -266,5 +266,19 @@
     "today": "Aktiv i dag",
     "yesterday": "Aktiv i går",
     "week": "Aktiv i denne uge"
+  },
+  "picks": {
+    "title": "Dagens udvalgte",
+    "subtitle": "Nogle få, der passer godt til dig, udvalgt til dig. Nye hver dag.",
+    "newIn": "Nye om {{hours}} t",
+    "newSoon": "Nye kommer snart",
+    "inCommon": "Fælles: {{interest}}",
+    "inCommonMore": "Fælles: {{interest}} +{{more}}",
+    "sameGoal": "Samme mål som dig",
+    "nearby": "Tæt på dig",
+    "liked": "Synes godt om",
+    "passed": "Sprunget over",
+    "empty": "Ingen lige nu. Kig forbi igen i morgen.",
+    "tip": "Tilføj interesser og hvad du søger på din profil for bedre forslag."
   }
 }

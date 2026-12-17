@@ -266,5 +266,19 @@
     "today": "Vandaag actief",
     "yesterday": "Gisteren actief",
     "week": "Deze week actief"
+  },
+  "picks": {
+    "title": "Selectie van vandaag",
+    "subtitle": "Een paar mensen die goed bij je passen, voor je uitgekozen. Elke dag nieuwe.",
+    "newIn": "Nieuwe over {{hours}} u",
+    "newSoon": "Binnenkort nieuwe",
+    "inCommon": "Gemeen: {{interest}}",
+    "inCommonMore": "Gemeen: {{interest}} +{{more}}",
+    "sameGoal": "Zelfde doel als jij",
+    "nearby": "Dicht bij jou",
+    "liked": "Geliket",
+    "passed": "Overgeslagen",
+    "empty": "Nu geen selectie. Kom morgen terug.",
+    "tip": "Voeg interesses en wat je zoekt toe aan je profiel voor een betere selectie."
   }
 }

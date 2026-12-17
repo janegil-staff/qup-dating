@@ -266,5 +266,19 @@
     "today": "Aktívny(a) dnes",
     "yesterday": "Aktívny(a) včera",
     "week": "Aktívny(a) tento týždeň"
+  },
+  "picks": {
+    "title": "Dnešný výber",
+    "subtitle": "Pár ľudí, ktorí sa k vám dobre hodia, vybraných pre vás. Každý deň nové.",
+    "newIn": "Nové o {{hours}} h",
+    "newSoon": "Nové čoskoro",
+    "inCommon": "Spoločné: {{interest}}",
+    "inCommonMore": "Spoločné: {{interest}} +{{more}}",
+    "sameGoal": "Rovnaký cieľ ako vy",
+    "nearby": "Blízko vás",
+    "liked": "Páči sa",
+    "passed": "Preskočené",
+    "empty": "Teraz žiadny výber. Skúste zajtra.",
+    "tip": "Pridajte do profilu záujmy a čo hľadáte, a výber bude lepší."
   }
 }

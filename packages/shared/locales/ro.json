@@ -266,5 +266,19 @@
     "today": "Activ(ă) azi",
     "yesterday": "Activ(ă) ieri",
     "week": "Activ(ă) săptămâna aceasta"
+  },
+  "picks": {
+    "title": "Selecția de azi",
+    "subtitle": "Câteva persoane potrivite pentru tine, alese pentru tine. Noi în fiecare zi.",
+    "newIn": "Noi în {{hours}} h",
+    "newSoon": "Noi în curând",
+    "inCommon": "În comun: {{interest}}",
+    "inCommonMore": "În comun: {{interest}} +{{more}}",
+    "sameGoal": "Același scop ca tine",
+    "nearby": "Aproape de tine",
+    "liked": "Apreciat",
+    "passed": "Sărit",
+    "empty": "Nicio selecție acum. Revino mâine.",
+    "tip": "Adaugă interese și ce cauți în profil pentru o selecție mai bună."
   }
 }

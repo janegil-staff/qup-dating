@@ -5,8 +5,10 @@ import { Block } from "../models/Block.js";
 import { publicProfile } from "../lib/serialize.js";
 import { superLikesUsed } from "./likeController.js";
 import { superLikesLeft } from "../lib/likes.js";
+import { choosePicks, nextPicksAt, pickDay } from "../lib/picks.js";
 
 const PAGE_SIZE = 20;
+const PICKS_POOL = 150; // the nearest people the day's picks are chosen from
 
 /** Birth dates for people aged between ageMin and ageMax today. */
 function birthDateRange(ageMin, ageMax, today = new Date()) {
@@ -19,28 +21,27 @@ function birthDateRange(ageMin, ageMax, today = new Date()) {
   };
 }
 
-// GET /api/discover — people near me who fit my filters, and whom I fit, not seen before
-export async function discover(req, res) {
-  const me = req.user;
-
-  const [decided, blocked, blockedBy] = await Promise.all([
-    Like.find({ from: me._id }).distinct("to"),
+/** Who I may see: fits my filters and I fit theirs, has a photo, not banned, not me, not blocked either way. */
+async function baseFilter(me, exclude) {
+  const [blocked, blockedBy] = await Promise.all([
     Block.find({ from: me._id }).distinct("to"),
     Block.find({ to: me._id }).distinct("from"),
   ]);
-
   const filter = {
-    _id: { $nin: [me._id, ...decided, ...blocked, ...blockedBy] },
+    _id: { $nin: [me._id, ...exclude, ...blocked, ...blockedBy] },
     birthDate: birthDateRange(me.ageMin, me.ageMax),
     "photos.0": { $exists: true }, // only people with at least one photo
     bannedAt: null, // also matches people without the field
   };
   if (me.interestedIn?.length) filter.gender = { $in: me.interestedIn };
   if (me.gender) filter.interestedIn = me.gender;
+  return filter;
+}
 
-  let people;
+/** Nearest first within my distance (any distance when worldwide); recently active first without a location. */
+async function findPeople(me, filter, limit) {
   if (me.location?.coordinates?.length) {
-    people = await User.aggregate([
+    return User.aggregate([
       {
         $geoNear: {
           near: { type: "Point", coordinates: [...me.location.coordinates] },
@@ -52,12 +53,17 @@ export async function discover(req, res) {
         },
       },
       { $sort: { distance: 1, lastActiveAt: -1 } },
-      { $limit: PAGE_SIZE },
+      { $limit: limit },
     ]);
-  } else {
-    // No location yet: show recently active people
-    people = await User.find(filter).sort({ lastActiveAt: -1 }).limit(PAGE_SIZE).lean();
   }
+  return User.find(filter).sort({ lastActiveAt: -1 }).limit(limit).lean();
+}
+
+// GET /api/discover — people near me who fit my filters, and whom I fit, not seen before
+export async function discover(req, res) {
+  const me = req.user;
+  const decided = await Like.find({ from: me._id }).distinct("to");
+  const people = await findPeople(me, await baseFilter(me, decided), PAGE_SIZE);
 
   // Who among them super liked me (shown as a badge), and how many super likes I have left today
   const [superLikedMe, used] = await Promise.all([
@@ -68,5 +74,29 @@ export async function discover(req, res) {
   res.json({
     people: people.map((p) => ({ ...publicProfile(p, p.distance), superLikedMe: starred.has(String(p._id)) })),
     superLikesLeft: superLikesLeft(used),
+  });
+}
+
+// GET /api/discover/picks — today's picks: the few people who fit me best, each with why. The same all day:
+// people I liked or passed today stay in the list (marked), so liking one doesn't bring in another.
+export async function picks(req, res) {
+  const me = req.user;
+  const now = new Date();
+  const day = pickDay(now);
+  const decisions = await Like.find({ from: me._id }).select("to action updatedAt").lean();
+  const dayStart = Date.parse(day);
+  const decidedBefore = decisions.filter((d) => new Date(d.updatedAt).getTime() < dayStart).map((d) => d.to);
+  const today = new Map(decisions.filter((d) => new Date(d.updatedAt).getTime() >= dayStart).map((d) => [String(d.to), d.action]));
+
+  const pool = await findPeople(me, await baseFilter(me, decidedBefore), PICKS_POOL);
+  const chosen = choosePicks(me, pool.map((p) => publicProfile(p, p.distance)), day, undefined, now.getTime());
+
+  const superLikedMe = new Set(
+    (await Like.find({ to: me._id, action: "superlike", from: { $in: chosen.map((p) => p.id) } }).distinct("from")).map(String)
+  );
+  res.json({
+    day,
+    nextAt: nextPicksAt(now).toISOString(),
+    picks: chosen.map((p) => ({ ...p, superLikedMe: superLikedMe.has(p.id), decided: today.get(p.id) ?? null })),
   });
 }

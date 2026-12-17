@@ -61,3 +61,18 @@ test("placeLabel names the country in the reader's language", async () => {
   assert.equal(placeLabel({ name: "Bergen", country: "XQ" }, "en"), "Bergen, XQ");
   assert.equal(placeLabel(null), "");
 });
+
+test("a daily pick's reasons become chip labels in the reader's language", async () => {
+  const { pickReason } = await import("../src/profileOptions.js");
+  const { createTranslator } = await import("../src/i18n-core.js");
+  const { readFileSync } = await import("node:fs");
+  const load = (code) => JSON.parse(readFileSync(new URL(`../locales/${code}.json`, import.meta.url), "utf8"));
+  const en = createTranslator(load("en"));
+  const nb = createTranslator(load("nb"), load("en"));
+  assert.deepEqual(pickReason(en, { key: "picks.inCommon", interest: "skiing", more: 0 }), { icon: "⛷️", text: "In common: Skiing" });
+  assert.deepEqual(pickReason(en, { key: "picks.inCommon", interest: "coffee", more: 2 }), { icon: "☕", text: "In common: Coffee +2" });
+  assert.equal(pickReason(nb, { key: "picks.sameGoal", goal: "longTerm" }).text, "Samme mål som deg");
+  assert.deepEqual(pickReason(en, { key: "verify.badge" }), { icon: "✓", text: "Verified" });
+  assert.equal(pickReason(en, { key: "picks.nearby" }).text, "Close to you");
+  assert.equal(pickReason(en, { key: "something.new" }), null);
+});

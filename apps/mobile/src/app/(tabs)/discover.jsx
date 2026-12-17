@@ -174,6 +174,11 @@ export default function Discover() {
       <SafeAreaView edges={["top"]} style={{ flex: 1 }}>
         <View style={styles.header}>
           <Logo size={22} light />
+          {me?.hasLocation && (
+            <Pressable onPress={() => router.push("/picks")} hitSlop={8} style={styles.picksButton} accessibilityRole="button" accessibilityLabel={t("picks.title")}>
+              <Ionicons name="sparkles" size={18} color="#ff7aa2" />
+            </Pressable>
+          )}
         </View>
         {me && !me.photos?.length && (
           <Pressable onPress={() => router.push("/profile")} style={styles.photoNudge}>
@@ -339,6 +344,7 @@ function Actions({ t, onUndo, canUndo, onDecide, superLeft, onlyUndo }) {
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.night },
   header: { alignItems: "center", paddingVertical: 10 },
+  picksButton: { position: "absolute", end: 16, top: 6, width: 38, height: 38, borderRadius: 19, alignItems: "center", justifyContent: "center", backgroundColor: "rgba(255,255,255,0.1)", borderWidth: 1, borderColor: "rgba(255,255,255,0.18)" },
   photoNudge: { flexDirection: "row", alignItems: "center", gap: 10, marginHorizontal: 16, marginBottom: 10, padding: 12, borderRadius: 16, backgroundColor: "rgba(255,255,255,0.1)", borderWidth: 1, borderColor: "rgba(255,255,255,0.18)" },
   photoNudgeText: { flex: 1, fontFamily: fonts.regular, fontSize: 14, color: colors.white },
   photoNudgeLink: { fontFamily: fonts.semibold, fontSize: 14, color: colors.petal },

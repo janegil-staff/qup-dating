@@ -57,6 +57,7 @@ export function createApi({ baseUrl = "", getToken } = {}) {
 
     // Discover + likes
     discover: () => request("GET", "/discover"),
+    picks: () => request("GET", "/discover/picks"), // today's picks, each with reasons
     // extra: { about: { prompt } | { photo: index }, comment } to like one thing of theirs, with a comment
     like: (to, extra = {}) => request("POST", "/likes", { to, action: "like", ...extra }),
     pass: (to) => request("POST", "/likes", { to, action: "pass" }),

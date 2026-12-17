@@ -266,5 +266,19 @@
     "today": "Aktif hari ini",
     "yesterday": "Aktif kemarin",
     "week": "Aktif minggu ini"
+  },
+  "picks": {
+    "title": "Pilihan hari ini",
+    "subtitle": "Beberapa orang yang cocok denganmu, dipilih untukmu. Baru setiap hari.",
+    "newIn": "Baru dalam {{hours}} jam",
+    "newSoon": "Segera ada yang baru",
+    "inCommon": "Kesamaan: {{interest}}",
+    "inCommonMore": "Kesamaan: {{interest}} +{{more}}",
+    "sameGoal": "Tujuan sama denganmu",
+    "nearby": "Dekat denganmu",
+    "liked": "Disukai",
+    "passed": "Dilewati",
+    "empty": "Belum ada pilihan. Cek lagi besok.",
+    "tip": "Tambahkan minat dan apa yang kamu cari ke profil untuk pilihan yang lebih baik."
   }
 }

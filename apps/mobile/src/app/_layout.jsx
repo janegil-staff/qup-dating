@@ -40,6 +40,7 @@ function Screens() {
         <Stack.Screen name="sign-in" />
         <Stack.Screen name="forgot-password" />
         <Stack.Screen name="delete-account" />
+        <Stack.Screen name="picks" />
         <Stack.Screen name="(tabs)" />
         <Stack.Screen name="chat/[id]" />
       </Stack>

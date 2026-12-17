@@ -266,5 +266,19 @@
     "today": "Aktiv i dag",
     "yesterday": "Aktiv i går",
     "week": "Aktiv denna vecka"
+  },
+  "picks": {
+    "title": "Dagens urval",
+    "subtitle": "Några som passar dig bra, utvalda för dig. Nya varje dag.",
+    "newIn": "Nya om {{hours}} h",
+    "newSoon": "Nya kommer snart",
+    "inCommon": "Gemensamt: {{interest}}",
+    "inCommonMore": "Gemensamt: {{interest}} +{{more}}",
+    "sameGoal": "Samma mål som du",
+    "nearby": "Nära dig",
+    "liked": "Gillad",
+    "passed": "Hoppade över",
+    "empty": "Inga just nu. Titta in igen i morgon.",
+    "tip": "Lägg till intressen och vad du söker i din profil för bättre förslag."
   }
 }

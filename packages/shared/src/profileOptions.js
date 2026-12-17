@@ -83,3 +83,24 @@ export function placeLabel(place, locale = "en") {
   }
   return country ? `${place.name}, ${country}` : place.name;
 }
+
+/** A daily pick's reason (from the API) as { icon, text } for a chip, in the reader's language. */
+export function pickReason(t, reason) {
+  switch (reason?.key) {
+    case "picks.inCommon": {
+      const interest = t(`interest.${reason.interest}`);
+      return {
+        icon: INTERESTS[reason.interest] ?? "✨",
+        text: reason.more > 0 ? t("picks.inCommonMore", { interest, more: reason.more }) : t("picks.inCommon", { interest }),
+      };
+    }
+    case "picks.sameGoal":
+      return { icon: GOALS[reason.goal] ?? "💘", text: t("picks.sameGoal") };
+    case "verify.badge":
+      return { icon: "✓", text: t("verify.badge") };
+    case "picks.nearby":
+      return { icon: "📍", text: t("picks.nearby") };
+    default:
+      return null;
+  }
+}

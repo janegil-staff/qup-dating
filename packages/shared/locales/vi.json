@@ -266,5 +266,19 @@
     "today": "Hoạt động hôm nay",
     "yesterday": "Hoạt động hôm qua",
     "week": "Hoạt động tuần này"
+  },
+  "picks": {
+    "title": "Gợi ý hôm nay",
+    "subtitle": "Vài người hợp với bạn, được chọn cho bạn. Mới mỗi ngày.",
+    "newIn": "Gợi ý mới sau {{hours}} giờ",
+    "newSoon": "Sắp có gợi ý mới",
+    "inCommon": "Điểm chung: {{interest}}",
+    "inCommonMore": "Điểm chung: {{interest}} +{{more}}",
+    "sameGoal": "Cùng mục tiêu với bạn",
+    "nearby": "Gần bạn",
+    "liked": "Đã thích",
+    "passed": "Đã bỏ qua",
+    "empty": "Hiện chưa có gợi ý. Hãy quay lại vào ngày mai.",
+    "tip": "Thêm sở thích và điều bạn đang tìm vào hồ sơ để có gợi ý tốt hơn."
   }
 }

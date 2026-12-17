@@ -266,5 +266,19 @@
     "today": "Ativo hoje",
     "yesterday": "Ativo ontem",
     "week": "Ativo esta semana"
+  },
+  "picks": {
+    "title": "Seleção de hoje",
+    "subtitle": "Algumas pessoas que combinam bem com você, escolhidas para você. Novas todos os dias.",
+    "newIn": "Novas em {{hours}} h",
+    "newSoon": "Novas em breve",
+    "inCommon": "Em comum: {{interest}}",
+    "inCommonMore": "Em comum: {{interest}} +{{more}}",
+    "sameGoal": "Mesmo objetivo que você",
+    "nearby": "Perto de você",
+    "liked": "Curtido",
+    "passed": "Pulado",
+    "empty": "Nenhuma seleção agora. Volte amanhã.",
+    "tip": "Adicione interesses e o que você procura ao seu perfil para uma seleção melhor."
   }
 }

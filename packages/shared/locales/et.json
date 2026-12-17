@@ -266,5 +266,19 @@
     "today": "Täna aktiivne",
     "yesterday": "Eile aktiivne",
     "week": "Sel nädalal aktiivne"
+  },
+  "picks": {
+    "title": "Tänane valik",
+    "subtitle": "Mõned sulle hästi sobivad inimesed, valitud sinu jaoks. Iga päev uued.",
+    "newIn": "Uued {{hours}} h pärast",
+    "newSoon": "Varsti uued",
+    "inCommon": "Ühine: {{interest}}",
+    "inCommonMore": "Ühine: {{interest}} +{{more}}",
+    "sameGoal": "Sama eesmärk",
+    "nearby": "Sinu lähedal",
+    "liked": "Meeldib",
+    "passed": "Vahele jäetud",
+    "empty": "Praegu valikut pole. Vaata homme uuesti.",
+    "tip": "Lisa profiili huvid ja see, mida otsid, et saada paremaid valikuid."
   }
 }

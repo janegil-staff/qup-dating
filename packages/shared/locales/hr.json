@@ -266,5 +266,19 @@
     "today": "Aktivan/na danas",
     "yesterday": "Aktivan/na jučer",
     "week": "Aktivan/na ovaj tjedan"
+  },
+  "picks": {
+    "title": "Današnji odabir",
+    "subtitle": "Nekoliko osoba koje ti dobro pristaju, odabranih za tebe. Novi svaki dan.",
+    "newIn": "Novi za {{hours}} h",
+    "newSoon": "Uskoro novi",
+    "inCommon": "Zajedničko: {{interest}}",
+    "inCommonMore": "Zajedničko: {{interest}} +{{more}}",
+    "sameGoal": "Isti cilj kao ti",
+    "nearby": "Blizu tebe",
+    "liked": "Sviđa se",
+    "passed": "Preskočeno",
+    "empty": "Trenutno nema odabira. Navrati sutra.",
+    "tip": "Dodaj interese i što tražiš u profil za bolji odabir."
   }
 }

@@ -266,5 +266,19 @@
     "today": "Active today",
     "yesterday": "Active yesterday",
     "week": "Active this week"
+  },
+  "picks": {
+    "title": "Today's picks",
+    "subtitle": "A few people who fit you well, picked for you. New picks every day.",
+    "newIn": "New picks in {{hours}} h",
+    "newSoon": "New picks soon",
+    "inCommon": "In common: {{interest}}",
+    "inCommonMore": "In common: {{interest}} +{{more}}",
+    "sameGoal": "Same goal as you",
+    "nearby": "Close to you",
+    "liked": "Liked",
+    "passed": "Passed",
+    "empty": "No picks right now. Check back tomorrow.",
+    "tip": "Add interests and what you're looking for to your profile to get better picks."
   }
 }
