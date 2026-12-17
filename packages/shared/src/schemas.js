@@ -1,0 +1,79 @@
+// packages/shared/src/schemas.js
+// Validation shared by the API, the website and the app.
+// Error messages are translation keys (errors.*), so every client shows them in its own language.
+import { z } from "zod";
+import { LOCALE_CODES } from "./languages.js";
+
+export const MIN_AGE = 18;
+export const GENDERS = ["woman", "man", "nonbinary"];
+export const REPORT_REASONS = ["spam", "fake", "harassment", "underage", "other"];
+
+/** Age in whole years on `today` for a "YYYY-MM-DD" birth date. */
+export function ageFrom(birthDate, today = new Date()) {
+  const d = new Date(`${String(birthDate).slice(0, 10)}T00:00:00Z`);
+  let age = today.getUTCFullYear() - d.getUTCFullYear();
+  const m = today.getUTCMonth() - d.getUTCMonth();
+  if (m < 0 || (m === 0 && today.getUTCDate() < d.getUTCDate())) age--;
+  return age;
+}
+
+const objectId = z.string().regex(/^[a-f0-9]{24}$/i, "errors.generic");
+const email = z.string().trim().toLowerCase().pipe(z.email("errors.invalidEmail"));
+const name = z.string().trim().min(1, "errors.required").max(50, "errors.generic");
+
+export const birthDateSchema = z
+  .string()
+  .regex(/^\d{4}-\d{2}-\d{2}$/, "errors.required")
+  .refine((v) => !Number.isNaN(new Date(`${v}T00:00:00Z`).getTime()), "errors.required")
+  .refine((v) => ageFrom(v) >= MIN_AGE, "errors.mustBe18")
+  .refine((v) => ageFrom(v) <= 120, "errors.generic");
+
+export const registerSchema = z.object({
+  name,
+  email,
+  password: z.string().min(8, "errors.passwordShort").max(128, "errors.generic"),
+  birthDate: birthDateSchema,
+  locale: z.enum(LOCALE_CODES).default("en"),
+});
+
+export const loginSchema = z.object({
+  email,
+  password: z.string().min(1, "errors.required"),
+});
+
+export const profileSchema = z
+  .object({
+    name,
+    bio: z.string().trim().max(500, "errors.generic"),
+    gender: z.enum(GENDERS),
+    interestedIn: z.array(z.enum(GENDERS)).min(1, "errors.required"),
+    ageMin: z.number().int().min(MIN_AGE).max(99),
+    ageMax: z.number().int().min(MIN_AGE).max(99),
+    maxDistanceKm: z.number().int().min(1).max(500),
+    locale: z.enum(LOCALE_CODES),
+    photos: z.array(z.url("errors.generic")).max(6),
+  })
+  .partial()
+  .refine((p) => p.ageMin == null || p.ageMax == null || p.ageMin <= p.ageMax, "errors.generic");
+
+export const locationSchema = z.object({
+  lat: z.number().min(-90).max(90),
+  lng: z.number().min(-180).max(180),
+});
+
+export const likeSchema = z.object({
+  to: objectId,
+  action: z.enum(["like", "pass"]),
+});
+
+export const messageSchema = z.object({
+  text: z.string().trim().min(1, "errors.required").max(2000, "errors.generic"),
+});
+
+export const blockSchema = z.object({ userId: objectId });
+
+export const reportSchema = z.object({
+  userId: objectId,
+  reason: z.enum(REPORT_REASONS),
+  details: z.string().trim().max(1000).optional(),
+});

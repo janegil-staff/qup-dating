@@ -1,0 +1,62 @@
+{
+  "app": {
+    "tagline": "나를 이해해 주는 사람을 만나 보세요."
+  },
+  "nav": {
+    "discover": "둘러보기",
+    "matches": "매치",
+    "profile": "프로필"
+  },
+  "auth": {
+    "signIn": "로그인",
+    "signUp": "계정 만들기",
+    "email": "이메일",
+    "password": "비밀번호",
+    "name": "이름",
+    "birthDate": "생년월일 (YYYY-MM-DD)",
+    "noAccount": "처음이신가요? 계정 만들기",
+    "haveAccount": "이미 계정이 있나요? 로그인",
+    "signOut": "로그아웃"
+  },
+  "profile": {
+    "bio": "자기소개",
+    "gender": "성별",
+    "interestedIn": "보고 싶은 상대",
+    "maxDistance": "최대 거리: {{km}}km",
+    "save": "저장",
+    "distanceAway": "{{km}}km 거리"
+  },
+  "gender": {
+    "woman": "여성",
+    "man": "남성",
+    "nonbinary": "논바이너리"
+  },
+  "swipe": {
+    "like": "좋아요",
+    "pass": "넘기기",
+    "itsAMatch": "매치되었어요!",
+    "matchWith": "나와 {{name}}님이 서로 좋아요를 눌렀어요.",
+    "empty": "지금은 근처에 더 이상 사람이 없어요. 나중에 다시 확인해 보세요."
+  },
+  "chat": {
+    "placeholder": "메시지를 입력하세요…",
+    "send": "보내기",
+    "empty": "아직 매치가 없어요. 계속 스와이프해 보세요!"
+  },
+  "safety": {
+    "report": "신고",
+    "block": "차단"
+  },
+  "settings": {
+    "language": "언어"
+  },
+  "errors": {
+    "generic": "문제가 발생했어요. 다시 시도해 주세요.",
+    "mustBe18": "Qup Dating을 이용하려면 만 18세 이상이어야 해요.",
+    "invalidEmail": "올바른 이메일 주소를 입력하세요.",
+    "passwordShort": "비밀번호는 8자 이상이어야 해요.",
+    "wrongLogin": "이메일 또는 비밀번호가 올바르지 않아요.",
+    "emailTaken": "이 이메일로 가입된 계정이 이미 있어요.",
+    "required": "필수 입력 항목이에요."
+  }
+}

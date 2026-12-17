@@ -1,0 +1,62 @@
+{
+  "app": {
+    "tagline": "Ismerj meg olyanokat, akik megértenek."
+  },
+  "nav": {
+    "discover": "Felfedezés",
+    "matches": "Párok",
+    "profile": "Profil"
+  },
+  "auth": {
+    "signIn": "Bejelentkezés",
+    "signUp": "Fiók létrehozása",
+    "email": "E-mail",
+    "password": "Jelszó",
+    "name": "Keresztnév",
+    "birthDate": "Születési dátum (ÉÉÉÉ-HH-NN)",
+    "noAccount": "Új vagy itt? Hozz létre egy fiókot",
+    "haveAccount": "Már van fiókod? Jelentkezz be",
+    "signOut": "Kijelentkezés"
+  },
+  "profile": {
+    "bio": "Rólam",
+    "gender": "Én",
+    "interestedIn": "Mutasd nekem",
+    "maxDistance": "Maximális távolság: {{km}} km",
+    "save": "Mentés",
+    "distanceAway": "{{km}} km-re"
+  },
+  "gender": {
+    "woman": "Nő",
+    "man": "Férfi",
+    "nonbinary": "Nem bináris"
+  },
+  "swipe": {
+    "like": "Tetszik",
+    "pass": "Kihagyás",
+    "itsAMatch": "Összejött!",
+    "matchWith": "Te és {{name}} tetszetek egymásnak.",
+    "empty": "Most nincs több ember a közelben. Nézz vissza később."
+  },
+  "chat": {
+    "placeholder": "Írj egy üzenetet…",
+    "send": "Küldés",
+    "empty": "Még nincs párod. Lapozz tovább!"
+  },
+  "safety": {
+    "report": "Jelentés",
+    "block": "Letiltás"
+  },
+  "settings": {
+    "language": "Nyelv"
+  },
+  "errors": {
+    "generic": "Hiba történt. Próbáld újra.",
+    "mustBe18": "A Qup Dating használatához legalább 18 évesnek kell lenned.",
+    "invalidEmail": "Adj meg egy érvényes e-mail-címet.",
+    "passwordShort": "A jelszónak legalább 8 karakterből kell állnia.",
+    "wrongLogin": "Hibás e-mail vagy jelszó.",
+    "emailTaken": "Ezzel az e-mail-címmel már létezik fiók.",
+    "required": "Ez a mező kötelező."
+  }
+}

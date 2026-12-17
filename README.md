@@ -1,0 +1,62 @@
+# Qup Dating
+
+Dating app monorepo: Express + Mongoose API, Next.js website and Expo app, sharing one package for
+validation, the API client and 35 languages.
+
+```
+apps/
+  api/      Express 5 + Mongoose 9 (routes/ only route, controllers/ hold the logic) → DigitalOcean
+  web/      Next.js 16 + Tailwind 4 → Vercel
+  mobile/   Expo SDK 58 + Expo Router → EAS
+packages/
+  shared/   zod schemas, languages, translations (locales/*.json), API client
+```
+
+## Getting started
+
+```bash
+npm install                      # from the repo root, installs every workspace
+cp apps/api/.env.example apps/api/.env
+cp apps/web/.env.example apps/web/.env.local
+cp apps/mobile/.env.example apps/mobile/.env   # set your computer's LAN IP
+
+npm run dev:api      # http://localhost:4000  (needs MongoDB, see MONGODB_URI)
+npm run dev:web      # http://localhost:3000
+npm run dev:mobile   # Expo dev server, scan the QR code with Expo Go
+npm test             # locale + schema + API tests
+```
+
+## Languages
+
+35 languages live in `packages/shared/locales/<code>.json`, one file per language, all with the same keys.
+`packages/shared/src/languages.js` lists them with their native names and text direction
+(Arabic, Hebrew and Persian are right-to-left).
+
+- **Website:** the `lang` cookie, else the browser's `Accept-Language`. `<html lang dir>` follows it,
+  and only the active language is sent to the browser.
+- **App:** the device language through `expo-localization`, or the one picked in the app (saved on the device).
+  Switching between left-to-right and right-to-left applies after the app restarts.
+- **API:** errors come back as translation keys, e.g. `{ "error": "errors.mustBe18" }`, and the clients
+  translate them. The user's language is saved on their profile (`locale`), ready for push notifications and emails.
+
+To add a text: add the key to `en.json` and every other locale file. `npm test` fails if a language is
+missing a key or drops a `{{placeholder}}`.
+
+## Auth
+
+The API signs a JWT. The website gets it as an httpOnly cookie (Next.js rewrites `/api/*` to the API, so the
+cookie is first-party). The app stores it in SecureStore and sends `Authorization: Bearer …`.
+
+## Deploying
+
+- **API (DigitalOcean App Platform):** `source_dir: apps/api`, run `npm start`, set `MONGODB_URI`, `JWT_SECRET`,
+  `CORS_ORIGINS`, `NODE_ENV=production`.
+- **Web (Vercel):** Root Directory `apps/web`, set `API_URL` to the API's URL.
+- **App (EAS):** run `npx eas-cli@latest build` from `apps/mobile`, set `EXPO_PUBLIC_API_URL`.
+
+## Before the stores
+
+Apple and Google expect apps where people talk to each other to have reporting, blocking and moderation.
+Report and Block are in the app and API (reporting also blocks), and reports are stored for review.
+An admin view for handling reports is still to come, as are photo uploads (e.g. DigitalOcean Spaces),
+photo moderation, real-time chat (Socket.IO, chat polls every 4 seconds for now) and push notifications.

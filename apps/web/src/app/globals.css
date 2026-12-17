@@ -1,0 +1,15 @@
+/* apps/web/src/app/globals.css */
+@import "tailwindcss";
+
+@theme {
+  --color-brand-50: #fff1f3;
+  --color-brand-100: #ffe0e5;
+  --color-brand-500: #f43f5e;
+  --color-brand-600: #e11d48;
+  --color-brand-700: #be123c;
+  --color-brand-900: #4c0519;
+}
+
+body {
+  @apply bg-brand-50 text-slate-900 antialiased;
+}

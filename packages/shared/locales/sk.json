@@ -1,0 +1,62 @@
+{
+  "app": {
+    "tagline": "Spoznaj ľudí, ktorí ti rozumejú."
+  },
+  "nav": {
+    "discover": "Objavuj",
+    "matches": "Zhody",
+    "profile": "Profil"
+  },
+  "auth": {
+    "signIn": "Prihlásiť sa",
+    "signUp": "Vytvoriť účet",
+    "email": "E-mail",
+    "password": "Heslo",
+    "name": "Meno",
+    "birthDate": "Dátum narodenia (RRRR-MM-DD)",
+    "noAccount": "Si tu nový? Vytvor si účet",
+    "haveAccount": "Už máš účet? Prihlás sa",
+    "signOut": "Odhlásiť sa"
+  },
+  "profile": {
+    "bio": "O mne",
+    "gender": "Som",
+    "interestedIn": "Zobrazuj mi",
+    "maxDistance": "Maximálna vzdialenosť: {{km}} km",
+    "save": "Uložiť",
+    "distanceAway": "{{km}} km odtiaľto"
+  },
+  "gender": {
+    "woman": "Žena",
+    "man": "Muž",
+    "nonbinary": "Nebinárna osoba"
+  },
+  "swipe": {
+    "like": "Páči sa mi",
+    "pass": "Preskočiť",
+    "itsAMatch": "Máte zhodu!",
+    "matchWith": "Ty a {{name}} sa navzájom páčite.",
+    "empty": "V okolí teraz nikto ďalší nie je. Skús to neskôr."
+  },
+  "chat": {
+    "placeholder": "Napíš správu…",
+    "send": "Odoslať",
+    "empty": "Zatiaľ žiadne zhody. Swipuj ďalej!"
+  },
+  "safety": {
+    "report": "Nahlásiť",
+    "block": "Zablokovať"
+  },
+  "settings": {
+    "language": "Jazyk"
+  },
+  "errors": {
+    "generic": "Niečo sa pokazilo. Skús to znova.",
+    "mustBe18": "Na používanie Qup Dating musíš mať aspoň 18 rokov.",
+    "invalidEmail": "Zadaj platnú e-mailovú adresu.",
+    "passwordShort": "Heslo musí mať aspoň 8 znakov.",
+    "wrongLogin": "Nesprávny e-mail alebo heslo.",
+    "emailTaken": "Účet s týmto e-mailom už existuje.",
+    "required": "Toto pole je povinné."
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "app": {
+    "tagline": "Temui orang yang memahamimu."
+  },
+  "nav": {
+    "discover": "Jelajahi",
+    "matches": "Kecocokan",
+    "profile": "Profil"
+  },
+  "auth": {
+    "signIn": "Masuk",
+    "signUp": "Buat akun",
+    "email": "Email",
+    "password": "Kata sandi",
+    "name": "Nama depan",
+    "birthDate": "Tanggal lahir (YYYY-MM-DD)",
+    "noAccount": "Baru di sini? Buat akun",
+    "haveAccount": "Sudah punya akun? Masuk",
+    "signOut": "Keluar"
+  },
+  "profile": {
+    "bio": "Tentang saya",
+    "gender": "Saya",
+    "interestedIn": "Tampilkan",
+    "maxDistance": "Jarak maksimum: {{km}} km",
+    "save": "Simpan",
+    "distanceAway": "{{km}} km dari sini"
+  },
+  "gender": {
+    "woman": "Perempuan",
+    "man": "Laki-laki",
+    "nonbinary": "Non-biner"
+  },
+  "swipe": {
+    "like": "Suka",
+    "pass": "Lewati",
+    "itsAMatch": "Kalian cocok!",
+    "matchWith": "Kamu dan {{name}} saling suka.",
+    "empty": "Saat ini tidak ada orang lain di dekatmu. Coba lagi nanti."
+  },
+  "chat": {
+    "placeholder": "Tulis pesan…",
+    "send": "Kirim",
+    "empty": "Belum ada kecocokan. Terus geser!"
+  },
+  "safety": {
+    "report": "Laporkan",
+    "block": "Blokir"
+  },
+  "settings": {
+    "language": "Bahasa"
+  },
+  "errors": {
+    "generic": "Terjadi kesalahan. Silakan coba lagi.",
+    "mustBe18": "Kamu harus berusia 18 tahun atau lebih untuk menggunakan Qup Dating.",
+    "invalidEmail": "Masukkan alamat email yang valid.",
+    "passwordShort": "Kata sandi minimal 8 karakter.",
+    "wrongLogin": "Email atau kata sandi salah.",
+    "emailTaken": "Sudah ada akun dengan email ini.",
+    "required": "Kolom ini wajib diisi."
+  }
+}

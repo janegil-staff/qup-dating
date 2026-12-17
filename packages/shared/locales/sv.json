@@ -1,0 +1,62 @@
+{
+  "app": {
+    "tagline": "Träffa människor som förstår dig."
+  },
+  "nav": {
+    "discover": "Upptäck",
+    "matches": "Matchningar",
+    "profile": "Profil"
+  },
+  "auth": {
+    "signIn": "Logga in",
+    "signUp": "Skapa konto",
+    "email": "E-post",
+    "password": "Lösenord",
+    "name": "Förnamn",
+    "birthDate": "Födelsedatum (ÅÅÅÅ-MM-DD)",
+    "noAccount": "Ny här? Skapa ett konto",
+    "haveAccount": "Har du redan ett konto? Logga in",
+    "signOut": "Logga ut"
+  },
+  "profile": {
+    "bio": "Om mig",
+    "gender": "Jag är",
+    "interestedIn": "Visa mig",
+    "maxDistance": "Max avstånd: {{km}} km",
+    "save": "Spara",
+    "distanceAway": "{{km}} km bort"
+  },
+  "gender": {
+    "woman": "Kvinna",
+    "man": "Man",
+    "nonbinary": "Icke-binär"
+  },
+  "swipe": {
+    "like": "Gilla",
+    "pass": "Hoppa över",
+    "itsAMatch": "Det är en matchning!",
+    "matchWith": "Du och {{name}} gillar varandra.",
+    "empty": "Inga fler personer i närheten just nu. Kolla igen senare."
+  },
+  "chat": {
+    "placeholder": "Skriv ett meddelande …",
+    "send": "Skicka",
+    "empty": "Inga matchningar än. Fortsätt svepa!"
+  },
+  "safety": {
+    "report": "Rapportera",
+    "block": "Blockera"
+  },
+  "settings": {
+    "language": "Språk"
+  },
+  "errors": {
+    "generic": "Något gick fel. Försök igen.",
+    "mustBe18": "Du måste vara 18 år eller äldre för att använda Qup Dating.",
+    "invalidEmail": "Ange en giltig e-postadress.",
+    "passwordShort": "Lösenordet måste ha minst 8 tecken.",
+    "wrongLogin": "Fel e-post eller lösenord.",
+    "emailTaken": "Det finns redan ett konto med den här e-postadressen.",
+    "required": "Det här fältet måste fyllas i."
+  }
+}

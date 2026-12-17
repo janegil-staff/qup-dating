@@ -1,0 +1,25 @@
+{
+  "name": "qup-dating",
+  "private": true,
+  "version": "0.1.0",
+  "packageManager": "npm@10.9.0",
+  "workspaces": ["apps/*", "packages/*"],
+  "scripts": {
+    "dev": "turbo run dev",
+    "dev:api": "npm run dev -w @qup-dating/api",
+    "dev:web": "npm run dev -w @qup-dating/web",
+    "dev:mobile": "npm run start -w @qup-dating/mobile",
+    "build": "turbo run build",
+    "test": "turbo run test"
+  },
+  "devDependencies": {
+    "turbo": "^2.11.17"
+  },
+  "overrides": {
+    "react": "19.3.0",
+    "react-dom": "19.3.0"
+  },
+  "engines": {
+    "node": ">=20.9.0"
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "app": {
+    "tagline": "Incontra persone che ti capiscono."
+  },
+  "nav": {
+    "discover": "Scopri",
+    "matches": "Match",
+    "profile": "Profilo"
+  },
+  "auth": {
+    "signIn": "Accedi",
+    "signUp": "Crea account",
+    "email": "Email",
+    "password": "Password",
+    "name": "Nome",
+    "birthDate": "Data di nascita (AAAA-MM-GG)",
+    "noAccount": "Sei nuovo? Crea un account",
+    "haveAccount": "Hai già un account? Accedi",
+    "signOut": "Esci"
+  },
+  "profile": {
+    "bio": "Su di me",
+    "gender": "Sono",
+    "interestedIn": "Mostrami",
+    "maxDistance": "Distanza massima: {{km}} km",
+    "save": "Salva",
+    "distanceAway": "A {{km}} km"
+  },
+  "gender": {
+    "woman": "Donna",
+    "man": "Uomo",
+    "nonbinary": "Non binario"
+  },
+  "swipe": {
+    "like": "Mi piace",
+    "pass": "Salta",
+    "itsAMatch": "È un match!",
+    "matchWith": "Tu e {{name}} vi piacete.",
+    "empty": "Al momento non ci sono altre persone nelle vicinanze. Riprova più tardi."
+  },
+  "chat": {
+    "placeholder": "Scrivi un messaggio…",
+    "send": "Invia",
+    "empty": "Ancora nessun match. Continua a scorrere!"
+  },
+  "safety": {
+    "report": "Segnala",
+    "block": "Blocca"
+  },
+  "settings": {
+    "language": "Lingua"
+  },
+  "errors": {
+    "generic": "Qualcosa è andato storto. Riprova.",
+    "mustBe18": "Devi avere almeno 18 anni per usare Qup Dating.",
+    "invalidEmail": "Inserisci un indirizzo email valido.",
+    "passwordShort": "La password deve contenere almeno 8 caratteri.",
+    "wrongLogin": "Email o password errate.",
+    "emailTaken": "Esiste già un account con questa email.",
+    "required": "Questo campo è obbligatorio."
+  }
+}

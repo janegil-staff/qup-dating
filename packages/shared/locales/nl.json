@@ -1,0 +1,62 @@
+{
+  "app": {
+    "tagline": "Ontmoet mensen die je begrijpen."
+  },
+  "nav": {
+    "discover": "Ontdekken",
+    "matches": "Matches",
+    "profile": "Profiel"
+  },
+  "auth": {
+    "signIn": "Inloggen",
+    "signUp": "Account aanmaken",
+    "email": "E-mail",
+    "password": "Wachtwoord",
+    "name": "Voornaam",
+    "birthDate": "Geboortedatum (JJJJ-MM-DD)",
+    "noAccount": "Nieuw hier? Maak een account aan",
+    "haveAccount": "Heb je al een account? Log in",
+    "signOut": "Uitloggen"
+  },
+  "profile": {
+    "bio": "Over mij",
+    "gender": "Ik ben",
+    "interestedIn": "Laat me zien",
+    "maxDistance": "Maximale afstand: {{km}} km",
+    "save": "Opslaan",
+    "distanceAway": "{{km}} km verderop"
+  },
+  "gender": {
+    "woman": "Vrouw",
+    "man": "Man",
+    "nonbinary": "Non-binair"
+  },
+  "swipe": {
+    "like": "Leuk",
+    "pass": "Overslaan",
+    "itsAMatch": "Het is een match!",
+    "matchWith": "Jij en {{name}} vinden elkaar leuk.",
+    "empty": "Er zijn nu geen andere mensen in de buurt. Kijk later nog eens."
+  },
+  "chat": {
+    "placeholder": "Schrijf een bericht…",
+    "send": "Versturen",
+    "empty": "Nog geen matches. Blijf swipen!"
+  },
+  "safety": {
+    "report": "Melden",
+    "block": "Blokkeren"
+  },
+  "settings": {
+    "language": "Taal"
+  },
+  "errors": {
+    "generic": "Er ging iets mis. Probeer het opnieuw.",
+    "mustBe18": "Je moet 18 jaar of ouder zijn om Qup Dating te gebruiken.",
+    "invalidEmail": "Voer een geldig e-mailadres in.",
+    "passwordShort": "Het wachtwoord moet minstens 8 tekens lang zijn.",
+    "wrongLogin": "Verkeerd e-mailadres of wachtwoord.",
+    "emailTaken": "Er bestaat al een account met dit e-mailadres.",
+    "required": "Dit veld is verplicht."
+  }
+}

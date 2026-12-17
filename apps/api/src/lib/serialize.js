@@ -1,0 +1,30 @@
+// apps/api/src/lib/serialize.js
+import { ageFrom } from "@qup-dating/shared/schemas";
+
+/** What other people may see about a user. */
+export function publicProfile(user, distanceMeters) {
+  return {
+    id: String(user._id),
+    name: user.name,
+    age: ageFrom(user.birthDate.toISOString().slice(0, 10)),
+    bio: user.bio ?? "",
+    gender: user.gender ?? null,
+    photos: user.photos ?? [],
+    distanceKm: distanceMeters == null ? null : Math.max(1, Math.round(distanceMeters / 1000)),
+  };
+}
+
+/** Everything the signed-in user may see about themselves. */
+export function privateProfile(user) {
+  return {
+    ...publicProfile(user),
+    email: user.email,
+    birthDate: user.birthDate.toISOString().slice(0, 10),
+    interestedIn: user.interestedIn,
+    ageMin: user.ageMin,
+    ageMax: user.ageMax,
+    maxDistanceKm: user.maxDistanceKm,
+    locale: user.locale,
+    hasLocation: Boolean(user.location?.coordinates?.length),
+  };
+}

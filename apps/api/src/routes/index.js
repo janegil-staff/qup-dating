@@ -1,0 +1,20 @@
+// apps/api/src/routes/index.js
+import { Router } from "express";
+import auth from "./auth.routes.js";
+import profile from "./profile.routes.js";
+import discover from "./discover.routes.js";
+import likes from "./likes.routes.js";
+import matches from "./matches.routes.js";
+import safety from "./safety.routes.js";
+
+const router = Router();
+
+router.get("/health", (req, res) => res.json({ ok: true }));
+router.use("/auth", auth);
+router.use("/profile", profile);
+router.use("/discover", discover);
+router.use("/likes", likes);
+router.use("/matches", matches);
+router.use("/safety", safety);
+
+export default router;

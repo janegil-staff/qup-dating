@@ -1,0 +1,37 @@
+// apps/api/src/models/User.js
+import mongoose from "mongoose";
+import { GENDERS } from "@qup-dating/shared/schemas";
+import { LOCALE_CODES } from "@qup-dating/shared/languages";
+
+// GeoJSON point. No defaults, so users without a location stay out of the 2dsphere index.
+const pointSchema = new mongoose.Schema(
+  {
+    type: { type: String, enum: ["Point"], required: true },
+    coordinates: { type: [Number], required: true, default: undefined }, // [lng, lat]
+  },
+  { _id: false }
+);
+
+const userSchema = new mongoose.Schema(
+  {
+    email: { type: String, required: true, unique: true, lowercase: true, trim: true },
+    passwordHash: { type: String, required: true, select: false },
+    name: { type: String, required: true, trim: true, maxlength: 50 },
+    birthDate: { type: Date, required: true },
+    bio: { type: String, default: "", maxlength: 500 },
+    gender: { type: String, enum: GENDERS },
+    interestedIn: { type: [String], enum: GENDERS, default: [] },
+    ageMin: { type: Number, default: 18 },
+    ageMax: { type: Number, default: 99 },
+    maxDistanceKm: { type: Number, default: 50 },
+    photos: { type: [String], default: [] },
+    locale: { type: String, enum: LOCALE_CODES, default: "en" },
+    location: { type: pointSchema, default: undefined },
+    lastActiveAt: { type: Date, default: Date.now },
+  },
+  { timestamps: true }
+);
+
+userSchema.index({ location: "2dsphere" });
+
+export const User = mongoose.model("User", userSchema);

@@ -1,0 +1,62 @@
+{
+  "app": {
+    "tagline": "Poznej lidi, kteří ti rozumí."
+  },
+  "nav": {
+    "discover": "Objevuj",
+    "matches": "Shody",
+    "profile": "Profil"
+  },
+  "auth": {
+    "signIn": "Přihlásit se",
+    "signUp": "Vytvořit účet",
+    "email": "E-mail",
+    "password": "Heslo",
+    "name": "Jméno",
+    "birthDate": "Datum narození (RRRR-MM-DD)",
+    "noAccount": "Jsi tu nový? Vytvoř si účet",
+    "haveAccount": "Už máš účet? Přihlas se",
+    "signOut": "Odhlásit se"
+  },
+  "profile": {
+    "bio": "O mně",
+    "gender": "Jsem",
+    "interestedIn": "Ukazuj mi",
+    "maxDistance": "Maximální vzdálenost: {{km}} km",
+    "save": "Uložit",
+    "distanceAway": "{{km}} km odsud"
+  },
+  "gender": {
+    "woman": "Žena",
+    "man": "Muž",
+    "nonbinary": "Nebinární"
+  },
+  "swipe": {
+    "like": "Líbí se mi",
+    "pass": "Přeskočit",
+    "itsAMatch": "Máte shodu!",
+    "matchWith": "Ty a {{name}} se navzájem líbíte.",
+    "empty": "V okolí teď nikdo další není. Zkus to později."
+  },
+  "chat": {
+    "placeholder": "Napiš zprávu…",
+    "send": "Odeslat",
+    "empty": "Zatím žádné shody. Swipuj dál!"
+  },
+  "safety": {
+    "report": "Nahlásit",
+    "block": "Zablokovat"
+  },
+  "settings": {
+    "language": "Jazyk"
+  },
+  "errors": {
+    "generic": "Něco se pokazilo. Zkus to znovu.",
+    "mustBe18": "Pro používání Qup Dating ti musí být alespoň 18 let.",
+    "invalidEmail": "Zadej platnou e-mailovou adresu.",
+    "passwordShort": "Heslo musí mít alespoň 8 znaků.",
+    "wrongLogin": "Nesprávný e-mail nebo heslo.",
+    "emailTaken": "Účet s tímto e-mailem už existuje.",
+    "required": "Toto pole je povinné."
+  }
+}

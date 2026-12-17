@@ -1,0 +1,62 @@
+{
+  "app": {
+    "tagline": "Iepazīsti cilvēkus, kas tevi saprot."
+  },
+  "nav": {
+    "discover": "Atklāj",
+    "matches": "Sakritības",
+    "profile": "Profils"
+  },
+  "auth": {
+    "signIn": "Pieslēgties",
+    "signUp": "Izveidot kontu",
+    "email": "E-pasts",
+    "password": "Parole",
+    "name": "Vārds",
+    "birthDate": "Dzimšanas datums (GGGG-MM-DD)",
+    "noAccount": "Esi jauns? Izveido kontu",
+    "haveAccount": "Jau ir konts? Pieslēdzies",
+    "signOut": "Atslēgties"
+  },
+  "profile": {
+    "bio": "Par mani",
+    "gender": "Es esmu",
+    "interestedIn": "Rādīt man",
+    "maxDistance": "Maksimālais attālums: {{km}} km",
+    "save": "Saglabāt",
+    "distanceAway": "{{km}} km attālumā"
+  },
+  "gender": {
+    "woman": "Sieviete",
+    "man": "Vīrietis",
+    "nonbinary": "Nebinārs"
+  },
+  "swipe": {
+    "like": "Patīk",
+    "pass": "Izlaist",
+    "itsAMatch": "Jums ir sakritība!",
+    "matchWith": "Tu un {{name}} patīkat viens otram.",
+    "empty": "Pašlaik tuvumā vairs neviena nav. Ieskaties vēlāk."
+  },
+  "chat": {
+    "placeholder": "Raksti ziņu…",
+    "send": "Sūtīt",
+    "empty": "Vēl nav sakritību. Turpini vilkt!"
+  },
+  "safety": {
+    "report": "Ziņot",
+    "block": "Bloķēt"
+  },
+  "settings": {
+    "language": "Valoda"
+  },
+  "errors": {
+    "generic": "Kaut kas nogāja greizi. Mēģini vēlreiz.",
+    "mustBe18": "Lai lietotu Qup Dating, tev jābūt vismaz 18 gadus vecam.",
+    "invalidEmail": "Ievadi derīgu e-pasta adresi.",
+    "passwordShort": "Parolē jābūt vismaz 8 rakstzīmēm.",
+    "wrongLogin": "Nepareizs e-pasts vai parole.",
+    "emailTaken": "Konts ar šo e-pastu jau pastāv.",
+    "required": "Šis lauks ir obligāts."
+  }
+}

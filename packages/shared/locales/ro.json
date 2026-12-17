@@ -1,0 +1,62 @@
+{
+  "app": {
+    "tagline": "Cunoaște oameni care te înțeleg."
+  },
+  "nav": {
+    "discover": "Descoperă",
+    "matches": "Potriviri",
+    "profile": "Profil"
+  },
+  "auth": {
+    "signIn": "Conectează-te",
+    "signUp": "Creează cont",
+    "email": "E-mail",
+    "password": "Parolă",
+    "name": "Prenume",
+    "birthDate": "Data nașterii (AAAA-LL-ZZ)",
+    "noAccount": "Ești nou aici? Creează un cont",
+    "haveAccount": "Ai deja un cont? Conectează-te",
+    "signOut": "Deconectează-te"
+  },
+  "profile": {
+    "bio": "Despre mine",
+    "gender": "Sunt",
+    "interestedIn": "Arată-mi",
+    "maxDistance": "Distanță maximă: {{km}} km",
+    "save": "Salvează",
+    "distanceAway": "La {{km}} km"
+  },
+  "gender": {
+    "woman": "Femeie",
+    "man": "Bărbat",
+    "nonbinary": "Non-binar"
+  },
+  "swipe": {
+    "like": "Îmi place",
+    "pass": "Treci peste",
+    "itsAMatch": "E o potrivire!",
+    "matchWith": "Tu și {{name}} vă plăceți reciproc.",
+    "empty": "Nu mai sunt alte persoane în apropiere acum. Revino mai târziu."
+  },
+  "chat": {
+    "placeholder": "Scrie un mesaj…",
+    "send": "Trimite",
+    "empty": "Încă nu ai potriviri. Continuă să glisezi!"
+  },
+  "safety": {
+    "report": "Raportează",
+    "block": "Blochează"
+  },
+  "settings": {
+    "language": "Limbă"
+  },
+  "errors": {
+    "generic": "Ceva n-a mers bine. Încearcă din nou.",
+    "mustBe18": "Trebuie să ai cel puțin 18 ani pentru a folosi Qup Dating.",
+    "invalidEmail": "Introdu o adresă de e-mail validă.",
+    "passwordShort": "Parola trebuie să aibă cel puțin 8 caractere.",
+    "wrongLogin": "E-mail sau parolă greșită.",
+    "emailTaken": "Există deja un cont cu acest e-mail.",
+    "required": "Acest câmp este obligatoriu."
+  }
+}

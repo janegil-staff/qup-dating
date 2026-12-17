@@ -1,0 +1,62 @@
+{
+  "app": {
+    "tagline": "Tapaa ihmisiä, jotka ymmärtävät sinua."
+  },
+  "nav": {
+    "discover": "Löydä",
+    "matches": "Osumat",
+    "profile": "Profiili"
+  },
+  "auth": {
+    "signIn": "Kirjaudu sisään",
+    "signUp": "Luo tili",
+    "email": "Sähköposti",
+    "password": "Salasana",
+    "name": "Etunimi",
+    "birthDate": "Syntymäaika (VVVV-KK-PP)",
+    "noAccount": "Uusi täällä? Luo tili",
+    "haveAccount": "Onko sinulla jo tili? Kirjaudu sisään",
+    "signOut": "Kirjaudu ulos"
+  },
+  "profile": {
+    "bio": "Tietoa minusta",
+    "gender": "Olen",
+    "interestedIn": "Näytä minulle",
+    "maxDistance": "Enimmäisetäisyys: {{km}} km",
+    "save": "Tallenna",
+    "distanceAway": "{{km}} km päässä"
+  },
+  "gender": {
+    "woman": "Nainen",
+    "man": "Mies",
+    "nonbinary": "Muunsukupuolinen"
+  },
+  "swipe": {
+    "like": "Tykkää",
+    "pass": "Ohita",
+    "itsAMatch": "Osuma!",
+    "matchWith": "Sinä ja {{name}} tykkäätte toisistanne.",
+    "empty": "Lähistöllä ei ole juuri nyt enempää ihmisiä. Katso myöhemmin uudelleen."
+  },
+  "chat": {
+    "placeholder": "Kirjoita viesti…",
+    "send": "Lähetä",
+    "empty": "Ei vielä osumia. Jatka pyyhkäisemistä!"
+  },
+  "safety": {
+    "report": "Ilmoita",
+    "block": "Estä"
+  },
+  "settings": {
+    "language": "Kieli"
+  },
+  "errors": {
+    "generic": "Jokin meni pieleen. Yritä uudelleen.",
+    "mustBe18": "Sinun on oltava vähintään 18-vuotias käyttääksesi Qup Datingia.",
+    "invalidEmail": "Anna kelvollinen sähköpostiosoite.",
+    "passwordShort": "Salasanassa on oltava vähintään 8 merkkiä.",
+    "wrongLogin": "Väärä sähköposti tai salasana.",
+    "emailTaken": "Tällä sähköpostilla on jo tili.",
+    "required": "Tämä kenttä on pakollinen."
+  }
+}

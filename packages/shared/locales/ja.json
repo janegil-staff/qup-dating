@@ -1,0 +1,62 @@
+{
+  "app": {
+    "tagline": "あなたを分かってくれる人と出会おう。"
+  },
+  "nav": {
+    "discover": "見つける",
+    "matches": "マッチ",
+    "profile": "プロフィール"
+  },
+  "auth": {
+    "signIn": "ログイン",
+    "signUp": "アカウントを作成",
+    "email": "メールアドレス",
+    "password": "パスワード",
+    "name": "名前",
+    "birthDate": "生年月日（YYYY-MM-DD）",
+    "noAccount": "はじめての方はアカウントを作成",
+    "haveAccount": "アカウントをお持ちの方はログイン",
+    "signOut": "ログアウト"
+  },
+  "profile": {
+    "bio": "自己紹介",
+    "gender": "性別",
+    "interestedIn": "表示する相手",
+    "maxDistance": "最大距離：{{km}} km",
+    "save": "保存",
+    "distanceAway": "{{km}} km 先"
+  },
+  "gender": {
+    "woman": "女性",
+    "man": "男性",
+    "nonbinary": "ノンバイナリー"
+  },
+  "swipe": {
+    "like": "いいね",
+    "pass": "スキップ",
+    "itsAMatch": "マッチしました！",
+    "matchWith": "あなたと{{name}}さんはお互いにいいねしました。",
+    "empty": "近くにいる人は今のところいません。また後で確認してください。"
+  },
+  "chat": {
+    "placeholder": "メッセージを入力…",
+    "send": "送信",
+    "empty": "まだマッチはありません。スワイプを続けましょう！"
+  },
+  "safety": {
+    "report": "通報",
+    "block": "ブロック"
+  },
+  "settings": {
+    "language": "言語"
+  },
+  "errors": {
+    "generic": "問題が発生しました。もう一度お試しください。",
+    "mustBe18": "Qup Datingを利用するには18歳以上である必要があります。",
+    "invalidEmail": "有効なメールアドレスを入力してください。",
+    "passwordShort": "パスワードは8文字以上にしてください。",
+    "wrongLogin": "メールアドレスまたはパスワードが違います。",
+    "emailTaken": "このメールアドレスのアカウントはすでに存在します。",
+    "required": "この項目は必須です。"
+  }
+}

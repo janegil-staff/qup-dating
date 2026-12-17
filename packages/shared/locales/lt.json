@@ -1,0 +1,62 @@
+{
+  "app": {
+    "tagline": "Susipažink su žmonėmis, kurie tave supranta."
+  },
+  "nav": {
+    "discover": "Atrask",
+    "matches": "Poros",
+    "profile": "Profilis"
+  },
+  "auth": {
+    "signIn": "Prisijungti",
+    "signUp": "Sukurti paskyrą",
+    "email": "El. paštas",
+    "password": "Slaptažodis",
+    "name": "Vardas",
+    "birthDate": "Gimimo data (MMMM-MM-DD)",
+    "noAccount": "Esi naujas? Sukurk paskyrą",
+    "haveAccount": "Jau turi paskyrą? Prisijunk",
+    "signOut": "Atsijungti"
+  },
+  "profile": {
+    "bio": "Apie mane",
+    "gender": "Aš esu",
+    "interestedIn": "Rodyti man",
+    "maxDistance": "Didžiausias atstumas: {{km}} km",
+    "save": "Išsaugoti",
+    "distanceAway": "Už {{km}} km"
+  },
+  "gender": {
+    "woman": "Moteris",
+    "man": "Vyras",
+    "nonbinary": "Nebinarinis asmuo"
+  },
+  "swipe": {
+    "like": "Patinka",
+    "pass": "Praleisti",
+    "itsAMatch": "Jūs pora!",
+    "matchWith": "Tu ir {{name}} patinkate vienas kitam.",
+    "empty": "Šiuo metu netoliese daugiau nieko nėra. Užsuk vėliau."
+  },
+  "chat": {
+    "placeholder": "Rašyk žinutę…",
+    "send": "Siųsti",
+    "empty": "Kol kas porų nėra. Brauk toliau!"
+  },
+  "safety": {
+    "report": "Pranešti",
+    "block": "Blokuoti"
+  },
+  "settings": {
+    "language": "Kalba"
+  },
+  "errors": {
+    "generic": "Kažkas nepavyko. Bandyk dar kartą.",
+    "mustBe18": "Norėdamas naudotis Qup Dating, turi būti bent 18 metų.",
+    "invalidEmail": "Įvesk galiojantį el. pašto adresą.",
+    "passwordShort": "Slaptažodį turi sudaryti bent 8 simboliai.",
+    "wrongLogin": "Neteisingas el. paštas arba slaptažodis.",
+    "emailTaken": "Paskyra su šiuo el. paštu jau yra.",
+    "required": "Šis laukas privalomas."
+  }
+}

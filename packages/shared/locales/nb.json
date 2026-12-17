@@ -1,0 +1,62 @@
+{
+  "app": {
+    "tagline": "Møt folk som forstår deg."
+  },
+  "nav": {
+    "discover": "Oppdag",
+    "matches": "Matcher",
+    "profile": "Profil"
+  },
+  "auth": {
+    "signIn": "Logg inn",
+    "signUp": "Opprett konto",
+    "email": "E-post",
+    "password": "Passord",
+    "name": "Fornavn",
+    "birthDate": "Fødselsdato (ÅÅÅÅ-MM-DD)",
+    "noAccount": "Ny her? Opprett en konto",
+    "haveAccount": "Har du allerede en konto? Logg inn",
+    "signOut": "Logg ut"
+  },
+  "profile": {
+    "bio": "Om meg",
+    "gender": "Jeg er",
+    "interestedIn": "Vis meg",
+    "maxDistance": "Maks avstand: {{km}} km",
+    "save": "Lagre",
+    "distanceAway": "{{km}} km unna"
+  },
+  "gender": {
+    "woman": "Kvinne",
+    "man": "Mann",
+    "nonbinary": "Ikke-binær"
+  },
+  "swipe": {
+    "like": "Liker",
+    "pass": "Hopp over",
+    "itsAMatch": "Det er en match!",
+    "matchWith": "Du og {{name}} liker hverandre.",
+    "empty": "Ingen flere i nærheten akkurat nå. Sjekk igjen senere."
+  },
+  "chat": {
+    "placeholder": "Skriv en melding …",
+    "send": "Send",
+    "empty": "Ingen matcher ennå. Fortsett å sveipe!"
+  },
+  "safety": {
+    "report": "Rapporter",
+    "block": "Blokker"
+  },
+  "settings": {
+    "language": "Språk"
+  },
+  "errors": {
+    "generic": "Noe gikk galt. Prøv igjen.",
+    "mustBe18": "Du må være 18 år eller eldre for å bruke Qup Dating.",
+    "invalidEmail": "Skriv inn en gyldig e-postadresse.",
+    "passwordShort": "Passordet må ha minst 8 tegn.",
+    "wrongLogin": "Feil e-post eller passord.",
+    "emailTaken": "Det finnes allerede en konto med denne e-postadressen.",
+    "required": "Dette feltet må fylles ut."
+  }
+}

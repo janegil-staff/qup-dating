@@ -1,0 +1,62 @@
+{
+  "app": {
+    "tagline": "遇见懂你的人。"
+  },
+  "nav": {
+    "discover": "发现",
+    "matches": "配对",
+    "profile": "个人资料"
+  },
+  "auth": {
+    "signIn": "登录",
+    "signUp": "创建账号",
+    "email": "电子邮箱",
+    "password": "密码",
+    "name": "名字",
+    "birthDate": "出生日期（YYYY-MM-DD）",
+    "noAccount": "新用户？创建账号",
+    "haveAccount": "已有账号？登录",
+    "signOut": "退出登录"
+  },
+  "profile": {
+    "bio": "关于我",
+    "gender": "我是",
+    "interestedIn": "向我展示",
+    "maxDistance": "最大距离：{{km}} 公里",
+    "save": "保存",
+    "distanceAway": "距离 {{km}} 公里"
+  },
+  "gender": {
+    "woman": "女性",
+    "man": "男性",
+    "nonbinary": "非二元性别"
+  },
+  "swipe": {
+    "like": "喜欢",
+    "pass": "跳过",
+    "itsAMatch": "配对成功！",
+    "matchWith": "你和 {{name}} 互相喜欢。",
+    "empty": "附近暂时没有更多的人了，请稍后再来看看。"
+  },
+  "chat": {
+    "placeholder": "输入消息…",
+    "send": "发送",
+    "empty": "还没有配对，继续滑动吧！"
+  },
+  "safety": {
+    "report": "举报",
+    "block": "屏蔽"
+  },
+  "settings": {
+    "language": "语言"
+  },
+  "errors": {
+    "generic": "出了点问题，请重试。",
+    "mustBe18": "你必须年满 18 岁才能使用 Qup Dating。",
+    "invalidEmail": "请输入有效的电子邮箱地址。",
+    "passwordShort": "密码至少需要 8 个字符。",
+    "wrongLogin": "邮箱或密码错误。",
+    "emailTaken": "该邮箱已注册账号。",
+    "required": "此项为必填项。"
+  }
+}

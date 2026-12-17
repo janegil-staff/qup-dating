@@ -1,0 +1,62 @@
+{
+  "app": {
+    "tagline": "Upoznaj ljude koji te razumiju."
+  },
+  "nav": {
+    "discover": "Otkrij",
+    "matches": "Podudaranja",
+    "profile": "Profil"
+  },
+  "auth": {
+    "signIn": "Prijava",
+    "signUp": "Izradi račun",
+    "email": "E-pošta",
+    "password": "Lozinka",
+    "name": "Ime",
+    "birthDate": "Datum rođenja (GGGG-MM-DD)",
+    "noAccount": "Novi si ovdje? Izradi račun",
+    "haveAccount": "Već imaš račun? Prijavi se",
+    "signOut": "Odjava"
+  },
+  "profile": {
+    "bio": "O meni",
+    "gender": "Ja sam",
+    "interestedIn": "Prikaži mi",
+    "maxDistance": "Najveća udaljenost: {{km}} km",
+    "save": "Spremi",
+    "distanceAway": "{{km}} km od tebe"
+  },
+  "gender": {
+    "woman": "Žena",
+    "man": "Muškarac",
+    "nonbinary": "Nebinarna osoba"
+  },
+  "swipe": {
+    "like": "Sviđa mi se",
+    "pass": "Preskoči",
+    "itsAMatch": "Podudaranje!",
+    "matchWith": "Ti i {{name}} sviđate se jedno drugome.",
+    "empty": "Trenutačno nema više ljudi u blizini. Provjeri kasnije."
+  },
+  "chat": {
+    "placeholder": "Napiši poruku…",
+    "send": "Pošalji",
+    "empty": "Još nemaš podudaranja. Nastavi listati!"
+  },
+  "safety": {
+    "report": "Prijavi korisnika",
+    "block": "Blokiraj"
+  },
+  "settings": {
+    "language": "Jezik"
+  },
+  "errors": {
+    "generic": "Nešto je pošlo po zlu. Pokušaj ponovno.",
+    "mustBe18": "Za korištenje Qup Datinga moraš imati najmanje 18 godina.",
+    "invalidEmail": "Unesi valjanu adresu e-pošte.",
+    "passwordShort": "Lozinka mora imati najmanje 8 znakova.",
+    "wrongLogin": "Pogrešna e-pošta ili lozinka.",
+    "emailTaken": "Račun s ovom e-poštom već postoji.",
+    "required": "Ovo je polje obavezno."
+  }
+}

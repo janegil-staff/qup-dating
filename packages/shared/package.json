@@ -1,0 +1,19 @@
+{
+  "name": "@qup-dating/shared",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./languages": "./src/languages.js",
+    "./schemas": "./src/schemas.js",
+    "./i18n": "./src/i18n.js",
+    "./messages": "./src/messages.js",
+    "./api": "./src/apiClient.js"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "dependencies": {
+    "zod": "^4.6.7"
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "app": {
+    "tagline": "הכירו אנשים שמבינים אתכם."
+  },
+  "nav": {
+    "discover": "גילוי",
+    "matches": "התאמות",
+    "profile": "פרופיל"
+  },
+  "auth": {
+    "signIn": "התחברות",
+    "signUp": "יצירת חשבון",
+    "email": "אימייל",
+    "password": "סיסמה",
+    "name": "שם פרטי",
+    "birthDate": "תאריך לידה (YYYY-MM-DD)",
+    "noAccount": "חדשים כאן? צרו חשבון",
+    "haveAccount": "כבר יש לכם חשבון? התחברו",
+    "signOut": "התנתקות"
+  },
+  "profile": {
+    "bio": "קצת עליי",
+    "gender": "אני",
+    "interestedIn": "הצג לי",
+    "maxDistance": "מרחק מרבי: {{km}} ק\"מ",
+    "save": "שמירה",
+    "distanceAway": "במרחק {{km}} ק\"מ"
+  },
+  "gender": {
+    "woman": "אישה",
+    "man": "גבר",
+    "nonbinary": "א-בינארי"
+  },
+  "swipe": {
+    "like": "לייק",
+    "pass": "דילוג",
+    "itsAMatch": "יש התאמה!",
+    "matchWith": "את/ה ו{{name}} אוהבים זה את זה.",
+    "empty": "אין כרגע אנשים נוספים בסביבה. נסו שוב מאוחר יותר."
+  },
+  "chat": {
+    "placeholder": "כתבו הודעה…",
+    "send": "שליחה",
+    "empty": "עדיין אין התאמות. המשיכו להחליק!"
+  },
+  "safety": {
+    "report": "דיווח",
+    "block": "חסימה"
+  },
+  "settings": {
+    "language": "שפה"
+  },
+  "errors": {
+    "generic": "משהו השתבש. נסו שוב.",
+    "mustBe18": "כדי להשתמש ב-Qup Dating עליכם להיות בני 18 ומעלה.",
+    "invalidEmail": "הזינו כתובת אימייל תקינה.",
+    "passwordShort": "הסיסמה חייבת להכיל לפחות 8 תווים.",
+    "wrongLogin": "אימייל או סיסמה שגויים.",
+    "emailTaken": "כבר קיים חשבון עם האימייל הזה.",
+    "required": "זהו שדה חובה."
+  }
+}

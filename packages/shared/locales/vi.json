@@ -1,0 +1,62 @@
+{
+  "app": {
+    "tagline": "Gặp gỡ những người hiểu bạn."
+  },
+  "nav": {
+    "discover": "Khám phá",
+    "matches": "Tương hợp",
+    "profile": "Hồ sơ"
+  },
+  "auth": {
+    "signIn": "Đăng nhập",
+    "signUp": "Tạo tài khoản",
+    "email": "Email",
+    "password": "Mật khẩu",
+    "name": "Tên",
+    "birthDate": "Ngày sinh (YYYY-MM-DD)",
+    "noAccount": "Bạn mới đến? Tạo tài khoản",
+    "haveAccount": "Đã có tài khoản? Đăng nhập",
+    "signOut": "Đăng xuất"
+  },
+  "profile": {
+    "bio": "Giới thiệu về tôi",
+    "gender": "Tôi là",
+    "interestedIn": "Cho tôi xem",
+    "maxDistance": "Khoảng cách tối đa: {{km}} km",
+    "save": "Lưu",
+    "distanceAway": "Cách {{km}} km"
+  },
+  "gender": {
+    "woman": "Nữ",
+    "man": "Nam",
+    "nonbinary": "Phi nhị giới"
+  },
+  "swipe": {
+    "like": "Thích",
+    "pass": "Bỏ qua",
+    "itsAMatch": "Tương hợp rồi!",
+    "matchWith": "Bạn và {{name}} đã thích nhau.",
+    "empty": "Hiện không còn ai ở gần bạn. Hãy quay lại sau."
+  },
+  "chat": {
+    "placeholder": "Viết tin nhắn…",
+    "send": "Gửi",
+    "empty": "Chưa có tương hợp nào. Tiếp tục vuốt nhé!"
+  },
+  "safety": {
+    "report": "Báo cáo",
+    "block": "Chặn"
+  },
+  "settings": {
+    "language": "Ngôn ngữ"
+  },
+  "errors": {
+    "generic": "Đã xảy ra lỗi. Vui lòng thử lại.",
+    "mustBe18": "Bạn phải từ 18 tuổi trở lên để sử dụng Qup Dating.",
+    "invalidEmail": "Nhập địa chỉ email hợp lệ.",
+    "passwordShort": "Mật khẩu phải có ít nhất 8 ký tự.",
+    "wrongLogin": "Email hoặc mật khẩu không đúng.",
+    "emailTaken": "Đã có tài khoản dùng email này.",
+    "required": "Trường này là bắt buộc."
+  }
+}

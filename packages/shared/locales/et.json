@@ -1,0 +1,62 @@
+{
+  "app": {
+    "tagline": "Kohtu inimestega, kes sind mõistavad."
+  },
+  "nav": {
+    "discover": "Avasta",
+    "matches": "Sobivused",
+    "profile": "Profiil"
+  },
+  "auth": {
+    "signIn": "Logi sisse",
+    "signUp": "Loo konto",
+    "email": "E-post",
+    "password": "Parool",
+    "name": "Eesnimi",
+    "birthDate": "Sünnikuupäev (AAAA-KK-PP)",
+    "noAccount": "Oled siin uus? Loo konto",
+    "haveAccount": "Sul on juba konto? Logi sisse",
+    "signOut": "Logi välja"
+  },
+  "profile": {
+    "bio": "Minust",
+    "gender": "Ma olen",
+    "interestedIn": "Näita mulle",
+    "maxDistance": "Suurim kaugus: {{km}} km",
+    "save": "Salvesta",
+    "distanceAway": "{{km}} km kaugusel"
+  },
+  "gender": {
+    "woman": "Naine",
+    "man": "Mees",
+    "nonbinary": "Mittebinaarne"
+  },
+  "swipe": {
+    "like": "Meeldib",
+    "pass": "Jäta vahele",
+    "itsAMatch": "Sobivus!",
+    "matchWith": "Sina ja {{name}} meeldite teineteisele.",
+    "empty": "Praegu pole läheduses rohkem inimesi. Vaata hiljem uuesti."
+  },
+  "chat": {
+    "placeholder": "Kirjuta sõnum…",
+    "send": "Saada",
+    "empty": "Sobivusi veel pole. Jätka libistamist!"
+  },
+  "safety": {
+    "report": "Teata",
+    "block": "Blokeeri"
+  },
+  "settings": {
+    "language": "Keel"
+  },
+  "errors": {
+    "generic": "Midagi läks valesti. Proovi uuesti.",
+    "mustBe18": "Qup Datingu kasutamiseks pead olema vähemalt 18-aastane.",
+    "invalidEmail": "Sisesta kehtiv e-posti aadress.",
+    "passwordShort": "Parool peab olema vähemalt 8 tähemärki pikk.",
+    "wrongLogin": "Vale e-post või parool.",
+    "emailTaken": "Selle e-postiga konto on juba olemas.",
+    "required": "See väli on kohustuslik."
+  }
+}
