@@ -71,6 +71,13 @@ export function createApi({ baseUrl = "", getToken } = {}) {
     // Safety
     block: (userId) => request("POST", "/safety/block", { userId }),
     report: (userId, reason, details) => request("POST", "/safety/report", { userId, reason, details }),
+
+    // Admin (role "admin" only)
+    adminSummary: () => request("GET", "/admin/summary"),
+    adminReports: (status = "open") => request("GET", `/admin/reports?status=${encodeURIComponent(status)}`),
+    adminReport: (id) => request("GET", `/admin/reports/${id}`),
+    adminResolve: (id, action, note) => request("POST", `/admin/reports/${id}/resolve`, { action, note }),
+    adminUnban: (userId) => request("POST", `/admin/users/${userId}/unban`),
   };
 }
 

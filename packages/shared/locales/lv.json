@@ -68,7 +68,8 @@
     "emailTaken": "Konts ar šo e-pastu jau pastāv.",
     "required": "Šis lauks ir obligāts.",
     "photoLimit": "Tev var būt līdz 6 fotoattēliem.",
-    "photoUpload": "Fotoattēlu neizdevās augšupielādēt. Mēģini citu."
+    "photoUpload": "Fotoattēlu neizdevās augšupielādēt. Mēģini citu.",
+    "banned": "Šis konts ir apturēts."
   },
   "landing": {
     "subtitle": "Velc, atrodi sakritības un tērzē ar cilvēkiem tuvumā savā valodā.",

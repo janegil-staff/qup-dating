@@ -7,6 +7,9 @@ import { LOCALE_CODES } from "./languages.js";
 export const MIN_AGE = 18;
 export const GENDERS = ["woman", "man", "nonbinary"];
 export const REPORT_REASONS = ["spam", "fake", "harassment", "underage", "other"];
+export const REPORT_STATUSES = ["open", "dismissed", "actioned"];
+/** What an admin does with a report: no rule broken, remove all their photos, or ban the account. */
+export const REPORT_ACTIONS = ["dismiss", "photos", "ban"];
 
 /** Age in whole years on `today` for a "YYYY-MM-DD" birth date. */
 export function ageFrom(birthDate, today = new Date()) {
@@ -81,4 +84,10 @@ export const reportSchema = z.object({
   userId: objectId,
   reason: z.enum(REPORT_REASONS),
   details: z.string().trim().max(1000).optional(),
+});
+
+// Admin: handling a report
+export const resolveReportSchema = z.object({
+  action: z.enum(REPORT_ACTIONS),
+  note: z.string().trim().max(1000).optional(),
 });

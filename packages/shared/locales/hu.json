@@ -68,7 +68,8 @@
     "emailTaken": "Ezzel az e-mail-címmel már létezik fiók.",
     "required": "Ez a mező kötelező.",
     "photoLimit": "Legfeljebb 6 fotód lehet.",
-    "photoUpload": "A fotót nem sikerült feltölteni. Próbálj ki egy másikat."
+    "photoUpload": "A fotót nem sikerült feltölteni. Próbálj ki egy másikat.",
+    "banned": "Ezt a fiókot felfüggesztették."
   },
   "landing": {
     "subtitle": "Lapozz, találj párt és csevegj a közeledben lévőkkel, a saját nyelveden.",

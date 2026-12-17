@@ -28,6 +28,9 @@ export async function markRead(matchId, userId) {
   return at;
 }
 
+/** Exists and isn't banned. */
+export const allowed = async (userId) => Boolean(await User.exists({ _id: userId, bannedAt: null }));
+
 export const touch = (userId) => User.updateOne({ _id: userId }, { $set: { lastActiveAt: new Date() } });
 
 /**

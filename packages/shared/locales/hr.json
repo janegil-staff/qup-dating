@@ -68,7 +68,8 @@
     "emailTaken": "Račun s ovom e-poštom već postoji.",
     "required": "Ovo je polje obavezno.",
     "photoLimit": "Možeš imati do 6 fotografija.",
-    "photoUpload": "Fotografiju nije moguće prenijeti. Pokušaj s drugom."
+    "photoUpload": "Fotografiju nije moguće prenijeti. Pokušaj s drugom.",
+    "banned": "Ovaj je račun suspendiran."
   },
   "landing": {
     "subtitle": "Listaj, spajaj se i dopisuj s ljudima u blizini, na svom jeziku.",

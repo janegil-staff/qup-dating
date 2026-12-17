@@ -32,6 +32,9 @@ const userSchema = new mongoose.Schema(
     location: { type: pointSchema, default: undefined },
     lastActiveAt: { type: Date, default: Date.now },
     pushTokens: { type: [String], default: [], select: false }, // Expo push tokens, one per device
+    role: { type: String, enum: ["user", "admin"], default: "user" }, // admins handle reports (npm run admin)
+    bannedAt: { type: Date, default: null }, // banned people can't sign in and are hidden everywhere
+    banReason: { type: String, default: null },
     seed: { type: Boolean, default: false, index: true }, // test data from scripts/seed.js
   },
   { timestamps: true }

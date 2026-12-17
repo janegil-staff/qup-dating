@@ -12,7 +12,14 @@ export async function requireAuth(req, res, next) {
 
   const user = await User.findById(userId);
   if (!user) throw new HttpError(401, "errors.generic");
+  if (user.bannedAt) throw new HttpError(403, "errors.banned");
 
   req.user = user;
+  next();
+}
+
+/** After requireAuth: only admins (role "admin", set with npm run admin). */
+export function requireAdmin(req, res, next) {
+  if (req.user?.role !== "admin") throw new HttpError(403, "errors.generic");
   next();
 }

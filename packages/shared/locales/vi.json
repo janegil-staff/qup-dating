@@ -68,7 +68,8 @@
     "emailTaken": "Đã có tài khoản dùng email này.",
     "required": "Trường này là bắt buộc.",
     "photoLimit": "Bạn có thể có tối đa 6 ảnh.",
-    "photoUpload": "Không thể tải ảnh lên. Hãy thử ảnh khác."
+    "photoUpload": "Không thể tải ảnh lên. Hãy thử ảnh khác.",
+    "banned": "Tài khoản này đã bị đình chỉ."
   },
   "landing": {
     "subtitle": "Vuốt, tương hợp và trò chuyện với những người ở gần, bằng ngôn ngữ của bạn.",

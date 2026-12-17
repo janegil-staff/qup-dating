@@ -33,6 +33,7 @@ export async function login(req, res) {
   const user = await User.findOne({ email }).select("+passwordHash");
   const ok = user && (await bcrypt.compare(password, user.passwordHash));
   if (!ok) throw new HttpError(401, "errors.wrongLogin");
+  if (user.bannedAt) throw new HttpError(403, "errors.banned");
 
   user.lastActiveAt = new Date();
   await user.save();

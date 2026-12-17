@@ -68,7 +68,8 @@
     "emailTaken": "Det finns redan ett konto med den här e-postadressen.",
     "required": "Det här fältet måste fyllas i.",
     "photoLimit": "Du kan ha upp till 6 bilder.",
-    "photoUpload": "Bilden kunde inte laddas upp. Prova en annan."
+    "photoUpload": "Bilden kunde inte laddas upp. Prova en annan.",
+    "banned": "Det här kontot har stängts av."
   },
   "landing": {
     "subtitle": "Svep, matcha och chatta med folk i närheten, på ditt eget språk.",

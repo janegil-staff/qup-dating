@@ -10,6 +10,8 @@ const sockets = new Map(); // userId → number of open connections
 
 export const isOnline = (userId) => (sockets.get(String(userId)) ?? 0) > 0;
 export const emitToUser = (userId, event, payload) => io?.to(`user:${userId}`).emit(event, payload);
+/** Closes every connection of this user, e.g. when they are banned. */
+export const disconnectUser = (userId) => io?.in(`user:${userId}`).disconnectSockets(true);
 
 /**
  * deps:
@@ -17,13 +19,14 @@ export const emitToUser = (userId, event, payload) => io?.to(`user:${userId}`).e
  *   peersOf(userId)               → ids of everyone userId has a match with (they see the online dot)
  *   markRead(matchId, userId)     → Date the chat was read
  *   touch(userId)                 → saves lastActiveAt when the last device disconnects
+ *   allowed(userId)               → false for banned or deleted accounts (optional)
  */
-export function initRealtime(httpServer, { corsOrigins = [], otherInMatch, peersOf, markRead, touch }) {
+export function initRealtime(httpServer, { corsOrigins = [], otherInMatch, peersOf, markRead, touch, allowed = async () => true }) {
   io = new Server(httpServer, { cors: { origin: corsOrigins, credentials: true } });
 
-  io.use((socket, next) => {
+  io.use(async (socket, next) => {
     const userId = verifyToken(socket.handshake.auth?.token, { realtime: true });
-    if (!userId) return next(new Error("unauthorized"));
+    if (!userId || !(await allowed(userId).catch(() => false))) return next(new Error("unauthorized"));
     socket.data.userId = userId;
     next();
   });

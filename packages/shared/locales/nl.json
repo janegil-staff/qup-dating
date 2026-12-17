@@ -68,7 +68,8 @@
     "emailTaken": "Er bestaat al een account met dit e-mailadres.",
     "required": "Dit veld is verplicht.",
     "photoLimit": "Je kunt maximaal 6 foto's hebben.",
-    "photoUpload": "De foto kon niet worden geüpload. Probeer een andere."
+    "photoUpload": "De foto kon niet worden geüpload. Probeer een andere.",
+    "banned": "Dit account is geschorst."
   },
   "landing": {
     "subtitle": "Swipe, match en chat met mensen in de buurt, in je eigen taal.",

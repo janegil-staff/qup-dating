@@ -68,7 +68,8 @@
     "emailTaken": "Există deja un cont cu acest e-mail.",
     "required": "Acest câmp este obligatoriu.",
     "photoLimit": "Poți avea până la 6 fotografii.",
-    "photoUpload": "Fotografia nu a putut fi încărcată. Încearcă alta."
+    "photoUpload": "Fotografia nu a putut fi încărcată. Încearcă alta.",
+    "banned": "Acest cont a fost suspendat."
   },
   "landing": {
     "subtitle": "Glisează, potrivește-te și conversează cu oameni din apropiere, în limba ta.",

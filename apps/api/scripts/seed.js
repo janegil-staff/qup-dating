@@ -58,7 +58,7 @@ try {
   const profiles = data.users.length - 1;
 
   console.log(`Added ${profiles} profiles (${by("woman")} women, ${by("man")} men, ${by("nonbinary")} non-binary), each with their own photo, plus the test account.`);
-  console.log(`${added.likes} likes and ${added.matches} match with ${added.messages} messages.`);
+  console.log(`${added.likes} likes, ${added.matches} matches with ${added.messages} messages, and ${added.reports} open reports for the admin page.`);
   console.log("");
   console.log(`  Sign in as ${TEST_EMAIL} / ${SEED_PASSWORD}`);
   console.log("  Several people in Discover already like you, so liking them back gives a match.");

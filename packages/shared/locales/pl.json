@@ -68,7 +68,8 @@
     "emailTaken": "Konto z tym adresem e-mail już istnieje.",
     "required": "To pole jest wymagane.",
     "photoLimit": "Możesz mieć maksymalnie 6 zdjęć.",
-    "photoUpload": "Nie udało się przesłać zdjęcia. Spróbuj innego."
+    "photoUpload": "Nie udało się przesłać zdjęcia. Spróbuj innego.",
+    "banned": "To konto zostało zawieszone."
   },
   "landing": {
     "subtitle": "Przesuwaj, dopasowuj się i rozmawiaj z ludźmi w pobliżu, w swoim języku.",

@@ -31,7 +31,7 @@ export async function clearSeed({ User, Like, Match, Message, Block, Report }) {
 }
 
 /** Inserts data from buildSeedData(). Every user gets seed: true and the same password hash. */
-export async function insertSeed({ User, Like, Match, Message }, data, passwordHash) {
+export async function insertSeed({ User, Like, Match, Message, Block, Report }, data, passwordHash) {
   const docs = await User.insertMany(
     data.users.map(({ location, ...u }) => ({
       ...u,
@@ -53,6 +53,7 @@ export async function insertSeed({ User, Like, Match, Message }, data, passwordH
       users: [a, b].sort((x, y) => String(x).localeCompare(String(y))),
       pairKey: pairKeyOf(a, b),
       lastMessageAt: last,
+      endedAt: m.endedAt ?? null,
     });
     // Keep the seeded times instead of "now"
     await Message.insertMany(
@@ -62,5 +63,15 @@ export async function insertSeed({ User, Like, Match, Message }, data, passwordH
     messageCount += m.messages.length;
   }
 
-  return { users: docs.length, likes: data.likes.length, matches: data.matches.length, messages: messageCount };
+  const blocks = data.blocks ?? [];
+  const reports = data.reports ?? [];
+  if (blocks.length) await Block.insertMany(blocks.map((b) => ({ from: id(b.from), to: id(b.to) })));
+  if (reports.length) {
+    await Report.insertMany(
+      reports.map((r) => ({ from: id(r.from), about: id(r.about), reason: r.reason, details: r.details, createdAt: r.createdAt, updatedAt: r.createdAt })),
+      { timestamps: false }
+    );
+  }
+
+  return { users: docs.length, likes: data.likes.length, matches: data.matches.length, messages: messageCount, reports: reports.length };
 }

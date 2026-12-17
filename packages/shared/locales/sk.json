@@ -68,7 +68,8 @@
     "emailTaken": "Účet s týmto e-mailom už existuje.",
     "required": "Toto pole je povinné.",
     "photoLimit": "Môžeš mať najviac 6 fotiek.",
-    "photoUpload": "Fotku sa nepodarilo nahrať. Skús inú."
+    "photoUpload": "Fotku sa nepodarilo nahrať. Skús inú.",
+    "banned": "Tento účet bol pozastavený."
   },
   "landing": {
     "subtitle": "Swipuj, matchuj a chatuj s ľuďmi v okolí, vo svojom jazyku.",

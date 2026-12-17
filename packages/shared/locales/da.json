@@ -68,7 +68,8 @@
     "emailTaken": "Der findes allerede en konto med denne e-mail.",
     "required": "Dette felt skal udfyldes.",
     "photoLimit": "Du kan have op til 6 billeder.",
-    "photoUpload": "Billedet kunne ikke uploades. Prøv et andet."
+    "photoUpload": "Billedet kunne ikke uploades. Prøv et andet.",
+    "banned": "Denne konto er blevet suspenderet."
   },
   "landing": {
     "subtitle": "Swipe, match og chat med folk i nærheden, på dit eget sprog.",

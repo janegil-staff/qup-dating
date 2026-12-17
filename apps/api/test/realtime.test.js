@@ -4,13 +4,14 @@ import { test, before, after, beforeEach } from "node:test";
 import assert from "node:assert/strict";
 import http from "node:http";
 import { io as connect } from "socket.io-client";
-import { _resetRealtime, emitToUser, initRealtime, isOnline } from "../src/lib/realtime.js";
+import { _resetRealtime, disconnectUser, emitToUser, initRealtime, isOnline } from "../src/lib/realtime.js";
 import { signRealtimeToken, signToken, verifyToken } from "../src/lib/token.js";
 
 const A = "a".repeat(24);
 const B = "b".repeat(24);
 const C = "c".repeat(24);
 const MATCH = "m".repeat(24);
+const BANNED = "d".repeat(24);
 
 let server;
 let io;
@@ -23,6 +24,7 @@ const deps = {
   peersOf: async (userId) => (userId === A ? [B] : userId === B ? [A] : []),
   markRead: async (matchId, userId) => (calls.push(["markRead", matchId, userId]), new Date("2026-12-17T12:00:00Z")),
   touch: async (userId) => calls.push(["touch", userId]),
+  allowed: async (userId) => userId !== BANNED,
 };
 
 before(async () => {
@@ -139,4 +141,22 @@ test("read is saved and the other person sees it", async () => {
   assert.equal(r.userId, B);
   assert.equal(r.at, "2026-12-17T12:00:00.000Z");
   assert.deepEqual(calls.find((x) => x[0] === "markRead"), ["markRead", MATCH, B]);
+});
+
+test("banned accounts can't connect", async () => {
+  assert.equal((await once(client(signToken(BANNED)), "connect_error")).message, "unauthorized");
+});
+
+test("disconnectUser closes every device of that person, and nobody else's", async () => {
+  const a1 = client(signToken(A));
+  const a2 = client(signToken(A));
+  const b = client(signToken(B));
+  await Promise.all([once(a1, "connect"), once(a2, "connect"), once(b, "connect")]);
+  const gone = Promise.all([once(a1, "disconnect"), once(a2, "disconnect")]);
+  const stays = quiet(b, "disconnect");
+  disconnectUser(A);
+  await Promise.all([gone, stays]);
+  await wait(100);
+  assert.equal(isOnline(A), false);
+  assert.equal(isOnline(B), true);
 });

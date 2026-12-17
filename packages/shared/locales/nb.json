@@ -68,7 +68,8 @@
     "emailTaken": "Det finnes allerede en konto med denne e-postadressen.",
     "required": "Dette feltet må fylles ut.",
     "photoLimit": "Du kan ha opptil 6 bilder.",
-    "photoUpload": "Bildet kunne ikke lastes opp. Prøv et annet."
+    "photoUpload": "Bildet kunne ikke lastes opp. Prøv et annet.",
+    "banned": "Denne kontoen er utestengt."
   },
   "landing": {
     "subtitle": "Sveip, match og chat med folk i nærheten, på ditt eget språk.",

@@ -68,7 +68,8 @@
     "emailTaken": "Bu e-postayla zaten bir hesap var.",
     "required": "Bu alan zorunludur.",
     "photoLimit": "En fazla 6 fotoğrafın olabilir.",
-    "photoUpload": "Fotoğraf yüklenemedi. Başka birini dene."
+    "photoUpload": "Fotoğraf yüklenemedi. Başka birini dene.",
+    "banned": "Bu hesap askıya alındı."
   },
   "landing": {
     "subtitle": "Yakınındaki insanlarla kendi dilinde kaydır, eşleş ve sohbet et.",

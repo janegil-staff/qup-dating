@@ -68,7 +68,8 @@
     "emailTaken": "Un compte existe déjà avec cet e-mail.",
     "required": "Ce champ est obligatoire.",
     "photoLimit": "Vous pouvez avoir jusqu'à 6 photos.",
-    "photoUpload": "La photo n'a pas pu être envoyée. Essayez-en une autre."
+    "photoUpload": "La photo n'a pas pu être envoyée. Essayez-en une autre.",
+    "banned": "Ce compte a été suspendu."
   },
   "landing": {
     "subtitle": "Swipez, matchez et discutez avec des gens près de chez vous, dans votre langue.",

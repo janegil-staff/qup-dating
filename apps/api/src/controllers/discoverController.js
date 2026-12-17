@@ -31,6 +31,7 @@ export async function discover(req, res) {
     _id: { $nin: [me._id, ...decided, ...blocked, ...blockedBy] },
     birthDate: birthDateRange(me.ageMin, me.ageMax),
     "photos.0": { $exists: true }, // only people with at least one photo
+    bannedAt: null, // also matches people without the field
   };
   if (me.interestedIn?.length) filter.gender = { $in: me.interestedIn };
   if (me.gender) filter.interestedIn = me.gender;

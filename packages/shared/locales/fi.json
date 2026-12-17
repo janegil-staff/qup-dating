@@ -68,7 +68,8 @@
     "emailTaken": "Tällä sähköpostilla on jo tili.",
     "required": "Tämä kenttä on pakollinen.",
     "photoLimit": "Voit lisätä enintään 6 kuvaa.",
-    "photoUpload": "Kuvaa ei voitu ladata. Kokeile toista."
+    "photoUpload": "Kuvaa ei voitu ladata. Kokeile toista.",
+    "banned": "Tämä tili on suljettu."
   },
   "landing": {
     "subtitle": "Pyyhkäise, mätsää ja juttele lähelläsi olevien kanssa omalla kielelläsi.",

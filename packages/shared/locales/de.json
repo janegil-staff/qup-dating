@@ -68,7 +68,8 @@
     "emailTaken": "Mit dieser E-Mail gibt es bereits ein Konto.",
     "required": "Dieses Feld ist erforderlich.",
     "photoLimit": "Du kannst bis zu 6 Fotos haben.",
-    "photoUpload": "Das Foto konnte nicht hochgeladen werden. Versuche ein anderes."
+    "photoUpload": "Das Foto konnte nicht hochgeladen werden. Versuche ein anderes.",
+    "banned": "Dieses Konto wurde gesperrt."
   },
   "landing": {
     "subtitle": "Swipe, matche und chatte mit Menschen in deiner Nähe, in deiner eigenen Sprache.",

@@ -130,6 +130,8 @@ test("insertSeed marks every user as seed and stores GeoJSON locations", async (
     Like: { insertMany: async (docs) => (stored.likes = docs) },
     Match: { create: async (doc) => ((stored.match = doc), { _id: "m1" }) },
     Message: { insertMany: async (docs, opts) => ((stored.messages = docs), (stored.messageOpts = opts)) },
+    Block: { insertMany: async (docs) => (stored.blocks = docs) },
+    Report: { insertMany: async (docs, opts) => ((stored.reports = docs), (stored.reportOpts = opts)) },
   };
   const r = await insertSeed(models, data, "hash");
   assert.equal(r.users, data.users.length);
@@ -139,6 +141,37 @@ test("insertSeed marks every user as seed and stores GeoJSON locations", async (
   assert.match(stored.match.pairKey, /^u\d+:u\d+$/);
   assert.equal(stored.messageOpts.timestamps, false);
   assert.ok(stored.messages.every((x) => x.match === "m1"));
+  assert.equal(r.reports, 5);
+  assert.equal(stored.reports.length, 5);
+  assert.equal(stored.reportOpts.timestamps, false);
+  assert.ok(stored.reports.every((x) => x.from.startsWith("u") && x.about.startsWith("u") && x.createdAt instanceof Date));
+  assert.equal(stored.blocks.length, 5);
+});
+
+test("reports for the admin page: five open ones, about four people, never touching the test account's likes", () => {
+  assert.equal(data.reports.length, 5);
+  assert.equal(new Set(data.reports.map((r) => r.about)).size, 4);
+  const busy = new Set([0, ...data.likes.flatMap((l) => [l.from, l.to])]);
+  for (const r of data.reports) {
+    assert.ok(!busy.has(r.from) && !busy.has(r.about), "reports stay away from the test account's people");
+    assert.notEqual(r.from, r.about);
+    assert.ok(data.blocks.some((b) => b.from === r.from && b.to === r.about), "the reporter blocked them");
+  }
+  // Two reports about the same man, the first with the chat that led to it
+  const twice = data.reports.filter((r) => r.about === data.reports[0].about);
+  assert.equal(twice.length, 2);
+  assert.equal(data.users[twice[0].about].gender, "man");
+  const chats = data.matches.filter((m) => m.endedAt);
+  assert.equal(chats.length, 2);
+  for (const m of chats) {
+    assert.ok(m.messages.every((x) => m.users.includes(x.from)));
+    assert.ok(m.messages.at(-1).createdAt <= m.endedAt, "the chat happened before the report");
+  }
+});
+
+test("too few profiles gives no reports", () => {
+  const small = buildSeedData({ now, photos: { woman: ["w1", "w2", "w3"], man: ["m1"] } });
+  assert.deepEqual([small.reports, small.blocks], [[], []]);
 });
 
 // ---- Cloudinary, with a stand-in client

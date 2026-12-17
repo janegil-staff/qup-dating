@@ -1,0 +1,132 @@
+// apps/api/src/controllers/adminController.js
+// Moderation: the report queue, one report with its context, and the admin's decision.
+import mongoose from "mongoose";
+import { v2 as cloudinary } from "cloudinary";
+import { REPORT_STATUSES } from "@qup-dating/shared/schemas";
+import { Report } from "../models/Report.js";
+import { User } from "../models/User.js";
+import { Match, pairKeyOf } from "../models/Match.js";
+import { Message } from "../models/Message.js";
+import { HttpError } from "../lib/HttpError.js";
+import { ownsPublicId } from "../lib/photos.js";
+import { cloudinaryConfigured } from "../lib/seedPhotos.js";
+import { disconnectUser } from "../lib/realtime.js";
+import { conversationView, personCard, personDetail, reportView, resolution, resolvedScope } from "../lib/moderation.js";
+
+const LIST_LIMIT = 100;
+const MESSAGE_LIMIT = 200;
+const PERSON_FIELDS = "name email photos bannedAt banReason birthDate gender bio locale createdAt lastActiveAt";
+
+/** Loads users by id into a Map (deleted accounts are simply missing). */
+async function peopleById(ids) {
+  const unique = [...new Set(ids.filter(Boolean).map(String))];
+  const users = await User.find({ _id: { $in: unique } }).select(PERSON_FIELDS).lean();
+  return new Map(users.map((u) => [String(u._id), u]));
+}
+
+function validId(id) {
+  if (!mongoose.isValidObjectId(id)) throw new HttpError(404, "errors.generic");
+  return id;
+}
+
+// GET /api/admin/summary
+export async function summary(req, res) {
+  const weekAgo = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000);
+  const [open, handledThisWeek, banned] = await Promise.all([
+    Report.countDocuments({ status: "open" }),
+    Report.countDocuments({ status: { $ne: "open" }, handledAt: { $gte: weekAgo } }),
+    User.countDocuments({ bannedAt: { $ne: null } }),
+  ]);
+  res.json({ open, handledThisWeek, banned });
+}
+
+// GET /api/admin/reports?status=open|dismissed|actioned
+// Open reports oldest first (a queue); handled ones newest first.
+export async function listReports(req, res) {
+  const status = REPORT_STATUSES.includes(req.query.status) ? req.query.status : "open";
+  const [reports, total] = await Promise.all([
+    Report.find({ status }).sort({ createdAt: status === "open" ? 1 : -1 }).limit(LIST_LIMIT).lean(),
+    Report.countDocuments({ status }),
+  ]);
+
+  const people = await peopleById(reports.flatMap((r) => [r.from, r.about, r.handledBy]));
+  const openCounts = await Report.aggregate([
+    { $match: { status: "open", about: { $in: [...new Set(reports.map((r) => String(r.about)))].map((id) => new mongoose.Types.ObjectId(id)) } } },
+    { $group: { _id: "$about", n: { $sum: 1 } } },
+  ]);
+  const openAbout = new Map(openCounts.map((c) => [String(c._id), c.n]));
+
+  res.json({
+    status,
+    total,
+    reports: reports.map((r) => reportView(r, people, { openAboutCount: openAbout.get(String(r.about)) ?? 0 })),
+  });
+}
+
+async function reportDetail(id) {
+  const report = await Report.findById(validId(id)).lean();
+  if (!report) throw new HttpError(404, "errors.generic");
+
+  const [history, reportsMade, match] = await Promise.all([
+    Report.find({ about: report.about, _id: { $ne: report._id } }).sort({ createdAt: -1 }).limit(50).lean(),
+    Report.countDocuments({ from: report.from }),
+    Match.findOne({ pairKey: pairKeyOf(report.from, report.about) }).lean(),
+  ]);
+  const messages = match ? await Message.find({ match: match._id }).sort({ createdAt: -1 }).limit(MESSAGE_LIMIT).lean() : [];
+  const people = await peopleById([report.from, report.about, report.handledBy, ...history.flatMap((h) => [h.from, h.handledBy])]);
+
+  return {
+    report: reportView(report, people),
+    person: personDetail(people.get(String(report.about))),
+    reporter: { ...(personCard(people.get(String(report.from))) ?? { id: String(report.from), deleted: true }), reportsMade },
+    history: history.map((h) => reportView(h, people)),
+    conversation: conversationView(match, messages, report.from),
+  };
+}
+
+// GET /api/admin/reports/:id
+export async function getReport(req, res) {
+  res.json(await reportDetail(req.params.id));
+}
+
+/** Removes every photo from the profile, and the uploaded ones from Cloudinary. */
+async function removePhotos(user) {
+  const uploaded = user.photos.map((p) => p.publicId).filter((id) => id && ownsPublicId(user._id, id));
+  user.photos = [];
+  await user.save();
+  if (cloudinaryConfigured()) {
+    await Promise.all(uploaded.map((id) => cloudinary.uploader.destroy(id, { invalidate: true }).catch(() => {})));
+  }
+}
+
+/** Bans the account: no sign-in, hidden from Discover, every match ended, devices disconnected, no pushes. */
+async function ban(user, reason) {
+  const now = new Date();
+  await User.updateOne({ _id: user._id }, { $set: { bannedAt: now, banReason: reason, pushTokens: [] } });
+  await Match.updateMany({ users: user._id, endedAt: null }, { $set: { endedAt: now } });
+  disconnectUser(user._id);
+}
+
+// POST /api/admin/reports/:id/resolve — { action: "dismiss" | "photos" | "ban", note? }
+export async function resolveReport(req, res) {
+  const report = await Report.findById(validId(req.params.id));
+  if (!report) throw new HttpError(404, "errors.generic");
+  if (report.status !== "open") throw new HttpError(409, "errors.generic"); // someone else got there first
+
+  const { action, note } = req.body;
+  const person = await User.findById(report.about);
+  if (person && String(person._id) === String(req.user._id) && action !== "dismiss") throw new HttpError(400, "errors.generic");
+
+  if (person && action === "photos") await removePhotos(person);
+  if (person && action === "ban") await ban(person, report.reason);
+
+  const { modifiedCount } = await Report.updateMany(resolvedScope(action, report), { $set: resolution(action, req.user._id, note) });
+  res.json({ ...(await reportDetail(report._id)), closed: modifiedCount });
+}
+
+// POST /api/admin/users/:id/unban — lets them sign in again (ended matches stay ended)
+export async function unban(req, res) {
+  const user = await User.findByIdAndUpdate(validId(req.params.id), { $set: { bannedAt: null, banReason: null } }, { new: true }).lean();
+  if (!user) throw new HttpError(404, "errors.generic");
+  res.json({ person: personDetail(user) });
+}

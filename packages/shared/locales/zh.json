@@ -68,7 +68,8 @@
     "emailTaken": "该邮箱已注册账号。",
     "required": "此项为必填项。",
     "photoLimit": "最多可添加 6 张照片。",
-    "photoUpload": "照片上传失败，请换一张试试。"
+    "photoUpload": "照片上传失败，请换一张试试。",
+    "banned": "此账号已被停用。"
   },
   "landing": {
     "subtitle": "用你自己的语言，与身边的人滑动、配对、聊天。",

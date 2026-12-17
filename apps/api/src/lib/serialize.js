@@ -27,5 +27,6 @@ export function privateProfile(user) {
     maxDistanceKm: user.maxDistanceKm,
     locale: user.locale,
     hasLocation: Boolean(user.location?.coordinates?.length),
+    isAdmin: user.role === "admin",
   };
 }

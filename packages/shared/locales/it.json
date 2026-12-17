@@ -68,7 +68,8 @@
     "emailTaken": "Esiste già un account con questa email.",
     "required": "Questo campo è obbligatorio.",
     "photoLimit": "Puoi avere fino a 6 foto.",
-    "photoUpload": "Impossibile caricare la foto. Provane un'altra."
+    "photoUpload": "Impossibile caricare la foto. Provane un'altra.",
+    "banned": "Questo account è stato sospeso."
   },
   "landing": {
     "subtitle": "Scorri, fai match e chatta con persone vicine a te, nella tua lingua.",

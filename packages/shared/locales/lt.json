@@ -68,7 +68,8 @@
     "emailTaken": "Paskyra su šiuo el. paštu jau yra.",
     "required": "Šis laukas privalomas.",
     "photoLimit": "Gali turėti iki 6 nuotraukų.",
-    "photoUpload": "Nuotraukos įkelti nepavyko. Pabandyk kitą."
+    "photoUpload": "Nuotraukos įkelti nepavyko. Pabandyk kitą.",
+    "banned": "Ši paskyra sustabdyta."
   },
   "landing": {
     "subtitle": "Brauk, rask porą ir kalbėkis su žmonėmis netoliese savo kalba.",

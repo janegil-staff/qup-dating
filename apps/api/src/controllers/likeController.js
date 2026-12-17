@@ -16,7 +16,7 @@ export async function decide(req, res) {
 
   const other = await User.findById(to);
   const blocked = await Block.exists({ $or: [{ from: me._id, to }, { from: to, to: me._id }] });
-  if (!other || blocked) throw new HttpError(404, "errors.generic");
+  if (!other || other.bannedAt || blocked) throw new HttpError(404, "errors.generic");
 
   await Like.updateOne({ from: me._id, to }, { $set: { action } }, { upsert: true });
 

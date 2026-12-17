@@ -8,6 +8,7 @@ import matches from "./matches.routes.js";
 import safety from "./safety.routes.js";
 import photos from "./photos.routes.js";
 import realtime from "./realtime.routes.js";
+import admin from "./admin.routes.js";
 
 const router = Router();
 
@@ -19,6 +20,7 @@ router.use("/likes", likes);
 router.use("/matches", matches);
 router.use("/safety", safety);
 router.use("/photos", photos);
+router.use("/admin", admin);
 router.use("/", realtime);
 
 export default router;

@@ -68,7 +68,8 @@
     "emailTaken": "Selle e-postiga konto on juba olemas.",
     "required": "See väli on kohustuslik.",
     "photoLimit": "Sul võib olla kuni 6 fotot.",
-    "photoUpload": "Fotot ei õnnestunud üles laadida. Proovi teist."
+    "photoUpload": "Fotot ei õnnestunud üles laadida. Proovi teist.",
+    "banned": "See konto on peatatud."
   },
   "landing": {
     "subtitle": "Libista, leia sobivusi ja vestle lähedal olevate inimestega oma keeles.",

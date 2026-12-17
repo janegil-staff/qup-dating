@@ -68,7 +68,8 @@
     "emailTaken": "Sudah ada akun dengan email ini.",
     "required": "Kolom ini wajib diisi.",
     "photoLimit": "Kamu bisa punya hingga 6 foto.",
-    "photoUpload": "Foto tidak dapat diunggah. Coba foto lain."
+    "photoUpload": "Foto tidak dapat diunggah. Coba foto lain.",
+    "banned": "Akun ini telah ditangguhkan."
   },
   "landing": {
     "subtitle": "Geser, temukan kecocokan, dan mengobrol dengan orang di dekatmu, dalam bahasamu sendiri.",

@@ -39,7 +39,8 @@ Cloudinary (folder `qup-dating/seed`), so `CLOUDINARY_URL` must be set in `apps/
 
 Sign in as `test@qup.no` / `qupdating123`. Up to eight women in Discover already like the test account, so
 liking them back gives a match, and one match with a short chat is ready in Matches. Some profiles live more
-than 50 km away, to show the distance filter working.
+than 50 km away, to show the distance filter working. Five open reports (two about the same person, two
+with the chat that led to them) are ready on the admin page.
 
 Seed users are marked with `seed: true` in the database. `npm run seed:clear` (and every new `npm run seed`)
 deletes them together with all likes to and from them, their matches and every message in those matches,
@@ -61,6 +62,27 @@ Both commands refuse to run with `NODE_ENV=production`.
 
 To add a text: add the key to `en.json` and every other locale file. `npm test` fails if a language is
 missing a key or drops a `{{placeholder}}`.
+
+## Admin: handling reports
+
+Reports from the app land at `/admin` on the website, for accounts with the admin role:
+
+```bash
+npm run admin -w apps/api -- you@example.com            # sign up first, then make the account an admin
+npm run admin -w apps/api -- you@example.com --remove   # take it away again
+```
+
+Admins then see an **Admin** tab. Open reports are a queue, oldest first. Each one shows the reported person
+(photos, profile, other reports about them), the report and the reporter, and the chat between the two if
+they matched. Every decision can have a note that only admins see:
+
+- **Dismiss** – no rule broken; closes this report only.
+- **Remove photos** – removes all their photos (uploaded ones are deleted on Cloudinary), so they disappear
+  from Discover until they add new ones.
+- **Ban account** – they're signed out on every device, can't sign in again ("This account has been
+  suspended." in their language), disappear from Discover and lose their matches. Can be undone with Unban.
+
+Removing photos and banning close every open report about that person. The admin page is in English only.
 
 ## Real-time chat and push
 
@@ -92,5 +114,5 @@ cookie is first-party). The app stores it in SecureStore and sends `Authorizatio
 ## Before the stores
 
 Apple and Google expect apps where people talk to each other to have reporting, blocking and moderation.
-Report and Block are in the app and API (reporting also blocks), and reports are stored for review.
-An admin view for handling reports is still to come, as is photo moderation.
+Report and Block are in the app and API (reporting also blocks), and admins handle reports at `/admin`.
+Automatic photo moderation (e.g. Cloudinary's add-ons) is still to come.

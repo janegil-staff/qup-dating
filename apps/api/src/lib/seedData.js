@@ -31,6 +31,69 @@ const MESSAGES = [
   { fromTest: false, text: "Haha, modig. Kaffe en dag denne uka?", minutesAgo: 25 },
 ];
 
+// Reports for the admin page: two about the same man (one with a pushy chat), spam with a link, a fake
+// profile, and one that probably breaks no rule. "r" is the reporter, "x" the reported person.
+const PUSHY_CHAT = [
+  { by: "r", text: "Hei! Fine bilder fra Lofoten 😊" },
+  { by: "x", text: "Takk. Send noen flere bilder av deg da" },
+  { by: "r", text: "Haha, kanskje vi kan prate litt først?" },
+  { by: "x", text: "Hvorfor svarer du ikke" },
+  { by: "x", text: "Hallo??" },
+  { by: "x", text: "Du kaster bort tiden min" },
+];
+const SPAM_CHAT = [
+  { by: "x", text: "Hei! Du virker hyggelig 😊" },
+  { by: "r", text: "Hei, takk! I like måte" },
+  { by: "x", text: "Jeg er sjelden her inne, skriv til meg på siden min i stedet: gratis-kryptotips.example" },
+  { by: "x", text: "Der får du gratis tips også, du kommer til å takke meg 😉" },
+];
+const REPORT_CASES = [
+  { about: "pushy", reason: "harassment", details: "Fortsatte å skrive etter at jeg ikke svarte med en gang, og ble frekk.", chat: PUSHY_CHAT, hoursAgo: 30 },
+  { about: "pushy", reason: "harassment", details: "Ville ha bilder før vi hadde skrevet noe.", hoursAgo: 6 },
+  { about: "spam", reason: "spam", details: "Sender en lenke i alle chatter.", chat: SPAM_CHAT, hoursAgo: 20 },
+  { about: "fake", reason: "fake", details: "Bildene ser ut som de er fra en reklame.", hoursAgo: 44 },
+  { about: "unsure", reason: "other", details: "Skriver at han er 25, men ser eldre ut.", hoursAgo: 3 },
+];
+
+/**
+ * Picks reported people and reporters among those who don't take part in the test account's likes and match,
+ * so the admin page has something to handle. Too few profiles → no reports.
+ */
+function buildReports(people, offset, now) {
+  const free = people.map((p, i) => ({ ...p, index: i + offset })).filter((p) => !p.fitsTest);
+  const men = free.filter((p) => p.gender === "man");
+  if (men.length < 2 || free.length < 9) return { reports: [], blocks: [], matches: [] };
+
+  const reported = { pushy: men[0].index, unsure: men[1].index };
+  const rest = free.filter((p) => p.index !== reported.pushy && p.index !== reported.unsure).map((p) => p.index);
+  reported.spam = rest[0];
+  reported.fake = rest[1];
+  const reporters = rest.slice(2);
+
+  const reports = [];
+  const blocks = [];
+  const matches = [];
+  REPORT_CASES.forEach((c, i) => {
+    const from = reporters[i];
+    const about = reported[c.about];
+    const createdAt = new Date(now.getTime() - c.hoursAgo * 60 * 60_000);
+    reports.push({ from, about, reason: c.reason, details: c.details, createdAt });
+    blocks.push({ from, to: about }); // reporting also blocks, like in the app
+    if (c.chat) {
+      matches.push({
+        users: [from, about],
+        endedAt: createdAt, // and ends the match
+        messages: c.chat.map((m, j) => ({
+          from: m.by === "r" ? from : about,
+          text: m.text,
+          createdAt: new Date(createdAt.getTime() - (c.chat.length - j) * 7 * 60_000),
+        })),
+      });
+    }
+  });
+  return { reports, blocks, matches };
+}
+
 /** Small deterministic random generator (mulberry32). */
 function random(seed) {
   let a = seed >>> 0;
@@ -163,5 +226,8 @@ export function buildSeedData({ now = new Date(), center = OSLO, likersOfTest = 
     });
   }
 
-  return { users: users.map(({ fitsTest, ...u }) => u), likes, matches };
+  const reported = buildReports(people, 1, now);
+  matches.push(...reported.matches);
+
+  return { users: users.map(({ fitsTest, ...u }) => u), likes, matches, blocks: reported.blocks, reports: reported.reports };
 }
