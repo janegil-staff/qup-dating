@@ -50,7 +50,8 @@
     "languages": "話せる言語",
     "preferences": "出会いたい人",
     "remove": "削除",
-    "next": "次は：{{item}}"
+    "next": "次は：{{item}}",
+    "worldwide": "世界中の人を表示"
   },
   "gender": {
     "woman": "女性",

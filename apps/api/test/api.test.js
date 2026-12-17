@@ -76,3 +76,20 @@ test("profiles carry prompts, interests and basics to the apps", async () => {
   const empty = publicProfile({ _id: "u2", name: "Ola", birthDate: new Date("1990-01-01") });
   assert.deepEqual([empty.prompts, empty.interests, empty.heightCm, empty.job, empty.goal, empty.languages], [[], [], null, "", null, []]);
 });
+
+test("the worldwide setting reaches the apps", async () => {
+  const { privateProfile } = await import("../src/lib/serialize.js");
+  const base = { _id: "u1", name: "Kari", email: "k@example.com", birthDate: new Date("1990-01-01"), maxDistanceKm: 50 };
+  assert.equal(privateProfile({ ...base, worldwide: true }).worldwide, true);
+  assert.equal(privateProfile(base).worldwide, false);
+});
+
+test("photos stored as plain URLs by older seed data still load (the match screen showed no photo)", async () => {
+  const { User } = await import("../src/models/User.js");
+  const { publicProfile } = await import("../src/lib/serialize.js");
+  const raw = { _id: "6761a2b3c4d5e6f708192a3b", email: "a@b.no", name: "Aisha", passwordHash: "x", birthDate: new Date("1986-01-01") };
+  const legacy = User.hydrate({ ...raw, photos: ["https://img/1.jpg", { url: "https://img/2.jpg", publicId: "p2" }] });
+  assert.deepEqual(publicProfile(legacy).photos, ["https://img/1.jpg", "https://img/2.jpg"]);
+  assert.equal(legacy.photos[1].publicId, "p2");
+  assert.deepEqual(publicProfile(User.hydrate({ ...raw, photos: [] })).photos, []);
+});

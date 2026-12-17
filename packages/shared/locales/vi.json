@@ -50,7 +50,8 @@
     "languages": "Ngôn ngữ tôi nói",
     "preferences": "Bạn muốn gặp ai",
     "remove": "Xóa",
-    "next": "Tiếp theo: {{item}}"
+    "next": "Tiếp theo: {{item}}",
+    "worldwide": "Hiển thị mọi người trên toàn thế giới"
   },
   "gender": {
     "woman": "Nữ",

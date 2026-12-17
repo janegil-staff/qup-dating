@@ -38,6 +38,7 @@ const fromMe = (me) => ({
   gender: me.gender ?? "",
   interestedIn: me.interestedIn ?? [],
   maxDistanceKm: me.maxDistanceKm,
+  worldwide: Boolean(me.worldwide),
   prompts: me.prompts ?? [],
   interests: me.interests ?? [],
   heightCm: me.heightCm ?? null,
@@ -185,10 +186,24 @@ export default function ProfilePage() {
                 ))}
               </div>
             </fieldset>
-            <label className="block space-y-1">
-              <span className="text-sm font-medium text-slate-600">{t("profile.maxDistance", { km: form.maxDistanceKm })}</span>
-              <input type="range" min={1} max={500} value={form.maxDistanceKm} onChange={(e) => set({ maxDistanceKm: Number(e.target.value) })} className="w-full accent-brand-600" />
-            </label>
+            <div className="space-y-2">
+              <label className={`block space-y-1 transition-opacity ${form.worldwide ? "opacity-40" : ""}`}>
+                <span className="text-sm font-medium text-slate-600">{t("profile.maxDistance", { km: form.maxDistanceKm })}</span>
+                <input
+                  type="range"
+                  min={1}
+                  max={500}
+                  value={form.maxDistanceKm}
+                  disabled={form.worldwide}
+                  onChange={(e) => set({ maxDistanceKm: Number(e.target.value) })}
+                  className="w-full accent-brand-600"
+                />
+              </label>
+              <label className="flex w-fit cursor-pointer items-center gap-2.5 text-sm font-medium text-slate-700">
+                <input type="checkbox" checked={form.worldwide} onChange={(e) => set({ worldwide: e.target.checked })} className="size-4.5 accent-brand-600" />
+                {t("profile.worldwide")}
+              </label>
+            </div>
           </div>
         </Card>
       </form>

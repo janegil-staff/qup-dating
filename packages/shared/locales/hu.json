@@ -50,7 +50,8 @@
     "languages": "Nyelvek, amiket beszélek",
     "preferences": "Kivel szeretnél találkozni",
     "remove": "Eltávolítás",
-    "next": "Következő: {{item}}"
+    "next": "Következő: {{item}}",
+    "worldwide": "Emberek megjelenítése az egész világról"
   },
   "gender": {
     "woman": "Nő",

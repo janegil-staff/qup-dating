@@ -50,7 +50,8 @@
     "languages": "사용하는 언어",
     "preferences": "만나고 싶은 사람",
     "remove": "삭제",
-    "next": "다음: {{item}}"
+    "next": "다음: {{item}}",
+    "worldwide": "전 세계 사람 보기"
   },
   "gender": {
     "woman": "여성",

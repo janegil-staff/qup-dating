@@ -31,6 +31,7 @@ export function privateProfile(user) {
     ageMin: user.ageMin,
     ageMax: user.ageMax,
     maxDistanceKm: user.maxDistanceKm,
+    worldwide: Boolean(user.worldwide),
     locale: user.locale,
     hasLocation: Boolean(user.location?.coordinates?.length),
     isAdmin: user.role === "admin",

@@ -50,7 +50,8 @@
     "languages": "我会说的语言",
     "preferences": "你想认识谁",
     "remove": "移除",
-    "next": "下一步：{{item}}"
+    "next": "下一步：{{item}}",
+    "worldwide": "显示全球用户"
   },
   "gender": {
     "woman": "女性",

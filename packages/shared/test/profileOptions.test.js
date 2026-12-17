@@ -48,3 +48,8 @@ test("profileCompleteness adds up to 100 and points at the next thing to do", ()
   assert.deepEqual(profileCompleteness({ ...full, goal: null }), { percent: 90, next: "profile.goal" });
   assert.equal(profileCompleteness({ ...full, photos: ["a"] }).percent, 90);
 });
+
+test("worldwide is an on/off setting next to the distance", () => {
+  assert.equal(profileSchema.parse({ worldwide: true, maxDistanceKm: 50 }).worldwide, true);
+  assert.ok(!profileSchema.safeParse({ worldwide: "yes" }).success);
+});

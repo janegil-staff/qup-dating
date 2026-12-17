@@ -50,7 +50,8 @@
     "languages": "Lingue che parlo",
     "preferences": "Chi vuoi incontrare",
     "remove": "Rimuovi",
-    "next": "Prossimo: {{item}}"
+    "next": "Prossimo: {{item}}",
+    "worldwide": "Mostra persone da tutto il mondo"
   },
   "gender": {
     "woman": "Donna",

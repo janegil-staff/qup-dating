@@ -50,7 +50,8 @@
     "languages": "Valodas, kurās runāju",
     "preferences": "Ko vēlaties satikt",
     "remove": "Noņemt",
-    "next": "Tālāk: {{item}}"
+    "next": "Tālāk: {{item}}",
+    "worldwide": "Rādīt cilvēkus no visas pasaules"
   },
   "gender": {
     "woman": "Sieviete",

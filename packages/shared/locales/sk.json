@@ -50,7 +50,8 @@
     "languages": "Jazyky, ktorými hovorím",
     "preferences": "Koho chcete spoznať",
     "remove": "Odstrániť",
-    "next": "Ďalej: {{item}}"
+    "next": "Ďalej: {{item}}",
+    "worldwide": "Zobrazovať ľudí z celého sveta"
   },
   "gender": {
     "woman": "Žena",

@@ -46,7 +46,7 @@ export async function discover(req, res) {
           near: { type: "Point", coordinates: [...me.location.coordinates] },
           key: "location",
           distanceField: "distance",
-          maxDistance: me.maxDistanceKm * 1000,
+          ...(me.worldwide ? {} : { maxDistance: me.maxDistanceKm * 1000 }), // worldwide: no limit, nearest first
           spherical: true,
           query: filter,
         },

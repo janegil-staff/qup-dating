@@ -50,7 +50,8 @@
     "languages": "שפות שאני מדבר/ת",
     "preferences": "את מי תרצו לפגוש",
     "remove": "הסרה",
-    "next": "הבא: {{item}}"
+    "next": "הבא: {{item}}",
+    "worldwide": "הצגת אנשים מכל העולם"
   },
   "gender": {
     "woman": "אישה",

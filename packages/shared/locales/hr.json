@@ -50,7 +50,8 @@
     "languages": "Jezici koje govorim",
     "preferences": "Koga želiš upoznati",
     "remove": "Ukloni",
-    "next": "Sljedeće: {{item}}"
+    "next": "Sljedeće: {{item}}",
+    "worldwide": "Prikaži osobe iz cijelog svijeta"
   },
   "gender": {
     "woman": "Žena",

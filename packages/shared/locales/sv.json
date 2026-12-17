@@ -50,7 +50,8 @@
     "languages": "Språk jag talar",
     "preferences": "Vem du vill träffa",
     "remove": "Ta bort",
-    "next": "Nästa: {{item}}"
+    "next": "Nästa: {{item}}",
+    "worldwide": "Visa personer från hela världen"
   },
   "gender": {
     "woman": "Kvinna",

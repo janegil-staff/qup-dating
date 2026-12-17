@@ -50,7 +50,8 @@
     "languages": "Limbi pe care le vorbesc",
     "preferences": "Pe cine vrei să cunoști",
     "remove": "Elimină",
-    "next": "Următorul: {{item}}"
+    "next": "Următorul: {{item}}",
+    "worldwide": "Arată persoane din toată lumea"
   },
   "gender": {
     "woman": "Femeie",

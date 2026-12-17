@@ -50,7 +50,8 @@
     "languages": "Talen die ik spreek",
     "preferences": "Wie je wilt ontmoeten",
     "remove": "Verwijderen",
-    "next": "Volgende: {{item}}"
+    "next": "Volgende: {{item}}",
+    "worldwide": "Mensen wereldwijd tonen"
   },
   "gender": {
     "woman": "Vrouw",

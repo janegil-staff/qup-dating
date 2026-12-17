@@ -31,6 +31,7 @@ const userSchema = new mongoose.Schema(
     ageMin: { type: Number, default: 18 },
     ageMax: { type: Number, default: 99 },
     maxDistanceKm: { type: Number, default: 50 },
+    worldwide: { type: Boolean, default: false }, // ignore maxDistanceKm in Discover
     photos: { type: [photoSchema], default: [] }, // first = main photo
     prompts: { type: [promptSchema], default: [] },
     interests: { type: [{ type: String, enum: INTEREST_KEYS }], default: [] },
@@ -54,5 +55,11 @@ const userSchema = new mongoose.Schema(
 );
 
 userSchema.index({ location: "2dsphere" });
+
+// Older seed data stored each photo as a plain URL string. Mongoose would silently drop those when loading a
+// user (so a match showed no photo), so turn them into { url } before the document is built.
+userSchema.pre("init", function (raw) {
+  if (Array.isArray(raw?.photos)) raw.photos = raw.photos.map((p) => (typeof p === "string" ? { url: p } : p));
+});
 
 export const User = mongoose.model("User", userSchema);

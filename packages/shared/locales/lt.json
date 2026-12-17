@@ -50,7 +50,8 @@
     "languages": "Kalbos, kuriomis kalbu",
     "preferences": "Ką norite sutikti",
     "remove": "Pašalinti",
-    "next": "Toliau: {{item}}"
+    "next": "Toliau: {{item}}",
+    "worldwide": "Rodyti žmones iš viso pasaulio"
   },
   "gender": {
     "woman": "Moteris",

@@ -50,7 +50,8 @@
     "languages": "ภาษาที่ฉันพูด",
     "preferences": "คุณอยากเจอใคร",
     "remove": "ลบ",
-    "next": "ถัดไป: {{item}}"
+    "next": "ถัดไป: {{item}}",
+    "worldwide": "แสดงคนจากทั่วโลก"
   },
   "gender": {
     "woman": "ผู้หญิง",

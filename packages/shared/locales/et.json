@@ -50,7 +50,8 @@
     "languages": "Keeled, mida räägin",
     "preferences": "Keda tahad kohata",
     "remove": "Eemalda",
-    "next": "Järgmiseks: {{item}}"
+    "next": "Järgmiseks: {{item}}",
+    "worldwide": "Näita inimesi üle kogu maailma"
   },
   "gender": {
     "woman": "Naine",

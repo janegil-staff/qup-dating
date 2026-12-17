@@ -50,7 +50,8 @@
     "languages": "Bahasa yang kukuasai",
     "preferences": "Siapa yang ingin kamu temui",
     "remove": "Hapus",
-    "next": "Berikutnya: {{item}}"
+    "next": "Berikutnya: {{item}}",
+    "worldwide": "Tampilkan orang dari seluruh dunia"
   },
   "gender": {
     "woman": "Perempuan",

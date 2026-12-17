@@ -68,6 +68,7 @@ export const profileSchema = z
     ageMin: z.number().int().min(MIN_AGE).max(99),
     ageMax: z.number().int().min(MIN_AGE).max(99),
     maxDistanceKm: z.number().int().min(1).max(500),
+    worldwide: z.boolean(), // no distance limit; nearest people still come first
     locale: z.enum(LOCALE_CODES),
     // Richer profile
     prompts: z

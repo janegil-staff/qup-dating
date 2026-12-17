@@ -50,7 +50,8 @@
     "languages": "Konuştuğum diller",
     "preferences": "Kiminle tanışmak istiyorsun",
     "remove": "Kaldır",
-    "next": "Sıradaki: {{item}}"
+    "next": "Sıradaki: {{item}}",
+    "worldwide": "Dünyanın her yerinden kişileri göster"
   },
   "gender": {
     "woman": "Kadın",

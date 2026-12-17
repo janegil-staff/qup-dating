@@ -50,7 +50,8 @@
     "languages": "Languages I speak",
     "preferences": "Who you want to meet",
     "remove": "Remove",
-    "next": "Next: {{item}}"
+    "next": "Next: {{item}}",
+    "worldwide": "Show people worldwide"
   },
   "gender": {
     "woman": "Woman",

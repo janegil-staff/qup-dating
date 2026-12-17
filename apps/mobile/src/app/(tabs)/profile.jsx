@@ -1,7 +1,7 @@
 // apps/mobile/src/app/(tabs)/profile.jsx
 // Profile editor: completeness meter and preview, photos, prompts, interests, goal, basics and preferences.
 import { useState } from "react";
-import { I18nManager, Modal, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
+import { I18nManager, Modal, Pressable, ScrollView, StyleSheet, Switch, Text, TextInput, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { LinearGradient } from "expo-linear-gradient";
 import Ionicons from "@expo/vector-icons/Ionicons";
@@ -42,6 +42,7 @@ const fromMe = (me) => ({
   gender: me?.gender ?? null,
   interestedIn: me?.interestedIn ?? [],
   maxDistanceKm: me?.maxDistanceKm ?? 50,
+  worldwide: Boolean(me?.worldwide),
   prompts: me?.prompts ?? [],
   interests: me?.interests ?? [],
   heightCm: me?.heightCm ?? null,
@@ -237,11 +238,23 @@ export default function Profile() {
               <Chip key={g} active={form.interestedIn.includes(g)} onPress={() => set({ interestedIn: toggle(form.interestedIn, g, GENDERS.length) })} label={t(`gender.${g}`)} />
             ))}
           </View>
-          <Text style={[styles.label, align, { marginTop: 6 }]}>{t("profile.maxDistance", { km: form.maxDistanceKm })}</Text>
-          <View style={styles.chips}>
+          <Text style={[styles.label, align, { marginTop: 6 }, form.worldwide && { opacity: 0.4 }]}>{t("profile.maxDistance", { km: form.maxDistanceKm })}</Text>
+          <View style={[styles.chips, form.worldwide && { opacity: 0.4 }]} pointerEvents={form.worldwide ? "none" : "auto"}>
             {DISTANCES.map((km) => (
               <Chip key={km} active={form.maxDistanceKm === km} onPress={() => set({ maxDistanceKm: km })} label={`${km}`} />
             ))}
+          </View>
+          <View style={styles.switchRow}>
+            <Text style={[styles.switchText, align]}>{t("profile.worldwide")}</Text>
+            <Switch
+              value={form.worldwide}
+              onValueChange={(worldwide) => set({ worldwide })}
+              trackColor={{ true: colors.rose, false: colors.border }}
+              thumbColor={colors.white}
+              activeThumbColor={colors.white}
+              ios_backgroundColor={colors.border}
+              accessibilityLabel={t("profile.worldwide")}
+            />
           </View>
         </Card>
 
@@ -360,6 +373,8 @@ const styles = StyleSheet.create({
   goalOn: { borderColor: colors.rose, borderWidth: 2, backgroundColor: colors.blush },
   goalEmoji: { fontSize: 22 },
   goalText: { flex: 1, fontFamily: fonts.medium, fontSize: 15.5, color: colors.plum },
+  switchRow: { flexDirection: "row", alignItems: "center", gap: 12, marginTop: 4 },
+  switchText: { flex: 1, fontFamily: fonts.medium, fontSize: 15, color: colors.plum },
   status: { textAlign: "center", color: colors.muted, fontFamily: fonts.medium },
   signOut: { textAlign: "center", color: colors.muted, paddingVertical: 8, fontFamily: fonts.medium },
   delete: { textAlign: "center", color: colors.danger, paddingVertical: 8, fontFamily: fonts.medium },

@@ -50,7 +50,8 @@
     "languages": "Språk jeg snakker",
     "preferences": "Hvem du vil møte",
     "remove": "Fjern",
-    "next": "Neste: {{item}}"
+    "next": "Neste: {{item}}",
+    "worldwide": "Vis folk fra hele verden"
   },
   "gender": {
     "woman": "Kvinne",
