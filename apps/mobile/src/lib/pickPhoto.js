@@ -25,3 +25,6 @@ export async function pickPhoto(options = {}) {
   const saved = await image.saveAsync({ format: SaveFormat.JPEG, compress: 0.82 });
   return { uri: saved.uri, name: "photo.jpg", type: "image/jpeg" };
 }
+
+/** In development builds, adds the technical reason to an error text, so a failed upload can be traced. */
+export const withDetail = (text, err) => (__DEV__ && err?.detail ? `${text}\n(${err.detail})` : text);

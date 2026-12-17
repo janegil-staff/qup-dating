@@ -4,7 +4,7 @@
 import { useState } from "react";
 import { ActivityIndicator, Image, Modal, Platform, Pressable, StyleSheet, Text, View } from "react-native";
 import Ionicons from "@expo/vector-icons/Ionicons";
-import { pickPhoto } from "../lib/pickPhoto";
+import { pickPhoto, withDetail } from "../lib/pickPhoto";
 import { uploadPhoto } from "@qup-dating/shared/api";
 import { errorKey } from "@qup-dating/shared/i18n";
 import { useT } from "../lib/i18n";
@@ -30,7 +30,7 @@ export function PhotoGrid() {
       const { user } = await fn();
       setMe(user);
     } catch (err) {
-      setError(t(errorKey(err)));
+      setError(withDetail(t(errorKey(err)), err));
     }
   };
 
@@ -38,8 +38,8 @@ export function PhotoGrid() {
     let file;
     try {
       file = await pickPhoto({ allowsEditing: true, aspect: [3, 4] });
-    } catch {
-      setError(t("errors.photoUpload"));
+    } catch (err) {
+      setError(withDetail(t("errors.photoUpload"), { detail: `picker: ${err?.message ?? err}` }));
       return;
     }
     if (!file) return;

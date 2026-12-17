@@ -4,10 +4,11 @@
 //   mobile: createApi({ baseUrl: API_URL, getToken })        → Bearer token from SecureStore
 
 export class ApiError extends Error {
-  constructor(status, code) {
+  constructor(status, code, detail) {
     super(code);
     this.status = status;
     this.code = code;
+    this.detail = detail; // the technical reason, for development builds
   }
 }
 
@@ -81,6 +82,10 @@ export function createApi({ baseUrl = "", getToken } = {}) {
     deletePhoto: (index) => request("DELETE", `/photos/${index}`),
     orderPhotos: (order) => request("PUT", "/photos/order", { order }),
 
+    // Verified profile: start picks a pose and signs the selfie upload; submit sends it for review
+    verifyStart: () => request("POST", "/verification/start"),
+    verifySubmit: (publicId) => request("POST", "/verification", { publicId }),
+
     // Safety
     block: (userId) => request("POST", "/safety/block", { userId }),
     report: (userId, reason, details) => request("POST", "/safety/report", { userId, reason, details }),
@@ -91,6 +96,8 @@ export function createApi({ baseUrl = "", getToken } = {}) {
     adminReport: (id) => request("GET", `/admin/reports/${id}`),
     adminResolve: (id, action, note) => request("POST", `/admin/reports/${id}/resolve`, { action, note }),
     adminUnban: (userId) => request("POST", `/admin/users/${userId}/unban`),
+    adminVerifications: () => request("GET", "/admin/verifications"),
+    adminVerify: (userId, action, reason) => request("POST", `/admin/verifications/${userId}`, { action, reason }),
   };
 }
 
@@ -107,12 +114,14 @@ async function uploadSigned(s, file) {
   form.append("timestamp", String(s.timestamp));
   form.append("public_id", s.public_id);
   form.append("asset_folder", s.asset_folder);
+  if (s.type) form.append("type", s.type); // "authenticated": only viewable through signed links
   form.append("signature", s.signature);
   let res;
   try {
     res = await fetch(s.uploadUrl, { method: "POST", body: form });
-  } catch {
-    throw new ApiError(0, "errors.photoUpload");
+  } catch (err) {
+    console.warn(`Photo upload failed: ${err?.message ?? err}`);
+    throw new ApiError(0, "errors.photoUpload", `network: ${err?.message ?? err}`);
   }
   if (!res.ok) {
     // Cloudinary says why in { error: { message } }; log it so a failed upload can be traced
@@ -120,7 +129,7 @@ async function uploadSigned(s, file) {
       .then(() => res.json())
       .then((b) => b?.error?.message, () => "");
     console.warn(`Photo upload failed (${res.status})${why ? `: ${why}` : ""}`);
-    throw new ApiError(res.status, "errors.photoUpload");
+    throw new ApiError(res.status, "errors.photoUpload", `Cloudinary ${res.status}${why ? `: ${why}` : ""}`);
   }
   return s.public_id;
 }
@@ -130,6 +139,12 @@ export async function sendChatPhoto(api, matchId, file) {
   const s = await api.chatPhotoSign(matchId);
   const photo = await uploadSigned(s, file);
   return api.request("POST", `/matches/${matchId}/messages`, { photo });
+}
+
+/** Uploads the verification selfie for the pose from verifyStart (`started`). Returns { user }. */
+export async function submitSelfie(api, started, file) {
+  const publicId = await uploadSigned(started.upload, file);
+  return api.verifySubmit(publicId);
 }
 
 export async function uploadPhoto(api, file) {

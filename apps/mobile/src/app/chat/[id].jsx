@@ -14,7 +14,7 @@ import { clock } from "../../lib/time";
 import { colors, fonts, gradients } from "../../lib/theme";
 import { Avatar } from "../../components/Avatar";
 import { useColors, useStyles } from "../../lib/themeMode";
-import { pickPhoto } from "../../lib/pickPhoto";
+import { pickPhoto, withDetail } from "../../lib/pickPhoto";
 import { sendChatPhoto } from "@qup-dating/shared/api";
 import { ChatMessage } from "../../components/ChatMessage";
 import { GifPicker } from "../../components/GifPicker";
@@ -177,8 +177,8 @@ export default function Chat() {
     let file;
     try {
       file = await pickPhoto();
-    } catch {
-      setError(t("errors.photoUpload"));
+    } catch (err) {
+      setError(withDetail(t("errors.photoUpload"), { detail: `picker: ${err?.message ?? err}` }));
       return;
     }
     if (!file) return;
@@ -187,7 +187,7 @@ export default function Chat() {
       const { message } = await sendChatPhoto(api, id, file);
       add([message]);
     } catch (err) {
-      setError(t(errorKey(err)));
+      setError(withDetail(t(errorKey(err)), err));
     } finally {
       setUploading(false);
     }
