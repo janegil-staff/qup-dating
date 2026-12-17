@@ -114,7 +114,14 @@ async function uploadSigned(s, file) {
   } catch {
     throw new ApiError(0, "errors.photoUpload");
   }
-  if (!res.ok) throw new ApiError(res.status, "errors.photoUpload");
+  if (!res.ok) {
+    // Cloudinary says why in { error: { message } }; log it so a failed upload can be traced
+    const why = await Promise.resolve()
+      .then(() => res.json())
+      .then((b) => b?.error?.message, () => "");
+    console.warn(`Photo upload failed (${res.status})${why ? `: ${why}` : ""}`);
+    throw new ApiError(res.status, "errors.photoUpload");
+  }
   return s.public_id;
 }
 

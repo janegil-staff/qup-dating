@@ -4,7 +4,7 @@
 import { useState } from "react";
 import { ActivityIndicator, Image, Modal, Platform, Pressable, StyleSheet, Text, View } from "react-native";
 import Ionicons from "@expo/vector-icons/Ionicons";
-import * as ImagePicker from "expo-image-picker";
+import { pickPhoto } from "../lib/pickPhoto";
 import { uploadPhoto } from "@qup-dating/shared/api";
 import { errorKey } from "@qup-dating/shared/i18n";
 import { useT } from "../lib/i18n";
@@ -35,19 +35,14 @@ export function PhotoGrid() {
   };
 
   const pick = async () => {
-    const result = await ImagePicker.launchImageLibraryAsync({
-      mediaTypes: ["images"],
-      allowsEditing: true,
-      aspect: [3, 4],
-      quality: 0.85,
-    });
-    if (result.canceled || !result.assets?.length) return;
-    const asset = result.assets[0];
-    // The web build gets a real File; iOS/Android send the file by its uri
-    const file =
-      Platform.OS === "web" && asset.file
-        ? asset.file
-        : { uri: asset.uri, name: asset.fileName ?? "photo.jpg", type: asset.mimeType ?? "image/jpeg" };
+    let file;
+    try {
+      file = await pickPhoto({ allowsEditing: true, aspect: [3, 4] });
+    } catch {
+      setError(t("errors.photoUpload"));
+      return;
+    }
+    if (!file) return;
     setBusy(true);
     await run(() => uploadPhoto(api, file));
     setBusy(false);

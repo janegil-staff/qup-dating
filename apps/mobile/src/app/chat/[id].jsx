@@ -14,7 +14,7 @@ import { clock } from "../../lib/time";
 import { colors, fonts, gradients } from "../../lib/theme";
 import { Avatar } from "../../components/Avatar";
 import { useColors, useStyles } from "../../lib/themeMode";
-import * as ImagePicker from "expo-image-picker";
+import { pickPhoto } from "../../lib/pickPhoto";
 import { sendChatPhoto } from "@qup-dating/shared/api";
 import { ChatMessage } from "../../components/ChatMessage";
 import { GifPicker } from "../../components/GifPicker";
@@ -173,13 +173,16 @@ export default function Chat() {
   };
 
   const sendPhoto = async () => {
-    const result = await ImagePicker.launchImageLibraryAsync({ mediaTypes: ["images"], quality: 0.85 });
-    if (result.canceled || !result.assets?.length) return;
-    const asset = result.assets[0];
-    // The web build gets a real File; iOS/Android send the file by its uri
-    const file = Platform.OS === "web" && asset.file ? asset.file : { uri: asset.uri, name: asset.fileName ?? "photo.jpg", type: asset.mimeType ?? "image/jpeg" };
-    setUploading(true);
     setError("");
+    let file;
+    try {
+      file = await pickPhoto();
+    } catch {
+      setError(t("errors.photoUpload"));
+      return;
+    }
+    if (!file) return;
+    setUploading(true);
     try {
       const { message } = await sendChatPhoto(api, id, file);
       add([message]);

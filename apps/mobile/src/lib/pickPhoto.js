@@ -1,0 +1,27 @@
+// apps/mobile/src/lib/pickPhoto.js
+// Picks a photo from the library and makes it upload-friendly: at most 1600 px on the long side, saved as JPEG.
+// Full-size phone photos (often HEIC, several MB) were what made chat photo uploads fail.
+import { Platform } from "react-native";
+import * as ImagePicker from "expo-image-picker";
+import { ImageManipulator, SaveFormat } from "expo-image-manipulator";
+
+const MAX_SIDE = 1600;
+
+/** Returns a file for uploadSigned, or null if the person cancelled. */
+export async function pickPhoto(options = {}) {
+  const result = await ImagePicker.launchImageLibraryAsync({ mediaTypes: ["images"], quality: 1, ...options });
+  if (result.canceled || !result.assets?.length) return null;
+  const asset = result.assets[0];
+
+  // The web build gets a real File; the browser handles size and format itself
+  if (Platform.OS === "web" && asset.file) return asset.file;
+
+  const context = ImageManipulator.manipulate(asset.uri);
+  const { width = 0, height = 0 } = asset;
+  if (Math.max(width, height) > MAX_SIDE) {
+    context.resize(width >= height ? { width: MAX_SIDE } : { height: MAX_SIDE });
+  }
+  const image = await context.renderAsync();
+  const saved = await image.saveAsync({ format: SaveFormat.JPEG, compress: 0.82 });
+  return { uri: saved.uri, name: "photo.jpg", type: "image/jpeg" };
+}
