@@ -118,5 +118,11 @@
     "resetText": "Wir haben eine Anfrage erhalten, das Passwort für dein Konto zurückzusetzen. Der Link ist eine Stunde gültig.",
     "resetButton": "Neues Passwort wählen",
     "resetIgnore": "Wenn du das nicht warst, kannst du diese E-Mail ignorieren. Dein Passwort bleibt unverändert."
+  },
+  "legal": {
+    "terms": "Nutzungsbedingungen",
+    "privacy": "Datenschutzerklärung",
+    "agree": "Mit dem Erstellen eines Kontos stimmst du den {{terms}} und der {{privacy}} zu.",
+    "englishOnly": "Diese Seite gibt es nur auf Englisch."
   }
 }

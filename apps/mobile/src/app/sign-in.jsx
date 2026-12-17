@@ -10,6 +10,7 @@ import { useI18n } from "../lib/i18n";
 import { useAuth } from "../lib/auth";
 import { colors, fonts } from "../lib/theme";
 import { Field, Logo, PrimaryButton } from "../components/ui";
+import { Agreement } from "../components/LegalLinks";
 
 export default function SignIn() {
   const { t, locale } = useI18n();
@@ -89,6 +90,7 @@ export default function SignIn() {
                 <Text style={styles.errorText}>{error}</Text>
               </View>
             )}
+            {signUp && <Agreement />}
             <PrimaryButton label={t(signUp ? "auth.signUp" : "auth.signIn")} onPress={submit} disabled={busy} style={{ marginTop: 8 }} />
           </View>
 

@@ -118,5 +118,11 @@
     "resetText": "Kérést kaptunk a fiókod jelszavának visszaállítására. A link egy óráig érvényes.",
     "resetButton": "Új jelszó választása",
     "resetIgnore": "Ha nem te kérted, hagyd figyelmen kívül ezt az e-mailt. A jelszavad nem változik."
+  },
+  "legal": {
+    "terms": "Felhasználási feltételek",
+    "privacy": "Adatvédelmi irányelvek",
+    "agree": "A fiók létrehozásával elfogadod a következőket: {{terms}} és {{privacy}}.",
+    "englishOnly": "Ez az oldal csak angolul érhető el."
   }
 }

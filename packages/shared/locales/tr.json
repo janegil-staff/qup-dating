@@ -118,5 +118,11 @@
     "resetText": "Hesabının şifresini sıfırlama isteği aldık. Bağlantı bir saat geçerlidir.",
     "resetButton": "Yeni bir şifre seç",
     "resetIgnore": "Bunu sen istemediysen bu e-postayı yok sayabilirsin. Şifren aynı kalır."
+  },
+  "legal": {
+    "terms": "Kullanım koşulları",
+    "privacy": "Gizlilik politikası",
+    "agree": "Hesap oluşturarak şunları kabul etmiş olursun: {{terms}} ve {{privacy}}.",
+    "englishOnly": "Bu sayfa yalnızca İngilizce olarak mevcut."
   }
 }

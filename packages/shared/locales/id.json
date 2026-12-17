@@ -118,5 +118,11 @@
     "resetText": "Kami menerima permintaan untuk mengatur ulang kata sandi akunmu. Tautan ini berlaku selama satu jam.",
     "resetButton": "Pilih kata sandi baru",
     "resetIgnore": "Jika bukan kamu yang meminta, abaikan email ini. Kata sandimu tetap sama."
+  },
+  "legal": {
+    "terms": "Ketentuan penggunaan",
+    "privacy": "Kebijakan privasi",
+    "agree": "Dengan membuat akun, kamu menyetujui {{terms}} dan {{privacy}}.",
+    "englishOnly": "Halaman ini hanya tersedia dalam bahasa Inggris."
   }
 }

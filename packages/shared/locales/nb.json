@@ -118,5 +118,11 @@
     "resetText": "Vi har fått en forespørsel om å tilbakestille passordet for kontoen din. Lenken virker i én time.",
     "resetButton": "Velg nytt passord",
     "resetIgnore": "Hvis det ikke var deg, kan du se bort fra denne e-posten. Passordet ditt forblir det samme."
+  },
+  "legal": {
+    "terms": "Brukervilkår",
+    "privacy": "Personvernerklæring",
+    "agree": "Ved å opprette en konto godtar du {{terms}} og {{privacy}}.",
+    "englishOnly": "Denne siden finnes bare på engelsk."
   }
 }

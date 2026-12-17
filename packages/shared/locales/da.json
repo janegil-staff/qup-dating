@@ -118,5 +118,11 @@
     "resetText": "Vi har modtaget en anmodning om at nulstille adgangskoden til din konto. Linket virker i en time.",
     "resetButton": "Vælg en ny adgangskode",
     "resetIgnore": "Hvis det ikke var dig, kan du se bort fra denne e-mail. Din adgangskode forbliver den samme."
+  },
+  "legal": {
+    "terms": "Brugervilkår",
+    "privacy": "Privatlivspolitik",
+    "agree": "Når du opretter en konto, accepterer du {{terms}} og {{privacy}}.",
+    "englishOnly": "Denne side findes kun på engelsk."
   }
 }

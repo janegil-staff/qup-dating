@@ -118,5 +118,11 @@
     "resetText": "Dostali sme žiadosť o obnovenie hesla k vášmu účtu. Odkaz platí jednu hodinu.",
     "resetButton": "Zvoliť nové heslo",
     "resetIgnore": "Ak ste o to nežiadali, môžete tento e-mail ignorovať. Vaše heslo zostane rovnaké."
+  },
+  "legal": {
+    "terms": "Podmienky používania",
+    "privacy": "Zásady ochrany osobných údajov",
+    "agree": "Vytvorením účtu súhlasíte s dokumentmi {{terms}} a {{privacy}}.",
+    "englishOnly": "Táto stránka je dostupná iba v angličtine."
   }
 }

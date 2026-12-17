@@ -38,3 +38,15 @@ test("browser and device language tags map to our languages", () => {
   assert.equal(pickLocale("xx;q=1, de-DE;q=0.8, en;q=0.5"), "de");
   assert.equal(pickLocale(""), "en");
 });
+
+test("withSlots splits the sign-up sentence around its two links, in every language", async () => {
+  const { createTranslator, withSlots } = await import("../src/i18n-core.js");
+  const en = load("en");
+  const parts = withSlots(createTranslator(en, en), "legal.agree", ["terms", "privacy"]);
+  assert.deepEqual(parts, ["By creating an account, you agree to the ", { slot: "terms" }, " and the ", { slot: "privacy" }, "."]);
+  for (const { code } of LANGUAGES) {
+    const p = withSlots(createTranslator(load(code), en), "legal.agree", ["terms", "privacy"]);
+    assert.deepEqual(p.filter((x) => typeof x !== "string").map((x) => x.slot).sort(), ["privacy", "terms"], code);
+    assert.ok(p.every((x) => typeof x !== "string" || !x.includes("\u0000")), code);
+  }
+});

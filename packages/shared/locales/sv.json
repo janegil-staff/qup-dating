@@ -118,5 +118,11 @@
     "resetText": "Vi har fått en begäran om att återställa lösenordet för ditt konto. Länken fungerar i en timme.",
     "resetButton": "Välj ett nytt lösenord",
     "resetIgnore": "Om det inte var du kan du strunta i det här mejlet. Ditt lösenord förblir detsamma."
+  },
+  "legal": {
+    "terms": "Användarvillkor",
+    "privacy": "Integritetspolicy",
+    "agree": "Genom att skapa ett konto godkänner du {{terms}} och {{privacy}}.",
+    "englishOnly": "Den här sidan finns bara på engelska."
   }
 }

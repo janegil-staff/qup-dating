@@ -118,5 +118,11 @@
     "resetText": "We kregen een verzoek om het wachtwoord van je account opnieuw in te stellen. De link werkt één uur.",
     "resetButton": "Kies een nieuw wachtwoord",
     "resetIgnore": "Heb je dit niet gevraagd? Dan kun je deze e-mail negeren. Je wachtwoord blijft hetzelfde."
+  },
+  "legal": {
+    "terms": "Gebruiksvoorwaarden",
+    "privacy": "Privacybeleid",
+    "agree": "Door een account aan te maken, ga je akkoord met de {{terms}} en het {{privacy}}.",
+    "englishOnly": "Deze pagina is alleen in het Engels beschikbaar."
   }
 }

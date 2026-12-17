@@ -4,7 +4,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { errorKey } from "@qup-dating/shared/i18n";
+import { errorKey, withSlots } from "@qup-dating/shared/i18n";
 import { useI18n } from "@/lib/i18n-client";
 import { api } from "@/lib/api";
 import { AlertIcon, CalendarIcon, EyeIcon, EyeOffIcon, LockIcon, MailIcon, UserIcon } from "@/components/auth/AuthIcons";
@@ -81,6 +81,7 @@ export function AuthForm({ mode }) {
       )}
 
       {error && <FormError>{error}</FormError>}
+      {signUp && <Agreement t={t} />}
       <SubmitButton disabled={busy}>{t(signUp ? "auth.signUp" : "auth.signIn")}</SubmitButton>
 
       <p className="pt-2 text-center">
@@ -89,6 +90,24 @@ export function AuthForm({ mode }) {
         </Link>
       </p>
     </form>
+  );
+}
+
+/** "By creating an account, you agree to the Terms of use and the Privacy policy." with both as links. */
+function Agreement({ t }) {
+  const links = { terms: "/terms", privacy: "/privacy" };
+  return (
+    <p className="px-2 text-center text-sm leading-relaxed text-plum/60">
+      {withSlots(t, "legal.agree", ["terms", "privacy"]).map((part, i) =>
+        typeof part === "string" ? (
+          part
+        ) : (
+          <Link key={i} href={links[part.slot]} target="_blank" className="font-medium text-plum underline underline-offset-2 hover:text-rose">
+            {t(`legal.${part.slot}`)}
+          </Link>
+        )
+      )}
+    </p>
   );
 }
 

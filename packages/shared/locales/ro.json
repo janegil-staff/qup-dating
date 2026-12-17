@@ -118,5 +118,11 @@
     "resetText": "Am primit o cerere de resetare a parolei contului tău. Linkul funcționează o oră.",
     "resetButton": "Alege o parolă nouă",
     "resetIgnore": "Dacă nu ai cerut asta, poți ignora acest e-mail. Parola ta rămâne aceeași."
+  },
+  "legal": {
+    "terms": "Termeni de utilizare",
+    "privacy": "Politica de confidențialitate",
+    "agree": "Prin crearea unui cont, accepți {{terms}} și {{privacy}}.",
+    "englishOnly": "Această pagină este disponibilă doar în engleză."
   }
 }

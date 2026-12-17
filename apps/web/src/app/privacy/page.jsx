@@ -1,0 +1,219 @@
+// apps/web/src/app/privacy/page.jsx
+// Privacy policy. Written from what the code does; have it reviewed before launch.
+// Keep it in step with the app: if you add analytics, a new provider or new data, update this page.
+import Link from "next/link";
+import { LegalPage } from "@/components/legal/LegalPage";
+import { LEGAL } from "@/lib/legal";
+
+export const metadata = { title: "Privacy policy – Qup Dating" };
+
+const mail = <a href={`mailto:${LEGAL.email}`}>{LEGAL.email}</a>;
+
+const summary = [
+  "We collect what a dating app needs: your profile, photos, rough location, likes, matches and messages.",
+  "Other people see your profile and how far away you are in whole kilometres, never your exact location or your email.",
+  "We don't sell your data, show ads or use tracking or analytics tools.",
+  "You can delete your account at any time in the app or on the website. That deletes your profile, photos, likes, matches and messages.",
+  "You have rights under the GDPR, and you can complain to Datatilsynet, the Norwegian Data Protection Authority.",
+];
+
+const sections = [
+  {
+    id: "who",
+    title: "Who we are",
+    body: (
+      <>
+        <p>
+          Qup Dating is run by {LEGAL.company}
+          {LEGAL.orgNumber && ` (organisation number ${LEGAL.orgNumber})`}, {LEGAL.city}, {LEGAL.country}. We are the controller of your personal data
+          under the EU General Data Protection Regulation (GDPR), which applies in Norway through the EEA Agreement and the Norwegian Personal Data
+          Act.
+        </p>
+        <p>Write to {mail} about anything in this policy.</p>
+      </>
+    ),
+  },
+  {
+    id: "what",
+    title: "What we collect",
+    body: (
+      <>
+        <ul>
+          <li>
+            <strong>Account:</strong> your name, email address, date of birth (to check that you are 18 or older) and password. We store the password
+            only as a one-way hash, so nobody at Qup DA can read it.
+          </li>
+          <li>
+            <strong>Profile:</strong> your photos, bio, gender, the genders you are interested in, the age range and distance you search in, and your
+            language.
+          </li>
+          <li>
+            <strong>Location:</strong> if you allow it in the app, your phone&apos;s location. We round it to about 1 km before we store it, and we use it
+            only to show people near you and how far away they are.
+          </li>
+          <li>
+            <strong>Activity:</strong> who you like and pass on, your matches, your messages, when you read them, and when you were last active.
+          </li>
+          <li>
+            <strong>Safety:</strong> reports you send, reports about you, people you block, and the decisions and notes of our moderators.
+          </li>
+          <li>
+            <strong>Devices:</strong> a push notification token for each phone you use the app on. On the website we use two cookies that are needed for
+            it to work: one keeps you signed in, the other remembers your language. We use no other cookies.
+          </li>
+          <li>
+            <strong>Technical data:</strong> our hosting providers keep short-lived logs with IP addresses and times, to run the service and stop abuse.
+          </li>
+        </ul>
+        <p>We don&apos;t use advertising, tracking pixels or analytics tools.</p>
+      </>
+    ),
+  },
+  {
+    id: "sensitive",
+    title: "Information about your sexual orientation",
+    body: (
+      <>
+        <p>
+          The genders you say you are interested in can reveal your sexual orientation, and you may share other sensitive things in your bio or
+          messages. The GDPR gives this kind of information extra protection.
+        </p>
+        <p>
+          We only process it because you choose to add it to your profile, which is your explicit consent, and only to show you to the right people. You
+          can change or remove it in your profile at any time.
+        </p>
+      </>
+    ),
+  },
+  {
+    id: "why",
+    title: "Why we use it, and our legal basis",
+    body: (
+      <ul>
+        <li>
+          <strong>To run Qup Dating for you:</strong> your account, profile, matching, chat and password reset emails. The legal basis is our agreement
+          with you, the <Link href="/terms">terms of use</Link> (GDPR article 6(1)(b)).
+        </li>
+        <li>
+          <strong>Location and push notifications:</strong> your consent, which you give and can take back in your phone&apos;s settings (article
+          6(1)(a)).
+        </li>
+        <li>
+          <strong>Who you are interested in:</strong> your explicit consent (articles 6(1)(a) and 9(2)(a)).
+        </li>
+        <li>
+          <strong>Safety and moderation:</strong> handling reports, removing photos, banning accounts and keeping banned people from coming back. The
+          legal basis is our legitimate interest, and yours, in a safe service (article 6(1)(f)).
+        </li>
+        <li>
+          <strong>Security:</strong> limiting how often someone can try to sign in or request emails, and keeping logs. This is also our legitimate
+          interest (article 6(1)(f)).
+        </li>
+      </ul>
+    ),
+  },
+  {
+    id: "who-sees",
+    title: "Who can see what",
+    body: (
+      <ul>
+        <li>
+          <strong>People in Discover</strong> see your name, age, photos, bio, gender and how far away you are in whole kilometres.
+        </li>
+        <li>
+          <strong>Your matches</strong> also see your messages to them, whether you are online or when you were last active, and when you have read
+          their messages.
+        </li>
+        <li>
+          <strong>Moderators</strong> at Qup DA see the profiles involved, the report, earlier reports and the chat between the two people when they
+          handle a report.
+        </li>
+        <li>Nobody else sees your email address, date of birth or exact location.</li>
+      </ul>
+    ),
+  },
+  {
+    id: "providers",
+    title: "Companies that help us",
+    body: (
+      <>
+        <p>These companies process data for us under data processing agreements, and only to provide their service:</p>
+        <ul>
+          <li>MongoDB (MongoDB Atlas): our database.</li>
+          <li>DigitalOcean: runs our servers.</li>
+          <li>Vercel: runs the website.</li>
+          <li>Cloudinary: stores and delivers photos.</li>
+          <li>Resend: sends emails, such as password reset links.</li>
+          <li>Expo, Apple and Google: deliver push notifications to your phone.</li>
+        </ul>
+        <p>
+          Some of these companies are based in, or store data in, the United States. Where data leaves the EEA, the transfer relies on the EU–US Data
+          Privacy Framework or the EU Standard Contractual Clauses.
+        </p>
+      </>
+    ),
+  },
+  {
+    id: "how-long",
+    title: "How long we keep it",
+    body: (
+      <ul>
+        <li>We keep your data while you have an account.</li>
+        <li>
+          When you delete your account, we delete your profile, uploaded photos, likes, blocks and matches right away, together with every message in
+          those matches, including what the other person wrote. Copies in backups disappear when the backups are replaced.
+        </li>
+        <li>
+          Reports you sent and reports about you are kept after deletion for as long as we need them to finish handling them and protect other people.
+        </li>
+        <li>If we ban an account, we keep it as banned so the same person can&apos;t simply sign up again.</li>
+        <li>Password reset links stop working after one hour or after use. Push tokens are removed when you sign out or delete your account.</li>
+      </ul>
+    ),
+  },
+  {
+    id: "rights",
+    title: "Your rights",
+    body: (
+      <>
+        <p>You have the right to:</p>
+        <ul>
+          <li>get a copy of the data we have about you, and to get it in a format you can take elsewhere,</li>
+          <li>correct it (most of it you can change yourself in your profile),</li>
+          <li>delete it (Profile → Delete account, in the app or on the website),</li>
+          <li>object to how we use it, or ask us to restrict it,</li>
+          <li>take back any consent you gave, without affecting what we did before.</li>
+        </ul>
+        <p>
+          Write to {mail} from the email address on your account, and we will answer within one month. If you think we handle your data wrongly, you
+          can complain to <a href="https://www.datatilsynet.no/en/">Datatilsynet</a>, the Norwegian Data Protection Authority.
+        </p>
+      </>
+    ),
+  },
+  {
+    id: "age",
+    title: "Age limit",
+    body: <p>Qup Dating is only for people who are 18 or older. If we learn that someone under 18 has an account, we delete it.</p>,
+  },
+  {
+    id: "security",
+    title: "Security",
+    body: (
+      <p>
+        Everything travels over encrypted connections. Passwords are stored only as hashes, password reset links work once, and only a few people at
+        Qup DA can see reported profiles. No system is perfectly safe, so if something goes wrong that puts your data at risk, we will tell you and
+        Datatilsynet as the law requires.
+      </p>
+    ),
+  },
+  {
+    id: "changes",
+    title: "Changes to this policy",
+    body: <p>When we change this policy, we update the date at the top. If a change matters for you, we tell you in the app or by email first.</p>,
+  },
+];
+
+export default function PrivacyPage() {
+  return <LegalPage title="Privacy policy" summary={summary} sections={sections} other={{ href: "/terms", key: "legal.terms" }} />;
+}

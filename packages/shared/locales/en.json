@@ -118,5 +118,11 @@
     "resetText": "We got a request to reset the password for your account. The link works for one hour.",
     "resetButton": "Choose a new password",
     "resetIgnore": "If you didn't ask for this, you can ignore this email. Your password stays the same."
+  },
+  "legal": {
+    "terms": "Terms of use",
+    "privacy": "Privacy policy",
+    "agree": "By creating an account, you agree to the {{terms}} and the {{privacy}}.",
+    "englishOnly": "This page is only available in English."
   }
 }

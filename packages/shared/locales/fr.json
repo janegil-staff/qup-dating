@@ -118,5 +118,11 @@
     "resetText": "Nous avons reçu une demande de réinitialisation du mot de passe de ton compte. Le lien est valable une heure.",
     "resetButton": "Choisir un nouveau mot de passe",
     "resetIgnore": "Si ce n'était pas toi, tu peux ignorer cet e-mail. Ton mot de passe reste le même."
+  },
+  "legal": {
+    "terms": "Conditions d'utilisation",
+    "privacy": "Politique de confidentialité",
+    "agree": "En créant un compte, tu acceptes les {{terms}} et la {{privacy}}.",
+    "englishOnly": "Cette page n'existe qu'en anglais."
   }
 }

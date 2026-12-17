@@ -118,5 +118,11 @@
     "resetText": "Primili smo zahtjev za ponovno postavljanje lozinke tvog računa. Poveznica vrijedi jedan sat.",
     "resetButton": "Odaberi novu lozinku",
     "resetIgnore": "Ako to nisi bio ti, zanemari ovu poruku. Tvoja lozinka ostaje ista."
+  },
+  "legal": {
+    "terms": "Uvjeti korištenja",
+    "privacy": "Pravila privatnosti",
+    "agree": "Izradom računa prihvaćaš dokumente {{terms}} i {{privacy}}.",
+    "englishOnly": "Ova je stranica dostupna samo na engleskom."
   }
 }

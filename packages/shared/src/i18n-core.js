@@ -16,3 +16,17 @@ export function errorKey(err) {
   const key = err?.code ?? err?.message;
   return typeof key === "string" && key.startsWith("errors.") ? key : "errors.generic";
 }
+
+/**
+ * Splits a translated sentence around placeholders that should become links or other elements.
+ *   withSlots(t, "legal.agree", ["terms", "privacy"])
+ *   → ["By creating an account, you agree to the ", { slot: "terms" }, " and the ", { slot: "privacy" }, "."]
+ * Works the same in React (web) and React Native; empty strings are dropped.
+ */
+export function withSlots(t, key, names, vars = {}) {
+  const marks = Object.fromEntries(names.map((n) => [n, `\u0000${n}\u0000`]));
+  return t(key, { ...vars, ...marks })
+    .split(/\u0000(\w+)\u0000/)
+    .map((part, i) => (i % 2 ? { slot: part } : part))
+    .filter((part) => part !== "");
+}

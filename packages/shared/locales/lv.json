@@ -118,5 +118,11 @@
     "resetText": "Saņēmām pieprasījumu atiestatīt jūsu konta paroli. Saite darbojas vienu stundu.",
     "resetButton": "Izvēlēties jaunu paroli",
     "resetIgnore": "Ja to nepieprasījāt jūs, varat šo e-pastu ignorēt. Jūsu parole paliek nemainīga."
+  },
+  "legal": {
+    "terms": "Lietošanas noteikumi",
+    "privacy": "Privātuma politika",
+    "agree": "Izveidojot kontu, jūs piekrītat dokumentiem “{{terms}}” un “{{privacy}}”.",
+    "englishOnly": "Šī lapa ir pieejama tikai angļu valodā."
   }
 }

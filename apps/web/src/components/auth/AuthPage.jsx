@@ -52,7 +52,15 @@ export async function AuthPage({ mode, titleKey, textKey, children }) {
           <div className="mt-9">{children ?? <AuthForm mode={mode} />}</div>
         </div>
 
-        <p className="text-center text-sm text-plum/45">© {new Date().getFullYear()} Qup DA, Oslo</p>
+        <p className="flex flex-wrap justify-center gap-x-5 gap-y-1 text-sm text-plum/45">
+          <span>© {new Date().getFullYear()} Qup DA, Oslo</span>
+          <Link href="/terms" className="hover:text-rose">
+            {t("legal.terms")}
+          </Link>
+          <Link href="/privacy" className="hover:text-rose">
+            {t("legal.privacy")}
+          </Link>
+        </p>
         {/* soft petal shape in the corner, like the app */}
         <div aria-hidden="true" className="pointer-events-none absolute -bottom-40 -end-40 -z-10 size-96 rounded-full bg-petal/60 blur-2xl" />
       </section>

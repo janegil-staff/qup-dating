@@ -84,6 +84,18 @@ developing. Until your domain is verified, Resend's `onboarding@resend.dev` send
 profile, uploaded photos on Cloudinary, likes, blocks, matches and every message in them. Reports stay, so
 admins can still handle them; they show "Deleted account". Apple and Google require this in the app.
 
+## Privacy policy and terms of use
+
+`/privacy` and `/terms` on the website, linked from sign-up, the footers and the profile (app and website).
+Use `https://<your website>/privacy` as the privacy policy URL in App Store Connect and Google Play.
+
+- Company details (organisation number, contact email) are in `apps/web/src/lib/legal.js`.
+- The texts are in English, with a note in the visitor's language. They describe what the code does today:
+  keep them up to date when you add data, providers, analytics or paid features, and have a lawyer read them
+  before launch.
+- The app opens them on the website: set `EXPO_PUBLIC_WEB_URL` in `apps/mobile/.env`.
+- Locations are stored rounded to about 1 km (2 decimals), as the privacy policy says.
+
 ## Admin: handling reports
 
 Reports from the app land at `/admin` on the website, for accounts with the admin role:
@@ -136,5 +148,5 @@ cookie is first-party). The app stores it in SecureStore and sends `Authorizatio
 
 Apple and Google expect apps where people talk to each other to have reporting, blocking and moderation.
 Report and Block are in the app and API (reporting also blocks), and admins handle reports at `/admin`.
-People can delete their account in the app. Both stores also need a privacy policy URL.
+People can delete their account in the app, and the privacy policy is at `/privacy`.
 Automatic photo moderation (e.g. Cloudinary's add-ons) is still to come.

@@ -118,5 +118,11 @@
     "resetText": "Hemos recibido una solicitud para restablecer la contraseña de tu cuenta. El enlace funciona durante una hora.",
     "resetButton": "Elegir una contraseña nueva",
     "resetIgnore": "Si no lo pediste tú, puedes ignorar este correo. Tu contraseña no cambia."
+  },
+  "legal": {
+    "terms": "Condiciones de uso",
+    "privacy": "Política de privacidad",
+    "agree": "Al crear una cuenta, aceptas las {{terms}} y la {{privacy}}.",
+    "englishOnly": "Esta página solo está disponible en inglés."
   }
 }

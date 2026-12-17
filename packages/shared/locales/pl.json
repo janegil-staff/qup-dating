@@ -118,5 +118,11 @@
     "resetText": "Otrzymaliśmy prośbę o zresetowanie hasła do Twojego konta. Link działa przez godzinę.",
     "resetButton": "Ustaw nowe hasło",
     "resetIgnore": "Jeśli to nie Ty, zignoruj tę wiadomość. Twoje hasło pozostanie bez zmian."
+  },
+  "legal": {
+    "terms": "Regulamin",
+    "privacy": "Polityka prywatności",
+    "agree": "Tworząc konto, akceptujesz dokumenty: {{terms}} i {{privacy}}.",
+    "englishOnly": "Ta strona jest dostępna tylko po angielsku."
   }
 }

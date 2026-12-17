@@ -118,5 +118,11 @@
     "resetText": "我们收到了重置你账号密码的请求。该链接在一小时内有效。",
     "resetButton": "设置新密码",
     "resetIgnore": "如果不是你本人操作，请忽略此邮件，你的密码不会改变。"
+  },
+  "legal": {
+    "terms": "使用条款",
+    "privacy": "隐私政策",
+    "agree": "创建账号即表示你同意{{terms}}和{{privacy}}。",
+    "englishOnly": "此页面仅提供英文版。"
   }
 }

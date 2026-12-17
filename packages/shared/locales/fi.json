@@ -118,5 +118,11 @@
     "resetText": "Saimme pyynnön nollata tilisi salasanan. Linkki toimii tunnin ajan.",
     "resetButton": "Valitse uusi salasana",
     "resetIgnore": "Jos et pyytänyt tätä, voit jättää viestin huomiotta. Salasanasi pysyy ennallaan."
+  },
+  "legal": {
+    "terms": "Käyttöehdot",
+    "privacy": "Tietosuojaseloste",
+    "agree": "Luomalla tilin hyväksyt seuraavat: {{terms}} ja {{privacy}}.",
+    "englishOnly": "Tämä sivu on saatavilla vain englanniksi."
   }
 }

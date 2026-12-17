@@ -142,7 +142,15 @@ export default async function Home() {
             {t("auth.signUp")} <Arrow />
           </Link>
         </div>
-        <p className="pb-8 text-center text-sm text-white/60">© {new Date().getFullYear()} Qup DA, Oslo</p>
+        <p className="flex flex-wrap justify-center gap-x-5 gap-y-1 pb-8 text-sm text-white/60">
+          <span>© {new Date().getFullYear()} Qup DA, Oslo</span>
+          <Link href="/terms" className="hover:text-white">
+            {t("legal.terms")}
+          </Link>
+          <Link href="/privacy" className="hover:text-white">
+            {t("legal.privacy")}
+          </Link>
+        </p>
       </section>
     </div>
   );

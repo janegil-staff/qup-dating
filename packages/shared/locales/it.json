@@ -118,5 +118,11 @@
     "resetText": "Abbiamo ricevuto una richiesta di reimpostare la password del tuo account. Il link è valido per un'ora.",
     "resetButton": "Scegli una nuova password",
     "resetIgnore": "Se non sei stato tu, ignora questa email. La tua password resta la stessa."
+  },
+  "legal": {
+    "terms": "Termini di utilizzo",
+    "privacy": "Informativa sulla privacy",
+    "agree": "Creando un account accetti i {{terms}} e l'{{privacy}}.",
+    "englishOnly": "Questa pagina è disponibile solo in inglese."
   }
 }

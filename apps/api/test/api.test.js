@@ -3,6 +3,7 @@
 import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
 import { createApp } from "../src/app.js";
+import { roundCoordinate } from "../src/controllers/profileController.js";
 
 let server;
 let base;
@@ -47,4 +48,11 @@ test("unknown routes give the same error shape", async () => {
   const res = await fetch(`${base}/nope`);
   assert.equal(res.status, 404);
   assert.deepEqual(await res.json(), { error: "errors.generic" });
+});
+
+test("locations are stored rounded to about 1 km", () => {
+  assert.equal(roundCoordinate(59.913868), 59.91);
+  assert.equal(roundCoordinate(10.752245), 10.75);
+  assert.equal(roundCoordinate(-33.868819), -33.87);
+  assert.equal(roundCoordinate(0.005), 0.01);
 });

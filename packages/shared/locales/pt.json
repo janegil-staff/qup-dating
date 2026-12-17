@@ -118,5 +118,11 @@
     "resetText": "Recebemos um pedido para redefinir a senha da sua conta. O link funciona por uma hora.",
     "resetButton": "Escolher uma nova senha",
     "resetIgnore": "Se não foi você, ignore este e-mail. Sua senha continua a mesma."
+  },
+  "legal": {
+    "terms": "Termos de uso",
+    "privacy": "Política de privacidade",
+    "agree": "Ao criar uma conta, você concorda com os {{terms}} e a {{privacy}}.",
+    "englishOnly": "Esta página só está disponível em inglês."
   }
 }

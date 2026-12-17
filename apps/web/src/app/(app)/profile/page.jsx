@@ -1,6 +1,7 @@
 // apps/web/src/app/(app)/profile/page.jsx
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import { GENDERS } from "@qup-dating/shared/schemas";
 import { errorKey } from "@qup-dating/shared/i18n";
@@ -97,6 +98,14 @@ export default function ProfilePage() {
       </div>
     </form>
     <DeleteAccount />
+    <p className="flex justify-center gap-5 text-sm text-slate-500">
+      <Link href="/terms" className="hover:text-slate-900">
+        {t("legal.terms")}
+      </Link>
+      <Link href="/privacy" className="hover:text-slate-900">
+        {t("legal.privacy")}
+      </Link>
+    </p>
     </div>
   );
 }

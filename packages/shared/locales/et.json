@@ -118,5 +118,11 @@
     "resetText": "Saime palve lähtestada sinu konto parool. Link kehtib ühe tunni.",
     "resetButton": "Vali uus parool",
     "resetIgnore": "Kui see polnud sina, võid selle kirja tähelepanuta jätta. Sinu parool jääb samaks."
+  },
+  "legal": {
+    "terms": "Kasutustingimused",
+    "privacy": "Privaatsuspoliitika",
+    "agree": "Konto luues nõustud dokumentidega „{{terms}}“ ja „{{privacy}}“.",
+    "englishOnly": "See leht on saadaval ainult inglise keeles."
   }
 }

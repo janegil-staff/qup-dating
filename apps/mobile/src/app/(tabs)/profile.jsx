@@ -12,6 +12,7 @@ import { PrimaryButton } from "../../components/ui";
 import { PhotoGrid } from "../../components/PhotoGrid";
 import { unregisterPush } from "../../lib/push";
 import { LanguagePicker } from "../../components/LanguagePicker";
+import { LegalLinks } from "../../components/LegalLinks";
 
 const DISTANCES = [5, 10, 25, 50, 100, 250, 500];
 
@@ -100,6 +101,7 @@ export default function Profile() {
       <Pressable onPress={() => router.push("/delete-account")} accessibilityRole="button">
         <Text style={styles.delete}>{t("account.delete")}</Text>
       </Pressable>
+      <LegalLinks />
     </ScrollView>
     </SafeAreaView>
   );
