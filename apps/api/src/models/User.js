@@ -28,6 +28,7 @@ const userSchema = new mongoose.Schema(
     locale: { type: String, enum: LOCALE_CODES, default: "en" },
     location: { type: pointSchema, default: undefined },
     lastActiveAt: { type: Date, default: Date.now },
+    seed: { type: Boolean, default: false, index: true }, // test data from scripts/seed.js
   },
   { timestamps: true }
 );

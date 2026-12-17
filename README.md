@@ -26,6 +26,22 @@ npm run dev:mobile   # Expo dev server, scan the QR code with Expo Go
 npm test             # locale + schema + API tests
 ```
 
+## Test data
+
+```bash
+npm run seed         # ~50 test profiles around Oslo + a test account
+npm run seed:clear   # delete them again, with everything they took part in
+```
+
+Sign in as `test@qup.no` / `qupdating123`. Eight people in Discover already like the test account, so liking
+them back gives a match, and one match with a short chat is ready in Matches. Some profiles live more than
+50 km away, to show the distance filter working. Profile photos load from the website
+(`SEED_PHOTO_BASE_URL`, default `http://localhost:3000/landing`), so run `npm run dev:web` too.
+
+Seed users are marked with `seed: true` in the database. `npm run seed:clear` (and every new `npm run seed`)
+deletes them together with all likes to and from them, their matches and every message in those matches,
+blocks and reports, including ones made by real users. Both commands refuse to run with `NODE_ENV=production`.
+
 ## Languages
 
 35 languages live in `packages/shared/locales/<code>.json`, one file per language, all with the same keys.
