@@ -1,11 +1,15 @@
 // apps/mobile/src/app/(tabs)/discover.jsx
 import { useCallback, useEffect, useState } from "react";
-import { ActivityIndicator, Modal, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
-import { router } from "expo-router";
+import { ActivityIndicator, Image, Modal, Pressable, StyleSheet, Text, View } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
+import { LinearGradient } from "expo-linear-gradient";
+import Ionicons from "@expo/vector-icons/Ionicons";
 import * as Location from "expo-location";
+import { router } from "expo-router";
 import { useT } from "../../lib/i18n";
 import { useAuth } from "../../lib/auth";
-import { colors } from "../../lib/theme";
+import { colors, fonts, gradients, shadow } from "../../lib/theme";
+import { Logo, PrimaryButton } from "../../components/ui";
 import { Avatar } from "../../components/Avatar";
 
 export default function Discover() {
@@ -13,6 +17,7 @@ export default function Discover() {
   const { api, me, setMe } = useAuth();
   const [people, setPeople] = useState(null);
   const [match, setMatch] = useState(null);
+  const [menu, setMenu] = useState(false);
 
   const load = useCallback(() => api.discover().then((r) => setPeople(r.people)).catch(() => setPeople([])), [api]);
 
@@ -44,6 +49,7 @@ export default function Discover() {
     next();
   };
   const safety = async (kind) => {
+    setMenu(false);
     try {
       if (kind === "block") await api.block(person.id);
       else await api.report(person.id, "other");
@@ -51,82 +57,127 @@ export default function Discover() {
     next();
   };
 
-  if (!people) return <ActivityIndicator style={{ flex: 1 }} color={colors.brand} />;
-
   return (
-    <ScrollView contentContainerStyle={styles.content}>
-      {person ? (
-        <View style={styles.card}>
-          <Avatar person={person} size={320} radius={0} style={styles.photo} />
-          <View style={styles.body}>
-            <Text style={styles.name}>
-              {person.name}, {person.age}
-            </Text>
-            {person.distanceKm != null && <Text style={styles.muted}>{t("profile.distanceAway", { km: person.distanceKm })}</Text>}
-            {!!person.bio && <Text style={styles.bio}>{person.bio}</Text>}
-            <View style={styles.row}>
-              <Pressable onPress={() => decide("pass")} style={[styles.button, styles.pass]}>
-                <Text style={styles.passText}>✕ {t("swipe.pass")}</Text>
-              </Pressable>
-              <Pressable onPress={() => decide("like")} style={[styles.button, styles.like]}>
-                <Text style={styles.likeText}>♥ {t("swipe.like")}</Text>
-              </Pressable>
+    <SafeAreaView edges={["top"]} style={styles.screen}>
+      <View style={styles.header}>
+        <Logo size={22} />
+      </View>
+
+      {!people ? (
+        <ActivityIndicator style={{ flex: 1 }} color={colors.rose} />
+      ) : person ? (
+        <View style={styles.body}>
+          <View style={[styles.card, shadow]}>
+            {person.photos?.[0] ? (
+              <Image source={{ uri: person.photos[0] }} style={StyleSheet.absoluteFill} />
+            ) : (
+              <Avatar person={person} size={400} radius={0} style={StyleSheet.absoluteFill} />
+            )}
+            <LinearGradient colors={gradients.cardFade} locations={[0.45, 1]} style={StyleSheet.absoluteFill} />
+            <Pressable onPress={() => setMenu(true)} hitSlop={10} style={styles.more}>
+              <Ionicons name="ellipsis-horizontal" size={22} color={colors.white} />
+            </Pressable>
+            <View style={styles.info}>
+              <Text style={styles.name}>
+                {person.name}, {person.age}
+              </Text>
+              {person.distanceKm != null && (
+                <View style={styles.distance}>
+                  <Ionicons name="location" size={15} color="rgba(255,255,255,0.85)" />
+                  <Text style={styles.distanceText}>{t("profile.distanceAway", { km: person.distanceKm })}</Text>
+                </View>
+              )}
+              {!!person.bio && (
+                <Text style={styles.bio} numberOfLines={2}>
+                  {person.bio}
+                </Text>
+              )}
             </View>
-            <View style={styles.safety}>
-              <Pressable onPress={() => safety("report")}>
-                <Text style={styles.small}>{t("safety.report")}</Text>
-              </Pressable>
-              <Pressable onPress={() => safety("block")}>
-                <Text style={styles.small}>{t("safety.block")}</Text>
-              </Pressable>
-            </View>
+          </View>
+
+          <View style={styles.actions}>
+            <Pressable onPress={() => decide("pass")} style={[styles.round, styles.pass, shadow]} accessibilityLabel={t("swipe.pass")}>
+              <Ionicons name="close" size={36} color={colors.rose} />
+            </Pressable>
+            <Pressable onPress={() => decide("like")} accessibilityLabel={t("swipe.like")}>
+              <LinearGradient colors={gradients.rose} style={[styles.round, styles.like, shadow, { shadowColor: colors.rose }]}>
+                <Ionicons name="heart" size={40} color={colors.white} />
+              </LinearGradient>
+            </Pressable>
           </View>
         </View>
       ) : (
-        <Text style={styles.empty}>{t("swipe.empty")}</Text>
+        <View style={styles.emptyBox}>
+          <View style={styles.emptyIcon}>
+            <Ionicons name="heart-outline" size={40} color={colors.rose} />
+          </View>
+          <Text style={styles.empty}>{t("swipe.empty")}</Text>
+        </View>
       )}
 
+      {/* Report / block */}
+      <Modal visible={menu} transparent animationType="fade" onRequestClose={() => setMenu(false)}>
+        <Pressable style={styles.sheetBackdrop} onPress={() => setMenu(false)}>
+          <View style={styles.sheet}>
+            <Pressable onPress={() => safety("report")} style={styles.sheetRow}>
+              <Ionicons name="flag-outline" size={22} color={colors.danger} />
+              <Text style={styles.sheetText}>{t("safety.report")}</Text>
+            </Pressable>
+            <Pressable onPress={() => safety("block")} style={styles.sheetRow}>
+              <Ionicons name="ban-outline" size={22} color={colors.danger} />
+              <Text style={styles.sheetText}>{t("safety.block")}</Text>
+            </Pressable>
+          </View>
+        </Pressable>
+      </Modal>
+
+      {/* It's a match */}
       <Modal visible={!!match} transparent animationType="fade" onRequestClose={() => setMatch(null)}>
         <Pressable style={styles.overlay} onPress={() => setMatch(null)}>
           <View style={styles.matchBox}>
+            {match && <Avatar person={match.person} size={110} />}
             <Text style={styles.matchTitle}>{t("swipe.itsAMatch")}</Text>
             <Text style={styles.matchText}>{match && t("swipe.matchWith", { name: match.person.name })}</Text>
-            <Pressable
-              style={[styles.button, styles.like, { alignSelf: "stretch" }]}
+            <PrimaryButton
+              label={t("chat.send")}
+              style={{ alignSelf: "stretch" }}
               onPress={() => {
                 const id = match.matchId;
                 setMatch(null);
                 router.push(`/chat/${id}`);
               }}
-            >
-              <Text style={styles.likeText}>{t("chat.send")} →</Text>
-            </Pressable>
+            />
           </View>
         </Pressable>
       </Modal>
-    </ScrollView>
+    </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
-  content: { padding: 16, flexGrow: 1 },
-  card: { backgroundColor: colors.white, borderRadius: 24, overflow: "hidden" },
-  photo: { width: "100%", height: 380 },
-  body: { padding: 18, gap: 8 },
-  name: { fontSize: 24, fontWeight: "800", color: colors.text },
-  muted: { color: colors.muted },
-  bio: { fontSize: 16, color: colors.text },
-  row: { flexDirection: "row", gap: 12, marginTop: 8 },
-  button: { flex: 1, borderRadius: 999, paddingVertical: 14, alignItems: "center" },
-  pass: { borderWidth: 1, borderColor: colors.border },
-  passText: { fontWeight: "700", color: colors.text },
-  like: { backgroundColor: colors.brand },
-  likeText: { fontWeight: "700", color: colors.white },
-  safety: { flexDirection: "row", justifyContent: "center", gap: 20, marginTop: 6 },
-  small: { color: colors.muted, fontSize: 12 },
-  empty: { textAlign: "center", color: colors.muted, fontSize: 16, marginTop: 80, paddingHorizontal: 24 },
-  overlay: { flex: 1, backgroundColor: "rgba(76,5,25,0.8)", justifyContent: "center", padding: 24 },
-  matchBox: { backgroundColor: colors.white, borderRadius: 24, padding: 24, gap: 12, alignItems: "center" },
-  matchTitle: { fontSize: 28, fontWeight: "800", color: colors.brand },
-  matchText: { color: colors.muted, textAlign: "center" },
+  screen: { flex: 1, backgroundColor: colors.blush },
+  header: { alignItems: "center", paddingVertical: 10 },
+  body: { flex: 1, paddingHorizontal: 16, paddingBottom: 18 },
+  card: { flex: 1, borderRadius: 28, overflow: "hidden", backgroundColor: colors.petal },
+  more: { position: "absolute", top: 14, end: 14, backgroundColor: "rgba(0,0,0,0.3)", borderRadius: 999, padding: 6 },
+  info: { position: "absolute", bottom: 0, left: 0, right: 0, padding: 22, paddingBottom: 56, gap: 6 },
+  name: { color: colors.white, fontFamily: fonts.bold, fontSize: 32 },
+  distance: { flexDirection: "row", alignItems: "center", gap: 4 },
+  distanceText: { color: "rgba(255,255,255,0.88)", fontFamily: fonts.medium, fontSize: 15 },
+  bio: { color: colors.white, fontFamily: fonts.regular, fontSize: 16, lineHeight: 22 },
+  actions: { flexDirection: "row", justifyContent: "center", alignItems: "center", gap: 28, marginTop: -36 },
+  round: { alignItems: "center", justifyContent: "center", borderRadius: 999 },
+  pass: { width: 68, height: 68, backgroundColor: colors.white },
+  like: { width: 84, height: 84 },
+  emptyBox: { flex: 1, alignItems: "center", justifyContent: "center", padding: 32, gap: 18 },
+  emptyIcon: { width: 84, height: 84, borderRadius: 42, backgroundColor: colors.petal, alignItems: "center", justifyContent: "center" },
+  empty: { textAlign: "center", color: colors.muted, fontFamily: fonts.regular, fontSize: 17, lineHeight: 24 },
+  sheetBackdrop: { flex: 1, backgroundColor: "rgba(45,10,36,0.35)", justifyContent: "flex-end" },
+  sheet: { backgroundColor: colors.white, borderTopLeftRadius: 24, borderTopRightRadius: 24, padding: 12, paddingBottom: 40 },
+  sheetRow: { flexDirection: "row", alignItems: "center", gap: 14, padding: 16 },
+  sheetText: { fontFamily: fonts.medium, fontSize: 17, color: colors.danger },
+  overlay: { flex: 1, backgroundColor: "rgba(45,10,36,0.8)", justifyContent: "center", padding: 24 },
+  matchBox: { backgroundColor: colors.white, borderRadius: 28, padding: 28, gap: 12, alignItems: "center" },
+  matchTitle: { fontSize: 30, fontFamily: fonts.bold, color: colors.rose, marginTop: 8 },
+  matchText: { color: colors.muted, fontFamily: fonts.regular, fontSize: 16, textAlign: "center", marginBottom: 8 },
 });

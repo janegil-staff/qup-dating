@@ -8,9 +8,9 @@ export default function Index() {
   const { ready, me } = useAuth();
   if (!ready)
     return (
-      <View style={{ flex: 1, alignItems: "center", justifyContent: "center" }}>
-        <ActivityIndicator color={colors.brand} />
+      <View style={{ flex: 1, alignItems: "center", justifyContent: "center", backgroundColor: colors.blush }}>
+        <ActivityIndicator color={colors.rose} />
       </View>
     );
-  return <Redirect href={me ? "/discover" : "/sign-in"} />;
+  return <Redirect href={me ? "/discover" : "/welcome"} />;
 }

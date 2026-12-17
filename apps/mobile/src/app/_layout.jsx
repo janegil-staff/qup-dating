@@ -1,22 +1,28 @@
 // apps/mobile/src/app/_layout.jsx
 import { Stack } from "expo-router";
 import { StatusBar } from "expo-status-bar";
+import { View } from "react-native";
 import { SafeAreaProvider } from "react-native-safe-area-context";
+import { useFonts, Outfit_400Regular, Outfit_500Medium, Outfit_600SemiBold, Outfit_700Bold } from "@expo-google-fonts/outfit";
 import { I18nProvider } from "../lib/i18n";
 import { AuthProvider } from "../lib/auth";
 import { colors } from "../lib/theme";
 
 export default function RootLayout() {
+  const [fontsLoaded] = useFonts({ Outfit_400Regular, Outfit_500Medium, Outfit_600SemiBold, Outfit_700Bold });
+  if (!fontsLoaded) return <View style={{ flex: 1, backgroundColor: colors.blush }} />;
+
   return (
     <SafeAreaProvider>
       <I18nProvider>
         <AuthProvider>
           <StatusBar style="dark" />
-          <Stack screenOptions={{ headerTintColor: colors.brand, contentStyle: { backgroundColor: colors.brandSoft } }}>
-            <Stack.Screen name="index" options={{ headerShown: false }} />
-            <Stack.Screen name="sign-in" options={{ headerShown: false }} />
-            <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-            <Stack.Screen name="chat/[id]" options={{ title: "" }} />
+          <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.blush } }}>
+            <Stack.Screen name="index" />
+            <Stack.Screen name="welcome" />
+            <Stack.Screen name="sign-in" />
+            <Stack.Screen name="(tabs)" />
+            <Stack.Screen name="chat/[id]" />
           </Stack>
         </AuthProvider>
       </I18nProvider>

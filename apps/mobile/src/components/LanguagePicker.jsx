@@ -2,16 +2,19 @@
 import { useState } from "react";
 import { FlatList, Modal, Pressable, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+import Ionicons from "@expo/vector-icons/Ionicons";
 import { LANGUAGES } from "@qup-dating/shared/languages";
 import { useI18n } from "../lib/i18n";
 import { useAuth } from "../lib/auth";
-import { colors } from "../lib/theme";
+import { colors, fonts } from "../lib/theme";
 
-export function LanguagePicker({ light = false }) {
+// Each language is shown in its own script (日本語, العربية …)
+export function LanguagePicker({ light = false, compact = false }) {
   const { locale, setLocale, t } = useI18n();
   const { api, me, setMe } = useAuth();
   const [open, setOpen] = useState(false);
   const current = LANGUAGES.find((l) => l.code === locale);
+  const tint = light ? colors.white : colors.plum;
 
   const choose = async (code) => {
     setOpen(false);
@@ -21,26 +24,36 @@ export function LanguagePicker({ light = false }) {
 
   return (
     <>
-      <Pressable onPress={() => setOpen(true)} style={[styles.button, light && { borderColor: colors.white, alignSelf: "center" }]}>
-        <Text style={[styles.buttonText, light && { color: colors.white }]}>🌐 {current?.name}</Text>
+      <Pressable
+        onPress={() => setOpen(true)}
+        style={[styles.button, compact && styles.compact, light ? styles.light : styles.dark]}
+        accessibilityLabel={t("settings.language")}
+      >
+        <Ionicons name="globe-outline" size={compact ? 16 : 18} color={tint} />
+        <Text style={[styles.buttonText, compact && { fontSize: 14 }, { color: tint }]}>{current?.name}</Text>
+        <Ionicons name="chevron-down" size={14} color={tint} />
       </Pressable>
-      <Modal visible={open} animationType="slide" onRequestClose={() => setOpen(false)}>
-        <SafeAreaView style={{ flex: 1 }}>
+      <Modal visible={open} animationType="slide" presentationStyle="pageSheet" onRequestClose={() => setOpen(false)}>
+        <SafeAreaView style={{ flex: 1, backgroundColor: colors.blush }}>
           <View style={styles.header}>
             <Text style={styles.title}>{t("settings.language")}</Text>
-            <Pressable onPress={() => setOpen(false)}>
-              <Text style={styles.close}>✕</Text>
+            <Pressable onPress={() => setOpen(false)} hitSlop={10}>
+              <Ionicons name="close" size={26} color={colors.muted} />
             </Pressable>
           </View>
           <FlatList
             data={LANGUAGES}
             keyExtractor={(l) => l.code}
-            renderItem={({ item }) => (
-              <Pressable onPress={() => choose(item.code)} style={styles.row}>
-                <Text style={[styles.rowText, item.code === locale && styles.active]}>{item.name}</Text>
-                {item.code === locale && <Text style={styles.active}>✓</Text>}
-              </Pressable>
-            )}
+            contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: 30 }}
+            renderItem={({ item }) => {
+              const active = item.code === locale;
+              return (
+                <Pressable onPress={() => choose(item.code)} style={[styles.row, active && styles.rowActive]}>
+                  <Text style={[styles.rowText, active && { color: colors.rose, fontFamily: fonts.semibold }]}>{item.name}</Text>
+                  {active && <Ionicons name="checkmark-circle" size={22} color={colors.rose} />}
+                </Pressable>
+              );
+            }}
           />
         </SafeAreaView>
       </Modal>
@@ -49,12 +62,14 @@ export function LanguagePicker({ light = false }) {
 }
 
 const styles = StyleSheet.create({
-  button: { alignSelf: "flex-start", borderWidth: 1, borderColor: colors.border, borderRadius: 12, paddingHorizontal: 12, paddingVertical: 8 },
-  buttonText: { fontSize: 15, color: colors.text },
-  header: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", padding: 16 },
-  title: { fontSize: 20, fontWeight: "700", color: colors.text },
-  close: { fontSize: 22, color: colors.muted, padding: 4 },
-  row: { flexDirection: "row", justifyContent: "space-between", paddingHorizontal: 16, paddingVertical: 14, borderBottomWidth: StyleSheet.hairlineWidth, borderColor: colors.border },
-  rowText: { fontSize: 16, color: colors.text },
-  active: { color: colors.brand, fontWeight: "700" },
+  button: { flexDirection: "row", alignItems: "center", gap: 6, borderRadius: 999, paddingHorizontal: 14, paddingVertical: 9, alignSelf: "flex-start" },
+  compact: { paddingHorizontal: 10, paddingVertical: 6, alignSelf: "auto" },
+  light: { backgroundColor: "rgba(255,255,255,0.18)", borderWidth: 1, borderColor: "rgba(255,255,255,0.5)" },
+  dark: { backgroundColor: colors.white, borderWidth: 1, borderColor: colors.border },
+  buttonText: { fontSize: 15, fontFamily: fonts.medium },
+  header: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", padding: 20 },
+  title: { fontSize: 24, fontFamily: fonts.bold, color: colors.plum },
+  row: { flexDirection: "row", justifyContent: "space-between", alignItems: "center", paddingHorizontal: 16, paddingVertical: 14, borderRadius: 14, marginBottom: 4 },
+  rowActive: { backgroundColor: colors.white },
+  rowText: { fontSize: 17, fontFamily: fonts.regular, color: colors.plum },
 });

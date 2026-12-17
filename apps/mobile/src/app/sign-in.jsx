@@ -1,18 +1,21 @@
 // apps/mobile/src/app/sign-in.jsx
+// Sign in, or create an account with ?mode=signUp
 import { useState } from "react";
-import { KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
+import { I18nManager, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { router } from "expo-router";
+import Ionicons from "@expo/vector-icons/Ionicons";
+import { router, useLocalSearchParams } from "expo-router";
 import { errorKey } from "@qup-dating/shared/i18n";
 import { useI18n } from "../lib/i18n";
 import { useAuth } from "../lib/auth";
-import { colors } from "../lib/theme";
-import { LanguagePicker } from "../components/LanguagePicker";
+import { colors, fonts } from "../lib/theme";
+import { Field, Logo, PrimaryButton } from "../components/ui";
 
 export default function SignIn() {
   const { t, locale } = useI18n();
   const { api, signIn } = useAuth();
-  const [signUp, setSignUp] = useState(false);
+  const params = useLocalSearchParams();
+  const [signUp, setSignUp] = useState(params.mode === "signUp");
   const [form, setForm] = useState({ name: "", email: "", password: "", birthDate: "" });
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
@@ -32,57 +35,82 @@ export default function SignIn() {
     }
   };
 
+  const back = () => (router.canGoBack() ? router.back() : router.replace("/welcome"));
+
   return (
     <SafeAreaView style={styles.screen}>
+      <View pointerEvents="none" style={styles.blob} />
       <KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : undefined} style={{ flex: 1 }}>
         <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
-          <Text style={styles.logo}>♥ Qup Dating</Text>
-          <Text style={styles.tagline}>{t("app.tagline")}</Text>
+          <Pressable onPress={back} hitSlop={12} style={styles.back}>
+            <Ionicons name={I18nManager.isRTL ? "arrow-forward" : "arrow-back"} size={26} color={colors.plum} />
+          </Pressable>
 
-          <View style={styles.card}>
-            <Text style={styles.title}>{t(signUp ? "auth.signUp" : "auth.signIn")}</Text>
-            {signUp && <Input label={t("auth.name")} value={form.name} onChangeText={set("name")} autoComplete="given-name" />}
-            <Input label={t("auth.email")} value={form.email} onChangeText={set("email")} keyboardType="email-address" autoCapitalize="none" autoComplete="email" />
-            <Input label={t("auth.password")} value={form.password} onChangeText={set("password")} secureTextEntry autoComplete={signUp ? "new-password" : "current-password"} />
+          <Logo size={26} style={{ alignSelf: "center", marginTop: 4 }} />
+          <Text style={styles.title}>{t(signUp ? "auth.signUp" : "auth.signIn")}</Text>
+          <Text style={styles.subtitle}>{t("app.tagline")}</Text>
+
+          <View style={styles.form}>
+            {signUp && <Field icon="person-outline" placeholder={t("auth.name")} value={form.name} onChangeText={set("name")} autoComplete="given-name" />}
+            <Field
+              icon="mail-outline"
+              placeholder={t("auth.email")}
+              value={form.email}
+              onChangeText={set("email")}
+              keyboardType="email-address"
+              autoCapitalize="none"
+              autoComplete="email"
+            />
+            <Field
+              icon="lock-closed-outline"
+              secure
+              placeholder={t("auth.password")}
+              value={form.password}
+              onChangeText={set("password")}
+              autoComplete={signUp ? "new-password" : "current-password"}
+            />
             {signUp && (
-              <Input label={t("auth.birthDate")} value={form.birthDate} onChangeText={set("birthDate")} placeholder="1995-04-23" keyboardType="numbers-and-punctuation" />
+              <Field
+                icon="calendar-outline"
+                placeholder={t("auth.birthDate")}
+                value={form.birthDate}
+                onChangeText={set("birthDate")}
+                keyboardType="numbers-and-punctuation"
+              />
             )}
-            {!!error && <Text style={styles.error}>{error}</Text>}
-            <Pressable onPress={submit} disabled={busy} style={[styles.primary, busy && { opacity: 0.6 }]}>
-              <Text style={styles.primaryText}>{t(signUp ? "auth.signUp" : "auth.signIn")}</Text>
-            </Pressable>
-            <Pressable onPress={() => { setSignUp(!signUp); setError(""); }}>
-              <Text style={styles.link}>{t(signUp ? "auth.haveAccount" : "auth.noAccount")}</Text>
-            </Pressable>
+            {!!error && (
+              <View style={styles.error}>
+                <Ionicons name="alert-circle" size={18} color={colors.danger} />
+                <Text style={styles.errorText}>{error}</Text>
+              </View>
+            )}
+            <PrimaryButton label={t(signUp ? "auth.signUp" : "auth.signIn")} onPress={submit} disabled={busy} style={{ marginTop: 8 }} />
           </View>
 
-          <LanguagePicker light />
+          <Pressable
+            onPress={() => {
+              setSignUp(!signUp);
+              setError("");
+            }}
+            hitSlop={8}
+          >
+            <Text style={styles.switch}>{t(signUp ? "auth.haveAccount" : "auth.noAccount")}</Text>
+          </Pressable>
         </ScrollView>
       </KeyboardAvoidingView>
     </SafeAreaView>
   );
 }
 
-function Input({ label, ...props }) {
-  return (
-    <View style={{ gap: 4 }}>
-      <Text style={styles.label}>{label}</Text>
-      <TextInput style={styles.input} placeholderTextColor={colors.muted} {...props} />
-    </View>
-  );
-}
-
 const styles = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: colors.brand },
-  content: { padding: 20, gap: 16, flexGrow: 1, justifyContent: "center" },
-  logo: { fontSize: 28, fontWeight: "800", color: colors.white, textAlign: "center" },
-  tagline: { fontSize: 16, color: colors.white, textAlign: "center", opacity: 0.9 },
-  card: { backgroundColor: colors.white, borderRadius: 24, padding: 20, gap: 14 },
-  title: { fontSize: 22, fontWeight: "700", color: colors.text },
-  label: { fontSize: 13, fontWeight: "600", color: colors.muted },
-  input: { borderWidth: 1, borderColor: colors.border, borderRadius: 12, paddingHorizontal: 12, paddingVertical: 10, fontSize: 16, color: colors.text },
-  error: { color: colors.danger, backgroundColor: "#fef2f2", padding: 10, borderRadius: 10 },
-  primary: { backgroundColor: colors.brand, borderRadius: 14, paddingVertical: 14, alignItems: "center" },
-  primaryText: { color: colors.white, fontWeight: "700", fontSize: 16 },
-  link: { color: colors.brandDark, textAlign: "center" },
+  screen: { flex: 1, backgroundColor: colors.blush },
+  blob: { position: "absolute", bottom: -160, left: -80, right: -80, height: 300, borderRadius: 300, backgroundColor: colors.petal, opacity: 0.7 },
+  content: { padding: 24, paddingBottom: 40, gap: 6 },
+  back: { alignSelf: "flex-start", padding: 4, marginBottom: 8 },
+  title: { fontFamily: fonts.bold, fontSize: 30, color: colors.plum, textAlign: "center", marginTop: 22 },
+  subtitle: { fontFamily: fonts.regular, fontSize: 16, color: colors.muted, textAlign: "center", marginTop: 4 },
+  form: { gap: 14, marginTop: 28 },
+  error: { flexDirection: "row", gap: 8, alignItems: "center", backgroundColor: "#fdecec", borderRadius: 12, padding: 12 },
+  errorText: { flex: 1, color: colors.danger, fontFamily: fonts.medium, fontSize: 14 },
+  switch: { color: colors.rose, fontFamily: fonts.semibold, fontSize: 15, textAlign: "center", marginTop: 22 },
 });

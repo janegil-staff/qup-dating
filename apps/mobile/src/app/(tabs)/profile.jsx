@@ -1,12 +1,15 @@
 // apps/mobile/src/app/(tabs)/profile.jsx
 import { useState } from "react";
-import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
+import { I18nManager, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 import { router } from "expo-router";
 import { GENDERS } from "@qup-dating/shared/schemas";
 import { errorKey } from "@qup-dating/shared/i18n";
 import { useT } from "../../lib/i18n";
 import { useAuth } from "../../lib/auth";
-import { colors } from "../../lib/theme";
+import { colors, fonts } from "../../lib/theme";
+import { PrimaryButton } from "../../components/ui";
+import { Avatar } from "../../components/Avatar";
 import { LanguagePicker } from "../../components/LanguagePicker";
 
 const DISTANCES = [5, 10, 25, 50, 100, 250, 500];
@@ -42,11 +45,18 @@ export default function Profile() {
   const logout = async () => {
     await api.logout().catch(() => {});
     await signOut();
-    router.replace("/sign-in");
+    router.replace("/welcome");
   };
 
   return (
+    <SafeAreaView edges={["top"]} style={{ flex: 1, backgroundColor: colors.blush }}>
     <ScrollView contentContainerStyle={styles.content}>
+      {me && (
+        <View style={styles.top}>
+          <Avatar person={me} size={96} />
+          <Text style={styles.title}>{me.name}</Text>
+        </View>
+      )}
       <Section label={t("auth.name")}>
         <TextInput style={styles.input} value={form.name} onChangeText={(name) => setForm({ ...form, name })} />
       </Section>
@@ -84,14 +94,13 @@ export default function Profile() {
         <LanguagePicker />
       </Section>
 
-      <Pressable onPress={save} style={styles.primary}>
-        <Text style={styles.primaryText}>{t("profile.save")}</Text>
-      </Pressable>
+      <PrimaryButton label={t("profile.save")} onPress={save} arrow={false} />
       {!!status && <Text style={styles.status}>{status}</Text>}
       <Pressable onPress={logout}>
         <Text style={styles.signOut}>{t("auth.signOut")}</Text>
       </Pressable>
     </ScrollView>
+    </SafeAreaView>
   );
 }
 
@@ -113,15 +122,15 @@ function Chip({ active, onPress, label }) {
 }
 
 const styles = StyleSheet.create({
-  content: { padding: 16, gap: 18 },
-  label: { fontSize: 13, fontWeight: "600", color: colors.muted },
-  input: { backgroundColor: colors.white, borderWidth: 1, borderColor: colors.border, borderRadius: 12, padding: 12, fontSize: 16, color: colors.text },
+  content: { padding: 20, gap: 20, paddingBottom: 40 },
+  top: { alignItems: "center", gap: 10, marginBottom: 4 },
+  title: { fontFamily: fonts.bold, fontSize: 26, color: colors.plum },
+  label: { fontSize: 14, fontFamily: fonts.semibold, color: colors.muted, textAlign: I18nManager.isRTL ? "right" : "left" },
+  input: { backgroundColor: colors.white, borderWidth: 1, borderColor: colors.border, borderRadius: 16, padding: 14, fontSize: 16, fontFamily: fonts.regular, color: colors.text, textAlign: I18nManager.isRTL ? "right" : "left" },
   chips: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
-  chip: { borderWidth: 1, borderColor: colors.border, backgroundColor: colors.white, borderRadius: 999, paddingHorizontal: 14, paddingVertical: 8 },
+  chip: { borderWidth: 1, borderColor: colors.border, backgroundColor: colors.white, borderRadius: 999, paddingHorizontal: 16, paddingVertical: 10 },
   chipActive: { backgroundColor: colors.brand, borderColor: colors.brand },
-  chipText: { color: colors.text, fontWeight: "600" },
-  primary: { backgroundColor: colors.brand, borderRadius: 14, paddingVertical: 14, alignItems: "center" },
-  primaryText: { color: colors.white, fontWeight: "700", fontSize: 16 },
-  status: { textAlign: "center", color: colors.muted },
-  signOut: { textAlign: "center", color: colors.muted, paddingVertical: 8 },
+  chipText: { color: colors.text, fontFamily: fonts.medium },
+  status: { textAlign: "center", color: colors.muted, fontFamily: fonts.medium },
+  signOut: { textAlign: "center", color: colors.muted, paddingVertical: 8, fontFamily: fonts.medium },
 });

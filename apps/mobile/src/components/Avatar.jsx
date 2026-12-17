@@ -1,19 +1,21 @@
 // apps/mobile/src/components/Avatar.jsx
-import { Image, StyleSheet, Text, View } from "react-native";
-import { colors } from "../lib/theme";
+import { Image, StyleSheet, Text } from "react-native";
+import { LinearGradient } from "expo-linear-gradient";
+import { colors, fonts, gradients } from "../lib/theme";
 
-export function Avatar({ person, size = 56, radius = 16, style }) {
+export function Avatar({ person, size = 56, radius, style }) {
+  const r = radius ?? size / 2;
+  const box = { width: size, height: size, borderRadius: r };
   const photo = person.photos?.[0];
-  const box = { width: size, height: size, borderRadius: radius };
   if (photo) return <Image source={{ uri: photo }} style={[box, style]} />;
   return (
-    <View style={[styles.fallback, box, style]}>
+    <LinearGradient colors={gradients.rose} style={[styles.fallback, box, style]}>
       <Text style={[styles.initial, { fontSize: size * 0.4 }]}>{person.name?.[0]?.toUpperCase() ?? "?"}</Text>
-    </View>
+    </LinearGradient>
   );
 }
 
 const styles = StyleSheet.create({
-  fallback: { backgroundColor: colors.brand, alignItems: "center", justifyContent: "center" },
-  initial: { color: colors.white, fontWeight: "800" },
+  fallback: { alignItems: "center", justifyContent: "center" },
+  initial: { color: colors.white, fontFamily: fonts.bold },
 });

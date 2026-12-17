@@ -1,11 +1,41 @@
 // apps/mobile/src/lib/theme.js
+// Same palette as the website's landing page
 export const colors = {
-  brand: "#e11d48",
-  brandDark: "#be123c",
-  brandSoft: "#fff1f3",
-  text: "#0f172a",
-  muted: "#64748b",
-  border: "#e2e8f0",
+  rose: "#ec1c5c",
+  roseLight: "#ff4f86",
+  roseDark: "#c9124a",
+  plum: "#2d0a24",
+  blush: "#fdf0f3",
+  petal: "#fbd5df",
   white: "#ffffff",
+  text: "#2d0a24",
+  muted: "#7a6573",
+  border: "#f1dde4",
   danger: "#dc2626",
+  // older names used around the app
+  brand: "#ec1c5c",
+  brandDark: "#c9124a",
+  brandSoft: "#fdf0f3",
+};
+
+export const gradients = {
+  rose: ["#ff4f86", "#ec1c5c"],
+  photoFade: ["rgba(45,10,36,0)", "rgba(45,10,36,0.55)", "rgba(45,10,36,0.95)"],
+  cardFade: ["rgba(0,0,0,0)", "rgba(0,0,0,0.7)"],
+};
+
+// Outfit covers Latin; iOS and Android fall back to the system font for other scripts
+export const fonts = {
+  regular: "Outfit_400Regular",
+  medium: "Outfit_500Medium",
+  semibold: "Outfit_600SemiBold",
+  bold: "Outfit_700Bold",
+};
+
+export const shadow = {
+  shadowColor: "#2d0a24",
+  shadowOpacity: 0.18,
+  shadowRadius: 18,
+  shadowOffset: { width: 0, height: 10 },
+  elevation: 6,
 };
