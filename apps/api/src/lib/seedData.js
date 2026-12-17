@@ -69,11 +69,14 @@ function birthDateFor(age, now, rand) {
  * users[0] is the test account. Likes and matches refer to users by index.
  * - `likersOfTest` women already like the test account, so liking them back gives a match.
  * - One woman already has a match with the test account, with a short chat.
+ *
+ * `photos` maps a file name to its URL, e.g. { "profile-1.jpg": "https://res.cloudinary.com/…" }.
+ * People whose photo is missing from the map get no photo (the apps show their initial instead).
  */
-export function buildSeedData({ now = new Date(), center = OSLO, count = 50, likersOfTest = 8, photoBaseUrl = "", seed = 42 } = {}) {
+export function buildSeedData({ now = new Date(), center = OSLO, count = 50, likersOfTest = 8, photos: photoUrls = {}, seed = 42 } = {}) {
   const rand = random(seed);
   const pick = (list) => list[Math.floor(rand() * list.length)];
-  const photo = (file) => (photoBaseUrl ? [`${photoBaseUrl.replace(/\/$/, "")}/${file}`] : []);
+  const photo = (file) => (photoUrls[file] ? [photoUrls[file]] : []);
 
   const test = {
     email: TEST_EMAIL,

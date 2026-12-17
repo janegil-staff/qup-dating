@@ -4,9 +4,12 @@ import assert from "node:assert/strict";
 import { ageFrom } from "@qup-dating/shared/schemas";
 import { buildSeedData, distanceKm, OSLO, TEST_EMAIL } from "../src/lib/seedData.js";
 import { clearSeed, insertSeed } from "../src/lib/seedStore.js";
+import { cloudinaryConfigured, deleteSeedPhotos, SEED_FOLDER, uploadSeedPhotos } from "../src/lib/seedPhotos.js";
 
 const now = new Date("2026-12-17T12:00:00Z");
-const data = buildSeedData({ now, photoBaseUrl: "http://localhost:3000/landing" });
+const cdn = (f) => `https://res.cloudinary.com/demo/image/upload/qup-dating/seed/${f}`;
+const photos = { "profile-1.jpg": cdn("profile-1"), "profile-2.jpg": cdn("profile-2"), "profile-3.jpg": cdn("profile-3") };
+const data = buildSeedData({ now, photos });
 const iso = (d) => d.toISOString().slice(0, 10);
 const age = (u) => ageFrom(iso(u.birthDate), now);
 
@@ -19,7 +22,7 @@ test("50 people plus the test account, unique emails, everyone 18+", () => {
 });
 
 test("the same seed gives the same data", () => {
-  assert.deepEqual(buildSeedData({ now, photoBaseUrl: "x" }), buildSeedData({ now, photoBaseUrl: "x" }));
+  assert.deepEqual(buildSeedData({ now, photos }), buildSeedData({ now, photos }));
 });
 
 test("everyone who likes the test account shows up in its Discover", () => {
@@ -47,9 +50,11 @@ test("one ready match with a chat that both people wrote in", () => {
   assert.ok(m.messages.every((x, i, all) => i === 0 || x.createdAt > all[i - 1].createdAt));
 });
 
-test("photo URLs use the given base, and none without one", () => {
-  assert.ok(data.users.some((u) => u.photos[0] === "http://localhost:3000/landing/profile-3.jpg"));
+test("photos come from the given URLs (e.g. Cloudinary), and none without them", () => {
+  for (const name of Object.keys(photos)) assert.ok(data.users.some((u) => u.photos[0] === photos[name]), name);
   assert.ok(buildSeedData({ now }).users.every((u) => u.photos.length === 0));
+  // A missing photo just means no photo for those people
+  assert.ok(buildSeedData({ now, photos: { "profile-3.jpg": "x" } }).users.every((u) => u.photos.length === 0 || u.photos[0] === "x"));
 });
 
 // ---- Database code, with stand-in models that record what they are asked to do
@@ -107,4 +112,53 @@ test("insertSeed marks every user as seed and stores GeoJSON locations", async (
   assert.match(stored.match.pairKey, /^u\d+:u\d+$/);
   assert.equal(stored.messageOpts.timestamps, false);
   assert.ok(stored.messages.every((x) => x.match === "m1"));
+});
+
+// ---- Cloudinary, with a stand-in client
+
+test("cloudinaryConfigured accepts CLOUDINARY_URL or the three separate variables", () => {
+  assert.equal(cloudinaryConfigured({}), false);
+  assert.equal(cloudinaryConfigured({ CLOUDINARY_URL: "cloudinary://k:s@demo" }), true);
+  assert.equal(cloudinaryConfigured({ CLOUDINARY_CLOUD_NAME: "demo", CLOUDINARY_API_KEY: "k" }), false);
+  assert.equal(cloudinaryConfigured({ CLOUDINARY_CLOUD_NAME: "demo", CLOUDINARY_API_KEY: "k", CLOUDINARY_API_SECRET: "s" }), true);
+});
+
+test("uploadSeedPhotos puts every photo in the seed folder, overwriting, and maps names to URLs", async () => {
+  const uploads = [];
+  const fake = {
+    uploader: { upload: async (file, opts) => (uploads.push([file, opts]), { public_id: opts.public_id, version: 7 }) },
+    url: (id, opts) => `https://cdn/${id}?v=${opts.version}&secure=${opts.secure}`,
+  };
+  const urls = await uploadSeedPhotos(fake, ["/x/seed-photos/profile-1.jpg", "/x/seed-photos/profile-3.png"]);
+  assert.deepEqual(urls, {
+    "profile-1.jpg": `https://cdn/${SEED_FOLDER}/profile-1?v=7&secure=true`,
+    "profile-3.png": `https://cdn/${SEED_FOLDER}/profile-3?v=7&secure=true`,
+  });
+  for (const [, opts] of uploads) {
+    assert.ok(opts.public_id.startsWith(`${SEED_FOLDER}/`));
+    assert.equal(opts.asset_folder, SEED_FOLDER);
+    assert.equal(opts.overwrite, true);
+  }
+});
+
+test("deleteSeedPhotos deletes by the seed prefix, follows pages, then removes the folder", async () => {
+  const calls = [];
+  const pages = [{ deleted: { a: "deleted", b: "deleted" }, next_cursor: "c1" }, { deleted: { c: "deleted" } }];
+  const fake = {
+    api: {
+      delete_resources_by_prefix: async (prefix, opts) => (calls.push(["prefix", prefix, opts]), pages.shift()),
+      delete_folder: async (folder) => calls.push(["folder", folder]),
+    },
+  };
+  assert.equal(await deleteSeedPhotos(fake), 3);
+  assert.deepEqual(calls, [
+    ["prefix", `${SEED_FOLDER}/`, {}],
+    ["prefix", `${SEED_FOLDER}/`, { next_cursor: "c1" }],
+    ["folder", SEED_FOLDER],
+  ]);
+});
+
+test("the real Cloudinary SDK has the functions the seed scripts call", async () => {
+  const { v2 } = await import("cloudinary");
+  for (const fn of [v2.uploader.upload, v2.url, v2.api.delete_resources_by_prefix, v2.api.delete_folder]) assert.equal(typeof fn, "function");
 });
