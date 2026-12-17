@@ -129,7 +129,10 @@
     "locationNeeded": "먼저 위치를 선택하세요.",
     "socialFailed": "로그인하지 못했어요. 다시 시도하거나 이메일을 사용하세요.",
     "signupExpired": "시간이 너무 오래 걸렸어요. 처음부터 다시 시작하세요.",
-    "offline": "Qup Dating에 연결할 수 없어요. 연결 상태를 확인하고 다시 시도하세요."
+    "offline": "Qup Dating에 연결할 수 없어요. 연결 상태를 확인하고 다시 시도하세요.",
+    "codeWrong": "코드가 맞지 않아요. 이메일을 확인하고 다시 시도하세요.",
+    "codeExpired": "코드가 만료되었어요. 새 코드를 받으세요.",
+    "emailNotVerified": "먼저 이메일 주소를 확인하세요."
   },
   "landing": {
     "subtitle": "가까이 있는 사람들과 내 언어로 스와이프하고, 매치하고, 채팅하세요.",
@@ -166,7 +169,10 @@
     "resetHello": "{{name}}님, 안녕하세요.",
     "resetText": "계정 비밀번호 재설정 요청을 받았습니다. 이 링크는 1시간 동안 유효합니다.",
     "resetButton": "새 비밀번호 설정",
-    "resetIgnore": "요청하지 않으셨다면 이 이메일을 무시하세요. 비밀번호는 그대로 유지됩니다."
+    "resetIgnore": "요청하지 않으셨다면 이 이메일을 무시하세요. 비밀번호는 그대로 유지됩니다.",
+    "codeSubject": "{{code}}은(는) Qup Dating 코드입니다",
+    "codeText": "이메일 주소를 확인하려면 이 코드를 입력하세요. 30분 동안 유효합니다.",
+    "codeIgnore": "Qup Dating 계정을 만들지 않았다면 이 이메일은 무시하세요."
   },
   "legal": {
     "terms": "이용약관",
@@ -287,5 +293,17 @@
     "day": "일",
     "month": "월",
     "year": "년"
+  },
+  "confirm": {
+    "title": "이메일을 확인하세요",
+    "lead": "이메일 주소를 확인하려면 보내 드린 6자리 코드를 입력하세요.",
+    "sentTo": "{{email}}(으)로 보냄",
+    "code": "6자리 코드",
+    "submit": "확인",
+    "resend": "새 코드 보내기",
+    "resendIn": "{{seconds}}초 후 새 코드",
+    "resent": "새 코드를 보냈어요.",
+    "otherAccount": "다른 계정 사용",
+    "spam": "찾을 수 없나요? 스팸 폴더를 확인하세요."
   }
 }

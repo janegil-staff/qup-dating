@@ -129,7 +129,10 @@
     "locationNeeded": "Scegli prima dove sei.",
     "socialFailed": "Accesso non riuscito. Riprova o usa la tua email.",
     "signupExpired": "Ci hai messo troppo. Ricomincia.",
-    "offline": "Impossibile raggiungere Qup Dating. Controlla la connessione e riprova."
+    "offline": "Impossibile raggiungere Qup Dating. Controlla la connessione e riprova.",
+    "codeWrong": "Il codice non è corretto. Controlla l'email e riprova.",
+    "codeExpired": "Il codice è scaduto. Richiedine uno nuovo.",
+    "emailNotVerified": "Prima conferma il tuo indirizzo email."
   },
   "landing": {
     "subtitle": "Scorri, fai match e chatta con persone vicine a te, nella tua lingua.",
@@ -166,7 +169,10 @@
     "resetHello": "Ciao {{name}},",
     "resetText": "Abbiamo ricevuto una richiesta di reimpostare la password del tuo account. Il link è valido per un'ora.",
     "resetButton": "Scegli una nuova password",
-    "resetIgnore": "Se non sei stato tu, ignora questa email. La tua password resta la stessa."
+    "resetIgnore": "Se non sei stato tu, ignora questa email. La tua password resta la stessa.",
+    "codeSubject": "{{code}} è il tuo codice Qup Dating",
+    "codeText": "Inserisci questo codice per confermare il tuo indirizzo email. È valido per 30 minuti.",
+    "codeIgnore": "Se non hai creato un account su Qup Dating, puoi ignorare questa email."
   },
   "legal": {
     "terms": "Termini di utilizzo",
@@ -287,5 +293,17 @@
     "day": "Giorno",
     "month": "Mese",
     "year": "Anno"
+  },
+  "confirm": {
+    "title": "Controlla la tua email",
+    "lead": "Inserisci il codice di 6 cifre che ti abbiamo inviato per confermare il tuo indirizzo email.",
+    "sentTo": "Inviato a {{email}}",
+    "code": "Codice di 6 cifre",
+    "submit": "Conferma",
+    "resend": "Invia un nuovo codice",
+    "resendIn": "Nuovo codice tra {{seconds}} s",
+    "resent": "Un nuovo codice è in arrivo.",
+    "otherAccount": "Usa un altro account",
+    "spam": "Non lo trovi? Controlla la cartella spam."
   }
 }

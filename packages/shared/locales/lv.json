@@ -129,7 +129,10 @@
     "locationNeeded": "Vispirms izvēlies, kur tu esi.",
     "socialFailed": "Pieteikšanās neizdevās. Mēģini vēlreiz vai izmanto e-pastu.",
     "signupExpired": "Tas aizņēma pārāk ilgu laiku. Sāc no jauna.",
-    "offline": "Nevar sazināties ar Qup Dating. Pārbaudi savienojumu un mēģini vēlreiz."
+    "offline": "Nevar sazināties ar Qup Dating. Pārbaudi savienojumu un mēģini vēlreiz.",
+    "codeWrong": "Kods nav pareizs. Pārbaudi e-pastu un mēģini vēlreiz.",
+    "codeExpired": "Koda derīgums ir beidzies. Pieprasi jaunu.",
+    "emailNotVerified": "Vispirms apstiprini savu e-pasta adresi."
   },
   "landing": {
     "subtitle": "Velc, atrodi sakritības un tērzē ar cilvēkiem tuvumā savā valodā.",
@@ -166,7 +169,10 @@
     "resetHello": "Sveiki, {{name}}!",
     "resetText": "Saņēmām pieprasījumu atiestatīt jūsu konta paroli. Saite darbojas vienu stundu.",
     "resetButton": "Izvēlēties jaunu paroli",
-    "resetIgnore": "Ja to nepieprasījāt jūs, varat šo e-pastu ignorēt. Jūsu parole paliek nemainīga."
+    "resetIgnore": "Ja to nepieprasījāt jūs, varat šo e-pastu ignorēt. Jūsu parole paliek nemainīga.",
+    "codeSubject": "{{code}} ir tavs Qup Dating kods",
+    "codeText": "Ievadi šo kodu, lai apstiprinātu e-pasta adresi. Tas derīgs 30 minūtes.",
+    "codeIgnore": "Ja neesi izveidojis kontu Qup Dating, vari šo e-pastu ignorēt."
   },
   "legal": {
     "terms": "Lietošanas noteikumi",
@@ -287,5 +293,17 @@
     "day": "Diena",
     "month": "Mēnesis",
     "year": "Gads"
+  },
+  "confirm": {
+    "title": "Pārbaudi e-pastu",
+    "lead": "Ievadi 6 ciparu kodu, ko tev nosūtījām, lai apstiprinātu e-pasta adresi.",
+    "sentTo": "Nosūtīts uz {{email}}",
+    "code": "6 ciparu kods",
+    "submit": "Apstiprināt",
+    "resend": "Sūtīt jaunu kodu",
+    "resendIn": "Jauns kods pēc {{seconds}} s",
+    "resent": "Jauns kods ir ceļā.",
+    "otherAccount": "Izmantot citu kontu",
+    "spam": "Nevari atrast? Pārbaudi surogātpasta mapi."
   }
 }

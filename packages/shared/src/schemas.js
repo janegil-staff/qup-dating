@@ -53,6 +53,7 @@ export const socialSchema = z.object({
   provider: z.enum(SOCIAL_PROVIDERS),
   idToken: z.string().min(20).max(5000),
   name: z.string().trim().max(50).optional(),
+  authorizationCode: z.string().max(1000).optional(), // Apple: swapped for a token we can revoke when the account is deleted
 });
 // New account through Google/Apple: what they don't tell us. The birth date is what checks 18+.
 export const socialCompleteSchema = z.object({
@@ -172,3 +173,6 @@ export const resolveReportSchema = z.object({
   action: z.enum(REPORT_ACTIONS),
   note: z.string().trim().max(1000).optional(),
 });
+
+// Confirm the email address with the 6-digit code from the email
+export const verifyEmailSchema = z.object({ code: z.string().trim().regex(/^\d{6}$/, "errors.codeWrong") });

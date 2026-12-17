@@ -129,7 +129,10 @@
     "locationNeeded": "Primero elige dónde estás.",
     "socialFailed": "No se pudo iniciar sesión. Inténtalo de nuevo o usa tu correo.",
     "signupExpired": "Tardaste demasiado. Empieza de nuevo.",
-    "offline": "No se puede conectar con Qup Dating. Revisa tu conexión e inténtalo de nuevo."
+    "offline": "No se puede conectar con Qup Dating. Revisa tu conexión e inténtalo de nuevo.",
+    "codeWrong": "Ese código no es correcto. Revisa el correo e inténtalo de nuevo.",
+    "codeExpired": "Ese código ha caducado. Pide uno nuevo.",
+    "emailNotVerified": "Primero confirma tu correo electrónico."
   },
   "landing": {
     "subtitle": "Desliza, haz match y chatea con gente cerca de ti, en tu propio idioma.",
@@ -166,7 +169,10 @@
     "resetHello": "Hola, {{name}}:",
     "resetText": "Hemos recibido una solicitud para restablecer la contraseña de tu cuenta. El enlace funciona durante una hora.",
     "resetButton": "Elegir una contraseña nueva",
-    "resetIgnore": "Si no lo pediste tú, puedes ignorar este correo. Tu contraseña no cambia."
+    "resetIgnore": "Si no lo pediste tú, puedes ignorar este correo. Tu contraseña no cambia.",
+    "codeSubject": "{{code}} es tu código de Qup Dating",
+    "codeText": "Introduce este código para confirmar tu correo electrónico. Funciona durante 30 minutos.",
+    "codeIgnore": "Si no has creado una cuenta en Qup Dating, puedes ignorar este correo."
   },
   "legal": {
     "terms": "Condiciones de uso",
@@ -287,5 +293,17 @@
     "day": "Día",
     "month": "Mes",
     "year": "Año"
+  },
+  "confirm": {
+    "title": "Revisa tu correo",
+    "lead": "Introduce el código de 6 dígitos que te enviamos para confirmar tu correo electrónico.",
+    "sentTo": "Enviado a {{email}}",
+    "code": "Código de 6 dígitos",
+    "submit": "Confirmar",
+    "resend": "Enviar un código nuevo",
+    "resendIn": "Enviar un código nuevo en {{seconds}} s",
+    "resent": "Te hemos enviado un código nuevo.",
+    "otherAccount": "Usar otra cuenta",
+    "spam": "¿No lo encuentras? Revisa la carpeta de spam."
   }
 }

@@ -129,7 +129,10 @@
     "locationNeeded": "Escolha primeiro onde você está.",
     "socialFailed": "Não foi possível entrar. Tente de novo ou use seu e-mail.",
     "signupExpired": "Demorou demais. Comece de novo.",
-    "offline": "Não foi possível conectar ao Qup Dating. Verifique sua conexão e tente de novo."
+    "offline": "Não foi possível conectar ao Qup Dating. Verifique sua conexão e tente de novo.",
+    "codeWrong": "Esse código não está certo. Verifique o e-mail e tente de novo.",
+    "codeExpired": "Esse código expirou. Peça um novo.",
+    "emailNotVerified": "Confirme seu endereço de e-mail primeiro."
   },
   "landing": {
     "subtitle": "Deslize, dê match e converse com pessoas perto de você, no seu idioma.",
@@ -166,7 +169,10 @@
     "resetHello": "Olá, {{name}},",
     "resetText": "Recebemos um pedido para redefinir a senha da sua conta. O link funciona por uma hora.",
     "resetButton": "Escolher uma nova senha",
-    "resetIgnore": "Se não foi você, ignore este e-mail. Sua senha continua a mesma."
+    "resetIgnore": "Se não foi você, ignore este e-mail. Sua senha continua a mesma.",
+    "codeSubject": "{{code}} é seu código do Qup Dating",
+    "codeText": "Digite este código para confirmar seu endereço de e-mail. Ele vale por 30 minutos.",
+    "codeIgnore": "Se você não criou uma conta no Qup Dating, pode ignorar este e-mail."
   },
   "legal": {
     "terms": "Termos de uso",
@@ -287,5 +293,17 @@
     "day": "Dia",
     "month": "Mês",
     "year": "Ano"
+  },
+  "confirm": {
+    "title": "Verifique seu e-mail",
+    "lead": "Digite o código de 6 dígitos que enviamos para confirmar seu endereço de e-mail.",
+    "sentTo": "Enviado para {{email}}",
+    "code": "Código de 6 dígitos",
+    "submit": "Confirmar",
+    "resend": "Enviar um novo código",
+    "resendIn": "Enviar um novo código em {{seconds}} s",
+    "resent": "Um novo código está a caminho.",
+    "otherAccount": "Usar outra conta",
+    "spam": "Não encontrou? Verifique a pasta de spam."
   }
 }

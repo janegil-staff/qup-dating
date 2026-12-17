@@ -55,6 +55,9 @@ export function createApi({ baseUrl = "", getToken, timeoutMs = 20000 } = {}) {
     socialComplete: (input) => request("POST", "/auth/social/complete", input),
     forgotPassword: (email) => request("POST", "/auth/forgot-password", { email }),
     resetPassword: (token, password) => request("POST", "/auth/reset-password", { token, password }),
+    // Confirming the email after sign-up: { user } when the code is right
+    verifyEmail: (code) => request("POST", "/auth/verify-email", { code }),
+    resendCode: () => request("POST", "/auth/resend-code"),
     deleteAccount: (password) => request("DELETE", "/account", { password }),
 
     // Profile

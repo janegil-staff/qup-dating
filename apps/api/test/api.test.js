@@ -44,6 +44,11 @@ test("protected routes need a session", async () => {
   }
 });
 
+test("confirming the email needs a session, and the code is checked before anything else", async () => {
+  assert.equal((await post("/auth/verify-email", { code: "123456" })).status, 401);
+  assert.equal((await post("/auth/resend-code", {})).status, 401);
+});
+
 test("unknown routes give the same error shape", async () => {
   const res = await fetch(`${base}/nope`);
   assert.equal(res.status, 404);

@@ -129,7 +129,10 @@
     "locationNeeded": "Wähle zuerst, wo du bist.",
     "socialFailed": "Die Anmeldung hat nicht geklappt. Versuch es noch mal oder nutze deine E-Mail.",
     "signupExpired": "Das hat zu lange gedauert. Fang neu an.",
-    "offline": "Qup Dating ist nicht erreichbar. Prüfe deine Verbindung und versuche es erneut."
+    "offline": "Qup Dating ist nicht erreichbar. Prüfe deine Verbindung und versuche es erneut.",
+    "codeWrong": "Der Code stimmt nicht. Prüfe die E-Mail und versuch es noch einmal.",
+    "codeExpired": "Der Code ist abgelaufen. Fordere einen neuen an.",
+    "emailNotVerified": "Bestätige zuerst deine E-Mail-Adresse."
   },
   "landing": {
     "subtitle": "Swipe, matche und chatte mit Menschen in deiner Nähe, in deiner eigenen Sprache.",
@@ -166,7 +169,10 @@
     "resetHello": "Hallo {{name}},",
     "resetText": "Wir haben eine Anfrage erhalten, das Passwort für dein Konto zurückzusetzen. Der Link ist eine Stunde gültig.",
     "resetButton": "Neues Passwort wählen",
-    "resetIgnore": "Wenn du das nicht warst, kannst du diese E-Mail ignorieren. Dein Passwort bleibt unverändert."
+    "resetIgnore": "Wenn du das nicht warst, kannst du diese E-Mail ignorieren. Dein Passwort bleibt unverändert.",
+    "codeSubject": "{{code}} ist dein Code für Qup Dating",
+    "codeText": "Gib diesen Code ein, um deine E-Mail-Adresse zu bestätigen. Er gilt 30 Minuten.",
+    "codeIgnore": "Wenn du kein Konto bei Qup Dating erstellt hast, kannst du diese E-Mail ignorieren."
   },
   "legal": {
     "terms": "Nutzungsbedingungen",
@@ -287,5 +293,17 @@
     "day": "Tag",
     "month": "Monat",
     "year": "Jahr"
+  },
+  "confirm": {
+    "title": "Schau in dein Postfach",
+    "lead": "Gib den 6-stelligen Code ein, den wir dir geschickt haben, um deine E-Mail-Adresse zu bestätigen.",
+    "sentTo": "Gesendet an {{email}}",
+    "code": "6-stelliger Code",
+    "submit": "Bestätigen",
+    "resend": "Neuen Code senden",
+    "resendIn": "Neuen Code in {{seconds}} s senden",
+    "resent": "Ein neuer Code ist unterwegs.",
+    "otherAccount": "Anderes Konto verwenden",
+    "spam": "Nicht gefunden? Schau im Spam-Ordner nach."
   }
 }

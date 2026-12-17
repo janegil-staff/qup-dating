@@ -129,7 +129,10 @@
     "locationNeeded": "Pirmiausia pasirinkite, kur esate.",
     "socialFailed": "Prisijungti nepavyko. Bandykite dar kartą arba naudokite el. paštą.",
     "signupExpired": "Užtruko per ilgai. Pradėkite iš naujo.",
-    "offline": "Nepavyksta pasiekti Qup Dating. Patikrink ryšį ir bandyk dar kartą."
+    "offline": "Nepavyksta pasiekti Qup Dating. Patikrink ryšį ir bandyk dar kartą.",
+    "codeWrong": "Kodas neteisingas. Patikrink laišką ir bandyk dar kartą.",
+    "codeExpired": "Kodo galiojimas baigėsi. Paprašyk naujo.",
+    "emailNotVerified": "Pirmiausia patvirtink el. pašto adresą."
   },
   "landing": {
     "subtitle": "Brauk, rask porą ir kalbėkis su žmonėmis netoliese savo kalba.",
@@ -166,7 +169,10 @@
     "resetHello": "Sveiki, {{name}},",
     "resetText": "Gavome prašymą atkurti jūsų paskyros slaptažodį. Nuoroda galioja vieną valandą.",
     "resetButton": "Pasirinkti naują slaptažodį",
-    "resetIgnore": "Jei to neprašėte, galite nekreipti dėmesio į šį laišką. Jūsų slaptažodis nepasikeis."
+    "resetIgnore": "Jei to neprašėte, galite nekreipti dėmesio į šį laišką. Jūsų slaptažodis nepasikeis.",
+    "codeSubject": "{{code}} – tavo Qup Dating kodas",
+    "codeText": "Įvesk šį kodą, kad patvirtintum el. pašto adresą. Jis galioja 30 minučių.",
+    "codeIgnore": "Jei nekūrei paskyros Qup Dating, gali šio laiško nepaisyti."
   },
   "legal": {
     "terms": "Naudojimo sąlygos",
@@ -287,5 +293,17 @@
     "day": "Diena",
     "month": "Mėnuo",
     "year": "Metai"
+  },
+  "confirm": {
+    "title": "Patikrink el. paštą",
+    "lead": "Įvesk 6 skaitmenų kodą, kurį tau atsiuntėme, kad patvirtintum el. pašto adresą.",
+    "sentTo": "Išsiųsta į {{email}}",
+    "code": "6 skaitmenų kodas",
+    "submit": "Patvirtinti",
+    "resend": "Siųsti naują kodą",
+    "resendIn": "Naujas kodas po {{seconds}} s",
+    "resent": "Naujas kodas jau keliauja.",
+    "otherAccount": "Naudoti kitą paskyrą",
+    "spam": "Nerandi? Patikrink šlamšto aplanką."
   }
 }

@@ -27,7 +27,7 @@ export function RealtimeProvider({ children }) {
   }, [api]);
 
   useEffect(() => {
-    if (!me?.id) return;
+    if (!me?.id || me.emailVerified === false) return; // not before the email is confirmed
     const socket = connectRealtime({ url: API_URL, getToken });
     socketRef.current = socket;
     socket.on("connect", () => setConnected(true));
@@ -54,7 +54,7 @@ export function RealtimeProvider({ children }) {
       socket.disconnect();
       socketRef.current = null;
     };
-  }, [me?.id]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [me?.id, me?.emailVerified]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Tapping a notification opens that chat
   useEffect(() => {

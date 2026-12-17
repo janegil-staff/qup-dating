@@ -129,7 +129,10 @@
     "locationNeeded": "Choisis d'abord où tu es.",
     "socialFailed": "La connexion n'a pas marché. Réessaie, ou utilise ton e-mail.",
     "signupExpired": "C'était trop long. Recommence.",
-    "offline": "Impossible de joindre Qup Dating. Vérifiez votre connexion et réessayez."
+    "offline": "Impossible de joindre Qup Dating. Vérifiez votre connexion et réessayez.",
+    "codeWrong": "Ce code n'est pas correct. Vérifiez l'e-mail et réessayez.",
+    "codeExpired": "Ce code a expiré. Demandez-en un nouveau.",
+    "emailNotVerified": "Confirmez d'abord votre adresse e-mail."
   },
   "landing": {
     "subtitle": "Swipez, matchez et discutez avec des gens près de chez vous, dans votre langue.",
@@ -166,7 +169,10 @@
     "resetHello": "Bonjour {{name}},",
     "resetText": "Nous avons reçu une demande de réinitialisation du mot de passe de ton compte. Le lien est valable une heure.",
     "resetButton": "Choisir un nouveau mot de passe",
-    "resetIgnore": "Si ce n'était pas toi, tu peux ignorer cet e-mail. Ton mot de passe reste le même."
+    "resetIgnore": "Si ce n'était pas toi, tu peux ignorer cet e-mail. Ton mot de passe reste le même.",
+    "codeSubject": "{{code}} est votre code Qup Dating",
+    "codeText": "Saisissez ce code pour confirmer votre adresse e-mail. Il est valable 30 minutes.",
+    "codeIgnore": "Si vous n'avez pas créé de compte sur Qup Dating, vous pouvez ignorer cet e-mail."
   },
   "legal": {
     "terms": "Conditions d'utilisation",
@@ -287,5 +293,17 @@
     "day": "Jour",
     "month": "Mois",
     "year": "Année"
+  },
+  "confirm": {
+    "title": "Consultez vos e-mails",
+    "lead": "Saisissez le code à 6 chiffres que nous vous avons envoyé pour confirmer votre adresse e-mail.",
+    "sentTo": "Envoyé à {{email}}",
+    "code": "Code à 6 chiffres",
+    "submit": "Confirmer",
+    "resend": "Envoyer un nouveau code",
+    "resendIn": "Nouveau code dans {{seconds}} s",
+    "resent": "Un nouveau code est en route.",
+    "otherAccount": "Utiliser un autre compte",
+    "spam": "Vous ne le trouvez pas ? Regardez dans vos spams."
   }
 }

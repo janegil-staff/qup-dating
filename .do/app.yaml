@@ -38,6 +38,10 @@ services:
         value: Qup Dating <noreply@qupda.com>
       - key: APPLE_CLIENT_IDS
         value: com.qup.dating
+      - key: APPLE_TEAM_ID
+        value: Z4P9762QN5
+      - key: APPLE_KEY_ID
+        value: "" # the Sign in with Apple key's ID (developer.apple.com → Keys)
       - key: GOOGLE_CLIENT_IDS
         value: "" # the Web, iOS and Android client IDs, comma-separated
       - key: MONGODB_URI
@@ -51,6 +55,8 @@ services:
       - key: RESEND_API_KEY
         type: SECRET
       - key: KLIPY_API_KEY
+        type: SECRET
+      - key: APPLE_PRIVATE_KEY
         type: SECRET
 domains:
   - domain: api.dating.qupda.com

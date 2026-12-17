@@ -129,7 +129,10 @@
     "locationNeeded": "Nejdřív vyberte, kde jste.",
     "socialFailed": "Přihlášení se nepovedlo. Zkuste to znovu nebo použijte e-mail.",
     "signupExpired": "Trvalo to příliš dlouho. Začněte znovu.",
-    "offline": "Nelze se spojit s Qup Dating. Zkontrolujte připojení a zkuste to znovu."
+    "offline": "Nelze se spojit s Qup Dating. Zkontrolujte připojení a zkuste to znovu.",
+    "codeWrong": "Kód není správný. Zkontrolujte e-mail a zkuste to znovu.",
+    "codeExpired": "Platnost kódu vypršela. Pošlete si nový.",
+    "emailNotVerified": "Nejprve potvrďte svou e-mailovou adresu."
   },
   "landing": {
     "subtitle": "Swipuj, matchuj a chatuj s lidmi poblíž, ve svém jazyce.",
@@ -166,7 +169,10 @@
     "resetHello": "Dobrý den, {{name}},",
     "resetText": "Obdrželi jsme žádost o obnovení hesla k vašemu účtu. Odkaz platí jednu hodinu.",
     "resetButton": "Zvolit nové heslo",
-    "resetIgnore": "Pokud jste o to nežádali, můžete tento e-mail ignorovat. Vaše heslo zůstane stejné."
+    "resetIgnore": "Pokud jste o to nežádali, můžete tento e-mail ignorovat. Vaše heslo zůstane stejné.",
+    "codeSubject": "{{code}} je váš kód pro Qup Dating",
+    "codeText": "Zadejte tento kód a potvrďte svou e-mailovou adresu. Platí 30 minut.",
+    "codeIgnore": "Pokud jste si účet na Qup Dating nevytvořili, můžete tento e-mail ignorovat."
   },
   "legal": {
     "terms": "Podmínky použití",
@@ -287,5 +293,17 @@
     "day": "Den",
     "month": "Měsíc",
     "year": "Rok"
+  },
+  "confirm": {
+    "title": "Zkontrolujte e-mail",
+    "lead": "Zadejte 6místný kód, který jsme vám poslali, a potvrďte svou e-mailovou adresu.",
+    "sentTo": "Odesláno na {{email}}",
+    "code": "6místný kód",
+    "submit": "Potvrdit",
+    "resend": "Poslat nový kód",
+    "resendIn": "Nový kód za {{seconds}} s",
+    "resent": "Nový kód je na cestě.",
+    "otherAccount": "Použít jiný účet",
+    "spam": "Nemůžete ho najít? Podívejte se do spamu."
   }
 }

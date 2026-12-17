@@ -59,9 +59,9 @@ export function AuthForm({ mode }) {
     setBusy(true);
     setError("");
     try {
-      if (signUp) await api.register({ ...form, locale });
-      else await api.login({ email: form.email, password: form.password });
-      router.push("/discover");
+      const res = signUp ? await api.register({ ...form, locale }) : await api.login({ email: form.email, password: form.password });
+      // New email accounts confirm their address with a code first
+      router.push(res?.user?.emailVerified === false ? "/confirm-email" : "/discover");
     } catch (err) {
       setError(t(errorKey(err)));
       setBusy(false);

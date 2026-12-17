@@ -39,6 +39,7 @@ function Screens() {
         <Stack.Screen name="welcome" />
         <Stack.Screen name="sign-in" />
         <Stack.Screen name="forgot-password" />
+        <Stack.Screen name="confirm-email" />
         <Stack.Screen name="delete-account" />
         <Stack.Screen name="picks" />
         <Stack.Screen name="(tabs)" />

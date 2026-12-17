@@ -129,7 +129,10 @@
     "locationNeeded": "Najprije odaberi gdje si.",
     "socialFailed": "Prijava nije uspjela. Pokušaj ponovo ili koristi e-poštu.",
     "signupExpired": "Trajalo je predugo. Kreni ispočetka.",
-    "offline": "Nije moguće spojiti se na Qup Dating. Provjeri vezu i pokušaj ponovno."
+    "offline": "Nije moguće spojiti se na Qup Dating. Provjeri vezu i pokušaj ponovno.",
+    "codeWrong": "Kod nije točan. Provjeri e-poštu i pokušaj ponovno.",
+    "codeExpired": "Kod je istekao. Zatraži novi.",
+    "emailNotVerified": "Najprije potvrdi adresu e-pošte."
   },
   "landing": {
     "subtitle": "Listaj, spajaj se i dopisuj s ljudima u blizini, na svom jeziku.",
@@ -166,7 +169,10 @@
     "resetHello": "Bok {{name}},",
     "resetText": "Primili smo zahtjev za ponovno postavljanje lozinke tvog računa. Poveznica vrijedi jedan sat.",
     "resetButton": "Odaberi novu lozinku",
-    "resetIgnore": "Ako to nisi bio ti, zanemari ovu poruku. Tvoja lozinka ostaje ista."
+    "resetIgnore": "Ako to nisi bio ti, zanemari ovu poruku. Tvoja lozinka ostaje ista.",
+    "codeSubject": "{{code}} je tvoj kod za Qup Dating",
+    "codeText": "Upiši ovaj kod kako bi potvrdio adresu e-pošte. Vrijedi 30 minuta.",
+    "codeIgnore": "Ako nisi otvorio račun na Qup Datingu, zanemari ovu poruku."
   },
   "legal": {
     "terms": "Uvjeti korištenja",
@@ -287,5 +293,17 @@
     "day": "Dan",
     "month": "Mjesec",
     "year": "Godina"
+  },
+  "confirm": {
+    "title": "Provjeri e-poštu",
+    "lead": "Upiši 6-znamenkasti kod koji smo ti poslali kako bi potvrdio adresu e-pošte.",
+    "sentTo": "Poslano na {{email}}",
+    "code": "6-znamenkasti kod",
+    "submit": "Potvrdi",
+    "resend": "Pošalji novi kod",
+    "resendIn": "Novi kod za {{seconds}} s",
+    "resent": "Novi kod je na putu.",
+    "otherAccount": "Koristi drugi račun",
+    "spam": "Ne možeš ga naći? Provjeri mapu neželjene pošte."
   }
 }

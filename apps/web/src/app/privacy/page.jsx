@@ -187,7 +187,9 @@ const sections = [
     title: "How long we keep it",
     body: (
       <ul>
-        <li>We keep your data while you have an account.</li>
+        <li>
+          We keep your data while you have an account. You can delete it at any time: see <Link href="/delete-account">how to delete your account</Link>.
+        </li>
         <li>
           When you delete your account, we delete your profile, uploaded photos, likes, blocks and matches right away, together with every message in
           those matches, including what the other person wrote and photos sent in them, and any verification selfie that is still waiting. Copies in

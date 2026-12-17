@@ -129,7 +129,10 @@
     "locationNeeded": "Először válaszd ki, hol vagy.",
     "socialFailed": "A bejelentkezés nem sikerült. Próbáld újra, vagy használd az e-mail-címedet.",
     "signupExpired": "Ez túl sokáig tartott. Kezdd újra.",
-    "offline": "Nem érhető el a Qup Dating. Ellenőrizd a kapcsolatot, és próbáld újra."
+    "offline": "Nem érhető el a Qup Dating. Ellenőrizd a kapcsolatot, és próbáld újra.",
+    "codeWrong": "A kód nem jó. Nézd meg az e-mailt, és próbáld újra.",
+    "codeExpired": "A kód lejárt. Kérj újat.",
+    "emailNotVerified": "Előbb erősítsd meg az e-mail-címed."
   },
   "landing": {
     "subtitle": "Lapozz, találj párt és csevegj a közeledben lévőkkel, a saját nyelveden.",
@@ -166,7 +169,10 @@
     "resetHello": "Szia {{name}}!",
     "resetText": "Kérést kaptunk a fiókod jelszavának visszaállítására. A link egy óráig érvényes.",
     "resetButton": "Új jelszó választása",
-    "resetIgnore": "Ha nem te kérted, hagyd figyelmen kívül ezt az e-mailt. A jelszavad nem változik."
+    "resetIgnore": "Ha nem te kérted, hagyd figyelmen kívül ezt az e-mailt. A jelszavad nem változik.",
+    "codeSubject": "{{code}} a Qup Dating kódod",
+    "codeText": "Írd be ezt a kódot az e-mail-címed megerősítéséhez. 30 percig érvényes.",
+    "codeIgnore": "Ha nem hoztál létre fiókot a Qup Datingen, hagyd figyelmen kívül ezt az e-mailt."
   },
   "legal": {
     "terms": "Felhasználási feltételek",
@@ -287,5 +293,17 @@
     "day": "Nap",
     "month": "Hónap",
     "year": "Év"
+  },
+  "confirm": {
+    "title": "Nézd meg az e-mailjeidet",
+    "lead": "Írd be a 6 jegyű kódot, amelyet elküldtünk, hogy megerősítsd az e-mail-címed.",
+    "sentTo": "Elküldve ide: {{email}}",
+    "code": "6 jegyű kód",
+    "submit": "Megerősítés",
+    "resend": "Új kód küldése",
+    "resendIn": "Új kód {{seconds}} mp múlva",
+    "resent": "Úton van egy új kód.",
+    "otherAccount": "Másik fiók használata",
+    "spam": "Nem találod? Nézd meg a spam mappát."
   }
 }

@@ -129,7 +129,10 @@
     "locationNeeded": "Valitse ensin, missä olet.",
     "socialFailed": "Kirjautuminen ei onnistunut. Yritä uudelleen tai käytä sähköpostia.",
     "signupExpired": "Se kesti liian kauan. Aloita alusta.",
-    "offline": "Qup Datingiin ei saada yhteyttä. Tarkista yhteys ja yritä uudelleen."
+    "offline": "Qup Datingiin ei saada yhteyttä. Tarkista yhteys ja yritä uudelleen.",
+    "codeWrong": "Koodi on väärä. Tarkista sähköposti ja yritä uudelleen.",
+    "codeExpired": "Koodi on vanhentunut. Lähetä uusi.",
+    "emailNotVerified": "Vahvista ensin sähköpostiosoitteesi."
   },
   "landing": {
     "subtitle": "Pyyhkäise, mätsää ja juttele lähelläsi olevien kanssa omalla kielelläsi.",
@@ -166,7 +169,10 @@
     "resetHello": "Hei {{name}},",
     "resetText": "Saimme pyynnön nollata tilisi salasanan. Linkki toimii tunnin ajan.",
     "resetButton": "Valitse uusi salasana",
-    "resetIgnore": "Jos et pyytänyt tätä, voit jättää viestin huomiotta. Salasanasi pysyy ennallaan."
+    "resetIgnore": "Jos et pyytänyt tätä, voit jättää viestin huomiotta. Salasanasi pysyy ennallaan.",
+    "codeSubject": "{{code}} on Qup Dating -koodisi",
+    "codeText": "Vahvista sähköpostiosoitteesi syöttämällä tämä koodi. Se on voimassa 30 minuuttia.",
+    "codeIgnore": "Jos et luonut tiliä Qup Datingiin, voit ohittaa tämän viestin."
   },
   "legal": {
     "terms": "Käyttöehdot",
@@ -287,5 +293,17 @@
     "day": "Päivä",
     "month": "Kuukausi",
     "year": "Vuosi"
+  },
+  "confirm": {
+    "title": "Tarkista sähköpostisi",
+    "lead": "Vahvista sähköpostiosoitteesi syöttämällä lähettämämme 6-numeroinen koodi.",
+    "sentTo": "Lähetetty osoitteeseen {{email}}",
+    "code": "6-numeroinen koodi",
+    "submit": "Vahvista",
+    "resend": "Lähetä uusi koodi",
+    "resendIn": "Lähetä uusi koodi {{seconds}} s kuluttua",
+    "resent": "Uusi koodi on matkalla.",
+    "otherAccount": "Käytä toista tiliä",
+    "spam": "Etkö löydä sitä? Tarkista roskapostikansio."
   }
 }

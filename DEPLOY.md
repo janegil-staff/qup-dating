@@ -35,7 +35,7 @@ Use **new** Cloudinary keys and a **new** MongoDB password for production, not t
 
 1. Push the repo to GitHub. If it isn't `janegil-staff/qup-dating`, change `repo:` in `.do/app.yaml`.
 2. Create the app: `doctl apps create --spec .do/app.yaml`, or in the control panel: Apps → Create App → GitHub → this repo, then _Edit spec_ and paste `.do/app.yaml`.
-3. Settings → api → Environment variables, fill in the secrets: `MONGODB_URI`, `JWT_SECRET`, `PROXY_SECRET`, `CLOUDINARY_URL`, `RESEND_API_KEY`, `KLIPY_API_KEY`.
+3. Settings → api → Environment variables, fill in the secrets: `MONGODB_URI`, `JWT_SECRET`, `PROXY_SECRET`, `CLOUDINARY_URL`, `RESEND_API_KEY`, `KLIPY_API_KEY`, `APPLE_PRIVATE_KEY`.
 4. DNS for qupda.com: a `CNAME` record `api.dating` → the app's `…ondigitalocean.app` address. App Platform then issues the certificate.
 5. Check: `https://api.dating.qupda.com/api/health` answers `{"ok":true}`. If the app won't start, the log lists the settings that are missing or unsafe.
 
@@ -73,6 +73,14 @@ _On a Droplet instead:_ Node 22 + PM2 + nginx with Certbot. Use `npm ci --worksp
    - App (in `eas.json` → `env`, or `.env` locally) `EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID` = the Web client ID and `EXPO_PUBLIC_GOOGLE_IOS_CLIENT_ID` = the iOS client ID. Rebuild the app after changing them.
 
 **Apple**: in the Apple Developer account, Identifiers → `com.qup.dating` → turn on _Sign in with Apple_. EAS does this for you on the next build (`usesAppleSignIn` is in `app.json`). `APPLE_CLIENT_IDS` on the API is already `com.qup.dating`.
+
+**Apple key, for deleting accounts** (the App Store requires that deleting an account also revokes Sign in with Apple):
+1. developer.apple.com → Certificates, IDs & Profiles → **Keys** → **+** → name it `Qup Dating Sign in with Apple`, tick **Sign in with Apple**, Configure → primary App ID `com.qup.dating` → Save → Continue → Register.
+2. **Download** the `.p8` file (only possible once; keep it somewhere safe, never in git) and note the **Key ID**.
+3. API settings: `APPLE_KEY_ID` = the Key ID, `APPLE_TEAM_ID` = `Z4P9762QN5`, `APPLE_PRIVATE_KEY` = the text of the `.p8` file. In a `.env` file, put it on one line in quotes with `\n` for the line breaks:
+   `awk 'NF {printf "%s\\n", $0}' AuthKey_XXXXXXXXXX.p8` prints it that way.
+
+Without the key, Apple sign-in still works, but tokens aren't revoked when someone deletes their account, and the API warns at start.
 
 New people who come through Google or Apple are asked for their date of birth before the account is made (18+). An existing account with the same email is linked, but only when Google or Apple has confirmed that email.
 
@@ -126,6 +134,9 @@ For App Review and Google Play:
 | `KLIPY_API_KEY`       | ✓   |     |     | from partner.klipy.com                                       |
 | `GOOGLE_CLIENT_IDS`   | ✓   |     |     | Web, iOS and Android client IDs, comma-separated             |
 | `APPLE_CLIENT_IDS`    | ✓   |     |     | `com.qup.dating`                                             |
+| `APPLE_TEAM_ID`       | ✓   |     |     | `Z4P9762QN5`                                                 |
+| `APPLE_KEY_ID`        | ✓   |     |     | the Sign in with Apple key's ID                              |
+| `APPLE_PRIVATE_KEY`   | ✓   |     |     | the `.p8` file's text (secret)                               |
 | `API_URL`             |     | ✓   |     | `https://api.dating.qupda.com`                               |
 | `NEXT_PUBLIC_API_URL` |     | ✓   |     | `https://api.dating.qupda.com`                               |
 | `NEXT_PUBLIC_GOOGLE_CLIENT_ID` |   | ✓   |     | the Web client ID                                     |

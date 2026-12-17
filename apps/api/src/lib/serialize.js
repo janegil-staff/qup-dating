@@ -40,6 +40,7 @@ export function privateProfile(user) {
     place: user.place ? { name: user.place.name, country: user.place.country } : null,
     isAdmin: user.role === "admin",
     hasPassword: user.passwordSet !== false,
+    emailVerified: user.emailVerified !== false,
     verification: verificationView(user.verification),
   };
 }

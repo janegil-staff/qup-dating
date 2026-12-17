@@ -129,7 +129,10 @@
     "locationNeeded": "Önce nerede olduğunu seç.",
     "socialFailed": "Giriş yapılamadı. Tekrar dene veya e-postanı kullan.",
     "signupExpired": "Çok uzun sürdü. Baştan başla.",
-    "offline": "Qup Dating'e ulaşılamıyor. Bağlantını kontrol edip tekrar dene."
+    "offline": "Qup Dating'e ulaşılamıyor. Bağlantını kontrol edip tekrar dene.",
+    "codeWrong": "Kod doğru değil. E-postayı kontrol edip tekrar dene.",
+    "codeExpired": "Kodun süresi doldu. Yeni bir kod iste.",
+    "emailNotVerified": "Önce e-posta adresini doğrula."
   },
   "landing": {
     "subtitle": "Yakınındaki insanlarla kendi dilinde kaydır, eşleş ve sohbet et.",
@@ -166,7 +169,10 @@
     "resetHello": "Merhaba {{name}},",
     "resetText": "Hesabının şifresini sıfırlama isteği aldık. Bağlantı bir saat geçerlidir.",
     "resetButton": "Yeni bir şifre seç",
-    "resetIgnore": "Bunu sen istemediysen bu e-postayı yok sayabilirsin. Şifren aynı kalır."
+    "resetIgnore": "Bunu sen istemediysen bu e-postayı yok sayabilirsin. Şifren aynı kalır.",
+    "codeSubject": "{{code}} Qup Dating kodun",
+    "codeText": "E-posta adresini doğrulamak için bu kodu gir. 30 dakika geçerlidir.",
+    "codeIgnore": "Qup Dating'de hesap oluşturmadıysan bu e-postayı yok sayabilirsin."
   },
   "legal": {
     "terms": "Kullanım koşulları",
@@ -287,5 +293,17 @@
     "day": "Gün",
     "month": "Ay",
     "year": "Yıl"
+  },
+  "confirm": {
+    "title": "E-postanı kontrol et",
+    "lead": "E-posta adresini doğrulamak için sana gönderdiğimiz 6 haneli kodu gir.",
+    "sentTo": "{{email}} adresine gönderildi",
+    "code": "6 haneli kod",
+    "submit": "Onayla",
+    "resend": "Yeni kod gönder",
+    "resendIn": "{{seconds}} sn sonra yeni kod",
+    "resent": "Yeni bir kod yolda.",
+    "otherAccount": "Başka bir hesap kullan",
+    "spam": "Bulamadın mı? Spam klasörüne bak."
   }
 }

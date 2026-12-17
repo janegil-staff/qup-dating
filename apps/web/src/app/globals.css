@@ -81,6 +81,9 @@ body {
 .legal-prose ul {
   @apply list-disc space-y-2 ps-6 marker:text-rose;
 }
+.legal-prose ol {
+  @apply list-decimal space-y-2 ps-6 marker:font-semibold marker:text-rose;
+}
 .legal-prose strong {
   @apply font-semibold text-plum;
 }

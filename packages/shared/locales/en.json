@@ -129,7 +129,10 @@
     "locationNeeded": "Choose where you are first.",
     "socialFailed": "That sign-in didn't work. Try again, or use your email.",
     "signupExpired": "That took too long. Start again.",
-    "offline": "Can't reach Qup Dating. Check your connection and try again."
+    "offline": "Can't reach Qup Dating. Check your connection and try again.",
+    "codeWrong": "That code isn't right. Check the email and try again.",
+    "codeExpired": "That code has expired. Send a new one.",
+    "emailNotVerified": "Confirm your email address first."
   },
   "landing": {
     "subtitle": "Swipe, match and chat with people near you, in your own language.",
@@ -166,7 +169,10 @@
     "resetHello": "Hi {{name}},",
     "resetText": "We got a request to reset the password for your account. The link works for one hour.",
     "resetButton": "Choose a new password",
-    "resetIgnore": "If you didn't ask for this, you can ignore this email. Your password stays the same."
+    "resetIgnore": "If you didn't ask for this, you can ignore this email. Your password stays the same.",
+    "codeSubject": "{{code}} is your Qup Dating code",
+    "codeText": "Enter this code to confirm your email address. It works for 30 minutes.",
+    "codeIgnore": "If you didn't create an account on Qup Dating, you can ignore this email."
   },
   "legal": {
     "terms": "Terms of use",
@@ -287,5 +293,17 @@
     "day": "Day",
     "month": "Month",
     "year": "Year"
+  },
+  "confirm": {
+    "title": "Check your email",
+    "lead": "Enter the 6-digit code we sent you to confirm your email address.",
+    "sentTo": "Sent to {{email}}",
+    "code": "6-digit code",
+    "submit": "Confirm",
+    "resend": "Send a new code",
+    "resendIn": "Send a new code in {{seconds}} s",
+    "resent": "A new code is on its way.",
+    "otherAccount": "Use another account",
+    "spam": "Can't find it? Check your spam folder."
   }
 }

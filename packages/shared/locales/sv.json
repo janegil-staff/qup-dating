@@ -129,7 +129,10 @@
     "locationNeeded": "Välj var du är först.",
     "socialFailed": "Inloggningen fungerade inte. Försök igen, eller använd din e-post.",
     "signupExpired": "Det tog för lång tid. Börja om.",
-    "offline": "Når inte Qup Dating. Kontrollera anslutningen och försök igen."
+    "offline": "Når inte Qup Dating. Kontrollera anslutningen och försök igen.",
+    "codeWrong": "Koden stämmer inte. Kolla e-posten och försök igen.",
+    "codeExpired": "Koden har gått ut. Skicka en ny.",
+    "emailNotVerified": "Bekräfta din e-postadress först."
   },
   "landing": {
     "subtitle": "Svep, matcha och chatta med folk i närheten, på ditt eget språk.",
@@ -166,7 +169,10 @@
     "resetHello": "Hej {{name}},",
     "resetText": "Vi har fått en begäran om att återställa lösenordet för ditt konto. Länken fungerar i en timme.",
     "resetButton": "Välj ett nytt lösenord",
-    "resetIgnore": "Om det inte var du kan du strunta i det här mejlet. Ditt lösenord förblir detsamma."
+    "resetIgnore": "Om det inte var du kan du strunta i det här mejlet. Ditt lösenord förblir detsamma.",
+    "codeSubject": "{{code}} är din kod för Qup Dating",
+    "codeText": "Ange koden för att bekräfta din e-postadress. Den gäller i 30 minuter.",
+    "codeIgnore": "Om du inte har skapat ett konto på Qup Dating kan du ignorera det här mejlet."
   },
   "legal": {
     "terms": "Användarvillkor",
@@ -287,5 +293,17 @@
     "day": "Dag",
     "month": "Månad",
     "year": "År"
+  },
+  "confirm": {
+    "title": "Kolla din e-post",
+    "lead": "Ange den 6-siffriga koden vi skickade för att bekräfta din e-postadress.",
+    "sentTo": "Skickad till {{email}}",
+    "code": "6-siffrig kod",
+    "submit": "Bekräfta",
+    "resend": "Skicka en ny kod",
+    "resendIn": "Skicka en ny kod om {{seconds}} s",
+    "resent": "En ny kod är på väg.",
+    "otherAccount": "Använd ett annat konto",
+    "spam": "Hittar du den inte? Kolla skräpposten."
   }
 }

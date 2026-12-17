@@ -129,7 +129,10 @@
     "locationNeeded": "Vali kõigepealt, kus sa oled.",
     "socialFailed": "Sisselogimine ei õnnestunud. Proovi uuesti või kasuta e-posti.",
     "signupExpired": "See võttis liiga kaua. Alusta uuesti.",
-    "offline": "Qup Datingiga ei saa ühendust. Kontrolli ühendust ja proovi uuesti."
+    "offline": "Qup Datingiga ei saa ühendust. Kontrolli ühendust ja proovi uuesti.",
+    "codeWrong": "Kood ei ole õige. Kontrolli e-kirja ja proovi uuesti.",
+    "codeExpired": "Kood on aegunud. Telli uus.",
+    "emailNotVerified": "Kinnita esmalt oma e-posti aadress."
   },
   "landing": {
     "subtitle": "Libista, leia sobivusi ja vestle lähedal olevate inimestega oma keeles.",
@@ -166,7 +169,10 @@
     "resetHello": "Tere, {{name}}!",
     "resetText": "Saime palve lähtestada sinu konto parool. Link kehtib ühe tunni.",
     "resetButton": "Vali uus parool",
-    "resetIgnore": "Kui see polnud sina, võid selle kirja tähelepanuta jätta. Sinu parool jääb samaks."
+    "resetIgnore": "Kui see polnud sina, võid selle kirja tähelepanuta jätta. Sinu parool jääb samaks.",
+    "codeSubject": "{{code}} on sinu Qup Datingu kood",
+    "codeText": "Sisesta see kood, et kinnitada oma e-posti aadress. See kehtib 30 minutit.",
+    "codeIgnore": "Kui sa ei loonud Qup Datingus kontot, võid selle kirja tähelepanuta jätta."
   },
   "legal": {
     "terms": "Kasutustingimused",
@@ -287,5 +293,17 @@
     "day": "Päev",
     "month": "Kuu",
     "year": "Aasta"
+  },
+  "confirm": {
+    "title": "Vaata oma e-posti",
+    "lead": "Sisesta 6-kohaline kood, mille sulle saatsime, et kinnitada oma e-posti aadress.",
+    "sentTo": "Saadetud aadressile {{email}}",
+    "code": "6-kohaline kood",
+    "submit": "Kinnita",
+    "resend": "Saada uus kood",
+    "resendIn": "Uus kood {{seconds}} s pärast",
+    "resent": "Uus kood on teel.",
+    "otherAccount": "Kasuta teist kontot",
+    "spam": "Ei leia? Vaata rämpsposti kausta."
   }
 }

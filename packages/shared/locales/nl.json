@@ -129,7 +129,10 @@
     "locationNeeded": "Kies eerst waar je bent.",
     "socialFailed": "Inloggen lukte niet. Probeer het opnieuw of gebruik je e-mail.",
     "signupExpired": "Dat duurde te lang. Begin opnieuw.",
-    "offline": "Qup Dating is niet bereikbaar. Controleer je verbinding en probeer het opnieuw."
+    "offline": "Qup Dating is niet bereikbaar. Controleer je verbinding en probeer het opnieuw.",
+    "codeWrong": "Die code klopt niet. Check de e-mail en probeer het opnieuw.",
+    "codeExpired": "De code is verlopen. Vraag een nieuwe aan.",
+    "emailNotVerified": "Bevestig eerst je e-mailadres."
   },
   "landing": {
     "subtitle": "Swipe, match en chat met mensen in de buurt, in je eigen taal.",
@@ -166,7 +169,10 @@
     "resetHello": "Hoi {{name}},",
     "resetText": "We kregen een verzoek om het wachtwoord van je account opnieuw in te stellen. De link werkt één uur.",
     "resetButton": "Kies een nieuw wachtwoord",
-    "resetIgnore": "Heb je dit niet gevraagd? Dan kun je deze e-mail negeren. Je wachtwoord blijft hetzelfde."
+    "resetIgnore": "Heb je dit niet gevraagd? Dan kun je deze e-mail negeren. Je wachtwoord blijft hetzelfde.",
+    "codeSubject": "{{code}} is je code voor Qup Dating",
+    "codeText": "Voer deze code in om je e-mailadres te bevestigen. Hij werkt 30 minuten.",
+    "codeIgnore": "Heb je geen account bij Qup Dating aangemaakt? Dan kun je deze e-mail negeren."
   },
   "legal": {
     "terms": "Gebruiksvoorwaarden",
@@ -287,5 +293,17 @@
     "day": "Dag",
     "month": "Maand",
     "year": "Jaar"
+  },
+  "confirm": {
+    "title": "Check je e-mail",
+    "lead": "Voer de 6-cijferige code in die we je stuurden om je e-mailadres te bevestigen.",
+    "sentTo": "Verstuurd naar {{email}}",
+    "code": "6-cijferige code",
+    "submit": "Bevestigen",
+    "resend": "Nieuwe code sturen",
+    "resendIn": "Nieuwe code over {{seconds}} s",
+    "resent": "Er is een nieuwe code onderweg.",
+    "otherAccount": "Ander account gebruiken",
+    "spam": "Niet gevonden? Kijk in je spammap."
   }
 }

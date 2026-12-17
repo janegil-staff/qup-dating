@@ -129,7 +129,10 @@
     "locationNeeded": "Alege mai întâi unde ești.",
     "socialFailed": "Conectarea nu a reușit. Încearcă din nou sau folosește e-mailul.",
     "signupExpired": "A durat prea mult. Începe din nou.",
-    "offline": "Nu se poate accesa Qup Dating. Verifică conexiunea și încearcă din nou."
+    "offline": "Nu se poate accesa Qup Dating. Verifică conexiunea și încearcă din nou.",
+    "codeWrong": "Codul nu este corect. Verifică e-mailul și încearcă din nou.",
+    "codeExpired": "Codul a expirat. Cere unul nou.",
+    "emailNotVerified": "Mai întâi confirmă-ți adresa de e-mail."
   },
   "landing": {
     "subtitle": "Glisează, potrivește-te și conversează cu oameni din apropiere, în limba ta.",
@@ -166,7 +169,10 @@
     "resetHello": "Bună, {{name}},",
     "resetText": "Am primit o cerere de resetare a parolei contului tău. Linkul funcționează o oră.",
     "resetButton": "Alege o parolă nouă",
-    "resetIgnore": "Dacă nu ai cerut asta, poți ignora acest e-mail. Parola ta rămâne aceeași."
+    "resetIgnore": "Dacă nu ai cerut asta, poți ignora acest e-mail. Parola ta rămâne aceeași.",
+    "codeSubject": "{{code}} este codul tău Qup Dating",
+    "codeText": "Introdu acest cod ca să îți confirmi adresa de e-mail. Este valabil 30 de minute.",
+    "codeIgnore": "Dacă nu ți-ai creat un cont pe Qup Dating, poți ignora acest e-mail."
   },
   "legal": {
     "terms": "Termeni de utilizare",
@@ -287,5 +293,17 @@
     "day": "Zi",
     "month": "Lună",
     "year": "An"
+  },
+  "confirm": {
+    "title": "Verifică-ți e-mailul",
+    "lead": "Introdu codul de 6 cifre pe care ți l-am trimis ca să îți confirmi adresa de e-mail.",
+    "sentTo": "Trimis la {{email}}",
+    "code": "Cod de 6 cifre",
+    "submit": "Confirmă",
+    "resend": "Trimite un cod nou",
+    "resendIn": "Cod nou în {{seconds}} s",
+    "resent": "Un cod nou e pe drum.",
+    "otherAccount": "Folosește alt cont",
+    "spam": "Nu-l găsești? Verifică dosarul de spam."
   }
 }

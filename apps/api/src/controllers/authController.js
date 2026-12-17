@@ -9,6 +9,8 @@ import { env } from "../config/env.js";
 import { tFor } from "../lib/i18n.js";
 import { sendMail } from "../lib/mail.js";
 import { hashToken, newResetToken, resetEmail, resetLink } from "../lib/passwordReset.js";
+import { checkCode, codeEmail, newEmailCode } from "../lib/emailCode.js";
+import { exchangeAppleCode, sealToken } from "../lib/appleTokens.js";
 
 // The website gets an httpOnly cookie; the app stores the token from the response body.
 function signIn(res, user, status = 200) {
@@ -23,13 +25,48 @@ export async function register(req, res) {
   if (await User.exists({ email })) throw new HttpError(409, "errors.emailTaken");
 
   const passwordHash = await bcrypt.hash(password, 12);
+  let user;
   try {
-    const user = await User.create({ name, email, passwordHash, birthDate: new Date(`${birthDate}T00:00:00Z`), locale });
-    signIn(res, user, 201);
+    // Not confirmed until they type the code we email (see verifyEmail)
+    user = await User.create({ name, email, passwordHash, birthDate: new Date(`${birthDate}T00:00:00Z`), locale, emailVerified: false });
   } catch (err) {
     if (err?.code === 11000) throw new HttpError(409, "errors.emailTaken");
     throw err;
   }
+  signIn(res, user, 201);
+  sendEmailCode(user).catch((err) => console.error("Email code failed:", err));
+}
+
+/** A new code for this account (replacing any older one), emailed in their language. */
+async function sendEmailCode(user) {
+  const { code, hash, expires } = newEmailCode(user._id);
+  await User.updateOne({ _id: user._id }, { $set: { emailCodeHash: hash, emailCodeExpires: expires, emailCodeAttempts: 0 } });
+  await sendMail({ to: user.email, ...codeEmail(tFor(user.locale), { name: user.name, code, locale: user.locale }) });
+}
+
+// POST /api/auth/verify-email — { code }. Confirms the email address; answers with the updated user.
+export async function verifyEmail(req, res) {
+  if (req.user.emailVerified !== false) return res.json({ user: privateProfile(req.user) });
+  const user = await User.findById(req.user._id).select("+emailCodeHash +emailCodeExpires +emailCodeAttempts");
+  const result = checkCode({ hash: user.emailCodeHash, expires: user.emailCodeExpires, attempts: user.emailCodeAttempts }, user._id, req.body.code);
+  if (result === "wrong") {
+    await User.updateOne({ _id: user._id }, { $inc: { emailCodeAttempts: 1 } });
+    throw new HttpError(400, "errors.codeWrong");
+  }
+  if (result === "expired") throw new HttpError(400, "errors.codeExpired");
+
+  const updated = await User.findByIdAndUpdate(
+    user._id,
+    { $set: { emailVerified: true, lastActiveAt: new Date() }, $unset: { emailCodeHash: 1, emailCodeExpires: 1, emailCodeAttempts: 1 } },
+    { returnDocument: "after" }
+  );
+  res.json({ user: privateProfile(updated) });
+}
+
+// POST /api/auth/resend-code — a new code by email (rate limited). 204 also when already confirmed.
+export async function resendCode(req, res) {
+  res.status(204).end();
+  if (req.user.emailVerified === false) sendEmailCode(req.user).catch((err) => console.error("Email code failed:", err));
 }
 
 // POST /api/auth/login
@@ -77,7 +114,8 @@ export async function resetPassword(req, res) {
   const user = await User.findOneAndUpdate(
     { resetTokenHash: hashToken(token), resetTokenExpires: { $gt: new Date() }, bannedAt: null },
     {
-      $set: { passwordHash: await bcrypt.hash(password, 12), passwordSet: true, lastActiveAt: new Date() },
+      // The link came by email, so the address is theirs too
+      $set: { passwordHash: await bcrypt.hash(password, 12), passwordSet: true, emailVerified: true, lastActiveAt: new Date() },
       $unset: { resetTokenHash: 1, resetTokenExpires: 1 },
       $inc: { sessionVersion: 1 },
     },
@@ -115,16 +153,21 @@ export async function social(req, res) {
     throw new HttpError(401, "errors.socialFailed");
   }
 
+  // Apple: a token we can revoke when they delete their account (App Store rule). Only with the Apple key set.
+  const appleRefresh = provider === "apple" ? await exchangeAppleCode(req.body.authorizationCode, { ...env.appleKey, clientId: env.appleClientIds[0] }) : null;
+  const appleToken = appleRefresh ? sealToken(appleRefresh, env.jwtSecret) : undefined;
+
   const user = await findSocialUser(User, provider, identity);
   if (user) {
     if (user.bannedAt) throw new HttpError(403, "errors.banned");
     user.lastActiveAt = new Date();
+    if (appleToken) user.appleRefreshToken = appleToken;
     await user.save();
     return signIn(res, user);
   }
   // Every account needs an email (password reset, and to link later sign-ins)
   if (!identity.email) throw new HttpError(400, "errors.socialFailed");
-  res.json({ needsProfile: true, signupToken: signSignupToken({ provider, ...identity }), name: name || identity.name || "", email: identity.email });
+  res.json({ needsProfile: true, signupToken: signSignupToken({ provider, ...identity, appleToken }), name: name || identity.name || "", email: identity.email });
 }
 
 // POST /api/auth/social/complete — { signupToken, name, birthDate, locale }
@@ -143,7 +186,15 @@ export async function socialComplete(req, res) {
 
   const { name, birthDate, locale } = req.body;
   try {
-    const user = await User.create({ name, email: claims.email, birthDate: new Date(`${birthDate}T00:00:00Z`), locale, passwordSet: false, [field]: claims.sub });
+    const user = await User.create({
+      name,
+      email: claims.email,
+      birthDate: new Date(`${birthDate}T00:00:00Z`),
+      locale,
+      passwordSet: false,
+      [field]: claims.sub,
+      ...(claims.appleToken ? { appleRefreshToken: claims.appleToken } : {}),
+    });
     signIn(res, user, 201);
   } catch (err) {
     if (err?.code === 11000) throw new HttpError(409, "errors.emailTaken");

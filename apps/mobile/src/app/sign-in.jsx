@@ -90,7 +90,8 @@ export default function SignIn() {
         ? await api.register({ ...form, locale })
         : await api.login({ email: form.email, password: form.password });
       await signIn(res);
-      router.replace("/discover");
+      // New email accounts confirm their address with a code first
+      router.replace(res.user?.emailVerified === false ? "/confirm-email" : "/discover");
     } catch (err) {
       setError(withDetail(t(errorKey(err)), err)); // development builds also show where it tried
     } finally {

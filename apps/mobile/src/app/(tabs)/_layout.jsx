@@ -15,6 +15,7 @@ export default function TabsLayout() {
   const likes = useRealtimeContext()?.likes ?? 0;
   const c = useColors();
   if (ready && !me) return <Redirect href="/welcome" />;
+  if (me?.emailVerified === false) return <Redirect href="/confirm-email" />; // confirm the email first
 
   return (
     <Tabs

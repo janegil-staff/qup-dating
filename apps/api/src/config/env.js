@@ -16,7 +16,8 @@ if (isProd) {
   if (problems.length) throw new Error(`Can't start in production:\n - ${problems.join("\n - ")}`);
   for (const [name, what] of [
     ["CLOUDINARY_URL", "photo uploads"],
-    ["RESEND_API_KEY", "password reset emails"],
+    ["RESEND_API_KEY", "emails (sign-up codes and password reset)"],
+    ["APPLE_PRIVATE_KEY", "revoking Sign in with Apple when an account is deleted (App Store rule)"],
     ["KLIPY_API_KEY", "GIFs in chat"],
     ["PROXY_SECRET", "per-visitor rate limits for the website"],
   ]) {
@@ -44,6 +45,13 @@ export const env = {
   googleClientIds: (process.env.GOOGLE_CLIENT_IDS ?? "").split(",").map((s) => s.trim()).filter(Boolean),
   // Sign in with Apple: the app's bundle ID (and a Services ID if the website gets it later)
   appleClientIds: (process.env.APPLE_CLIENT_IDS ?? "com.qup.dating").split(",").map((s) => s.trim()).filter(Boolean),
+  // Sign in with Apple key (developer.apple.com → Keys → Sign in with Apple), for revoking on account deletion.
+  // privateKey is the .p8 file's text; "\n" in one line also works.
+  appleKey: {
+    teamId: process.env.APPLE_TEAM_ID ?? "",
+    keyId: process.env.APPLE_KEY_ID ?? "",
+    privateKey: process.env.APPLE_PRIVATE_KEY ?? "",
+  },
   // Shared with the website (same value in both): lets it pass on the visitor's IP. See lib/clientIp.js.
   proxySecret: process.env.PROXY_SECRET ?? "",
   // A header the host sets to the visitor's IP. DigitalOcean App Platform: do-connecting-ip

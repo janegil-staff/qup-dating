@@ -44,7 +44,7 @@ export async function googleToken() {
   return { idToken: response.data.idToken };
 }
 
-/** { idToken, name } from Apple, or null if the person cancelled. Apple only shares the name the first time. */
+/** { idToken, name, authorizationCode } from Apple, or null if cancelled. Apple only shares the name the first time. */
 export async function appleToken() {
   const Apple = require("expo-apple-authentication");
   try {
@@ -52,7 +52,8 @@ export async function appleToken() {
       requestedScopes: [Apple.AppleAuthenticationScope.FULL_NAME, Apple.AppleAuthenticationScope.EMAIL],
     });
     if (!credential.identityToken) return null;
-    return { idToken: credential.identityToken, name: credential.fullName?.givenName ?? undefined };
+    // The one-time code lets the API revoke Apple access when the account is deleted (App Store rule)
+    return { idToken: credential.identityToken, name: credential.fullName?.givenName ?? undefined, authorizationCode: credential.authorizationCode ?? undefined };
   } catch (err) {
     if (err?.code === "ERR_REQUEST_CANCELED") return null;
     throw err;

@@ -68,6 +68,12 @@ const userSchema = new mongoose.Schema(
     bannedAt: { type: Date, default: null }, // banned people can't sign in and are hidden everywhere
     banReason: { type: String, default: null },
     sessionVersion: { type: Number, default: 0 }, // part of every session token; +1 signs out all devices
+    // Email/password accounts confirm their email with a code (false until then). Older accounts and Google/Apple ones count as confirmed.
+    emailVerified: { type: Boolean, default: true },
+    appleRefreshToken: { type: String, select: false }, // encrypted; revoked at Apple when the account is deleted (lib/appleTokens.js)
+    emailCodeHash: { type: String, select: false }, // SHA-256 of the emailed code, never the code itself
+    emailCodeExpires: { type: Date, select: false },
+    emailCodeAttempts: { type: Number, select: false },
     resetTokenHash: { type: String, select: false }, // SHA-256 of the emailed reset token, never the token itself
     resetTokenExpires: { type: Date, select: false },
     seed: { type: Boolean, default: false, index: true }, // test data from scripts/seed.js

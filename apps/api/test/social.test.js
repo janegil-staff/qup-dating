@@ -72,6 +72,9 @@ test("the sign-up token carries who Google/Apple vouched for, and only that", ()
   const token = signSignupToken({ provider: "apple", sub: "a-1", email: "x@privaterelay.appleid.com", name: "ignored" });
   assert.deepEqual(readSignupToken(token), { provider: "apple", sub: "a-1", email: "x@privaterelay.appleid.com" });
   assert.equal(readSignupToken("not-a-token"), null);
+  // Apple's (encrypted) refresh token rides along until the account exists, so it can be revoked later
+  const withApple = signSignupToken({ provider: "apple", sub: "a-1", email: "x@privaterelay.appleid.com", appleToken: "sealed.token.value" });
+  assert.equal(readSignupToken(withApple).appleToken, "sealed.token.value");
 });
 
 test("finishing sign-up needs a name and an 18+ birth date", () => {

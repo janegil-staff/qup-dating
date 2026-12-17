@@ -65,6 +65,9 @@ export async function AuthPage({ mode, titleKey, textKey, children }) {
             <Link href="/privacy" className="hover:text-rose">
               {t("legal.privacy")}
             </Link>
+            <Link href="/delete-account" className="hover:text-rose">
+              {t("account.delete")}
+            </Link>
           </p>
           {/* soft petal shape in the corner, like the app */}
           <div aria-hidden="true" className="pointer-events-none absolute -bottom-40 -end-40 -z-10 size-96 rounded-full bg-glow/60 blur-2xl" />
