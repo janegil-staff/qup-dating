@@ -26,7 +26,10 @@ body {
   @apply bg-brand-50 text-slate-900 antialiased;
 }
 
-:focus-visible {
-  outline: 3px solid var(--color-rose);
-  outline-offset: 3px;
+/* In the base layer, so components can replace it with their own focus style */
+@layer base {
+  :focus-visible {
+    outline: 3px solid var(--color-rose);
+    outline-offset: 3px;
+  }
 }

@@ -7,14 +7,14 @@ import { useState } from "react";
 import { errorKey } from "@qup-dating/shared/i18n";
 import { useI18n } from "@/lib/i18n-client";
 import { api } from "@/lib/api";
-
-const input = "w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-100";
+import { AlertIcon, CalendarIcon, EyeIcon, EyeOffIcon, LockIcon, MailIcon, UserIcon } from "@/components/auth/AuthIcons";
 
 export function AuthForm({ mode }) {
   const { t, locale } = useI18n();
   const router = useRouter();
   const signUp = mode === "signUp";
   const [form, setForm] = useState({ name: "", email: "", password: "", birthDate: "" });
+  const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   const set = (k) => (e) => setForm((f) => ({ ...f, [k]: e.target.value }));
@@ -34,47 +34,83 @@ export function AuthForm({ mode }) {
   };
 
   return (
-    <form onSubmit={submit} className="space-y-4 rounded-3xl bg-white p-6 shadow-xl sm:p-8">
-      <h1 className="text-2xl font-bold">{t(signUp ? "auth.signUp" : "auth.signIn")}</h1>
+    <form onSubmit={submit} className="space-y-4" noValidate={false}>
       {signUp && (
-        <Field label={t("auth.name")}>
-          <input className={input} value={form.name} onChange={set("name")} autoComplete="given-name" required />
+        <Field icon={UserIcon} label={t("auth.name")}>
+          <input value={form.name} onChange={set("name")} autoComplete="given-name" required placeholder={t("auth.name")} />
         </Field>
       )}
-      <Field label={t("auth.email")}>
-        <input className={input} type="email" value={form.email} onChange={set("email")} autoComplete="email" required />
+      <Field icon={MailIcon} label={t("auth.email")}>
+        <input type="email" value={form.email} onChange={set("email")} autoComplete="email" required placeholder={t("auth.email")} />
       </Field>
-      <Field label={t("auth.password")}>
+      <Field
+        icon={LockIcon}
+        label={t("auth.password")}
+        after={
+          <button
+            type="button"
+            onClick={() => setShowPassword(!showPassword)}
+            className="rounded-full p-1 text-plum/50 hover:text-rose"
+            aria-label={t("auth.password")}
+            aria-pressed={showPassword}
+          >
+            {showPassword ? <EyeOffIcon /> : <EyeIcon />}
+          </button>
+        }
+      >
         <input
-          className={input}
-          type="password"
+          type={showPassword ? "text" : "password"}
           value={form.password}
           onChange={set("password")}
           autoComplete={signUp ? "new-password" : "current-password"}
           required
+          placeholder={t("auth.password")}
         />
       </Field>
       {signUp && (
-        <Field label={t("auth.birthDate")}>
-          <input className={input} type="date" value={form.birthDate} onChange={set("birthDate")} required />
+        <Field icon={CalendarIcon} label={t("auth.birthDate")} hint={t("auth.birthDate")}>
+          <input type="date" value={form.birthDate} onChange={set("birthDate")} required />
         </Field>
       )}
-      {error && <p className="rounded-xl bg-red-50 px-3 py-2 text-sm text-red-700">{error}</p>}
-      <button disabled={busy} className="w-full rounded-xl bg-brand-600 py-3 font-semibold text-white hover:bg-brand-700 disabled:opacity-60">
+
+      {error && (
+        <p role="alert" className="flex items-center gap-2 rounded-2xl bg-red-50 px-4 py-3 text-sm font-medium text-red-700">
+          <AlertIcon className="size-5 shrink-0" />
+          {error}
+        </p>
+      )}
+
+      <button
+        disabled={busy}
+        className="flex w-full items-center justify-center gap-2 rounded-full bg-linear-to-r from-[#ff4f86] to-rose py-4 text-lg font-semibold text-white shadow-[0_12px_30px_-10px_rgba(236,28,92,0.7)] transition hover:to-rose-dark disabled:opacity-60"
+      >
         {t(signUp ? "auth.signUp" : "auth.signIn")}
+        <span aria-hidden="true" className="inline-block rtl:-scale-x-100">
+          →
+        </span>
       </button>
-      <Link href={signUp ? "/sign-in" : "/sign-up"} className="block text-center text-sm text-brand-700 hover:underline">
-        {t(signUp ? "auth.haveAccount" : "auth.noAccount")}
-      </Link>
+
+      <p className="pt-2 text-center">
+        <Link href={signUp ? "/sign-in" : "/sign-up"} className="font-semibold text-rose underline-offset-4 hover:underline">
+          {t(signUp ? "auth.haveAccount" : "auth.noAccount")}
+        </Link>
+      </p>
     </form>
   );
 }
 
-function Field({ label, children }) {
+/** Input with an icon in front. The label is for screen readers; the placeholder shows it visually. */
+function Field({ icon: Icon, label, hint, after, children }) {
   return (
-    <label className="block space-y-1">
-      <span className="text-sm font-medium text-slate-600">{label}</span>
-      {children}
+    <label className="block">
+      <span className={hint ? "mb-1.5 block ps-1 text-sm font-medium text-plum/60" : "sr-only"}>{label}</span>
+      <span className="flex items-center gap-3 rounded-2xl border border-petal bg-white px-4 shadow-[0_1px_2px_rgba(45,10,36,0.04)] transition focus-within:border-rose focus-within:ring-4 focus-within:ring-rose/10">
+        <Icon className="size-5 shrink-0 text-plum/45" />
+        <span className="flex-1 [&>input]:w-full [&>input]:bg-transparent [&>input]:py-3.5 [&>input]:text-plum [&>input]:outline-none [&>input]:focus-visible:outline-none [&>input]:placeholder:text-plum/40">
+          {children}
+        </span>
+        {after}
+      </span>
     </label>
   );
 }
