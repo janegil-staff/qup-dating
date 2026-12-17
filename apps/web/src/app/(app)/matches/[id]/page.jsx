@@ -6,7 +6,7 @@ import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { Fragment, useCallback, useEffect, useRef, useState } from "react";
 import { errorKey } from "@qup-dating/shared/i18n";
-import { dayLabel, timeAgo } from "@qup-dating/shared/realtime";
+import { dayLabel, presenceKey, timeAgo } from "@qup-dating/shared/realtime";
 import { useI18n } from "@/lib/i18n-client";
 import { useRealtime, useRealtimeContext } from "@/lib/realtime";
 import { api } from "@/lib/api";
@@ -191,7 +191,7 @@ export default function ChatPage() {
             <VerifiedBadge person={person} className="size-4.5" />
           </span>
           <span className={`block text-xs ${person.online ? "text-emerald-600" : "text-muted"}`}>
-            {otherTyping ? <span className="text-brand-600">{t("chat.typing")}</span> : person.online ? t("chat.online") : person.lastActiveAt ? t("chat.lastActive", { time: timeAgo(person.lastActiveAt, locale) }) : ""}
+            {otherTyping ? <span className="text-brand-600">{t("chat.typing")}</span> : presenceKey(person) ? t(presenceKey(person)) : ""}
           </span>
         </span>
         <button onClick={() => setMenu(!menu)} className="rounded-full px-2 py-1 text-xl text-muted hover:bg-tint" aria-label="…">

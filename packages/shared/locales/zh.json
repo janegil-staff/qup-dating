@@ -260,5 +260,11 @@
     "yours": "你的位置",
     "change": "更改",
     "or": "或"
+  },
+  "presence": {
+    "now": "在线",
+    "today": "今天活跃",
+    "yesterday": "昨天活跃",
+    "week": "本周活跃"
   }
 }

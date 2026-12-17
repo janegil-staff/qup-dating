@@ -260,5 +260,11 @@
     "yours": "내 위치",
     "change": "변경",
     "or": "또는"
+  },
+  "presence": {
+    "now": "지금 활동 중",
+    "today": "오늘 활동",
+    "yesterday": "어제 활동",
+    "week": "이번 주 활동"
   }
 }

@@ -3,6 +3,7 @@
 "use client";
 /* eslint-disable @next/next/no-img-element */
 
+import { activeRecently, presenceKey } from "@qup-dating/shared/realtime";
 import { VerifiedBadge } from "@/components/profile/VerifiedBadge";
 import { useEffect, useState } from "react";
 import { GOALS } from "@qup-dating/shared/profile-options";
@@ -78,6 +79,14 @@ export default function LikesPage() {
                     </span>
                     <VerifiedBadge person={p} className="size-5" />
                   </span>
+                  {(activeRecently(p) || p.distanceKm != null) && (
+                    <span className="mt-0.5 flex items-center gap-1.5 truncate text-xs text-white/85">
+                      {activeRecently(p) && <span className="size-2 shrink-0 rounded-full bg-emerald-400" />}
+                      {activeRecently(p) ? t(presenceKey(p)) : null}
+                      {activeRecently(p) && p.distanceKm != null && " · "}
+                      {p.distanceKm != null && t("profile.distanceAway", { km: p.distanceKm })}
+                    </span>
+                  )}
                   {p.quote || p.comment ? (
                     <span className="mt-1 block truncate rounded-full bg-white/20 px-2.5 py-1 text-xs font-medium backdrop-blur">
                       💬 {p.comment || t(p.quote?.photo ? "likes.likedPhoto" : "likes.likedPrompt")}

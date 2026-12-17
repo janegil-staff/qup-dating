@@ -260,5 +260,11 @@
     "yours": "Vị trí của bạn",
     "change": "Đổi",
     "or": "hoặc"
+  },
+  "presence": {
+    "now": "Đang hoạt động",
+    "today": "Hoạt động hôm nay",
+    "yesterday": "Hoạt động hôm qua",
+    "week": "Hoạt động tuần này"
   }
 }

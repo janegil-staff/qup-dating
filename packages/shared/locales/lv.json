@@ -260,5 +260,11 @@
     "yours": "Tava atrašanās vieta",
     "change": "Mainīt",
     "or": "vai"
+  },
+  "presence": {
+    "now": "Aktīvs(-a) tagad",
+    "today": "Aktīvs(-a) šodien",
+    "yesterday": "Aktīvs(-a) vakar",
+    "week": "Aktīvs(-a) šonedēļ"
   }
 }

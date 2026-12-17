@@ -260,5 +260,11 @@
     "yours": "Tvoja lokacija",
     "change": "Promijeni",
     "or": "ili"
+  },
+  "presence": {
+    "now": "Aktivan/na sada",
+    "today": "Aktivan/na danas",
+    "yesterday": "Aktivan/na jučer",
+    "week": "Aktivan/na ovaj tjedan"
   }
 }

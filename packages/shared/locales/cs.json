@@ -260,5 +260,11 @@
     "yours": "Vaše poloha",
     "change": "Změnit",
     "or": "nebo"
+  },
+  "presence": {
+    "now": "Aktivní teď",
+    "today": "Aktivní dnes",
+    "yesterday": "Aktivní včera",
+    "week": "Aktivní tento týden"
   }
 }

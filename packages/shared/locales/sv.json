@@ -260,5 +260,11 @@
     "yours": "Din plats",
     "change": "Ändra",
     "or": "eller"
+  },
+  "presence": {
+    "now": "Aktiv nu",
+    "today": "Aktiv i dag",
+    "yesterday": "Aktiv i går",
+    "week": "Aktiv denna vecka"
   }
 }

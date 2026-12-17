@@ -260,5 +260,11 @@
     "yours": "Din posisjon",
     "change": "Endre",
     "or": "eller"
+  },
+  "presence": {
+    "now": "Aktiv nå",
+    "today": "Aktiv i dag",
+    "yesterday": "Aktiv i går",
+    "week": "Aktiv denne uken"
   }
 }

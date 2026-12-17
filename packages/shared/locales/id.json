@@ -260,5 +260,11 @@
     "yours": "Lokasimu",
     "change": "Ubah",
     "or": "atau"
+  },
+  "presence": {
+    "now": "Aktif sekarang",
+    "today": "Aktif hari ini",
+    "yesterday": "Aktif kemarin",
+    "week": "Aktif minggu ini"
   }
 }

@@ -260,5 +260,11 @@
     "yours": "Konumun",
     "change": "Değiştir",
     "or": "veya"
+  },
+  "presence": {
+    "now": "Şu an aktif",
+    "today": "Bugün aktif",
+    "yesterday": "Dün aktif",
+    "week": "Bu hafta aktif"
   }
 }

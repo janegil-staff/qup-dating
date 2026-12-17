@@ -4,6 +4,7 @@
 "use client";
 /* eslint-disable @next/next/no-img-element */
 
+import { activeRecently, presenceKey } from "@qup-dating/shared/realtime";
 import { VerifiedBadge } from "./VerifiedBadge";
 import { useEffect, useState } from "react";
 import { GOALS, INTERESTS } from "@qup-dating/shared/profile-options";
@@ -78,6 +79,11 @@ export function ProfileCard({ person, expanded, onExpand, stamp, stampOpacity = 
                   <VerifiedBadge person={person} className="size-7" />
                 </h2>
                 <div className="mt-2 flex flex-wrap gap-1.5">
+                  {activeRecently(person) && (
+                    <Glass>
+                      <span className="size-2 rounded-full bg-emerald-400 shadow-[0_0_0_3px_rgba(52,211,153,0.25)]" /> {t(presenceKey(person))}
+                    </Glass>
+                  )}
                   {person.goal && (
                     <Glass>
                       {GOALS[person.goal]} {t(`goal.${person.goal}`)}
@@ -186,9 +192,18 @@ export function ProfileDetails({ person, onLikeItem }) {
           <span className="text-2xl font-light text-ink/70">{person.age}</span>
           <VerifiedBadge person={person} />
         </h2>
-        {person.distanceKm != null && (
-          <p className="mt-1 flex items-center gap-1 text-ink/60">
-            <PinIcon className="size-4" /> {t("profile.distanceAway", { km: person.distanceKm })}
+        {(person.distanceKm != null || presenceKey(person)) && (
+          <p className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-1 text-ink/60">
+            {person.distanceKm != null && (
+              <span className="flex items-center gap-1">
+                <PinIcon className="size-4" /> {t("profile.distanceAway", { km: person.distanceKm })}
+              </span>
+            )}
+            {presenceKey(person) && (
+              <span className="flex items-center gap-1.5">
+                <span className={`size-2 rounded-full ${activeRecently(person) ? "bg-emerald-500" : "bg-ink/30"}`} /> {t(presenceKey(person))}
+              </span>
+            )}
           </p>
         )}
       </div>

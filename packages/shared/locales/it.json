@@ -260,5 +260,11 @@
     "yours": "La tua posizione",
     "change": "Cambia",
     "or": "oppure"
+  },
+  "presence": {
+    "now": "Attivo/a ora",
+    "today": "Attivo/a oggi",
+    "yesterday": "Attivo/a ieri",
+    "week": "Attivo/a questa settimana"
   }
 }

@@ -260,5 +260,11 @@
     "yours": "Sinu asukoht",
     "change": "Muuda",
     "or": "või"
+  },
+  "presence": {
+    "now": "Praegu aktiivne",
+    "today": "Täna aktiivne",
+    "yesterday": "Eile aktiivne",
+    "week": "Sel nädalal aktiivne"
   }
 }

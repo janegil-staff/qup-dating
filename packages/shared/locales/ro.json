@@ -260,5 +260,11 @@
     "yours": "Locația ta",
     "change": "Schimbă",
     "or": "sau"
+  },
+  "presence": {
+    "now": "Activ(ă) acum",
+    "today": "Activ(ă) azi",
+    "yesterday": "Activ(ă) ieri",
+    "week": "Activ(ă) săptămâna aceasta"
   }
 }

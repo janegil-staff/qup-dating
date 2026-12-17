@@ -1,6 +1,7 @@
 // apps/mobile/src/components/ProfileCard.jsx
 // The Discover card: photos you tap through, the essentials over the photo, and an info button that opens
 // the full profile (ProfileDetails) in a sheet. Same design as the website.
+import { activeRecently, presenceKey } from "@qup-dating/shared/realtime";
 import { useEffect, useState } from "react";
 import { Animated, I18nManager, Image, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { LinearGradient } from "expo-linear-gradient";
@@ -65,6 +66,7 @@ export function ProfileCard({ person, onInfo, onMore, stamp, stampOpacity = 1 })
               <VerifiedBadge person={person} size={26} />
             </Text>
             <View style={styles.chips}>
+              {activeRecently(person) && <Glass dot text={t(presenceKey(person))} />}
               {person.goal && <Glass text={`${GOALS[person.goal]} ${t(`goal.${person.goal}`)}`} />}
               {person.distanceKm != null && <Glass icon="location-outline" text={t("profile.distanceAway", { km: person.distanceKm })} />}
             </View>
@@ -110,9 +112,10 @@ function Photo({ src, name }) {
   return <Image source={{ uri: src }} style={StyleSheet.absoluteFill} resizeMode="cover" />;
 }
 
-function Glass({ text, icon, subtle }) {
+function Glass({ text, icon, subtle, dot }) {
   return (
     <View style={[styles.glass, subtle && styles.glassSubtle]}>
+      {dot && <View style={styles.activeDot} />}
       {icon && <Ionicons name={icon} size={13} color={colors.white} />}
       <Text style={styles.glassText}>{text}</Text>
     </View>
@@ -162,6 +165,12 @@ export function ProfileDetails({ person, footer, header, onClose, onLikeItem }) 
             <VerifiedBadge person={person} size={24} />
           </Text>
           {person.distanceKm != null && <Text style={[styles.distance, d.distance]}>{t("profile.distanceAway", { km: person.distanceKm })}</Text>}
+          {!!presenceKey(person) && (
+            <View style={styles.presenceRow}>
+              <View style={[styles.activeDot, !activeRecently(person) && { backgroundColor: c.muted }]} />
+              <Text style={[styles.distance, d.distance, { marginTop: 0 }]}>{t(presenceKey(person))}</Text>
+            </View>
+          )}
         </View>
 
         {person.goal && (
@@ -246,6 +255,8 @@ const styles = StyleSheet.create({
   name: { color: colors.white, fontFamily: fonts.bold, fontSize: 34 },
   age: { color: colors.white, fontFamily: fonts.regular, fontSize: 28 },
   chips: { flexDirection: "row", flexWrap: "wrap", gap: 6 },
+  activeDot: { width: 8, height: 8, borderRadius: 4, backgroundColor: "#34d399" },
+  presenceRow: { flexDirection: "row", alignItems: "center", gap: 6, marginTop: 4 },
   glass: { flexDirection: "row", alignItems: "center", gap: 4, backgroundColor: "rgba(255,255,255,0.25)", borderRadius: 999, paddingHorizontal: 11, paddingVertical: 5 },
   glassSubtle: { backgroundColor: "rgba(255,255,255,0.15)" },
   glassText: { color: colors.white, fontFamily: fonts.medium, fontSize: 13.5 },

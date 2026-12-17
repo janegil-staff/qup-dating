@@ -260,5 +260,11 @@
     "yours": "Jūsų vieta",
     "change": "Keisti",
     "or": "arba"
+  },
+  "presence": {
+    "now": "Aktyvus(-i) dabar",
+    "today": "Aktyvus(-i) šiandien",
+    "yesterday": "Aktyvus(-i) vakar",
+    "week": "Aktyvus(-i) šią savaitę"
   }
 }

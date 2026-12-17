@@ -1,7 +1,7 @@
 // packages/shared/test/realtime.test.js
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { dayLabel, timeAgo } from "../src/realtime.js";
+import { activeRecently, dayLabel, presenceKey, timeAgo } from "../src/realtime.js";
 
 const now = new Date(2026, 11, 17, 15, 0);
 
@@ -16,4 +16,31 @@ test("timeAgo is relative and localised", () => {
   assert.equal(timeAgo(new Date(now - 5 * 60000), "en", now.getTime()), "5 minutes ago");
   assert.equal(timeAgo(new Date(now - 5 * 60000), "nb", now.getTime()), "for 5 minutter siden");
   assert.equal(timeAgo(new Date(now - 10000), "en", now.getTime()), "this minute");
+});
+
+test("presence: now, today, yesterday, this week, then nothing", () => {
+  const now = new Date(2026, 11, 17, 21, 0).getTime(); // 17 Dec, 21:00 local time
+  const at = (y, m, d, h, min = 0) => ({ lastActiveAt: new Date(y, m, d, h, min).toISOString() });
+  assert.equal(presenceKey({ online: true }, now), "presence.now");
+  assert.equal(presenceKey(at(2026, 11, 17, 20, 50), now), "presence.now", "10 minutes ago");
+  assert.equal(presenceKey(at(2026, 11, 17, 8), now), "presence.today");
+  assert.equal(presenceKey(at(2026, 11, 16, 23), now), "presence.yesterday");
+  assert.equal(presenceKey(at(2026, 11, 13, 12), now), "presence.week");
+  assert.equal(presenceKey(at(2026, 11, 1, 12), now), null, "longer ago shows nothing");
+  assert.equal(presenceKey({}, now), null);
+  assert.equal(presenceKey({ lastActiveAt: "nonsense" }, now), null);
+  assert.equal(activeRecently(at(2026, 11, 17, 8), now), true);
+  assert.equal(activeRecently(at(2026, 11, 16, 23), now), false);
+});
+
+test("timeAgo without Intl.RelativeTimeFormat: a clock time today, a short date before", () => {
+  const saved = Intl.RelativeTimeFormat;
+  Intl.RelativeTimeFormat = undefined; // like Hermes
+  try {
+    const now = new Date(2026, 11, 17, 21, 0).getTime();
+    assert.match(timeAgo(new Date(2026, 11, 17, 14, 5), "en-GB", now), /^14:05$/);
+    assert.equal(timeAgo(new Date(2026, 11, 11, 9), "en-GB", now), "11 Dec");
+  } finally {
+    Intl.RelativeTimeFormat = saved;
+  }
 });

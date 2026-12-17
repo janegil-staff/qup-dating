@@ -1,5 +1,6 @@
 // apps/mobile/src/app/(tabs)/likes.jsx
 // Likes You: everyone who liked you and is waiting for an answer. Super likes first.
+import { activeRecently, presenceKey } from "@qup-dating/shared/realtime";
 import { useCallback, useState } from "react";
 import { ActivityIndicator, FlatList, I18nManager, Image, Modal, Pressable, RefreshControl, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -95,6 +96,14 @@ export default function Likes() {
                     {p.name} <Text style={styles.tileAge}>{p.age} </Text>
                     <VerifiedBadge person={p} size={17} />
                   </Text>
+                  {(activeRecently(p) || p.distanceKm != null) && (
+                    <View style={styles.tileMeta}>
+                      {activeRecently(p) && <View style={styles.tileDot} />}
+                      <Text style={[styles.tileMetaText, align]} numberOfLines={1}>
+                        {[activeRecently(p) && t(presenceKey(p)), p.distanceKm != null && t("profile.distanceAway", { km: p.distanceKm })].filter(Boolean).join(" · ")}
+                      </Text>
+                    </View>
+                  )}
                   {p.quote || p.comment ? (
                     <Text style={[styles.tileComment, align]} numberOfLines={1}>
                       💬 {p.comment || t(p.quote?.photo ? "likes.likedPhoto" : "likes.likedPrompt")}
@@ -173,6 +182,9 @@ const makeStyles = (c) => ({
   liked: { gap: 8, padding: 14, borderRadius: 20, backgroundColor: c.surface, borderWidth: 1, borderColor: c.line },
   likedLabel: { fontFamily: fonts.semibold, fontSize: 13, color: c.muted },
   likedComment: { alignSelf: "flex-start", backgroundColor: colors.rose, color: colors.white, fontFamily: fonts.regular, fontSize: 15, borderRadius: 18, borderBottomStartRadius: 6, paddingHorizontal: 14, paddingVertical: 9, overflow: "hidden" },
+  tileMeta: { flexDirection: "row", alignItems: "center", gap: 5, marginTop: 2 },
+  tileDot: { width: 7, height: 7, borderRadius: 4, backgroundColor: "#34d399" },
+  tileMetaText: { flexShrink: 1, color: "rgba(255,255,255,0.85)", fontFamily: fonts.medium, fontSize: 12 },
   tileGoal: { color: "rgba(255,255,255,0.8)", fontFamily: fonts.regular, fontSize: 12.5, marginTop: 2 },
   tileActions: { position: "absolute", left: 10, right: 10, bottom: 10, flexDirection: "row", gap: 8 },
   tileButton: { flex: 1, height: 36, borderRadius: 18, alignItems: "center", justifyContent: "center" },

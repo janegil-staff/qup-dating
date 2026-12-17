@@ -49,6 +49,39 @@ export function timeAgo(date, locale, now = Date.now()) {
     for (const [unit, s] of steps) if (Math.abs(seconds) >= s) return rtf.format(Math.round(seconds / s), unit);
     return rtf.format(0, "minute");
   } catch {
-    return new Date(date).toLocaleDateString();
+    // No Intl.RelativeTimeFormat (Hermes, the app's JavaScript engine): a clock time today, else a short date
+    const d = new Date(date);
+    const sameDay = new Date(now).toDateString() === d.toDateString();
+    try {
+      return sameDay
+        ? d.toLocaleTimeString(locale, { hour: "2-digit", minute: "2-digit" })
+        : d.toLocaleDateString(locale, { day: "numeric", month: "short" });
+    } catch {
+      return sameDay ? d.toTimeString().slice(0, 5) : d.toDateString().slice(4, 10);
+    }
   }
 }
+
+const DAY = 86400000;
+
+/**
+ * How recently someone was active, as a text key: presence.now (online, or within 15 minutes), presence.today,
+ * presence.yesterday, presence.week (2–6 days), or null for longer ago (shown as nothing, on purpose).
+ * Our own texts instead of Intl.RelativeTimeFormat, which the app's JavaScript engine (Hermes) doesn't have.
+ */
+export function presenceKey(person, now = Date.now()) {
+  if (person?.online) return "presence.now";
+  if (!person?.lastActiveAt) return null;
+  const at = new Date(person.lastActiveAt).getTime();
+  if (!Number.isFinite(at)) return null;
+  if (now - at < 15 * 60000) return "presence.now";
+  const startOfToday = new Date(now);
+  startOfToday.setHours(0, 0, 0, 0);
+  if (at >= startOfToday.getTime()) return "presence.today";
+  if (at >= startOfToday.getTime() - DAY) return "presence.yesterday";
+  if (now - at < 7 * DAY) return "presence.week";
+  return null;
+}
+
+/** Active now or today: worth a green dot on a card. */
+export const activeRecently = (person, now) => ["presence.now", "presence.today"].includes(presenceKey(person, now));

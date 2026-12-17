@@ -6,7 +6,7 @@ import { LinearGradient } from "expo-linear-gradient";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { router, useLocalSearchParams } from "expo-router";
 import { errorKey } from "@qup-dating/shared/i18n";
-import { dayLabel, timeAgo } from "@qup-dating/shared/realtime";
+import { dayLabel, presenceKey } from "@qup-dating/shared/realtime";
 import { useI18n } from "../../lib/i18n";
 import { useAuth } from "../../lib/auth";
 import { useRealtime, useRealtimeContext } from "../../lib/realtime";
@@ -212,7 +212,7 @@ export default function Chat() {
 
   const lastMine = [...messages].reverse().find((m) => m.mine);
   const seen = lastMine && otherReadAt && new Date(otherReadAt) >= new Date(lastMine.createdAt);
-  const status = otherTyping ? t("chat.typing") : person?.online ? t("chat.online") : person?.lastActiveAt ? t("chat.lastActive", { time: timeAgo(person.lastActiveAt, locale) }) : "";
+  const status = otherTyping ? t("chat.typing") : presenceKey(person) ? t(presenceKey(person)) : "";
 
   const renderItem = ({ item: m, index }) => {
     const prev = messages[index - 1];
@@ -253,7 +253,7 @@ export default function Chat() {
           <Text style={styles.headerName} numberOfLines={1}>
             {person?.name ?? ""} <VerifiedBadge person={person} size={16} />
           </Text>
-          {!!status && <Text style={[styles.status, (otherTyping || person?.online) && { color: otherTyping ? colors.rose : "#059669" }]}>{status}</Text>}
+          {!!status && <Text style={[styles.status, (otherTyping || presenceKey(person) === "presence.now") && { color: otherTyping ? colors.rose : "#059669" }]}>{status}</Text>}
         </View>
         <Pressable onPress={() => setMenu(!menu)} hitSlop={12} disabled={!person}>
           <Ionicons name="ellipsis-horizontal" size={24} color={c.ink} />

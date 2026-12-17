@@ -260,5 +260,11 @@
     "yours": "Dein Standort",
     "change": "Ändern",
     "or": "oder"
+  },
+  "presence": {
+    "now": "Gerade aktiv",
+    "today": "Heute aktiv",
+    "yesterday": "Gestern aktiv",
+    "week": "Diese Woche aktiv"
   }
 }

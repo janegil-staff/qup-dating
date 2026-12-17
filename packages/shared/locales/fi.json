@@ -260,5 +260,11 @@
     "yours": "Sijaintisi",
     "change": "Vaihda",
     "or": "tai"
+  },
+  "presence": {
+    "now": "Aktiivinen nyt",
+    "today": "Aktiivinen tänään",
+    "yesterday": "Aktiivinen eilen",
+    "week": "Aktiivinen tällä viikolla"
   }
 }

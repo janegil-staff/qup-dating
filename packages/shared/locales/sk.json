@@ -260,5 +260,11 @@
     "yours": "Vaša poloha",
     "change": "Zmeniť",
     "or": "alebo"
+  },
+  "presence": {
+    "now": "Aktívny(a) teraz",
+    "today": "Aktívny(a) dnes",
+    "yesterday": "Aktívny(a) včera",
+    "week": "Aktívny(a) tento týždeň"
   }
 }
