@@ -7,7 +7,7 @@ import { ImageManipulator, SaveFormat } from "expo-image-manipulator";
 
 const MAX_SIDE = 1600;
 
-/** Returns a file for uploadSigned, or null if the person cancelled. */
+/** Returns what uploadSigned sends as the file (a File on web, a JPEG data URI on phones), or null if cancelled. */
 export async function pickPhoto(options = {}) {
   const result = await ImagePicker.launchImageLibraryAsync({ mediaTypes: ["images"], quality: 1, ...options });
   if (result.canceled || !result.assets?.length) return null;
@@ -22,8 +22,10 @@ export async function pickPhoto(options = {}) {
     context.resize(width >= height ? { width: MAX_SIDE } : { height: MAX_SIDE });
   }
   const image = await context.renderAsync();
-  const saved = await image.saveAsync({ format: SaveFormat.JPEG, compress: 0.82 });
-  return { uri: saved.uri, name: "photo.jpg", type: "image/jpeg" };
+  const saved = await image.saveAsync({ format: SaveFormat.JPEG, compress: 0.82, base64: true });
+  // Sent as a data URI: Expo's fetch doesn't accept React Native's { uri, name, type } file parts
+  // ("Unsupported FormDataPart implementation"), and Cloudinary takes a data URI as the file.
+  return `data:image/jpeg;base64,${saved.base64}`;
 }
 
 /** In development builds, adds the technical reason to an error text, so a failed upload can be traced. */
