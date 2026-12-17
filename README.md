@@ -195,6 +195,15 @@ instantly, with typing dots, "Seen" read receipts and online status. Every devic
 The API signs a JWT. The website gets it as an httpOnly cookie (Next.js rewrites `/api/*` to the API, so the
 cookie is first-party). The app stores it in SecureStore and sends `Authorization: Bearer …`.
 
+## Patched packages
+
+`patches/` holds small fixes to installed packages, applied by `patch-package` after every `npm install`:
+
+- `expo-modules-autolinking`: the iOS build gives Expo's module scan 60 seconds instead of 5. On a slow (external) drive
+  the scan took longer than 5 seconds and the build failed with "Scanning for @ExpoModule classes didn't complete".
+  `EXPO_MODULE_SCAN_TIMEOUT=<ms>` overrides it. When Expo is updated, `npm install` says if the patch no longer fits:
+  then check whether the new version still needs it, and delete or remake it (`npx patch-package expo-modules-autolinking`).
+
 ## Deploying
 
 Step by step in [DEPLOY.md](DEPLOY.md): the API on DigitalOcean App Platform (`.do/app.yaml`), the website on Vercel

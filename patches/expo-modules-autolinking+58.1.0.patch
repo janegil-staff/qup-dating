@@ -1,0 +1,16 @@
+diff --git a/node_modules/expo-modules-autolinking/build/platforms/apple/moduleScanner.js b/node_modules/expo-modules-autolinking/build/platforms/apple/moduleScanner.js
+index 093a8f5..2df7ff9 100644
+--- a/node_modules/expo-modules-autolinking/build/platforms/apple/moduleScanner.js
++++ b/node_modules/expo-modules-autolinking/build/platforms/apple/moduleScanner.js
+@@ -136,8 +136,10 @@ async function scanExpoModulesAsync(scanner, packageRoots) {
+     }
+     let output;
+     try {
++        // Patched (qup-dating): 5 s is too short when the project is on a slow (external) drive.
++        // EXPO_MODULE_SCAN_TIMEOUT sets it in milliseconds; 60 s by default.
+         output = await scanner.scanModules(roots, {
+-            timeout: 5000
++            timeout: Number(process.env.EXPO_MODULE_SCAN_TIMEOUT) || 60000
+         });
+     } catch (error) {
+         console.warn(`warning: Scanning for Expo modules failed, only modules declared in expo-module.config.json will be linked: ${error.message ?? error}`);
