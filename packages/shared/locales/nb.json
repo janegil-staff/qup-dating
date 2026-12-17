@@ -57,7 +57,9 @@
     "passwordShort": "Passordet må ha minst 8 tegn.",
     "wrongLogin": "Feil e-post eller passord.",
     "emailTaken": "Det finnes allerede en konto med denne e-postadressen.",
-    "required": "Dette feltet må fylles ut."
+    "required": "Dette feltet må fylles ut.",
+    "photoLimit": "Du kan ha opptil 6 bilder.",
+    "photoUpload": "Bildet kunne ikke lastes opp. Prøv et annet."
   },
   "landing": {
     "subtitle": "Sveip, match og chat med folk i nærheten, på ditt eget språk.",
@@ -71,5 +73,14 @@
     "aboutTitle": "Mer enn en datingapp",
     "aboutText": "Enten du ser etter kjærlighet, vennskap eller noe midt imellom, møter du folk her som forstår deg, på ditt eget språk.",
     "ctaTitle": "Finn den rette"
+  },
+  "photos": {
+    "title": "Bilder",
+    "add": "Legg til bilde",
+    "main": "Hovedbilde",
+    "makeMain": "Gjør til hovedbilde",
+    "delete": "Slett",
+    "needOne": "Legg til et bilde så andre kan se deg i Oppdag.",
+    "uploading": "Laster opp …"
   }
 }

@@ -57,7 +57,9 @@
     "passwordShort": "Lösenordet måste ha minst 8 tecken.",
     "wrongLogin": "Fel e-post eller lösenord.",
     "emailTaken": "Det finns redan ett konto med den här e-postadressen.",
-    "required": "Det här fältet måste fyllas i."
+    "required": "Det här fältet måste fyllas i.",
+    "photoLimit": "Du kan ha upp till 6 bilder.",
+    "photoUpload": "Bilden kunde inte laddas upp. Prova en annan."
   },
   "landing": {
     "subtitle": "Svep, matcha och chatta med folk i närheten, på ditt eget språk.",
@@ -71,5 +73,14 @@
     "aboutTitle": "Mer än en datingapp",
     "aboutText": "Oavsett om du söker kärlek, vänskap eller något däremellan träffar du här människor som förstår dig, på ditt eget språk.",
     "ctaTitle": "Hitta den rätta"
+  },
+  "photos": {
+    "title": "Bilder",
+    "add": "Lägg till bild",
+    "main": "Huvudbild",
+    "makeMain": "Gör till huvudbild",
+    "delete": "Radera",
+    "needOne": "Lägg till en bild så att andra kan se dig i Upptäck.",
+    "uploading": "Laddar upp …"
   }
 }

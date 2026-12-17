@@ -51,7 +51,6 @@ export const profileSchema = z
     ageMax: z.number().int().min(MIN_AGE).max(99),
     maxDistanceKm: z.number().int().min(1).max(500),
     locale: z.enum(LOCALE_CODES),
-    photos: z.array(z.url("errors.generic")).max(6),
   })
   .partial()
   .refine((p) => p.ageMin == null || p.ageMax == null || p.ageMin <= p.ageMax, "errors.generic");
@@ -69,6 +68,10 @@ export const likeSchema = z.object({
 export const messageSchema = z.object({
   text: z.string().trim().min(1, "errors.required").max(2000, "errors.generic"),
 });
+
+// Photos are uploaded straight to Cloudinary, then added by their public id
+export const photoAddSchema = z.object({ publicId: z.string().min(1).max(200) });
+export const photoOrderSchema = z.object({ order: z.array(z.number().int().min(0)).max(6) });
 
 export const blockSchema = z.object({ userId: objectId });
 

@@ -57,7 +57,9 @@
     "passwordShort": "Kata sandi minimal 8 karakter.",
     "wrongLogin": "Email atau kata sandi salah.",
     "emailTaken": "Sudah ada akun dengan email ini.",
-    "required": "Kolom ini wajib diisi."
+    "required": "Kolom ini wajib diisi.",
+    "photoLimit": "Kamu bisa punya hingga 6 foto.",
+    "photoUpload": "Foto tidak dapat diunggah. Coba foto lain."
   },
   "landing": {
     "subtitle": "Geser, temukan kecocokan, dan mengobrol dengan orang di dekatmu, dalam bahasamu sendiri.",
@@ -71,5 +73,14 @@
     "aboutTitle": "Lebih dari sekadar aplikasi kencan",
     "aboutText": "Entah kamu mencari cinta, persahabatan, atau sesuatu di antaranya, di sini kamu bertemu orang yang memahamimu, dalam bahasamu sendiri.",
     "ctaTitle": "Temukan orangmu"
+  },
+  "photos": {
+    "title": "Foto",
+    "add": "Tambah foto",
+    "main": "Foto utama",
+    "makeMain": "Jadikan foto utama",
+    "delete": "Hapus",
+    "needOne": "Tambahkan foto agar orang lain bisa melihatmu di Jelajahi.",
+    "uploading": "Mengunggah…"
   }
 }

@@ -56,8 +56,39 @@ export function createApi({ baseUrl = "", getToken } = {}) {
       request("GET", `/matches/${matchId}/messages${after ? `?after=${encodeURIComponent(after)}` : ""}`),
     sendMessage: (matchId, text) => request("POST", `/matches/${matchId}/messages`, { text }),
 
+    // Photos (upload with uploadPhoto below)
+    photoSign: () => request("POST", "/photos/sign"),
+    addPhoto: (publicId) => request("POST", "/photos", { publicId }),
+    deletePhoto: (index) => request("DELETE", `/photos/${index}`),
+    orderPhotos: (order) => request("PUT", "/photos/order", { order }),
+
     // Safety
     block: (userId) => request("POST", "/safety/block", { userId }),
     report: (userId, reason, details) => request("POST", "/safety/report", { userId, reason, details }),
   };
+}
+
+/**
+ * Uploads one photo straight to Cloudinary with a signature from the API, then adds it to the
+ * profile. Returns { user }.
+ * `file` is a File/Blob on the web, or { uri, name, type } in React Native.
+ */
+export async function uploadPhoto(api, file) {
+  const s = await api.photoSign();
+  const form = new FormData();
+  form.append("file", file);
+  form.append("api_key", s.apiKey);
+  form.append("timestamp", String(s.timestamp));
+  form.append("public_id", s.public_id);
+  form.append("asset_folder", s.asset_folder);
+  form.append("signature", s.signature);
+
+  let res;
+  try {
+    res = await fetch(s.uploadUrl, { method: "POST", body: form });
+  } catch {
+    throw new ApiError(0, "errors.photoUpload");
+  }
+  if (!res.ok) throw new ApiError(res.status, "errors.photoUpload");
+  return api.addPhoto(s.public_id);
 }

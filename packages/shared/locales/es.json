@@ -57,7 +57,9 @@
     "passwordShort": "La contraseña debe tener al menos 8 caracteres.",
     "wrongLogin": "Correo o contraseña incorrectos.",
     "emailTaken": "Ya existe una cuenta con este correo.",
-    "required": "Este campo es obligatorio."
+    "required": "Este campo es obligatorio.",
+    "photoLimit": "Puedes tener hasta 6 fotos.",
+    "photoUpload": "No se pudo subir la foto. Prueba con otra."
   },
   "landing": {
     "subtitle": "Desliza, haz match y chatea con gente cerca de ti, en tu propio idioma.",
@@ -71,5 +73,14 @@
     "aboutTitle": "Más que una app de citas",
     "aboutText": "Tanto si buscas amor, amistad o algo intermedio, aquí conocerás a gente que te entiende, en tu propio idioma.",
     "ctaTitle": "Encuentra a tu persona"
+  },
+  "photos": {
+    "title": "Fotos",
+    "add": "Añadir foto",
+    "main": "Foto principal",
+    "makeMain": "Poner como foto principal",
+    "delete": "Eliminar",
+    "needOne": "Añade una foto para que otras personas te vean en Descubrir.",
+    "uploading": "Subiendo…"
   }
 }

@@ -46,7 +46,14 @@ export default function DiscoverPage() {
   if (!people) return <p className="py-20 text-center text-slate-400">…</p>;
 
   return (
-    <div className="mx-auto max-w-sm">
+    <div className="mx-auto max-w-sm space-y-4">
+      {!me.photos?.length && (
+        <Link href="/profile" className="flex items-center gap-3 rounded-2xl bg-white p-4 shadow ring-1 ring-brand-100 hover:ring-brand-500">
+          <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-brand-100 text-xl text-brand-600">+</span>
+          <span className="flex-1 text-sm text-slate-700">{t("photos.needOne")}</span>
+          <span className="text-sm font-semibold text-brand-600">{t("photos.add")}</span>
+        </Link>
+      )}
       {person ? (
         <article className="overflow-hidden rounded-3xl bg-white shadow-xl">
           <div className="aspect-[3/4]">

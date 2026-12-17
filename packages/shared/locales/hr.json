@@ -57,7 +57,9 @@
     "passwordShort": "Lozinka mora imati najmanje 8 znakova.",
     "wrongLogin": "Pogrešna e-pošta ili lozinka.",
     "emailTaken": "Račun s ovom e-poštom već postoji.",
-    "required": "Ovo je polje obavezno."
+    "required": "Ovo je polje obavezno.",
+    "photoLimit": "Možeš imati do 6 fotografija.",
+    "photoUpload": "Fotografiju nije moguće prenijeti. Pokušaj s drugom."
   },
   "landing": {
     "subtitle": "Listaj, spajaj se i dopisuj s ljudima u blizini, na svom jeziku.",
@@ -71,5 +73,14 @@
     "aboutTitle": "Više od aplikacije za upoznavanje",
     "aboutText": "Bilo da tražiš ljubav, prijateljstvo ili nešto između, ovdje upoznaješ ljude koji te razumiju, na svom jeziku.",
     "ctaTitle": "Pronađi svoju osobu"
+  },
+  "photos": {
+    "title": "Fotografije",
+    "add": "Dodaj fotografiju",
+    "main": "Glavna fotografija",
+    "makeMain": "Postavi kao glavnu",
+    "delete": "Izbriši",
+    "needOne": "Dodaj fotografiju kako bi te drugi vidjeli u Otkrij.",
+    "uploading": "Prijenos…"
   }
 }

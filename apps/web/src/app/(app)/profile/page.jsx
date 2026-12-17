@@ -7,6 +7,7 @@ import { errorKey } from "@qup-dating/shared/i18n";
 import { useT } from "@/lib/i18n-client";
 import { api } from "@/lib/api";
 import { LanguageSelect } from "@/components/LanguageSelect";
+import { PhotoGrid } from "@/components/PhotoGrid";
 import { useMe } from "@/lib/me";
 
 const input = "w-full rounded-xl border border-slate-200 px-3 py-2.5 outline-none focus:border-brand-500";
@@ -41,6 +42,10 @@ export default function ProfilePage() {
   };
 
   return (
+    <div className="space-y-6">
+    <div className="rounded-3xl bg-white p-6 shadow">
+      <PhotoGrid me={me} setMe={setMe} />
+    </div>
     <form onSubmit={save} className="space-y-5 rounded-3xl bg-white p-6 shadow">
       <label className="block space-y-1">
         <span className="text-sm font-medium text-slate-600">{t("auth.name")}</span>
@@ -90,6 +95,7 @@ export default function ProfilePage() {
         <span className="text-sm text-slate-500">{status}</span>
       </div>
     </form>
+    </div>
   );
 }
 

@@ -6,6 +6,7 @@ import discover from "./discover.routes.js";
 import likes from "./likes.routes.js";
 import matches from "./matches.routes.js";
 import safety from "./safety.routes.js";
+import photos from "./photos.routes.js";
 
 const router = Router();
 
@@ -16,5 +17,6 @@ router.use("/discover", discover);
 router.use("/likes", likes);
 router.use("/matches", matches);
 router.use("/safety", safety);
+router.use("/photos", photos);
 
 export default router;

@@ -57,7 +57,9 @@
     "passwordShort": "Parola trebuie să aibă cel puțin 8 caractere.",
     "wrongLogin": "E-mail sau parolă greșită.",
     "emailTaken": "Există deja un cont cu acest e-mail.",
-    "required": "Acest câmp este obligatoriu."
+    "required": "Acest câmp este obligatoriu.",
+    "photoLimit": "Poți avea până la 6 fotografii.",
+    "photoUpload": "Fotografia nu a putut fi încărcată. Încearcă alta."
   },
   "landing": {
     "subtitle": "Glisează, potrivește-te și conversează cu oameni din apropiere, în limba ta.",
@@ -71,5 +73,14 @@
     "aboutTitle": "Mai mult decât o aplicație de întâlniri",
     "aboutText": "Fie că vrei dragoste, prietenie sau ceva între ele, aici întâlnești oameni care te înțeleg, în limba ta.",
     "ctaTitle": "Găsește-ți persoana"
+  },
+  "photos": {
+    "title": "Fotografii",
+    "add": "Adaugă fotografie",
+    "main": "Fotografie principală",
+    "makeMain": "Setează ca principală",
+    "delete": "Șterge",
+    "needOne": "Adaugă o fotografie ca ceilalți să te vadă în Descoperă.",
+    "uploading": "Se încarcă…"
   }
 }

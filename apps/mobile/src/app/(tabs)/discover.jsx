@@ -62,6 +62,13 @@ export default function Discover() {
       <View style={styles.header}>
         <Logo size={22} />
       </View>
+      {me && !me.photos?.length && (
+        <Pressable onPress={() => router.push("/profile")} style={styles.photoNudge}>
+          <Ionicons name="camera" size={22} color={colors.rose} />
+          <Text style={styles.photoNudgeText}>{t("photos.needOne")}</Text>
+          <Text style={styles.photoNudgeLink}>{t("photos.add")}</Text>
+        </Pressable>
+      )}
 
       {!people ? (
         <ActivityIndicator style={{ flex: 1 }} color={colors.rose} />
@@ -157,6 +164,9 @@ export default function Discover() {
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.blush },
   header: { alignItems: "center", paddingVertical: 10 },
+  photoNudge: { flexDirection: "row", alignItems: "center", gap: 10, marginHorizontal: 16, marginBottom: 10, padding: 14, borderRadius: 16, backgroundColor: colors.white, borderWidth: 1, borderColor: colors.petal },
+  photoNudgeText: { flex: 1, fontFamily: fonts.regular, fontSize: 14, color: colors.plum },
+  photoNudgeLink: { fontFamily: fonts.semibold, fontSize: 14, color: colors.rose },
   body: { flex: 1, paddingHorizontal: 16, paddingBottom: 18 },
   card: { flex: 1, borderRadius: 28, overflow: "hidden", backgroundColor: colors.petal },
   more: { position: "absolute", top: 14, end: 14, backgroundColor: "rgba(0,0,0,0.3)", borderRadius: 999, padding: 6 },

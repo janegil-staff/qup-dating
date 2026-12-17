@@ -57,7 +57,9 @@
     "passwordShort": "Le mot de passe doit contenir au moins 8 caractères.",
     "wrongLogin": "E-mail ou mot de passe incorrect.",
     "emailTaken": "Un compte existe déjà avec cet e-mail.",
-    "required": "Ce champ est obligatoire."
+    "required": "Ce champ est obligatoire.",
+    "photoLimit": "Vous pouvez avoir jusqu'à 6 photos.",
+    "photoUpload": "La photo n'a pas pu être envoyée. Essayez-en une autre."
   },
   "landing": {
     "subtitle": "Swipez, matchez et discutez avec des gens près de chez vous, dans votre langue.",
@@ -71,5 +73,14 @@
     "aboutTitle": "Plus qu'une appli de rencontre",
     "aboutText": "Que vous cherchiez l'amour, l'amitié ou quelque chose entre les deux, vous rencontrerez ici des gens qui vous comprennent, dans votre langue.",
     "ctaTitle": "Trouvez la bonne personne"
+  },
+  "photos": {
+    "title": "Photos",
+    "add": "Ajouter une photo",
+    "main": "Photo principale",
+    "makeMain": "Définir comme photo principale",
+    "delete": "Supprimer",
+    "needOne": "Ajoutez une photo pour que les autres vous voient dans Découvrir.",
+    "uploading": "Envoi en cours…"
   }
 }

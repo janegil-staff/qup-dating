@@ -57,7 +57,9 @@
     "passwordShort": "Adgangskoden skal være på mindst 8 tegn.",
     "wrongLogin": "Forkert e-mail eller adgangskode.",
     "emailTaken": "Der findes allerede en konto med denne e-mail.",
-    "required": "Dette felt skal udfyldes."
+    "required": "Dette felt skal udfyldes.",
+    "photoLimit": "Du kan have op til 6 billeder.",
+    "photoUpload": "Billedet kunne ikke uploades. Prøv et andet."
   },
   "landing": {
     "subtitle": "Swipe, match og chat med folk i nærheden, på dit eget sprog.",
@@ -71,5 +73,14 @@
     "aboutTitle": "Mere end en datingapp",
     "aboutText": "Uanset om du leder efter kærlighed, venskab eller noget midt imellem, møder du her folk, der forstår dig, på dit eget sprog.",
     "ctaTitle": "Find den eneste ene"
+  },
+  "photos": {
+    "title": "Billeder",
+    "add": "Tilføj billede",
+    "main": "Hovedbillede",
+    "makeMain": "Gør til hovedbillede",
+    "delete": "Slet",
+    "needOne": "Tilføj et billede, så andre kan se dig i Udforsk.",
+    "uploading": "Uploader …"
   }
 }

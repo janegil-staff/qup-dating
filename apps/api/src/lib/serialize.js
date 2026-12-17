@@ -9,7 +9,7 @@ export function publicProfile(user, distanceMeters) {
     age: ageFrom(user.birthDate.toISOString().slice(0, 10)),
     bio: user.bio ?? "",
     gender: user.gender ?? null,
-    photos: user.photos ?? [],
+    photos: (user.photos ?? []).map((p) => (typeof p === "string" ? p : p.url)),
     distanceKm: distanceMeters == null ? null : Math.max(1, Math.round(distanceMeters / 1000)),
   };
 }

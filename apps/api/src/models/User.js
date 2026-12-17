@@ -12,6 +12,9 @@ const pointSchema = new mongoose.Schema(
   { _id: false }
 );
 
+// A profile photo. publicId is set for photos the user uploaded, so they can be deleted on Cloudinary.
+const photoSchema = new mongoose.Schema({ url: { type: String, required: true }, publicId: String }, { _id: false });
+
 const userSchema = new mongoose.Schema(
   {
     email: { type: String, required: true, unique: true, lowercase: true, trim: true },
@@ -24,7 +27,7 @@ const userSchema = new mongoose.Schema(
     ageMin: { type: Number, default: 18 },
     ageMax: { type: Number, default: 99 },
     maxDistanceKm: { type: Number, default: 50 },
-    photos: { type: [String], default: [] },
+    photos: { type: [photoSchema], default: [] }, // first = main photo
     locale: { type: String, enum: LOCALE_CODES, default: "en" },
     location: { type: pointSchema, default: undefined },
     lastActiveAt: { type: Date, default: Date.now },

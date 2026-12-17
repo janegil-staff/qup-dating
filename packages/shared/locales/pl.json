@@ -57,7 +57,9 @@
     "passwordShort": "Hasło musi mieć co najmniej 8 znaków.",
     "wrongLogin": "Nieprawidłowy e-mail lub hasło.",
     "emailTaken": "Konto z tym adresem e-mail już istnieje.",
-    "required": "To pole jest wymagane."
+    "required": "To pole jest wymagane.",
+    "photoLimit": "Możesz mieć maksymalnie 6 zdjęć.",
+    "photoUpload": "Nie udało się przesłać zdjęcia. Spróbuj innego."
   },
   "landing": {
     "subtitle": "Przesuwaj, dopasowuj się i rozmawiaj z ludźmi w pobliżu, w swoim języku.",
@@ -71,5 +73,14 @@
     "aboutTitle": "Więcej niż aplikacja randkowa",
     "aboutText": "Szukasz miłości, przyjaźni czy czegoś pomiędzy? Tutaj poznasz ludzi, którzy cię rozumieją, w twoim języku.",
     "ctaTitle": "Znajdź swoją osobę"
+  },
+  "photos": {
+    "title": "Zdjęcia",
+    "add": "Dodaj zdjęcie",
+    "main": "Zdjęcie główne",
+    "makeMain": "Ustaw jako główne",
+    "delete": "Usuń",
+    "needOne": "Dodaj zdjęcie, aby inni mogli zobaczyć cię w Odkrywaj.",
+    "uploading": "Przesyłanie…"
   }
 }

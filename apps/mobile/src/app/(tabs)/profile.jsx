@@ -9,7 +9,7 @@ import { useT } from "../../lib/i18n";
 import { useAuth } from "../../lib/auth";
 import { colors, fonts } from "../../lib/theme";
 import { PrimaryButton } from "../../components/ui";
-import { Avatar } from "../../components/Avatar";
+import { PhotoGrid } from "../../components/PhotoGrid";
 import { LanguagePicker } from "../../components/LanguagePicker";
 
 const DISTANCES = [5, 10, 25, 50, 100, 250, 500];
@@ -51,12 +51,8 @@ export default function Profile() {
   return (
     <SafeAreaView edges={["top"]} style={{ flex: 1, backgroundColor: colors.blush }}>
     <ScrollView contentContainerStyle={styles.content}>
-      {me && (
-        <View style={styles.top}>
-          <Avatar person={me} size={96} />
-          <Text style={styles.title}>{me.name}</Text>
-        </View>
-      )}
+      {me && <Text style={styles.title}>{me.name}</Text>}
+      <PhotoGrid />
       <Section label={t("auth.name")}>
         <TextInput style={styles.input} value={form.name} onChangeText={(name) => setForm({ ...form, name })} />
       </Section>
@@ -124,7 +120,7 @@ function Chip({ active, onPress, label }) {
 const styles = StyleSheet.create({
   content: { padding: 20, gap: 20, paddingBottom: 40 },
   top: { alignItems: "center", gap: 10, marginBottom: 4 },
-  title: { fontFamily: fonts.bold, fontSize: 26, color: colors.plum },
+  title: { fontFamily: fonts.bold, fontSize: 26, color: colors.plum, textAlign: "center" },
   label: { fontSize: 14, fontFamily: fonts.semibold, color: colors.muted, textAlign: I18nManager.isRTL ? "right" : "left" },
   input: { backgroundColor: colors.white, borderWidth: 1, borderColor: colors.border, borderRadius: 16, padding: 14, fontSize: 16, fontFamily: fonts.regular, color: colors.text, textAlign: I18nManager.isRTL ? "right" : "left" },
   chips: { flexDirection: "row", flexWrap: "wrap", gap: 8 },

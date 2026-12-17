@@ -30,6 +30,7 @@ export async function discover(req, res) {
   const filter = {
     _id: { $nin: [me._id, ...decided, ...blocked, ...blockedBy] },
     birthDate: birthDateRange(me.ageMin, me.ageMax),
+    "photos.0": { $exists: true }, // only people with at least one photo
   };
   if (me.interestedIn?.length) filter.gender = { $in: me.interestedIn };
   if (me.gender) filter.interestedIn = me.gender;

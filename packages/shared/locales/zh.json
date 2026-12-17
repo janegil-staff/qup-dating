@@ -57,7 +57,9 @@
     "passwordShort": "密码至少需要 8 个字符。",
     "wrongLogin": "邮箱或密码错误。",
     "emailTaken": "该邮箱已注册账号。",
-    "required": "此项为必填项。"
+    "required": "此项为必填项。",
+    "photoLimit": "最多可添加 6 张照片。",
+    "photoUpload": "照片上传失败，请换一张试试。"
   },
   "landing": {
     "subtitle": "用你自己的语言，与身边的人滑动、配对、聊天。",
@@ -71,5 +73,14 @@
     "aboutTitle": "不只是交友应用",
     "aboutText": "无论你想找爱情、友情，还是介于两者之间的关系，都能在这里用自己的语言遇见懂你的人。",
     "ctaTitle": "找到属于你的那个人"
+  },
+  "photos": {
+    "title": "照片",
+    "add": "添加照片",
+    "main": "主照片",
+    "makeMain": "设为主照片",
+    "delete": "删除",
+    "needOne": "添加一张照片，别人才能在“发现”中看到你。",
+    "uploading": "正在上传…"
   }
 }

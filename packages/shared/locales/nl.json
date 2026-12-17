@@ -57,7 +57,9 @@
     "passwordShort": "Het wachtwoord moet minstens 8 tekens lang zijn.",
     "wrongLogin": "Verkeerd e-mailadres of wachtwoord.",
     "emailTaken": "Er bestaat al een account met dit e-mailadres.",
-    "required": "Dit veld is verplicht."
+    "required": "Dit veld is verplicht.",
+    "photoLimit": "Je kunt maximaal 6 foto's hebben.",
+    "photoUpload": "De foto kon niet worden geüpload. Probeer een andere."
   },
   "landing": {
     "subtitle": "Swipe, match en chat met mensen in de buurt, in je eigen taal.",
@@ -71,5 +73,14 @@
     "aboutTitle": "Meer dan een datingapp",
     "aboutText": "Of je nu liefde, vriendschap of iets daartussenin zoekt: hier ontmoet je mensen die je begrijpen, in je eigen taal.",
     "ctaTitle": "Vind jouw persoon"
+  },
+  "photos": {
+    "title": "Foto's",
+    "add": "Foto toevoegen",
+    "main": "Hoofdfoto",
+    "makeMain": "Als hoofdfoto instellen",
+    "delete": "Verwijderen",
+    "needOne": "Voeg een foto toe zodat anderen je kunnen zien bij Ontdekken.",
+    "uploading": "Uploaden…"
   }
 }

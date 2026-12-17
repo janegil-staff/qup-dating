@@ -57,7 +57,9 @@
     "passwordShort": "Heslo musí mít alespoň 8 znaků.",
     "wrongLogin": "Nesprávný e-mail nebo heslo.",
     "emailTaken": "Účet s tímto e-mailem už existuje.",
-    "required": "Toto pole je povinné."
+    "required": "Toto pole je povinné.",
+    "photoLimit": "Můžeš mít až 6 fotek.",
+    "photoUpload": "Fotku se nepodařilo nahrát. Zkus jinou."
   },
   "landing": {
     "subtitle": "Swipuj, matchuj a chatuj s lidmi poblíž, ve svém jazyce.",
@@ -71,5 +73,14 @@
     "aboutTitle": "Víc než seznamka",
     "aboutText": "Ať hledáš lásku, přátelství, nebo něco mezi tím, tady potkáš lidi, kteří ti rozumí, ve tvém jazyce.",
     "ctaTitle": "Najdi toho pravého"
+  },
+  "photos": {
+    "title": "Fotky",
+    "add": "Přidat fotku",
+    "main": "Hlavní fotka",
+    "makeMain": "Nastavit jako hlavní",
+    "delete": "Smazat",
+    "needOne": "Přidej fotku, aby tě ostatní viděli v Objevuj.",
+    "uploading": "Nahrávání…"
   }
 }

@@ -57,7 +57,9 @@
     "passwordShort": "Salasanassa on oltava vähintään 8 merkkiä.",
     "wrongLogin": "Väärä sähköposti tai salasana.",
     "emailTaken": "Tällä sähköpostilla on jo tili.",
-    "required": "Tämä kenttä on pakollinen."
+    "required": "Tämä kenttä on pakollinen.",
+    "photoLimit": "Voit lisätä enintään 6 kuvaa.",
+    "photoUpload": "Kuvaa ei voitu ladata. Kokeile toista."
   },
   "landing": {
     "subtitle": "Pyyhkäise, mätsää ja juttele lähelläsi olevien kanssa omalla kielelläsi.",
@@ -71,5 +73,14 @@
     "aboutTitle": "Enemmän kuin deittisovellus",
     "aboutText": "Etsitpä rakkautta, ystävyyttä tai jotain siltä väliltä, täällä tapaat ihmisiä, jotka ymmärtävät sinua, omalla kielelläsi.",
     "ctaTitle": "Löydä se oikea"
+  },
+  "photos": {
+    "title": "Kuvat",
+    "add": "Lisää kuva",
+    "main": "Pääkuva",
+    "makeMain": "Tee pääkuvaksi",
+    "delete": "Poista",
+    "needOne": "Lisää kuva, jotta muut näkevät sinut Löydä-näkymässä.",
+    "uploading": "Ladataan…"
   }
 }

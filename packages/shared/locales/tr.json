@@ -57,7 +57,9 @@
     "passwordShort": "Şifre en az 8 karakter olmalıdır.",
     "wrongLogin": "E-posta veya şifre yanlış.",
     "emailTaken": "Bu e-postayla zaten bir hesap var.",
-    "required": "Bu alan zorunludur."
+    "required": "Bu alan zorunludur.",
+    "photoLimit": "En fazla 6 fotoğrafın olabilir.",
+    "photoUpload": "Fotoğraf yüklenemedi. Başka birini dene."
   },
   "landing": {
     "subtitle": "Yakınındaki insanlarla kendi dilinde kaydır, eşleş ve sohbet et.",
@@ -71,5 +73,14 @@
     "aboutTitle": "Bir flört uygulamasından fazlası",
     "aboutText": "İster aşk, ister arkadaşlık, ister ikisinin arası bir şey ara; burada seni anlayan insanlarla kendi dilinde tanışırsın.",
     "ctaTitle": "Kendi insanını bul"
+  },
+  "photos": {
+    "title": "Fotoğraflar",
+    "add": "Fotoğraf ekle",
+    "main": "Ana fotoğraf",
+    "makeMain": "Ana fotoğraf yap",
+    "delete": "Sil",
+    "needOne": "Başkalarının seni Keşfet'te görebilmesi için bir fotoğraf ekle.",
+    "uploading": "Yükleniyor…"
   }
 }

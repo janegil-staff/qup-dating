@@ -57,7 +57,9 @@
     "passwordShort": "Parool peab olema vähemalt 8 tähemärki pikk.",
     "wrongLogin": "Vale e-post või parool.",
     "emailTaken": "Selle e-postiga konto on juba olemas.",
-    "required": "See väli on kohustuslik."
+    "required": "See väli on kohustuslik.",
+    "photoLimit": "Sul võib olla kuni 6 fotot.",
+    "photoUpload": "Fotot ei õnnestunud üles laadida. Proovi teist."
   },
   "landing": {
     "subtitle": "Libista, leia sobivusi ja vestle lähedal olevate inimestega oma keeles.",
@@ -71,5 +73,14 @@
     "aboutTitle": "Rohkem kui tutvumisrakendus",
     "aboutText": "Kas otsid armastust, sõprust või midagi vahepealset – siin kohtad inimesi, kes sind mõistavad, oma keeles.",
     "ctaTitle": "Leia oma inimene"
+  },
+  "photos": {
+    "title": "Fotod",
+    "add": "Lisa foto",
+    "main": "Põhifoto",
+    "makeMain": "Tee põhifotoks",
+    "delete": "Kustuta",
+    "needOne": "Lisa foto, et teised näeksid sind vaates Avasta.",
+    "uploading": "Üleslaadimine…"
   }
 }

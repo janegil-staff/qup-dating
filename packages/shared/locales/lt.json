@@ -57,7 +57,9 @@
     "passwordShort": "Slaptažodį turi sudaryti bent 8 simboliai.",
     "wrongLogin": "Neteisingas el. paštas arba slaptažodis.",
     "emailTaken": "Paskyra su šiuo el. paštu jau yra.",
-    "required": "Šis laukas privalomas."
+    "required": "Šis laukas privalomas.",
+    "photoLimit": "Gali turėti iki 6 nuotraukų.",
+    "photoUpload": "Nuotraukos įkelti nepavyko. Pabandyk kitą."
   },
   "landing": {
     "subtitle": "Brauk, rask porą ir kalbėkis su žmonėmis netoliese savo kalba.",
@@ -71,5 +73,14 @@
     "aboutTitle": "Daugiau nei pažinčių programėlė",
     "aboutText": "Ieškai meilės, draugystės ar kažko tarp jų? Čia sutiksi žmonių, kurie tave supranta, savo kalba.",
     "ctaTitle": "Rask savo žmogų"
+  },
+  "photos": {
+    "title": "Nuotraukos",
+    "add": "Pridėti nuotrauką",
+    "main": "Pagrindinė nuotrauka",
+    "makeMain": "Padaryti pagrindine",
+    "delete": "Ištrinti",
+    "needOne": "Pridėk nuotrauką, kad kiti matytų tave skiltyje Atrask.",
+    "uploading": "Įkeliama…"
   }
 }

@@ -102,6 +102,12 @@
         {
           "locationWhenInUsePermission": "Qup Dating uses your location to show people near you."
         }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Qup Dating needs access to your photos so you can add them to your profile."
+        }
       ]
     ],
     "experiments": {

@@ -57,7 +57,9 @@
     "passwordShort": "La password deve contenere almeno 8 caratteri.",
     "wrongLogin": "Email o password errate.",
     "emailTaken": "Esiste già un account con questa email.",
-    "required": "Questo campo è obbligatorio."
+    "required": "Questo campo è obbligatorio.",
+    "photoLimit": "Puoi avere fino a 6 foto.",
+    "photoUpload": "Impossibile caricare la foto. Provane un'altra."
   },
   "landing": {
     "subtitle": "Scorri, fai match e chatta con persone vicine a te, nella tua lingua.",
@@ -71,5 +73,14 @@
     "aboutTitle": "Più di un'app di incontri",
     "aboutText": "Che tu cerchi l'amore, l'amicizia o qualcosa nel mezzo, qui incontri persone che ti capiscono, nella tua lingua.",
     "ctaTitle": "Trova la tua persona"
+  },
+  "photos": {
+    "title": "Foto",
+    "add": "Aggiungi foto",
+    "main": "Foto principale",
+    "makeMain": "Imposta come principale",
+    "delete": "Elimina",
+    "needOne": "Aggiungi una foto così gli altri possono vederti in Scopri.",
+    "uploading": "Caricamento…"
   }
 }

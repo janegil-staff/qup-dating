@@ -57,7 +57,9 @@
     "passwordShort": "The password must be at least 8 characters.",
     "wrongLogin": "Wrong email or password.",
     "emailTaken": "There is already an account with this email.",
-    "required": "This field is required."
+    "required": "This field is required.",
+    "photoLimit": "You can have up to 6 photos.",
+    "photoUpload": "The photo couldn't be uploaded. Try another one."
   },
   "landing": {
     "subtitle": "Swipe, match and chat with people near you, in your own language.",
@@ -71,5 +73,14 @@
     "aboutTitle": "More than a dating app",
     "aboutText": "Whether you're looking for love, friendship or something in between, you'll meet people here who get you, in your own language.",
     "ctaTitle": "Find your person"
+  },
+  "photos": {
+    "title": "Photos",
+    "add": "Add photo",
+    "main": "Main photo",
+    "makeMain": "Make main photo",
+    "delete": "Delete",
+    "needOne": "Add a photo so other people can see you in Discover.",
+    "uploading": "Uploading…"
   }
 }

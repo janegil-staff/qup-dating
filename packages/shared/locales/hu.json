@@ -57,7 +57,9 @@
     "passwordShort": "A jelszónak legalább 8 karakterből kell állnia.",
     "wrongLogin": "Hibás e-mail vagy jelszó.",
     "emailTaken": "Ezzel az e-mail-címmel már létezik fiók.",
-    "required": "Ez a mező kötelező."
+    "required": "Ez a mező kötelező.",
+    "photoLimit": "Legfeljebb 6 fotód lehet.",
+    "photoUpload": "A fotót nem sikerült feltölteni. Próbálj ki egy másikat."
   },
   "landing": {
     "subtitle": "Lapozz, találj párt és csevegj a közeledben lévőkkel, a saját nyelveden.",
@@ -71,5 +73,14 @@
     "aboutTitle": "Több mint egy randiapp",
     "aboutText": "Akár szerelmet, barátságot vagy valamit a kettő között keresel, itt olyanokkal találkozol, akik megértenek, a saját nyelveden.",
     "ctaTitle": "Találd meg az igazit"
+  },
+  "photos": {
+    "title": "Fotók",
+    "add": "Fotó hozzáadása",
+    "main": "Fő fotó",
+    "makeMain": "Legyen ez a fő fotó",
+    "delete": "Törlés",
+    "needOne": "Adj hozzá egy fotót, hogy mások lássanak a Felfedezésben.",
+    "uploading": "Feltöltés…"
   }
 }

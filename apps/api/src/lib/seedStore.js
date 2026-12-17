@@ -37,6 +37,7 @@ export async function insertSeed({ User, Like, Match, Message }, data, passwordH
       ...u,
       passwordHash,
       seed: true,
+      photos: (u.photos ?? []).map((url) => ({ url })),
       location: { type: "Point", coordinates: [location.lng, location.lat] },
     }))
   );

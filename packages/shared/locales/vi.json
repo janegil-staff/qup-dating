@@ -57,7 +57,9 @@
     "passwordShort": "Mật khẩu phải có ít nhất 8 ký tự.",
     "wrongLogin": "Email hoặc mật khẩu không đúng.",
     "emailTaken": "Đã có tài khoản dùng email này.",
-    "required": "Trường này là bắt buộc."
+    "required": "Trường này là bắt buộc.",
+    "photoLimit": "Bạn có thể có tối đa 6 ảnh.",
+    "photoUpload": "Không thể tải ảnh lên. Hãy thử ảnh khác."
   },
   "landing": {
     "subtitle": "Vuốt, tương hợp và trò chuyện với những người ở gần, bằng ngôn ngữ của bạn.",
@@ -71,5 +73,14 @@
     "aboutTitle": "Hơn cả một ứng dụng hẹn hò",
     "aboutText": "Dù bạn tìm tình yêu, tình bạn hay điều gì đó ở giữa, tại đây bạn sẽ gặp những người hiểu bạn, bằng ngôn ngữ của chính mình.",
     "ctaTitle": "Tìm người dành cho bạn"
+  },
+  "photos": {
+    "title": "Ảnh",
+    "add": "Thêm ảnh",
+    "main": "Ảnh chính",
+    "makeMain": "Đặt làm ảnh chính",
+    "delete": "Xóa",
+    "needOne": "Thêm một ảnh để người khác có thể thấy bạn trong Khám phá.",
+    "uploading": "Đang tải lên…"
   }
 }

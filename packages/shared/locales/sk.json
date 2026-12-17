@@ -57,7 +57,9 @@
     "passwordShort": "Heslo musí mať aspoň 8 znakov.",
     "wrongLogin": "Nesprávny e-mail alebo heslo.",
     "emailTaken": "Účet s týmto e-mailom už existuje.",
-    "required": "Toto pole je povinné."
+    "required": "Toto pole je povinné.",
+    "photoLimit": "Môžeš mať najviac 6 fotiek.",
+    "photoUpload": "Fotku sa nepodarilo nahrať. Skús inú."
   },
   "landing": {
     "subtitle": "Swipuj, matchuj a chatuj s ľuďmi v okolí, vo svojom jazyku.",
@@ -71,5 +73,14 @@
     "aboutTitle": "Viac než zoznamka",
     "aboutText": "Či hľadáš lásku, priateľstvo alebo niečo medzi tým, tu stretneš ľudí, ktorí ti rozumejú, v tvojom jazyku.",
     "ctaTitle": "Nájdi toho pravého"
+  },
+  "photos": {
+    "title": "Fotky",
+    "add": "Pridať fotku",
+    "main": "Hlavná fotka",
+    "makeMain": "Nastaviť ako hlavnú",
+    "delete": "Vymazať",
+    "needOne": "Pridaj fotku, aby ťa ostatní videli v Objavuj.",
+    "uploading": "Nahráva sa…"
   }
 }
