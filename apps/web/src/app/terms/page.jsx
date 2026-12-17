@@ -89,6 +89,22 @@ const sections = [
     ),
   },
   {
+    id: "verified",
+    title: "Verified profiles",
+    body: (
+      <>
+        <p>
+          You can ask to have your profile verified by sending a selfie in a pose we choose. A moderator compares it with your profile photos and
+          approves it or turns it down. Approved profiles show a blue check.
+        </p>
+        <p>
+          The check means that the person in the selfie looked like the person in the photos when we compared them. It doesn&apos;t confirm a name,
+          age or anything else about someone, and it isn&apos;t a background check. Sending someone else&apos;s selfie or photos breaks these terms.
+        </p>
+      </>
+    ),
+  },
+  {
     id: "content",
     title: "Your photos and texts",
     body: (
@@ -105,8 +121,8 @@ const sections = [
     body: (
       <>
         <p>
-          We don&apos;t do background checks, and we can&apos;t promise that people are who they say they are. Take care when you meet someone from Qup
-          Dating:
+          We don&apos;t do background checks, and we can&apos;t promise that people are who they say they are, even when their profile is verified.
+          Take care when you meet someone from Qup Dating:
         </p>
         <ul>
           <li>meet in a public place the first times, and get there and home on your own,</li>

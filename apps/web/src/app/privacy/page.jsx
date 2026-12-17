@@ -12,6 +12,7 @@ const mail = <a href={`mailto:${LEGAL.email}`}>{LEGAL.email}</a>;
 const summary = [
   "We collect what a dating app needs: your profile, photos, rough location, likes, matches and messages.",
   "Other people see your profile and how far away you are in whole kilometres, never your exact location or your email.",
+  "If you choose to verify your profile, a person on our team compares your selfie with your photos, and we delete the selfie right after.",
   "We don't sell your data, show ads or use tracking or analytics tools.",
   "You can delete your account at any time in the app or on the website. That deletes your profile, photos, likes, matches and messages.",
   "You have rights under the GDPR, and you can complain to Datatilsynet, the Norwegian Data Protection Authority.",
@@ -44,15 +45,20 @@ const sections = [
             only as a one-way hash, so nobody at Qup DA can read it.
           </li>
           <li>
-            <strong>Profile:</strong> your photos, bio, gender, the genders you are interested in, the age range and distance you search in, and your
-            language.
+            <strong>Profile:</strong> your photos, bio, prompts and your answers, interests, height, job, what you are looking for, the languages you
+            speak, gender, the genders you are interested in, the age range and distance you search in, and the language of the app.
           </li>
           <li>
             <strong>Location:</strong> if you allow it in the app, your phone&apos;s location. We round it to about 1 km before we store it, and we use it
             only to show people near you and how far away they are.
           </li>
           <li>
-            <strong>Activity:</strong> who you like and pass on, your matches, your messages, when you read them, and when you were last active.
+            <strong>Activity:</strong> who you like, super like and pass on, the comment you add to a like and the prompt or photo it is about, your
+            matches, your messages (text, photos and GIFs) and reactions, when you read them, and when you were last active.
+          </li>
+          <li>
+            <strong>Verification:</strong> if you ask to have your profile verified, the selfie you send, the pose we asked for, and the outcome:
+            approved, or the reason it wasn&apos;t, with the time and the moderator who decided. We delete the selfie as soon as it has been reviewed.
           </li>
           <li>
             <strong>Safety:</strong> reports you send, reports about you, people you block, and the decisions and notes of our moderators.
@@ -82,6 +88,10 @@ const sections = [
           We only process it because you choose to add it to your profile, which is your explicit consent, and only to show you to the right people. You
           can change or remove it in your profile at any time.
         </p>
+        <p>
+          A verification selfie is a photo of your face. We don&apos;t run it through face recognition or make a face template from it: a person on
+          our team compares it with your profile photos by eye. That means we don&apos;t process biometric data about you.
+        </p>
       </>
     ),
   },
@@ -102,6 +112,10 @@ const sections = [
           <strong>Who you are interested in:</strong> your explicit consent (articles 6(1)(a) and 9(2)(a)).
         </li>
         <li>
+          <strong>Verified profiles:</strong> your consent, which you give by choosing to send a selfie (article 6(1)(a)). Verification is optional, and
+          you can write to us to take the check mark and the stored outcome away.
+        </li>
+        <li>
           <strong>Safety and moderation:</strong> handling reports, removing photos, banning accounts and keeping banned people from coming back. The
           legal basis is our legitimate interest, and yours, in a safe service (article 6(1)(f)).
         </li>
@@ -118,7 +132,12 @@ const sections = [
     body: (
       <ul>
         <li>
-          <strong>People in Discover</strong> see your name, age, photos, bio, gender and how far away you are in whole kilometres.
+          <strong>People in Discover</strong> see your name, age, photos, bio, prompts, interests, height, job, what you are looking for, the
+          languages you speak, gender, whether your profile is verified, and how far away you are in whole kilometres.
+        </li>
+        <li>
+          <strong>People you like</strong> see in Likes You that you liked them, and the comment you added and what it is about. A super like shows
+          them that you super liked them.
         </li>
         <li>
           <strong>Your matches</strong> also see your messages to them, whether you are online or when you were last active, and when you have read
@@ -126,7 +145,7 @@ const sections = [
         </li>
         <li>
           <strong>Moderators</strong> at Qup DA see the profiles involved, the report, earlier reports and the chat between the two people when they
-          handle a report.
+          handle a report, and your verification selfie next to your profile photos when they review it.
         </li>
         <li>Nobody else sees your email address, date of birth or exact location.</li>
       </ul>
@@ -142,7 +161,13 @@ const sections = [
           <li>MongoDB (MongoDB Atlas): our database.</li>
           <li>DigitalOcean: runs our servers.</li>
           <li>Vercel: runs the website.</li>
-          <li>Cloudinary: stores and delivers photos.</li>
+          <li>
+            Cloudinary: stores and delivers photos. Verification selfies are stored so that only signed links our moderators get can show them.
+          </li>
+          <li>
+            KLIPY: GIF search in the chat. Your search words, the language of the app and the internal ID of your account (not your name or email) go
+            to KLIPY through our server. The GIFs themselves load from KLIPY, so KLIPY sees your device&apos;s IP address when one is shown.
+          </li>
           <li>Resend: sends emails, such as password reset links.</li>
           <li>Expo, Apple and Google: deliver push notifications to your phone.</li>
         </ul>
@@ -161,12 +186,17 @@ const sections = [
         <li>We keep your data while you have an account.</li>
         <li>
           When you delete your account, we delete your profile, uploaded photos, likes, blocks and matches right away, together with every message in
-          those matches, including what the other person wrote. Copies in backups disappear when the backups are replaced.
+          those matches, including what the other person wrote and photos sent in them, and any verification selfie that is still waiting. Copies in
+          backups disappear when the backups are replaced.
         </li>
         <li>
           Reports you sent and reports about you are kept after deletion for as long as we need them to finish handling them and protect other people.
         </li>
         <li>If we ban an account, we keep it as banned so the same person can&apos;t simply sign up again.</li>
+        <li>
+          A verification selfie is deleted as soon as a moderator has reviewed it. We keep the outcome while you have an account, so the check mark can
+          stay on your profile.
+        </li>
         <li>Password reset links stop working after one hour or after use. Push tokens are removed when you sign out or delete your account.</li>
       </ul>
     ),
