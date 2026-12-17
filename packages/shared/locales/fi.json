@@ -70,7 +70,11 @@
     "close": "Sulje",
     "superLike": "Supertykkäys",
     "undo": "Kumoa",
-    "superLikedYou": "{{name}} supertykkäsi sinusta"
+    "superLikedYou": "{{name}} supertykkäsi sinusta",
+    "likeThis": "Tykkää tästä",
+    "addComment": "Lisää kommentti",
+    "commentPlaceholder": "Sano tästä jotain (vapaaehtoinen)",
+    "sendLike": "Lähetä tykkäys"
   },
   "chat": {
     "placeholder": "Kirjoita viesti…",
@@ -205,6 +209,8 @@
   "likes": {
     "title": "Tykkää sinusta",
     "subtitle": "Tykkää takaisin, niin syntyy match.",
-    "empty": "Kun joku tykkää sinusta, hän näkyy täällä."
+    "empty": "Kun joku tykkää sinusta, hän näkyy täällä.",
+    "likedPrompt": "Tykkäsi vastauksestasi",
+    "likedPhoto": "Tykkäsi kuvastasi"
   }
 }

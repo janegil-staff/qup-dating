@@ -11,6 +11,7 @@ import { useMe } from "@/lib/me";
 import { useRealtimeContext } from "@/lib/realtime";
 import { ProfileCard } from "@/components/profile/ProfileCard";
 import { HeartIcon, StarIcon, UndoIcon, XIcon } from "@/components/profile/icons";
+import { LikeComment } from "@/components/profile/LikeComment";
 
 const LEAVE_MS = 320;
 const SWIPE = 110; // px to count as a swipe
@@ -41,6 +42,7 @@ export default function DiscoverPage() {
   const [drag, setDrag] = useState(STILL);
   const [last, setLast] = useState(null); // { person } of the last swipe, for Undo
   const [toast, setToast] = useState("");
+  const [commenting, setCommenting] = useState(null); // { about, quote } while writing a comment on a prompt or photo
   const busy = useRef(false);
   const pointer = useRef(null);
   const dragRef = useRef(STILL);
@@ -92,7 +94,7 @@ export default function DiscoverPage() {
   };
 
   const decide = useCallback(
-    async (action) => {
+    async (action, extra = {}) => {
       if (!person || busy.current) return;
       if (action === "superlike" && superLeft === 0) {
         setToast(t("errors.superLikeLimit"));
@@ -102,7 +104,7 @@ export default function DiscoverPage() {
       busy.current = true;
       setLeaving(action);
       const call = action === "like" ? api.like : action === "superlike" ? api.superLike : api.pass;
-      const request = call(person.id).catch((error) => ({ error }));
+      const request = call(person.id, extra).catch((error) => ({ error }));
       await new Promise((r) => setTimeout(r, LEAVE_MS));
       const decided = person;
       next();
@@ -242,6 +244,7 @@ export default function DiscoverPage() {
               person={person}
               expanded={expanded}
               onExpand={setExpanded}
+              onLikeItem={setCommenting}
               stamp={leaving ?? dragKind}
               stampOpacity={leaving ? 1 : dragStrength}
               footer={
@@ -286,6 +289,18 @@ export default function DiscoverPage() {
             <HeartIcon className="size-9" />
           </RoundButton>
         </div>
+      )}
+
+      {commenting && person && (
+        <LikeComment
+          person={person}
+          item={commenting}
+          onClose={() => setCommenting(null)}
+          onSend={(extra) => {
+            setCommenting(null);
+            decide("like", extra);
+          }}
+        />
       )}
 
       <div aria-live="polite" className="pointer-events-none fixed inset-x-0 bottom-8 flex justify-center px-4">

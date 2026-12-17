@@ -10,6 +10,7 @@ import { api } from "@/lib/api";
 import { useRealtime, useRealtimeContext } from "@/lib/realtime";
 import { ProfileCard } from "@/components/profile/ProfileCard";
 import { HeartIcon, StarIcon, XIcon } from "@/components/profile/icons";
+import { Quote } from "@/components/profile/Quote";
 
 export default function LikesPage() {
   const t = useT();
@@ -73,10 +74,16 @@ export default function LikesPage() {
                   <span className="block text-xl font-bold leading-tight">
                     {p.name} <span className="font-light">{p.age}</span>
                   </span>
-                  {p.goal && (
-                    <span className="mt-0.5 block truncate text-sm text-white/80">
-                      {GOALS[p.goal]} {t(`goal.${p.goal}`)}
+                  {p.quote || p.comment ? (
+                    <span className="mt-1 block truncate rounded-full bg-white/20 px-2.5 py-1 text-xs font-medium backdrop-blur">
+                      💬 {p.comment || t(p.quote?.photo ? "likes.likedPhoto" : "likes.likedPrompt")}
                     </span>
+                  ) : (
+                    p.goal && (
+                      <span className="mt-0.5 block truncate text-sm text-white/80">
+                        {GOALS[p.goal]} {t(`goal.${p.goal}`)}
+                      </span>
+                    )
                   )}
                 </span>
               </button>
@@ -103,6 +110,15 @@ export default function LikesPage() {
 
       {open && (
         <div className="fixed inset-0 z-50 flex flex-col items-center justify-center gap-5 bg-black/75 p-4 backdrop-blur-sm" onClick={() => setOpen(null)} role="dialog" aria-modal="true">
+          {(open.quote || open.comment) && (
+            <div className="pop-in w-full max-w-[420px] rounded-3xl bg-surface p-4 text-ink shadow-xl ring-1 ring-line" onClick={(e) => e.stopPropagation()}>
+              <p className="text-sm font-semibold text-muted">{t(open.quote?.photo ? "likes.likedPhoto" : "likes.likedPrompt")}</p>
+              <div className="mt-2 flex items-start gap-3">
+                <Quote quote={open.quote} small className="min-w-0 flex-1" />
+              </div>
+              {open.comment && <p className="mt-3 rounded-2xl rounded-es-md bg-linear-to-br from-[#ff4f86] to-[#ec1c5c] px-4 py-2.5 text-white">{open.comment}</p>}
+            </div>
+          )}
           <div className="card-size relative" onClick={(e) => e.stopPropagation()}>
             <ProfileCard person={open} expanded={expanded} onExpand={setExpanded} />
           </div>

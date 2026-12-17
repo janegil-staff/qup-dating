@@ -92,10 +92,17 @@ export const locationSchema = z.object({
 export const LIKE_ACTIONS = ["like", "superlike", "pass"];
 export const SUPER_LIKES_PER_DAY = 3;
 
-export const likeSchema = z.object({
-  to: objectId,
-  action: z.enum(LIKE_ACTIONS),
-});
+export const COMMENT_MAX_LENGTH = 140;
+
+// A like can point at one prompt or photo of theirs, with an optional comment (Hinge-style)
+export const likeSchema = z
+  .object({
+    to: objectId,
+    action: z.enum(LIKE_ACTIONS),
+    about: z.union([z.object({ prompt: z.enum(PROMPTS) }).strict(), z.object({ photo: z.number().int().min(0).max(5) }).strict()]).optional(),
+    comment: z.string().trim().max(COMMENT_MAX_LENGTH, "errors.generic").optional(),
+  })
+  .refine((l) => l.action !== "pass" || (!l.about && !l.comment), "errors.generic");
 
 // A chat message is exactly one of: text, a GIF from the picker, or a photo uploaded with chatPhotoSign
 export const REACTIONS = ["❤️", "😂", "😮", "😢", "👍", "🔥"];

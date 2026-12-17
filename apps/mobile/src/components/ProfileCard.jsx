@@ -118,7 +118,7 @@ function Glass({ text, icon, subtle }) {
 }
 
 /** The whole profile, Hinge-style: prompts as big quotes with more photos between them. */
-export function ProfileDetails({ person, footer, onClose }) {
+export function ProfileDetails({ person, footer, header, onClose, onLikeItem }) {
   const t = useT();
   const c = useColors();
   const d = useStyles(makeDetailStyles);
@@ -127,8 +127,14 @@ export function ProfileDetails({ person, footer, onClose }) {
   const blocks = [];
   for (let i = 0; i < Math.max(prompts.length, extra.length); i++) {
     if (prompts[i]) blocks.push({ type: "prompt", ...prompts[i] });
-    if (extra[i]) blocks.push({ type: "photo", src: extra[i] });
+    if (extra[i]) blocks.push({ type: "photo", src: extra[i], index: i + 1 });
   }
+  const heart = (about, quote) =>
+    onLikeItem && (
+      <Pressable onPress={() => onLikeItem({ about, quote })} style={[styles.itemHeart, d.itemHeart]} accessibilityLabel={t("swipe.likeThis")} hitSlop={6}>
+        <Ionicons name="heart" size={22} color={colors.rose} />
+      </Pressable>
+    );
   const basics = [
     person.heightCm && { icon: "resize-outline", text: `${person.heightCm} cm` },
     person.job && { icon: "briefcase-outline", text: person.job },
@@ -146,6 +152,7 @@ export function ProfileDetails({ person, footer, onClose }) {
         )}
       </View>
       <View style={styles.details}>
+        {header}
         <View>
           <Text style={styles.nameLine}>
             <Text style={[styles.name, { color: c.ink, fontSize: 30 }]}>{person.name} </Text>
@@ -180,12 +187,16 @@ export function ProfileDetails({ person, footer, onClose }) {
         )}
         {blocks.map((b, i) =>
           b.type === "prompt" ? (
-            <View key={`p${i}`} style={[styles.prompt, d.prompt]}>
+            <View key={`p${i}`} style={[styles.prompt, d.prompt, onLikeItem && { paddingBottom: 64 }]}>
               <Text style={styles.promptQ}>{t(`prompt.${b.key}`)}</Text>
               <Text style={[styles.promptA, d.promptA]}>{b.answer}</Text>
+              {heart({ prompt: b.key }, { prompt: b.key, answer: b.answer })}
             </View>
           ) : (
-            <Image key={`f${i}`} source={{ uri: b.src }} style={styles.extraPhoto} />
+            <View key={`f${i}`}>
+              <Image source={{ uri: b.src }} style={styles.extraPhoto} />
+              {heart({ photo: b.index }, { photo: b.src })}
+            </View>
           )
         )}
         {person.interests?.length > 0 && (
@@ -257,6 +268,7 @@ const styles = StyleSheet.create({
   prompt: { backgroundColor: colors.blush, borderRadius: 22, paddingHorizontal: 18, paddingVertical: 22, gap: 8 },
   promptQ: { fontFamily: fonts.semibold, fontSize: 14, color: colors.rose, textAlign: I18nManager.isRTL ? "right" : "left" },
   promptA: { fontFamily: fonts.semibold, fontSize: 23, lineHeight: 30, color: colors.plum, textAlign: I18nManager.isRTL ? "right" : "left" },
+  itemHeart: { position: "absolute", bottom: 12, end: 12, width: 46, height: 46, borderRadius: 23, alignItems: "center", justifyContent: "center", shadowColor: "#000", shadowOpacity: 0.2, shadowRadius: 8, shadowOffset: { width: 0, height: 3 }, elevation: 4 },
   extraPhoto: { width: "100%", aspectRatio: 4 / 5, borderRadius: 22 },
 });
 
@@ -275,4 +287,5 @@ const makeDetailStyles = (c) => ({
   pillText: { color: c.ink },
   prompt: { backgroundColor: c.tint },
   promptA: { color: c.ink },
+  itemHeart: { backgroundColor: c.surface },
 });

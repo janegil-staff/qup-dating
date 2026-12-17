@@ -70,7 +70,11 @@
     "close": "Fechar",
     "superLike": "Super Like",
     "undo": "Desfazer",
-    "superLikedYou": "{{name}} te deu um Super Like"
+    "superLikedYou": "{{name}} te deu um Super Like",
+    "likeThis": "Curtir isto",
+    "addComment": "Adicionar um comentário",
+    "commentPlaceholder": "Diga algo sobre isto (opcional)",
+    "sendLike": "Enviar curtida"
   },
   "chat": {
     "placeholder": "Escreva uma mensagem…",
@@ -205,6 +209,8 @@
   "likes": {
     "title": "Curtiram você",
     "subtitle": "Curta de volta e é match.",
-    "empty": "Quando alguém curtir você, aparece aqui."
+    "empty": "Quando alguém curtir você, aparece aqui.",
+    "likedPrompt": "Curtiu sua resposta",
+    "likedPhoto": "Curtiu sua foto"
   }
 }

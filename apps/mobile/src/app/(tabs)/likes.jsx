@@ -12,6 +12,7 @@ import { useAuth } from "../../lib/auth";
 import { useRealtime, useRealtimeContext } from "../../lib/realtime";
 import { colors, fonts, gradients, shadow } from "../../lib/theme";
 import { ProfileDetails } from "../../components/ProfileCard";
+import { Quote } from "../../components/Quote";
 import { useColors, useStyles } from "../../lib/themeMode";
 
 const align = { textAlign: I18nManager.isRTL ? "right" : "left" };
@@ -92,10 +93,16 @@ export default function Likes() {
                   <Text style={[styles.tileName, align]} numberOfLines={1}>
                     {p.name} <Text style={styles.tileAge}>{p.age}</Text>
                   </Text>
-                  {p.goal && (
-                    <Text style={[styles.tileGoal, align]} numberOfLines={1}>
-                      {GOALS[p.goal]} {t(`goal.${p.goal}`)}
+                  {p.quote || p.comment ? (
+                    <Text style={[styles.tileComment, align]} numberOfLines={1}>
+                      💬 {p.comment || t(p.quote?.photo ? "likes.likedPhoto" : "likes.likedPrompt")}
                     </Text>
+                  ) : (
+                    p.goal && (
+                      <Text style={[styles.tileGoal, align]} numberOfLines={1}>
+                        {GOALS[p.goal]} {t(`goal.${p.goal}`)}
+                      </Text>
+                    )
                   )}
                 </View>
               </Pressable>
@@ -117,7 +124,20 @@ export default function Likes() {
       <Modal visible={!!open} animationType="slide" presentationStyle="pageSheet" onRequestClose={() => setOpen(null)}>
         {open && (
           <View style={{ flex: 1 }}>
-            <ProfileDetails person={open} onClose={() => setOpen(null)} footer={<View style={{ height: 90 }} />} />
+            <ProfileDetails
+              person={open}
+              onClose={() => setOpen(null)}
+              footer={<View style={{ height: 90 }} />}
+              header={
+                (open.quote || open.comment) && (
+                  <View style={styles.liked}>
+                    <Text style={[styles.likedLabel, align]}>{t(open.quote?.photo ? "likes.likedPhoto" : "likes.likedPrompt")}</Text>
+                    <Quote quote={open.quote} small />
+                    {!!open.comment && <Text style={styles.likedComment}>{open.comment}</Text>}
+                  </View>
+                )
+              }
+            />
             <View style={styles.detailActions} pointerEvents="box-none">
               <Pressable onPress={() => answer(open, "pass")} style={[styles.round, styles.pass, shadow]} accessibilityLabel={t("swipe.pass")}>
                 <Ionicons name="close" size={28} color={colors.rose} />
@@ -147,6 +167,10 @@ const makeStyles = (c) => ({
   tileInfo: { position: "absolute", left: 12, right: 12, bottom: 54 },
   tileName: { color: colors.white, fontFamily: fonts.bold, fontSize: 19 },
   tileAge: { fontFamily: fonts.regular },
+  tileComment: { color: colors.white, fontFamily: fonts.medium, fontSize: 12, marginTop: 4, backgroundColor: "rgba(255,255,255,0.2)", borderRadius: 999, paddingHorizontal: 8, paddingVertical: 3, overflow: "hidden" },
+  liked: { gap: 8, padding: 14, borderRadius: 20, backgroundColor: c.surface, borderWidth: 1, borderColor: c.line },
+  likedLabel: { fontFamily: fonts.semibold, fontSize: 13, color: c.muted },
+  likedComment: { alignSelf: "flex-start", backgroundColor: colors.rose, color: colors.white, fontFamily: fonts.regular, fontSize: 15, borderRadius: 18, borderBottomStartRadius: 6, paddingHorizontal: 14, paddingVertical: 9, overflow: "hidden" },
   tileGoal: { color: "rgba(255,255,255,0.8)", fontFamily: fonts.regular, fontSize: 12.5, marginTop: 2 },
   tileActions: { position: "absolute", left: 10, right: 10, bottom: 10, flexDirection: "row", gap: 8 },
   tileButton: { flex: 1, height: 36, borderRadius: 18, alignItems: "center", justifyContent: "center" },

@@ -70,7 +70,11 @@
     "close": "Κλείσιμο",
     "superLike": "Super Like",
     "undo": "Αναίρεση",
-    "superLikedYou": "Ο/Η {{name}} σου έκανε Super Like"
+    "superLikedYou": "Ο/Η {{name}} σου έκανε Super Like",
+    "likeThis": "Like σε αυτό",
+    "addComment": "Πρόσθεσε σχόλιο",
+    "commentPlaceholder": "Πες κάτι γι' αυτό (προαιρετικό)",
+    "sendLike": "Αποστολή like"
   },
   "chat": {
     "placeholder": "Γράψε ένα μήνυμα…",
@@ -205,6 +209,8 @@
   "likes": {
     "title": "Σε έκαναν like",
     "subtitle": "Κάνε like πίσω και είναι match.",
-    "empty": "Όταν κάποιος σου κάνει like, εμφανίζεται εδώ."
+    "empty": "Όταν κάποιος σου κάνει like, εμφανίζεται εδώ.",
+    "likedPrompt": "Του/Της άρεσε η απάντησή σου",
+    "likedPhoto": "Του/Της άρεσε η φωτογραφία σου"
   }
 }

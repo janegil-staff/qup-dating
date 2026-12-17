@@ -70,7 +70,11 @@
     "close": "Bezárás",
     "superLike": "Szuperlájk",
     "undo": "Visszavonás",
-    "superLikedYou": "{{name}} szuperlájkolt téged"
+    "superLikedYou": "{{name}} szuperlájkolt téged",
+    "likeThis": "Kedvelem",
+    "addComment": "Megjegyzés hozzáadása",
+    "commentPlaceholder": "Írj róla valamit (nem kötelező)",
+    "sendLike": "Kedvelés küldése"
   },
   "chat": {
     "placeholder": "Írj egy üzenetet…",
@@ -205,6 +209,8 @@
   "likes": {
     "title": "Kedvelnek",
     "subtitle": "Kedveld vissza, és máris match.",
-    "empty": "Ha valaki kedvel, itt jelenik meg."
+    "empty": "Ha valaki kedvel, itt jelenik meg.",
+    "likedPrompt": "Kedvelte a válaszodat",
+    "likedPhoto": "Kedvelte a fotódat"
   }
 }

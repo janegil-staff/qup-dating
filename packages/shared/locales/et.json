@@ -70,7 +70,11 @@
     "close": "Sulge",
     "superLike": "Supermeeldimine",
     "undo": "Võta tagasi",
-    "superLikedYou": "{{name}} andis sulle supermeeldimise"
+    "superLikedYou": "{{name}} andis sulle supermeeldimise",
+    "likeThis": "Märgi meeldivaks",
+    "addComment": "Lisa kommentaar",
+    "commentPlaceholder": "Ütle selle kohta midagi (valikuline)",
+    "sendLike": "Saada meeldimine"
   },
   "chat": {
     "placeholder": "Kirjuta sõnum…",
@@ -205,6 +209,8 @@
   "likes": {
     "title": "Meeldid neile",
     "subtitle": "Märgi vastu meeldivaks ja ongi sobivus.",
-    "empty": "Kui sa kellelegi meeldid, näed teda siin."
+    "empty": "Kui sa kellelegi meeldid, näed teda siin.",
+    "likedPrompt": "Meeldis sinu vastus",
+    "likedPhoto": "Meeldis sinu foto"
   }
 }

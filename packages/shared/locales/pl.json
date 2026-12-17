@@ -70,7 +70,11 @@
     "close": "Zamknij",
     "superLike": "Super Like",
     "undo": "Cofnij",
-    "superLikedYou": "{{name}} dał(a) Ci Super Like"
+    "superLikedYou": "{{name}} dał(a) Ci Super Like",
+    "likeThis": "Polub to",
+    "addComment": "Dodaj komentarz",
+    "commentPlaceholder": "Napisz coś o tym (opcjonalnie)",
+    "sendLike": "Wyślij polubienie"
   },
   "chat": {
     "placeholder": "Napisz wiadomość…",
@@ -205,6 +209,8 @@
   "likes": {
     "title": "Lubią Cię",
     "subtitle": "Polub w odpowiedzi i macie parę.",
-    "empty": "Gdy ktoś Cię polubi, pojawi się tutaj."
+    "empty": "Gdy ktoś Cię polubi, pojawi się tutaj.",
+    "likedPrompt": "Polubił(a) Twoją odpowiedź",
+    "likedPhoto": "Polubił(a) Twoje zdjęcie"
   }
 }

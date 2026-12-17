@@ -7,6 +7,7 @@
 import { useState } from "react";
 import { REACTIONS } from "@qup-dating/shared/schemas";
 import { useT } from "@/lib/i18n-client";
+import { Quote } from "@/components/profile/Quote";
 
 export function Message({ m, time, onReact, onOpenPhoto }) {
   const t = useT();
@@ -22,8 +23,14 @@ export function Message({ m, time, onReact, onOpenPhoto }) {
 
   return (
     <div className={`group relative flex max-w-[75%] flex-col ${m.mine ? "items-end self-end" : "items-start self-start"}`} onMouseLeave={() => setPicking(false)}>
+      {m.kind === "reply" && m.quote && (
+        <div className={`mb-1 flex items-center gap-2 ${m.mine ? "flex-row-reverse" : ""}`}>
+          <Quote quote={m.quote} small className={m.quote.photo ? "" : "max-w-64"} />
+          {!m.text && <span className="text-2xl" aria-hidden>❤️</span>}
+        </div>
+      )}
       <div className={`flex items-center gap-1.5 ${m.mine ? "flex-row-reverse" : ""}`}>
-        {media ? (
+        {m.kind === "reply" && !m.text ? null : media ? (
           <button
             type="button"
             title={time}

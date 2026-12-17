@@ -70,7 +70,11 @@
     "close": "Uždaryti",
     "superLike": "Super patiktukas",
     "undo": "Atšaukti",
-    "superLikedYou": "{{name}} jums skyrė super patiktuką"
+    "superLikedYou": "{{name}} jums skyrė super patiktuką",
+    "likeThis": "Pažymėti patinka",
+    "addComment": "Pridėti komentarą",
+    "commentPlaceholder": "Parašykite ką nors apie tai (nebūtina)",
+    "sendLike": "Siųsti patiktuką"
   },
   "chat": {
     "placeholder": "Rašyk žinutę…",
@@ -205,6 +209,8 @@
   "likes": {
     "title": "Jums patinkate",
     "subtitle": "Atsakykite patiktuku ir bus pora.",
-    "empty": "Kai kam nors patiksite, jis atsiras čia."
+    "empty": "Kai kam nors patiksite, jis atsiras čia.",
+    "likedPrompt": "Patiko jūsų atsakymas",
+    "likedPhoto": "Patiko jūsų nuotrauka"
   }
 }

@@ -70,7 +70,11 @@
     "close": "Închide",
     "superLike": "Super Like",
     "undo": "Anulează",
-    "superLikedYou": "{{name}} ți-a dat un Super Like"
+    "superLikedYou": "{{name}} ți-a dat un Super Like",
+    "likeThis": "Apreciază",
+    "addComment": "Adaugă un comentariu",
+    "commentPlaceholder": "Spune ceva despre asta (opțional)",
+    "sendLike": "Trimite aprecierea"
   },
   "chat": {
     "placeholder": "Scrie un mesaj…",
@@ -205,6 +209,8 @@
   "likes": {
     "title": "Te plac",
     "subtitle": "Apreciază-i înapoi și e match.",
-    "empty": "Când cineva te place, apare aici."
+    "empty": "Când cineva te place, apare aici.",
+    "likedPrompt": "Ți-a apreciat răspunsul",
+    "likedPhoto": "Ți-a apreciat fotografia"
   }
 }

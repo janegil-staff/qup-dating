@@ -70,7 +70,11 @@
     "close": "Zatvori",
     "superLike": "Super Like",
     "undo": "Poništi",
-    "superLikedYou": "{{name}} ti je dao/la Super Like"
+    "superLikedYou": "{{name}} ti je dao/la Super Like",
+    "likeThis": "Lajkaj ovo",
+    "addComment": "Dodaj komentar",
+    "commentPlaceholder": "Reci nešto o tome (neobavezno)",
+    "sendLike": "Pošalji lajk"
   },
   "chat": {
     "placeholder": "Napiši poruku…",
@@ -205,6 +209,8 @@
   "likes": {
     "title": "Sviđaš im se",
     "subtitle": "Lajkaj natrag i imate podudaranje.",
-    "empty": "Kad se nekome svidiš, pojavit će se ovdje."
+    "empty": "Kad se nekome svidiš, pojavit će se ovdje.",
+    "likedPrompt": "Svidio se tvoj odgovor",
+    "likedPhoto": "Svidjela se tvoja fotografija"
   }
 }

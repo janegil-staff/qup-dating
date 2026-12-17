@@ -70,7 +70,11 @@
     "close": "닫기",
     "superLike": "슈퍼 좋아요",
     "undo": "되돌리기",
-    "superLikedYou": "{{name}}님이 슈퍼 좋아요를 보냈어요"
+    "superLikedYou": "{{name}}님이 슈퍼 좋아요를 보냈어요",
+    "likeThis": "좋아요",
+    "addComment": "댓글 추가",
+    "commentPlaceholder": "한마디 남기기 (선택)",
+    "sendLike": "좋아요 보내기"
   },
   "chat": {
     "placeholder": "메시지를 입력하세요…",
@@ -205,6 +209,8 @@
   "likes": {
     "title": "나를 좋아요한 사람",
     "subtitle": "좋아요를 보내면 매치돼요.",
-    "empty": "누군가 나를 좋아요하면 여기에 표시돼요."
+    "empty": "누군가 나를 좋아요하면 여기에 표시돼요.",
+    "likedPrompt": "내 답변을 좋아해요",
+    "likedPhoto": "내 사진을 좋아해요"
   }
 }

@@ -70,7 +70,11 @@
     "close": "Đóng",
     "superLike": "Siêu thích",
     "undo": "Hoàn tác",
-    "superLikedYou": "{{name}} đã siêu thích bạn"
+    "superLikedYou": "{{name}} đã siêu thích bạn",
+    "likeThis": "Thích điều này",
+    "addComment": "Thêm bình luận",
+    "commentPlaceholder": "Nói gì đó về điều này (không bắt buộc)",
+    "sendLike": "Gửi lượt thích"
   },
   "chat": {
     "placeholder": "Viết tin nhắn…",
@@ -205,6 +209,8 @@
   "likes": {
     "title": "Thích bạn",
     "subtitle": "Thích lại để ghép đôi.",
-    "empty": "Khi ai đó thích bạn, họ sẽ xuất hiện ở đây."
+    "empty": "Khi ai đó thích bạn, họ sẽ xuất hiện ở đây.",
+    "likedPrompt": "Đã thích câu trả lời của bạn",
+    "likedPhoto": "Đã thích ảnh của bạn"
   }
 }

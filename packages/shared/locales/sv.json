@@ -70,7 +70,11 @@
     "close": "Stäng",
     "superLike": "Supergilla",
     "undo": "Ångra",
-    "superLikedYou": "{{name}} supergillade dig"
+    "superLikedYou": "{{name}} supergillade dig",
+    "likeThis": "Gilla det här",
+    "addComment": "Lägg till en kommentar",
+    "commentPlaceholder": "Säg något om det här (valfritt)",
+    "sendLike": "Skicka gilla"
   },
   "chat": {
     "placeholder": "Skriv ett meddelande …",
@@ -205,6 +209,8 @@
   "likes": {
     "title": "Gillar dig",
     "subtitle": "Gilla tillbaka så blir det en match.",
-    "empty": "När någon gillar dig dyker de upp här."
+    "empty": "När någon gillar dig dyker de upp här.",
+    "likedPrompt": "Gillade ditt svar",
+    "likedPhoto": "Gillade din bild"
   }
 }

@@ -149,6 +149,10 @@ gets a push and sees "… super liked you" on your card. **Undo** brings back yo
 match. **Likes You** (`/likes`) lists everyone who liked you and is waiting for an answer, super likes first, with
 a live count on the tab.
 
+**Liking a prompt or photo** (Hinge-style): in the full profile every prompt and extra photo has a heart. The like
+can carry a comment (up to 140 characters). The other person sees what you liked and your comment in Likes You,
+and if you match, the chat starts with it (a copy of the prompt or photo is kept, in case they change it later).
+
 ## Real-time chat and push
 
 The API runs Socket.IO next to Express (`apps/api/src/lib/realtime.js`): new messages and matches arrive

@@ -70,7 +70,11 @@
     "close": "Fermer",
     "superLike": "Super Like",
     "undo": "Annuler",
-    "superLikedYou": "{{name}} t'a envoyé un Super Like"
+    "superLikedYou": "{{name}} t'a envoyé un Super Like",
+    "likeThis": "Liker ceci",
+    "addComment": "Ajouter un commentaire",
+    "commentPlaceholder": "Dis quelque chose à ce sujet (facultatif)",
+    "sendLike": "Envoyer le like"
   },
   "chat": {
     "placeholder": "Écrivez un message…",
@@ -205,6 +209,8 @@
   "likes": {
     "title": "Ils t'ont liké",
     "subtitle": "Like en retour et c'est un match.",
-    "empty": "Quand quelqu'un te like, il apparaît ici."
+    "empty": "Quand quelqu'un te like, il apparaît ici.",
+    "likedPrompt": "A aimé ta réponse",
+    "likedPhoto": "A aimé ta photo"
   }
 }

@@ -51,9 +51,10 @@ export function createApi({ baseUrl = "", getToken } = {}) {
 
     // Discover + likes
     discover: () => request("GET", "/discover"),
-    like: (to) => request("POST", "/likes", { to, action: "like" }),
+    // extra: { about: { prompt } | { photo: index }, comment } to like one thing of theirs, with a comment
+    like: (to, extra = {}) => request("POST", "/likes", { to, action: "like", ...extra }),
     pass: (to) => request("POST", "/likes", { to, action: "pass" }),
-    superLike: (to) => request("POST", "/likes", { to, action: "superlike" }),
+    superLike: (to, extra = {}) => request("POST", "/likes", { to, action: "superlike", ...extra }),
     undo: (to) => request("DELETE", `/likes/${to}`),
     likesReceived: () => request("GET", "/likes/received"),
 

@@ -70,7 +70,11 @@
     "close": "关闭",
     "superLike": "超级喜欢",
     "undo": "撤销",
-    "superLikedYou": "{{name}}超级喜欢你"
+    "superLikedYou": "{{name}}超级喜欢你",
+    "likeThis": "喜欢这个",
+    "addComment": "添加评论",
+    "commentPlaceholder": "说点什么吧（可选）",
+    "sendLike": "发送喜欢"
   },
   "chat": {
     "placeholder": "输入消息…",
@@ -205,6 +209,8 @@
   "likes": {
     "title": "喜欢你的人",
     "subtitle": "回赞即可配对。",
-    "empty": "有人喜欢你时，会显示在这里。"
+    "empty": "有人喜欢你时，会显示在这里。",
+    "likedPrompt": "喜欢你的回答",
+    "likedPhoto": "喜欢你的照片"
   }
 }

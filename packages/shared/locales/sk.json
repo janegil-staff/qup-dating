@@ -70,7 +70,11 @@
     "close": "Zavrieť",
     "superLike": "Super Like",
     "undo": "Späť",
-    "superLikedYou": "{{name}} vám dal(a) Super Like"
+    "superLikedYou": "{{name}} vám dal(a) Super Like",
+    "likeThis": "Dať lajk",
+    "addComment": "Pridať komentár",
+    "commentPlaceholder": "Napíšte k tomu niečo (nepovinné)",
+    "sendLike": "Poslať lajk"
   },
   "chat": {
     "placeholder": "Napíš správu…",
@@ -205,6 +209,8 @@
   "likes": {
     "title": "Páčite sa im",
     "subtitle": "Dajte lajk späť a je to zhoda.",
-    "empty": "Keď sa niekomu zapáčite, objaví sa tu."
+    "empty": "Keď sa niekomu zapáčite, objaví sa tu.",
+    "likedPrompt": "Páči sa mu/jej vaša odpoveď",
+    "likedPhoto": "Páči sa mu/jej vaša fotka"
   }
 }

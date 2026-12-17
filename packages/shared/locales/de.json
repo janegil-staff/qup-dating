@@ -70,7 +70,11 @@
     "close": "Schließen",
     "superLike": "Super Like",
     "undo": "Rückgängig",
-    "superLikedYou": "{{name}} hat dir ein Super Like gegeben"
+    "superLikedYou": "{{name}} hat dir ein Super Like gegeben",
+    "likeThis": "Das liken",
+    "addComment": "Kommentar hinzufügen",
+    "commentPlaceholder": "Sag etwas dazu (optional)",
+    "sendLike": "Like senden"
   },
   "chat": {
     "placeholder": "Nachricht schreiben …",
@@ -205,6 +209,8 @@
   "likes": {
     "title": "Mögen dich",
     "subtitle": "Like zurück, und es ist ein Match.",
-    "empty": "Wenn dich jemand mag, erscheint die Person hier."
+    "empty": "Wenn dich jemand mag, erscheint die Person hier.",
+    "likedPrompt": "Mag deine Antwort",
+    "likedPhoto": "Mag dein Foto"
   }
 }

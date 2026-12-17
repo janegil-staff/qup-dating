@@ -26,13 +26,14 @@ const toMessage = (m, myId) => ({
   kind: m.kind ?? "text",
   text: m.text ?? "",
   media: m.media?.url ? { url: m.media.url, width: m.media.width, height: m.media.height } : null,
+  quote: m.kind === "reply" && m.quote ? { prompt: m.quote.prompt ?? null, answer: m.quote.answer ?? null, photo: m.quote.photo ?? null } : null,
   reactions: reactionsFor(m.reactions, myId),
   mine: String(m.from) === String(myId),
   createdAt: m.createdAt,
 });
 
 /** What a chat list or notification shows for a message: the text, or "📷 Photo" / "GIF". */
-const summary = (kind, text, t) => (kind === "photo" ? `📷 ${t("chat.photo")}` : kind === "gif" ? "GIF" : preview(text));
+const summary = (kind, text, t) => (kind === "photo" ? `📷 ${t("chat.photo")}` : kind === "gif" ? "GIF" : kind === "reply" && !text ? "❤️" : preview(text));
 
 const personWithPresence = (user) => ({ ...publicProfile(user), online: isOnline(user._id) });
 

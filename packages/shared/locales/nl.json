@@ -70,7 +70,11 @@
     "close": "Sluiten",
     "superLike": "Super Like",
     "undo": "Ongedaan maken",
-    "superLikedYou": "{{name}} gaf je een Super Like"
+    "superLikedYou": "{{name}} gaf je een Super Like",
+    "likeThis": "Dit liken",
+    "addComment": "Reactie toevoegen",
+    "commentPlaceholder": "Zeg er iets over (optioneel)",
+    "sendLike": "Like sturen"
   },
   "chat": {
     "placeholder": "Schrijf een bericht…",
@@ -205,6 +209,8 @@
   "likes": {
     "title": "Vinden jou leuk",
     "subtitle": "Like terug en het is een match.",
-    "empty": "Als iemand je leuk vindt, zie je die hier."
+    "empty": "Als iemand je leuk vindt, zie je die hier.",
+    "likedPrompt": "Vond je antwoord leuk",
+    "likedPhoto": "Vond je foto leuk"
   }
 }

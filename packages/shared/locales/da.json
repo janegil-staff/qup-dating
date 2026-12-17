@@ -70,7 +70,11 @@
     "close": "Luk",
     "superLike": "Superlike",
     "undo": "Fortryd",
-    "superLikedYou": "{{name}} har superliket dig"
+    "superLikedYou": "{{name}} har superliket dig",
+    "likeThis": "Synes godt om",
+    "addComment": "Tilføj en kommentar",
+    "commentPlaceholder": "Sig noget om det her (valgfrit)",
+    "sendLike": "Send like"
   },
   "chat": {
     "placeholder": "Skriv en besked …",
@@ -205,6 +209,8 @@
   "likes": {
     "title": "Kan lide dig",
     "subtitle": "Synes godt om dem tilbage, så er det et match.",
-    "empty": "Når nogen kan lide dig, dukker de op her."
+    "empty": "Når nogen kan lide dig, dukker de op her.",
+    "likedPrompt": "Kunne lide dit svar",
+    "likedPhoto": "Kunne lide dit billede"
   }
 }

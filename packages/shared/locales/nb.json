@@ -70,7 +70,11 @@
     "close": "Lukk",
     "superLike": "Superlike",
     "undo": "Angre",
-    "superLikedYou": "{{name}} har superliket deg"
+    "superLikedYou": "{{name}} har superliket deg",
+    "likeThis": "Lik denne",
+    "addComment": "Legg til en kommentar",
+    "commentPlaceholder": "Si noe om dette (valgfritt)",
+    "sendLike": "Send like"
   },
   "chat": {
     "placeholder": "Skriv en melding …",
@@ -205,6 +209,8 @@
   "likes": {
     "title": "Liker deg",
     "subtitle": "Lik tilbake, så er det en match.",
-    "empty": "Når noen liker deg, dukker de opp her."
+    "empty": "Når noen liker deg, dukker de opp her.",
+    "likedPrompt": "Likte svaret ditt",
+    "likedPhoto": "Likte bildet ditt"
   }
 }

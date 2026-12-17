@@ -9,6 +9,7 @@ import { REACTIONS } from "@qup-dating/shared/schemas";
 import { useT } from "../lib/i18n";
 import { colors, fonts, gradients } from "../lib/theme";
 import { useColors, useStyles } from "../lib/themeMode";
+import { Quote } from "./Quote";
 
 const MAX_MEDIA = 240;
 
@@ -58,8 +59,17 @@ export function ChatMessage({ m, picking, onPick, onReact, onOpenPhoto }) {
     );
   }
 
+  const quote = m.kind === "reply" && m.quote && (
+    <View style={{ flexDirection: m.mine ? "row-reverse" : "row", alignItems: "center", gap: 8, marginBottom: 4 }}>
+      <Quote quote={m.quote} small style={!m.quote.photo && { maxWidth: 250 }} />
+      {!m.text && <Text style={{ fontSize: 24 }}>❤️</Text>}
+    </View>
+  );
+  if (m.kind === "reply" && !m.text) content = null;
+
   return (
     <View style={{ alignItems: m.mine ? "flex-end" : "flex-start", maxWidth: "80%" }}>
+      {quote}
       {picking && (
         <View style={styles.picker} accessibilityRole="menu">
           {REACTIONS.map((emoji) => (
@@ -69,9 +79,11 @@ export function ChatMessage({ m, picking, onPick, onReact, onOpenPhoto }) {
           ))}
         </View>
       )}
-      <Pressable onPress={onPress} onLongPress={onLongPress} delayLongPress={300} accessibilityHint={t("chat.react")}>
-        {content}
-      </Pressable>
+      {content && (
+        <Pressable onPress={onPress} onLongPress={onLongPress} delayLongPress={300} accessibilityHint={t("chat.react")}>
+          {content}
+        </Pressable>
+      )}
       {m.reactions?.length > 0 && (
         <View style={[styles.reactions, m.mine ? { marginEnd: 10 } : { marginStart: 10 }]}>
           {m.reactions.map((r, i) => (

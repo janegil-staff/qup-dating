@@ -70,7 +70,11 @@
     "close": "Kapat",
     "superLike": "Süper Beğeni",
     "undo": "Geri al",
-    "superLikedYou": "{{name}} seni süper beğendi"
+    "superLikedYou": "{{name}} seni süper beğendi",
+    "likeThis": "Bunu beğen",
+    "addComment": "Yorum ekle",
+    "commentPlaceholder": "Bununla ilgili bir şey söyle (isteğe bağlı)",
+    "sendLike": "Beğeni gönder"
   },
   "chat": {
     "placeholder": "Bir mesaj yaz…",
@@ -205,6 +209,8 @@
   "likes": {
     "title": "Seni beğenenler",
     "subtitle": "Sen de beğen, eşleşin.",
-    "empty": "Biri seni beğendiğinde burada görünür."
+    "empty": "Biri seni beğendiğinde burada görünür.",
+    "likedPrompt": "Cevabını beğendi",
+    "likedPhoto": "Fotoğrafını beğendi"
   }
 }

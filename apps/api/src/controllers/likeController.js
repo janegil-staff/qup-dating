@@ -8,15 +8,16 @@ import { HttpError } from "../lib/HttpError.js";
 import { publicProfile } from "../lib/serialize.js";
 import { emitToUser } from "../lib/realtime.js";
 import { pushTo } from "../lib/chat.js";
-import { DAY_MS, LIKES, kmBetween, sortReceived, superLikesLeft } from "../lib/likes.js";
+import { Message } from "../models/Message.js";
+import { DAY_MS, LIKES, kmBetween, openingMessages, quoteFor, sortReceived, superLikesLeft } from "../lib/likes.js";
 
 /** How many super likes this user sent in the last 24 hours. */
 export const superLikesUsed = (userId) => Like.countDocuments({ from: userId, action: "superlike", updatedAt: { $gte: new Date(Date.now() - DAY_MS) } });
 
-// POST /api/likes — { to, action: "like" | "superlike" | "pass" }
+// POST /api/likes — { to, action: "like" | "superlike" | "pass", about?: { prompt } | { photo }, comment? }
 export async function decide(req, res) {
   const me = req.user;
-  const { to, action } = req.body;
+  const { to, action, about, comment } = req.body;
   if (String(me._id) === to) throw new HttpError(400, "errors.generic");
 
   const other = await User.findById(to);
@@ -31,7 +32,16 @@ export async function decide(req, res) {
     if (!already) used += 1;
   }
 
-  await Like.updateOne({ from: me._id, to }, { $set: { action } }, { upsert: true });
+  const quote = quoteFor(other, about);
+  if (about && !quote) throw new HttpError(400, "errors.generic"); // that prompt or photo is gone
+
+  const extra = { quote: quote ?? undefined, comment: comment || undefined };
+  const unset = Object.fromEntries(Object.entries(extra).filter(([, v]) => v === undefined).map(([k]) => [k, 1]));
+  await Like.updateOne(
+    { from: me._id, to },
+    { $set: { action, ...Object.fromEntries(Object.entries(extra).filter(([, v]) => v !== undefined)) }, ...(Object.keys(unset).length ? { $unset: unset } : {}) },
+    { upsert: true }
+  );
   const left = used == null ? undefined : superLikesLeft(used);
 
   if (action === "pass") return res.json({ matched: false });
@@ -57,6 +67,17 @@ export async function decide(req, res) {
     (await Match.create({ pairKey, users: [me._id, other._id].sort((a, b) => String(a).localeCompare(String(b))) }));
 
   if (!existing) {
+    // Comments on prompts and photos become the first messages of the chat
+    const likes = await Like.find({ $or: [{ from: me._id, to }, { from: to, to: me._id }] }).lean();
+    const opening = openingMessages(likes, match._id);
+    if (opening.length) {
+      await Message.insertMany(opening, { timestamps: false });
+      const last = opening.at(-1);
+      match.lastMessageAt = last.createdAt;
+      match.lastMessage = { text: last.text, kind: "reply", from: last.from, createdAt: last.createdAt };
+      await match.save();
+    }
+
     // The other person learns about it right away: live in the app, or as a push notification
     const matchId = String(match._id);
     emitToUser(String(other._id), "match:new", { matchId, person: publicProfile(me), me: publicProfile(other) });
@@ -102,6 +123,8 @@ export async function received(req, res) {
         distanceKm: kmBetween(me.location?.coordinates, u.location?.coordinates),
         superLike: l.action === "superlike",
         likedAt: l.updatedAt,
+        quote: l.quote?.prompt || l.quote?.photo ? l.quote : null,
+        comment: l.comment ?? "",
       };
     });
   res.json({ people });

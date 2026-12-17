@@ -16,6 +16,7 @@ import { colors, fonts, gradients, shadow } from "../../lib/theme";
 import { Logo } from "../../components/ui";
 import { ProfileCard, ProfileDetails, Stamp } from "../../components/ProfileCard";
 import { useRealtimeContext } from "../../lib/realtime";
+import { LikeComment } from "../../components/LikeComment";
 
 const LEAVE_MS = 260;
 const SWIPE = 110;
@@ -31,6 +32,7 @@ export default function Discover() {
   const [leaving, setLeaving] = useState(null);
   const [last, setLast] = useState(null); // { person } of the last swipe, for Undo
   const [toast, setToast] = useState("");
+  const [commenting, setCommenting] = useState(null); // { about, quote } while writing a comment
   const pan = useRef(new Animated.ValueXY()).current;
   const busy = useRef(false);
   const decideRef = useRef(null);
@@ -81,7 +83,7 @@ export default function Discover() {
   };
   const springBack = () => Animated.spring(pan, { toValue: { x: 0, y: 0 }, friction: 6, useNativeDriver: false }).start();
 
-  const decide = async (action, from = { dx: 0, dy: 0 }) => {
+  const decide = async (action, from = { dx: 0, dy: 0 }, extra = {}) => {
     if (!person || busy.current) return;
     if (action === "superlike" && superLeft === 0) {
       setToast(t("errors.superLikeLimit"));
@@ -93,7 +95,7 @@ export default function Discover() {
     setLeaving(action);
     Haptics.impactAsync(action === "pass" ? Haptics.ImpactFeedbackStyle.Light : Haptics.ImpactFeedbackStyle.Medium).catch(() => {});
     const call = action === "like" ? api.like : action === "superlike" ? api.superLike : api.pass;
-    const request = call(person.id).catch((error) => ({ error }));
+    const request = call(person.id, extra).catch((error) => ({ error }));
     const to = action === "like" ? { x: 600, y: from.dy } : action === "pass" ? { x: -600, y: from.dy } : { x: from.dx, y: -1100 };
     const decided = person;
     Animated.timing(pan, { toValue: to, duration: LEAVE_MS, easing: Easing.in(Easing.quad), useNativeDriver: false }).start(() => {
@@ -229,6 +231,7 @@ export default function Discover() {
             <ProfileDetails
               person={person}
               onClose={() => setDetails(false)}
+              onLikeItem={setCommenting}
               footer={
                 <View style={styles.detailSafety}>
                   <Pressable onPress={() => safety("report")} hitSlop={8}>
@@ -256,6 +259,16 @@ export default function Discover() {
           </View>
         )}
       </Modal>
+
+      <LikeComment
+        person={person}
+        item={commenting}
+        onClose={() => setCommenting(null)}
+        onSend={(extra) => {
+          setCommenting(null);
+          decide("like", undefined, extra);
+        }}
+      />
 
       {/* Report / block */}
       <Modal visible={menu} transparent animationType="fade" onRequestClose={() => setMenu(false)}>

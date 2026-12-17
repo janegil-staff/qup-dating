@@ -70,7 +70,11 @@
     "close": "閉じる",
     "superLike": "スーパーいいね",
     "undo": "元に戻す",
-    "superLikedYou": "{{name}}さんからスーパーいいね！"
+    "superLikedYou": "{{name}}さんからスーパーいいね！",
+    "likeThis": "これにいいね",
+    "addComment": "コメントを追加",
+    "commentPlaceholder": "ひとこと添える（任意）",
+    "sendLike": "いいねを送る"
   },
   "chat": {
     "placeholder": "メッセージを入力…",
@@ -205,6 +209,8 @@
   "likes": {
     "title": "あなたにいいね",
     "subtitle": "いいねを返すとマッチします。",
-    "empty": "あなたにいいねした人がここに表示されます。"
+    "empty": "あなたにいいねした人がここに表示されます。",
+    "likedPrompt": "あなたの回答にいいね",
+    "likedPhoto": "あなたの写真にいいね"
   }
 }

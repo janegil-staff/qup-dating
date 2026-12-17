@@ -70,7 +70,11 @@
     "close": "Tutup",
     "superLike": "Super Like",
     "undo": "Urungkan",
-    "superLikedYou": "{{name}} memberimu Super Like"
+    "superLikedYou": "{{name}} memberimu Super Like",
+    "likeThis": "Sukai ini",
+    "addComment": "Tambahkan komentar",
+    "commentPlaceholder": "Katakan sesuatu tentang ini (opsional)",
+    "sendLike": "Kirim suka"
   },
   "chat": {
     "placeholder": "Tulis pesan…",
@@ -205,6 +209,8 @@
   "likes": {
     "title": "Menyukaimu",
     "subtitle": "Sukai balik dan kalian match.",
-    "empty": "Saat seseorang menyukaimu, mereka muncul di sini."
+    "empty": "Saat seseorang menyukaimu, mereka muncul di sini.",
+    "likedPrompt": "Menyukai jawabanmu",
+    "likedPhoto": "Menyukai fotomu"
   }
 }

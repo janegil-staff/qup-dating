@@ -8,7 +8,7 @@ import { useEffect, useState } from "react";
 import { GOALS, INTERESTS } from "@qup-dating/shared/profile-options";
 import { LANGUAGES } from "@qup-dating/shared/languages";
 import { useT } from "@/lib/i18n-client";
-import { BriefcaseIcon, ChevronDownIcon, ChevronUpIcon, PinIcon, RulerIcon, SpeechIcon, StarIcon } from "./icons";
+import { BriefcaseIcon, ChevronDownIcon, ChevronUpIcon, HeartIcon, PinIcon, RulerIcon, SpeechIcon, StarIcon } from "./icons";
 
 const languageName = (code) => LANGUAGES.find((l) => l.code === code)?.name ?? code;
 
@@ -19,7 +19,7 @@ const STAMPS = {
 };
 
 /** stamp: "like" | "pass" | "superlike" shown over the photo; stampOpacity follows the drag. */
-export function ProfileCard({ person, expanded, onExpand, stamp, stampOpacity = 1, footer, className = "" }) {
+export function ProfileCard({ person, expanded, onExpand, stamp, stampOpacity = 1, footer, onLikeItem, className = "" }) {
   const t = useT();
   const [index, setIndex] = useState(0);
   const photos = person.photos?.length ? person.photos : [null];
@@ -43,7 +43,7 @@ export function ProfileCard({ person, expanded, onExpand, stamp, stampOpacity = 
               <ChevronDownIcon className="size-6" />
             </button>
           </div>
-          <ProfileDetails person={person} />
+          <ProfileDetails person={person} onLikeItem={onLikeItem} />
           {footer}
         </div>
       ) : (
@@ -146,8 +146,9 @@ function Glass({ children, subtle }) {
   );
 }
 
-/** Everything about a person, Hinge-style: prompts as big quotes with more photos between them. */
-export function ProfileDetails({ person }) {
+/** Everything about a person, Hinge-style: prompts as big quotes with more photos between them.
+ *  onLikeItem({ about, quote }) puts a heart on each prompt and photo, to like that one thing with a comment. */
+export function ProfileDetails({ person, onLikeItem }) {
   const t = useT();
   const extraPhotos = (person.photos ?? []).slice(1);
   const prompts = person.prompts ?? [];
@@ -155,8 +156,20 @@ export function ProfileDetails({ person }) {
   const longest = Math.max(prompts.length, extraPhotos.length);
   for (let i = 0; i < longest; i++) {
     if (prompts[i]) blocks.push({ type: "prompt", ...prompts[i] });
-    if (extraPhotos[i]) blocks.push({ type: "photo", src: extraPhotos[i] });
+    if (extraPhotos[i]) blocks.push({ type: "photo", src: extraPhotos[i], index: i + 1 });
   }
+  const heart = (about, quote) =>
+    onLikeItem && (
+      <button
+        type="button"
+        onClick={() => onLikeItem({ about, quote })}
+        aria-label={t("swipe.likeThis")}
+        title={t("swipe.likeThis")}
+        className="action-button absolute bottom-3 end-3 flex size-11 items-center justify-center rounded-full bg-surface text-rose shadow-lg ring-1 ring-line"
+      >
+        <HeartIcon className="size-5" />
+      </button>
+    );
   const basics = [
     person.heightCm && { icon: RulerIcon, text: `${person.heightCm} cm` },
     person.job && { icon: BriefcaseIcon, text: person.job },
@@ -205,12 +218,16 @@ export function ProfileDetails({ person }) {
 
       {blocks.map((b, i) =>
         b.type === "prompt" ? (
-          <section key={`p${i}`} className="rounded-3xl bg-tint px-5 py-6">
+          <section key={`p${i}`} className={`relative rounded-3xl bg-tint px-5 py-6 ${onLikeItem ? "pb-14" : ""}`}>
             <p className="text-sm font-semibold text-rose">{t(`prompt.${b.key}`)}</p>
             <p className="mt-2 text-2xl font-semibold leading-snug tracking-tight text-pretty">{b.answer}</p>
+            {heart({ prompt: b.key }, { prompt: b.key, answer: b.answer })}
           </section>
         ) : (
-          <img key={`f${i}`} src={b.src} alt="" className="aspect-[4/5] w-full rounded-3xl object-cover" />
+          <div key={`f${i}`} className="relative">
+            <img src={b.src} alt="" className="aspect-[4/5] w-full rounded-3xl object-cover" />
+            {heart({ photo: b.index }, { photo: b.src })}
+          </div>
         )
       )}
 

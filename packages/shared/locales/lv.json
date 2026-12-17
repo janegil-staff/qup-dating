@@ -70,7 +70,11 @@
     "close": "Aizvērt",
     "superLike": "Super patīk",
     "undo": "Atsaukt",
-    "superLikedYou": "{{name}} jums iedeva super patīk"
+    "superLikedYou": "{{name}} jums iedeva super patīk",
+    "likeThis": "Patīk šis",
+    "addComment": "Pievienot komentāru",
+    "commentPlaceholder": "Pasakiet kaut ko par šo (nav obligāti)",
+    "sendLike": "Sūtīt patīk"
   },
   "chat": {
     "placeholder": "Raksti ziņu…",
@@ -205,6 +209,8 @@
   "likes": {
     "title": "Jūs patīkat",
     "subtitle": "Atbildiet ar patīk, un būs pāris.",
-    "empty": "Kad kādam iepatiksieties, viņš parādīsies šeit."
+    "empty": "Kad kādam iepatiksieties, viņš parādīsies šeit.",
+    "likedPrompt": "Patika jūsu atbilde",
+    "likedPhoto": "Patika jūsu foto"
   }
 }
