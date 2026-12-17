@@ -65,18 +65,21 @@ function birthDateFor(age, now, rand) {
 }
 
 /**
- * Returns { users, likes, matches }.
- * users[0] is the test account. Likes and matches refer to users by index.
- * - `likersOfTest` women already like the test account, so liking them back gives a match.
- * - One woman already has a match with the test account, with a short chat.
+ * Returns { users, likes, matches }. Likes and matches refer to users by index; users[0] is the test account.
  *
- * `photos` maps a file name to its URL, e.g. { "profile-1.jpg": "https://res.cloudinary.com/…" }.
- * People whose photo is missing from the map get no photo (the apps show their initial instead).
+ * `photos` lists photo URLs per gender: { woman: [...], man: [...], nonbinary: [...] }.
+ * Every seeded person gets exactly one of them and no photo is used twice, so the number of
+ * profiles follows the photos: one woman per woman photo, and so on. The test account is you,
+ * so it takes no photo from the folders (add your own in the app).
+ * - Up to `likersOfTest` women already like the test account, so liking them back gives a match.
+ * - One more woman already has a match with the test account, with a short chat.
  */
-export function buildSeedData({ now = new Date(), center = OSLO, count = 50, likersOfTest = 8, photos: photoUrls = {}, seed = 42 } = {}) {
+export function buildSeedData({ now = new Date(), center = OSLO, likersOfTest = 8, photos = {}, seed = 42 } = {}) {
   const rand = random(seed);
   const pick = (list) => list[Math.floor(rand() * list.length)];
-  const photo = (file) => (photoUrls[file] ? [photoUrls[file]] : []);
+  const women = [...(photos.woman ?? [])];
+  const men = [...(photos.man ?? [])];
+  const nonbinary = [...(photos.nonbinary ?? [])];
 
   const test = {
     email: TEST_EMAIL,
@@ -94,25 +97,28 @@ export function buildSeedData({ now = new Date(), center = OSLO, count = 50, lik
     lastActiveAt: now,
   };
 
-  const genders = [
-    ...Array(Math.round(count * 0.44)).fill("woman"),
-    ...Array(Math.round(count * 0.44)).fill("man"),
-  ];
-  while (genders.length < count) genders.push("nonbinary");
+  // Mix the genders so Discover doesn't show all women first, then all men
+  const slots = [];
+  const longest = Math.max(women.length, men.length, nonbinary.length);
+  for (let i = 0; i < longest; i++) {
+    if (women[i]) slots.push(["woman", women[i]]);
+    if (men[i]) slots.push(["man", men[i]]);
+    if (nonbinary[i]) slots.push(["nonbinary", nonbinary[i]]);
+  }
 
-  const names = { woman: [...WOMEN], man: [...MEN], nonbinary: [...NONBINARY] };
-  const used = {};
+  const names = { woman: WOMEN, man: MEN, nonbinary: NONBINARY };
+  const perGender = { woman: 0, man: 0, nonbinary: 0 };
+  const pad = String(slots.length).length < 2 ? 2 : String(slots.length).length;
   let womenSoFar = 0;
 
-  const people = genders.map((gender, i) => {
+  const people = slots.map(([gender, photoUrl], i) => {
+    const n = perGender[gender]++;
     const list = names[gender];
-    const base = list[i % list.length];
-    used[base] = (used[base] ?? 0) + 1;
-    const name = used[base] > 1 ? `${base} ${String.fromCharCode(64 + used[base])}.` : base;
+    const round = Math.floor(n / list.length);
+    const name = round ? `${list[n % list.length]} ${String.fromCharCode(65 + round)}.` : list[n % list.length];
 
-    const isWoman = gender === "woman";
     // The first women are guaranteed to fit the test account: they're the ones who like it
-    const fitsTest = isWoman && womenSoFar++ < likersOfTest + 1;
+    const fitsTest = gender === "woman" && womenSoFar++ < likersOfTest + 1;
 
     let interestedIn;
     if (fitsTest) interestedIn = rand() < 0.8 ? ["man"] : ["man", "woman"];
@@ -124,11 +130,8 @@ export function buildSeedData({ now = new Date(), center = OSLO, count = 50, lik
     // Some people live further than the default 50 km, to show the distance filter working
     const km = fitsTest ? 0.5 + rand() * 25 : 0.5 + rand() * 70;
 
-    let photos = [];
-    if (i % 5 === 0) photos = gender === "man" ? photo("profile-3.jpg") : gender === "woman" ? photo(i % 10 === 0 ? "profile-1.jpg" : "profile-2.jpg") : [];
-
     return {
-      email: `seed-${String(i + 1).padStart(2, "0")}@seed.qup.no`,
+      email: `seed-${String(i + 1).padStart(pad, "0")}@seed.qup.no`,
       name,
       gender,
       interestedIn,
@@ -139,7 +142,7 @@ export function buildSeedData({ now = new Date(), center = OSLO, count = 50, lik
       maxDistanceKm: 50,
       locale: pick(LOCALES),
       location: offset(center, km, rand() * 2 * Math.PI),
-      photos,
+      photos: [photoUrl],
       lastActiveAt: new Date(now.getTime() - Math.floor(rand() * 7 * 24 * 60) * 60_000),
       fitsTest,
     };
@@ -149,19 +152,16 @@ export function buildSeedData({ now = new Date(), center = OSLO, count = 50, lik
   const fitting = people.map((p, i) => (p.fitsTest ? i + 1 : null)).filter((i) => i !== null);
   const [matchedIndex, ...likers] = fitting;
 
-  const likes = [
-    ...likers.slice(0, likersOfTest).map((from) => ({ from, to: 0, action: "like" })),
+  const likes = likers.slice(0, likersOfTest).map((from) => ({ from, to: 0, action: "like" }));
+  const matches = [];
+  if (matchedIndex != null) {
     // The existing match: both liked each other
-    { from: matchedIndex, to: 0, action: "like" },
-    { from: 0, to: matchedIndex, action: "like" },
-  ];
-
-  const matches = [
-    {
+    likes.push({ from: matchedIndex, to: 0, action: "like" }, { from: 0, to: matchedIndex, action: "like" });
+    matches.push({
       users: [0, matchedIndex],
       messages: MESSAGES.map((m) => ({ from: m.fromTest ? 0 : matchedIndex, text: m.text, createdAt: new Date(now.getTime() - m.minutesAgo * 60_000) })),
-    },
-  ];
+    });
+  }
 
   return { users: users.map(({ fitsTest, ...u }) => u), likes, matches };
 }

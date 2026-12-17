@@ -29,15 +29,17 @@ npm test             # locale + schema + API tests
 ## Test data
 
 ```bash
-npm run seed         # ~50 test profiles around Oslo + a test account
+npm run seed         # one test profile per photo, around Oslo, plus a test account
 npm run seed:clear   # delete them again, with everything they took part in
 ```
 
-Sign in as `test@qup.no` / `qupdating123`. Eight people in Discover already like the test account, so liking
-them back gives a match, and one match with a short chat is ready in Matches. Some profiles live more than
-50 km away, to show the distance filter working. With `CLOUDINARY_URL` in `apps/api/.env`, the photos in
-`apps/api/scripts/seed-photos/` are uploaded to Cloudinary (folder `qup-dating/seed`) and used as profile photos;
-without it, seed profiles have no photos.
+Every seeded person has their own photo: put portraits in `apps/api/scripts/seed-photos/women/` and `men/`
+(and optionally `nonbinary/`), one per profile. See the README in that folder. The photos are uploaded to
+Cloudinary (folder `qup-dating/seed`), so `CLOUDINARY_URL` must be set in `apps/api/.env`.
+
+Sign in as `test@qup.no` / `qupdating123`. Up to eight women in Discover already like the test account, so
+liking them back gives a match, and one match with a short chat is ready in Matches. Some profiles live more
+than 50 km away, to show the distance filter working.
 
 Seed users are marked with `seed: true` in the database. `npm run seed:clear` (and every new `npm run seed`)
 deletes them together with all likes to and from them, their matches and every message in those matches,
