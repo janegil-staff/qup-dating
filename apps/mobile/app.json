@@ -103,7 +103,7 @@
       [
         "expo-location",
         {
-          "locationWhenInUsePermission": "Qup Dating uses your location to show people near you."
+          "locationWhenInUsePermission": "Qup Dating uses your location, rounded to about 1 km, so people near you can find you. You can search for your city instead."
         }
       ],
       [

@@ -120,7 +120,8 @@
     "wrongPassword": "Vale parool.",
     "superLikeLimit": "Tänased supermeeldimised on kasutatud. Homme saad uued.",
     "verifyNeedsPhoto": "Lisa kõigepealt profiilipilt.",
-    "verifyExpired": "See võttis liiga kaua. Alusta uuesti, et saada uus poos."
+    "verifyExpired": "See võttis liiga kaua. Alusta uuesti, et saada uus poos.",
+    "locationNeeded": "Vali kõigepealt, kus sa oled."
   },
   "landing": {
     "subtitle": "Libista, leia sobivusi ja vestle lähedal olevate inimestega oma keeles.",
@@ -240,5 +241,17 @@
     "poseFist": "Rusikas põse kõrval",
     "pushApproved": "Sinu profiil on kinnitatud ✓",
     "pushRejected": "Sinu selfiet ei kinnitatud"
+  },
+  "location": {
+    "title": "Kus sa oled?",
+    "intro": "Vali oma linn või kasuta oma asukohta, et läheduses olevad inimesed sind leiaksid. Teised näevad ainult kaugust, mitte kunagi kohta.",
+    "useMine": "Kasuta minu asukohta",
+    "search": "Otsi oma linna",
+    "noResults": "Sellise nimega linna ei leitud. Proovi ingliskeelset nime.",
+    "denied": "Asukoht on Qup Datingu jaoks välja lülitatud. Lülita see seadetes sisse või otsi oma linna.",
+    "openSettings": "Ava seaded",
+    "yours": "Sinu asukoht",
+    "change": "Muuda",
+    "or": "või"
   }
 }

@@ -49,8 +49,10 @@ const sections = [
             speak, gender, the genders you are interested in, the age range and distance you search in, and the language of the app.
           </li>
           <li>
-            <strong>Location:</strong> if you allow it in the app, your phone&apos;s location. We round it to about 1 km before we store it, and we use it
-            only to show people near you and how far away they are.
+            <strong>Location:</strong> where you are, so people near you can find you. You choose: the city you pick (we store its centre), or, if
+            you tap &quot;Use my location&quot; and allow it, your phone&apos;s or browser&apos;s location, rounded to about 1 km, with the name of the
+            nearest town. A location from your phone is updated when you open the app, but only if you have allowed it. We use it only to show people
+            near you and how far away they are. City names come from GeoNames (geonames.org, CC BY 4.0).
           </li>
           <li>
             <strong>Activity:</strong> who you like, super like and pass on, the comment you add to a like and the prompt or photo it is about, your
@@ -105,8 +107,8 @@ const sections = [
           with you, the <Link href="/terms">terms of use</Link> (GDPR article 6(1)(b)).
         </li>
         <li>
-          <strong>Location and push notifications:</strong> your consent, which you give and can take back in your phone&apos;s settings (article
-          6(1)(a)).
+          <strong>Your phone&apos;s location and push notifications:</strong> your consent, which you give and can take back in your phone&apos;s
+          settings (article 6(1)(a)). You never have to share your phone&apos;s location: you can pick your city instead.
         </li>
         <li>
           <strong>Who you are interested in:</strong> your explicit consent (articles 6(1)(a) and 9(2)(a)).

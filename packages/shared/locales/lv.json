@@ -120,7 +120,8 @@
     "wrongPassword": "Nepareiza parole.",
     "superLikeLimit": "Šodienas super patīk ir izlietoti. Rīt saņemsiet jaunus.",
     "verifyNeedsPhoto": "Vispirms pievieno profila attēlu.",
-    "verifyExpired": "Tas aizņēma pārāk ilgu laiku. Sāc no jauna, lai saņemtu jaunu pozu."
+    "verifyExpired": "Tas aizņēma pārāk ilgu laiku. Sāc no jauna, lai saņemtu jaunu pozu.",
+    "locationNeeded": "Vispirms izvēlies, kur tu esi."
   },
   "landing": {
     "subtitle": "Velc, atrodi sakritības un tērzē ar cilvēkiem tuvumā savā valodā.",
@@ -240,5 +241,17 @@
     "poseFist": "Dūre pie vaiga",
     "pushApproved": "Tavs profils ir apstiprināts ✓",
     "pushRejected": "Tava pašbilde netika apstiprināta"
+  },
+  "location": {
+    "title": "Kur tu esi?",
+    "intro": "Izvēlies savu pilsētu vai izmanto atrašanās vietu, lai tuvumā esošie tevi atrastu. Citi redz tikai attālumu, nekad vietu.",
+    "useMine": "Izmantot manu atrašanās vietu",
+    "search": "Meklē savu pilsētu",
+    "noResults": "Nav pilsētas ar šādu nosaukumu. Pamēģini angļu nosaukumu.",
+    "denied": "Atrašanās vieta Qup Dating ir izslēgta. Ieslēdz to iestatījumos vai meklē savu pilsētu.",
+    "openSettings": "Atvērt iestatījumus",
+    "yours": "Tava atrašanās vieta",
+    "change": "Mainīt",
+    "or": "vai"
   }
 }

@@ -120,7 +120,8 @@
     "wrongPassword": "Väärä salasana.",
     "superLikeLimit": "Olet käyttänyt tämän päivän supertykkäykset. Saat uusia huomenna.",
     "verifyNeedsPhoto": "Lisää ensin profiilikuva.",
-    "verifyExpired": "Se kesti liian kauan. Aloita alusta saadaksesi uuden asennon."
+    "verifyExpired": "Se kesti liian kauan. Aloita alusta saadaksesi uuden asennon.",
+    "locationNeeded": "Valitse ensin, missä olet."
   },
   "landing": {
     "subtitle": "Pyyhkäise, mätsää ja juttele lähelläsi olevien kanssa omalla kielelläsi.",
@@ -240,5 +241,17 @@
     "poseFist": "Nyrkki posken vieressä",
     "pushApproved": "Profiilisi on vahvistettu ✓",
     "pushRejected": "Selfietäsi ei hyväksytty"
+  },
+  "location": {
+    "title": "Missä olet?",
+    "intro": "Valitse kaupunkisi tai käytä sijaintiasi, jotta lähelläsi olevat löytävät sinut. Muut näkevät vain etäisyyden, eivät koskaan paikkaa.",
+    "useMine": "Käytä sijaintiani",
+    "search": "Hae kaupunkiasi",
+    "noResults": "Kaupunkia ei löytynyt. Kokeile englanninkielistä nimeä.",
+    "denied": "Sijainti on pois päältä Qup Datingille. Laita se päälle asetuksista tai hae kaupunkiasi.",
+    "openSettings": "Avaa asetukset",
+    "yours": "Sijaintisi",
+    "change": "Vaihda",
+    "or": "tai"
   }
 }

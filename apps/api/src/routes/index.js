@@ -12,6 +12,7 @@ import admin from "./admin.routes.js";
 import account from "./account.routes.js";
 import gifs from "./gifs.routes.js";
 import verification from "./verification.routes.js";
+import cities from "./cities.routes.js";
 
 const router = Router();
 
@@ -27,6 +28,7 @@ router.use("/admin", admin);
 router.use("/account", account);
 router.use("/gifs", gifs);
 router.use("/verification", verification);
+router.use("/cities", cities);
 router.use("/", realtime);
 
 export default router;

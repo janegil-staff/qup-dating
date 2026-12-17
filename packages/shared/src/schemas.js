@@ -84,10 +84,11 @@ export const profileSchema = z
   .partial()
   .refine((p) => p.ageMin == null || p.ageMax == null || p.ageMin <= p.ageMax, "errors.generic");
 
-export const locationSchema = z.object({
-  lat: z.number().min(-90).max(90),
-  lng: z.number().min(-180).max(180),
-});
+/** Where you are: a city from /api/cities, or the phone's / browser's position. */
+export const locationSchema = z.union([
+  z.object({ cityId: z.number().int().positive() }).strict(),
+  z.object({ lat: z.number().min(-90).max(90), lng: z.number().min(-180).max(180) }).strict(),
+]);
 
 export const LIKE_ACTIONS = ["like", "superlike", "pass"];
 export const SUPER_LIKES_PER_DAY = 3;

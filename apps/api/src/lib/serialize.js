@@ -36,6 +36,8 @@ export function privateProfile(user) {
     worldwide: Boolean(user.worldwide),
     locale: user.locale,
     hasLocation: Boolean(user.location?.coordinates?.length),
+    locationSource: user.locationSource ?? null,
+    place: user.place ? { name: user.place.name, country: user.place.country } : null,
     isAdmin: user.role === "admin",
     verification: verificationView(user.verification),
   };

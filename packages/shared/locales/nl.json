@@ -120,7 +120,8 @@
     "wrongPassword": "Verkeerd wachtwoord.",
     "superLikeLimit": "Je hebt je Super Likes van vandaag gebruikt. Morgen krijg je nieuwe.",
     "verifyNeedsPhoto": "Voeg eerst een profielfoto toe.",
-    "verifyExpired": "Dat duurde te lang. Begin opnieuw voor een nieuwe pose."
+    "verifyExpired": "Dat duurde te lang. Begin opnieuw voor een nieuwe pose.",
+    "locationNeeded": "Kies eerst waar je bent."
   },
   "landing": {
     "subtitle": "Swipe, match en chat met mensen in de buurt, in je eigen taal.",
@@ -240,5 +241,17 @@
     "poseFist": "Vuist naast je wang",
     "pushApproved": "Je bent geverifieerd ✓",
     "pushRejected": "Je selfie is niet goedgekeurd"
+  },
+  "location": {
+    "title": "Waar ben je?",
+    "intro": "Kies je stad of gebruik je locatie, zodat mensen in de buurt je vinden. Anderen zien alleen hoe ver weg je bent, nooit waar.",
+    "useMine": "Mijn locatie gebruiken",
+    "search": "Zoek je stad",
+    "noResults": "Geen stad met die naam. Probeer de Engelse naam.",
+    "denied": "Locatie staat uit voor Qup Dating. Zet het aan in Instellingen, of zoek je stad.",
+    "openSettings": "Instellingen openen",
+    "yours": "Jouw locatie",
+    "change": "Wijzigen",
+    "or": "of"
   }
 }

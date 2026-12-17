@@ -120,7 +120,8 @@
     "wrongPassword": "Parolă greșită.",
     "superLikeLimit": "Ai folosit Super Like-urile de azi. Primești altele mâine.",
     "verifyNeedsPhoto": "Adaugă mai întâi o fotografie de profil.",
-    "verifyExpired": "A durat prea mult. Începe din nou ca să primești o altă poză."
+    "verifyExpired": "A durat prea mult. Începe din nou ca să primești o altă poză.",
+    "locationNeeded": "Alege mai întâi unde ești."
   },
   "landing": {
     "subtitle": "Glisează, potrivește-te și conversează cu oameni din apropiere, în limba ta.",
@@ -240,5 +241,17 @@
     "poseFist": "Pumnul lângă obraz",
     "pushApproved": "Ești verificat(ă) ✓",
     "pushRejected": "Selfie-ul tău nu a fost aprobat"
+  },
+  "location": {
+    "title": "Unde ești?",
+    "intro": "Alege-ți orașul sau folosește locația, ca oamenii din apropiere să te găsească. Ceilalți văd doar cât de departe ești, niciodată unde.",
+    "useMine": "Folosește locația mea",
+    "search": "Caută-ți orașul",
+    "noResults": "Niciun oraș cu acest nume. Încearcă numele în engleză.",
+    "denied": "Locația este dezactivată pentru Qup Dating. Activeaz-o în Setări sau caută-ți orașul.",
+    "openSettings": "Deschide Setări",
+    "yours": "Locația ta",
+    "change": "Schimbă",
+    "or": "sau"
   }
 }

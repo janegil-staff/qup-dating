@@ -20,15 +20,17 @@ import {
   MAX_PROMPTS,
   PROMPTS,
   PROMPT_MAX_LENGTH,
+  placeLabel,
   profileCompleteness,
 } from "@qup-dating/shared/profile-options";
 import { errorKey } from "@qup-dating/shared/i18n";
-import { useT } from "../../lib/i18n";
+import { useI18n, useT } from "../../lib/i18n";
 import { useAuth } from "../../lib/auth";
 import { colors, fonts, gradients } from "../../lib/theme";
 import { PrimaryButton } from "../../components/ui";
 import { PhotoGrid } from "../../components/PhotoGrid";
 import { Verify } from "../../components/Verify";
+import { LocationPicker } from "../../components/LocationPicker";
 import { unregisterPush } from "../../lib/push";
 import { LanguagePicker } from "../../components/LanguagePicker";
 import { LegalLinks } from "../../components/LegalLinks";
@@ -244,6 +246,7 @@ export default function Profile() {
               <Chip key={g} active={form.interestedIn.includes(g)} onPress={() => set({ interestedIn: toggle(form.interestedIn, g, GENDERS.length) })} label={t(`gender.${g}`)} />
             ))}
           </View>
+          <YourLocation />
           <Text style={[styles.label, align, { marginTop: 6 }, form.worldwide && { opacity: 0.4 }]}>{t("profile.maxDistance", { km: form.maxDistanceKm })}</Text>
           <View style={[styles.chips, form.worldwide && { opacity: 0.4 }]} pointerEvents={form.worldwide ? "none" : "auto"}>
             {DISTANCES.map((km) => (
@@ -351,6 +354,41 @@ function Appearance() {
   );
 }
 
+/** Where you are, as a city name, with a way to change it. Distances to other people start from here. */
+function YourLocation() {
+  const { t, locale } = useI18n();
+  const c = useColors();
+  const styles = useStyles(makeStyles);
+  const { me, setMe } = useAuth();
+  const [open, setOpen] = useState(!me?.hasLocation);
+  return (
+    <View style={styles.locationBox}>
+      <View style={{ flexDirection: "row", alignItems: "center", gap: 10 }}>
+        <Ionicons name="location" size={20} color={colors.rose} />
+        <View style={{ flex: 1 }}>
+          <Text style={[styles.locationLabel, align]}>{t("location.yours")}</Text>
+          <Text style={[styles.locationPlace, align]} numberOfLines={1}>
+            {me?.hasLocation ? placeLabel(me.place, locale) || "✓" : "–"}
+          </Text>
+        </View>
+        {me?.hasLocation && (
+          <Pressable onPress={() => setOpen(!open)} hitSlop={8} accessibilityRole="button" accessibilityState={{ expanded: open }}>
+            <Text style={styles.locationChange}>{t("location.change")}</Text>
+          </Pressable>
+        )}
+      </View>
+      {open && (
+        <LocationPicker
+          onSaved={(user) => {
+            setMe(user);
+            setOpen(false);
+          }}
+        />
+      )}
+    </View>
+  );
+}
+
 function Card({ title, hint, children }) {
   const c = useColors();
   const styles = useStyles(makeStyles);
@@ -383,6 +421,10 @@ const makeStyles = (c) => ({
   track: { height: 9, borderRadius: 5, backgroundColor: "rgba(255,255,255,0.15)", overflow: "hidden" },
   fill: { height: "100%", borderRadius: 5 },
   card: { backgroundColor: c.surface, borderRadius: 24, padding: 16, borderWidth: 1, borderColor: c.line },
+  locationBox: { marginTop: 8, gap: 12, backgroundColor: c.tint, borderRadius: 16, padding: 14 },
+  locationLabel: { fontFamily: fonts.medium, fontSize: 12, color: c.muted },
+  locationPlace: { fontFamily: fonts.semibold, fontSize: 16, color: c.ink },
+  locationChange: { fontFamily: fonts.semibold, fontSize: 14, color: colors.rose },
   cardTitle: { fontFamily: fonts.semibold, fontSize: 17, color: c.ink },
   hint: { fontFamily: fonts.regular, fontSize: 13, color: c.muted, marginTop: 2 },
   label: { fontSize: 13.5, fontFamily: fonts.semibold, color: c.muted },

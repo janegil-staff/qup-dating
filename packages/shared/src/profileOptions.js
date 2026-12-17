@@ -71,3 +71,15 @@ export function profileCompleteness(p = {}) {
   const percent = steps.reduce((sum, [done, weight]) => sum + (done ? weight : 0), 0);
   return { percent, next: steps.find(([done]) => !done)?.[2] ?? null };
 }
+
+/** "Bergen, Norway" (the country in the reader's language when the platform knows it, else its code). */
+export function placeLabel(place, locale = "en") {
+  if (!place?.name) return "";
+  let country = place.country ?? "";
+  try {
+    if (country && typeof Intl !== "undefined" && Intl.DisplayNames) country = new Intl.DisplayNames([locale, "en"], { type: "region", fallback: "code" }).of(country) ?? country;
+  } catch {
+    // an unknown code or a platform without DisplayNames: keep the code
+  }
+  return country ? `${place.name}, ${country}` : place.name;
+}

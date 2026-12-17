@@ -53,3 +53,11 @@ test("worldwide is an on/off setting next to the distance", () => {
   assert.equal(profileSchema.parse({ worldwide: true, maxDistanceKm: 50 }).worldwide, true);
   assert.ok(!profileSchema.safeParse({ worldwide: "yes" }).success);
 });
+
+test("placeLabel names the country in the reader's language", async () => {
+  const { placeLabel } = await import("../src/profileOptions.js");
+  assert.equal(placeLabel({ name: "Bergen", country: "NO" }, "en"), "Bergen, Norway");
+  assert.equal(placeLabel({ name: "Bergen", country: "NO" }, "nb"), "Bergen, Norge");
+  assert.equal(placeLabel({ name: "Bergen", country: "XQ" }, "en"), "Bergen, XQ");
+  assert.equal(placeLabel(null), "");
+});

@@ -120,7 +120,8 @@
     "wrongPassword": "Yanlış şifre.",
     "superLikeLimit": "Bugünkü süper beğenilerini kullandın. Yarın yenileri gelecek.",
     "verifyNeedsPhoto": "Önce bir profil fotoğrafı ekle.",
-    "verifyExpired": "Çok uzun sürdü. Yeni bir poz için baştan başla."
+    "verifyExpired": "Çok uzun sürdü. Yeni bir poz için baştan başla.",
+    "locationNeeded": "Önce nerede olduğunu seç."
   },
   "landing": {
     "subtitle": "Yakınındaki insanlarla kendi dilinde kaydır, eşleş ve sohbet et.",
@@ -240,5 +241,17 @@
     "poseFist": "Yanağının yanında yumruk",
     "pushApproved": "Doğrulandın ✓",
     "pushRejected": "Selfie'n onaylanmadı"
+  },
+  "location": {
+    "title": "Neredesin?",
+    "intro": "Yakınındaki kişilerin seni bulabilmesi için şehrini seç ya da konumunu kullan. Diğerleri yalnızca ne kadar uzakta olduğunu görür, nerede olduğunu asla.",
+    "useMine": "Konumumu kullan",
+    "search": "Şehrini ara",
+    "noResults": "Bu isimde şehir yok. İngilizce adını dene.",
+    "denied": "Qup Dating için konum kapalı. Ayarlar'dan aç ya da şehrini ara.",
+    "openSettings": "Ayarlar'ı aç",
+    "yours": "Konumun",
+    "change": "Değiştir",
+    "or": "veya"
   }
 }

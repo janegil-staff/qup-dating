@@ -120,7 +120,8 @@
     "wrongPassword": "Contraseña incorrecta.",
     "superLikeLimit": "Ya usaste tus Super Likes de hoy. Mañana tendrás más.",
     "verifyNeedsPhoto": "Primero añade una foto de perfil.",
-    "verifyExpired": "Tardaste demasiado. Empieza de nuevo para obtener otra pose."
+    "verifyExpired": "Tardaste demasiado. Empieza de nuevo para obtener otra pose.",
+    "locationNeeded": "Primero elige dónde estás."
   },
   "landing": {
     "subtitle": "Desliza, haz match y chatea con gente cerca de ti, en tu propio idioma.",
@@ -240,5 +241,17 @@
     "poseFist": "Puño junto a la mejilla",
     "pushApproved": "Estás verificado/a ✓",
     "pushRejected": "Tu selfie no fue aprobado"
+  },
+  "location": {
+    "title": "¿Dónde estás?",
+    "intro": "Elige tu ciudad o usa tu ubicación para que la gente cerca de ti te encuentre. Los demás solo ven a qué distancia estás, nunca dónde.",
+    "useMine": "Usar mi ubicación",
+    "search": "Busca tu ciudad",
+    "noResults": "No hay ninguna ciudad con ese nombre. Prueba con el nombre en inglés.",
+    "denied": "La ubicación está desactivada para Qup Dating. Actívala en Ajustes o busca tu ciudad.",
+    "openSettings": "Abrir Ajustes",
+    "yours": "Tu ubicación",
+    "change": "Cambiar",
+    "or": "o"
   }
 }

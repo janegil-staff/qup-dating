@@ -120,7 +120,8 @@
     "wrongPassword": "Sai mật khẩu.",
     "superLikeLimit": "Bạn đã dùng hết lượt siêu thích hôm nay. Ngày mai sẽ có lượt mới.",
     "verifyNeedsPhoto": "Hãy thêm ảnh hồ sơ trước.",
-    "verifyExpired": "Mất quá nhiều thời gian. Hãy bắt đầu lại để nhận tư thế mới."
+    "verifyExpired": "Mất quá nhiều thời gian. Hãy bắt đầu lại để nhận tư thế mới.",
+    "locationNeeded": "Hãy chọn nơi bạn ở trước."
   },
   "landing": {
     "subtitle": "Vuốt, tương hợp và trò chuyện với những người ở gần, bằng ngôn ngữ của bạn.",
@@ -240,5 +241,17 @@
     "poseFist": "Nắm tay cạnh má",
     "pushApproved": "Bạn đã được xác minh ✓",
     "pushRejected": "Ảnh selfie của bạn không được duyệt"
+  },
+  "location": {
+    "title": "Bạn đang ở đâu?",
+    "intro": "Chọn thành phố hoặc dùng vị trí của bạn để người ở gần tìm thấy bạn. Người khác chỉ thấy khoảng cách, không bao giờ thấy vị trí.",
+    "useMine": "Dùng vị trí của tôi",
+    "search": "Tìm thành phố của bạn",
+    "noResults": "Không có thành phố nào tên như vậy. Thử tên tiếng Anh.",
+    "denied": "Vị trí đang tắt cho Qup Dating. Hãy bật trong Cài đặt hoặc tìm thành phố của bạn.",
+    "openSettings": "Mở Cài đặt",
+    "yours": "Vị trí của bạn",
+    "change": "Đổi",
+    "or": "hoặc"
   }
 }

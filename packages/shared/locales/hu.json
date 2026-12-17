@@ -120,7 +120,8 @@
     "wrongPassword": "Hibás jelszó.",
     "superLikeLimit": "Elhasználtad a mai szuperlájkokat. Holnap újakat kapsz.",
     "verifyNeedsPhoto": "Először adj hozzá egy profilképet.",
-    "verifyExpired": "Ez túl sokáig tartott. Kezdd újra egy új pózért."
+    "verifyExpired": "Ez túl sokáig tartott. Kezdd újra egy új pózért.",
+    "locationNeeded": "Először válaszd ki, hol vagy."
   },
   "landing": {
     "subtitle": "Lapozz, találj párt és csevegj a közeledben lévőkkel, a saját nyelveden.",
@@ -240,5 +241,17 @@
     "poseFist": "Ököl az arcod mellett",
     "pushApproved": "Ellenőrzött vagy ✓",
     "pushRejected": "A szelfidet nem fogadtuk el"
+  },
+  "location": {
+    "title": "Hol vagy?",
+    "intro": "Válaszd ki a városodat vagy használd a helyadataidat, hogy a közeledben lévők megtaláljanak. Mások csak azt látják, milyen messze vagy, azt soha, hogy hol.",
+    "useMine": "Saját helyem használata",
+    "search": "Keresd meg a városodat",
+    "noResults": "Nincs ilyen nevű város. Próbáld az angol nevét.",
+    "denied": "A helymeghatározás ki van kapcsolva a Qup Datingnél. Kapcsold be a Beállításokban, vagy keresd meg a városodat.",
+    "openSettings": "Beállítások megnyitása",
+    "yours": "A helyed",
+    "change": "Módosítás",
+    "or": "vagy"
   }
 }

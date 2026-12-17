@@ -120,7 +120,8 @@
     "wrongPassword": "Neteisingas slaptažodis.",
     "superLikeLimit": "Šiandienos super patiktukus išnaudojote. Rytoj gausite naujų.",
     "verifyNeedsPhoto": "Pirmiausia pridėkite profilio nuotrauką.",
-    "verifyExpired": "Užtruko per ilgai. Pradėkite iš naujo ir gausite naują pozą."
+    "verifyExpired": "Užtruko per ilgai. Pradėkite iš naujo ir gausite naują pozą.",
+    "locationNeeded": "Pirmiausia pasirinkite, kur esate."
   },
   "landing": {
     "subtitle": "Brauk, rask porą ir kalbėkis su žmonėmis netoliese savo kalba.",
@@ -240,5 +241,17 @@
     "poseFist": "Kumštis prie skruosto",
     "pushApproved": "Jūsų profilis patvirtintas ✓",
     "pushRejected": "Jūsų asmenukė nepatvirtinta"
+  },
+  "location": {
+    "title": "Kur esate?",
+    "intro": "Pasirinkite savo miestą arba naudokite vietą, kad žmonės netoliese jus rastų. Kiti mato tik atstumą, niekada ne vietą.",
+    "useMine": "Naudoti mano vietą",
+    "search": "Ieškokite savo miesto",
+    "noResults": "Tokio miesto nėra. Pabandykite angliškai.",
+    "denied": "Qup Dating vietos nustatymas išjungtas. Įjunkite jį nustatymuose arba ieškokite savo miesto.",
+    "openSettings": "Atidaryti nustatymus",
+    "yours": "Jūsų vieta",
+    "change": "Keisti",
+    "or": "arba"
   }
 }

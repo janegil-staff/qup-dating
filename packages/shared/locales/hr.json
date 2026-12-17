@@ -120,7 +120,8 @@
     "wrongPassword": "Pogrešna lozinka.",
     "superLikeLimit": "Iskoristio/la si današnje Super Likeove. Sutra dobivaš nove.",
     "verifyNeedsPhoto": "Najprije dodaj profilnu fotografiju.",
-    "verifyExpired": "Trajalo je predugo. Kreni ispočetka za novu pozu."
+    "verifyExpired": "Trajalo je predugo. Kreni ispočetka za novu pozu.",
+    "locationNeeded": "Najprije odaberi gdje si."
   },
   "landing": {
     "subtitle": "Listaj, spajaj se i dopisuj s ljudima u blizini, na svom jeziku.",
@@ -240,5 +241,17 @@
     "poseFist": "Šaka uz obraz",
     "pushApproved": "Potvrđen/a si ✓",
     "pushRejected": "Tvoj selfie nije odobren"
+  },
+  "location": {
+    "title": "Gdje si?",
+    "intro": "Odaberi svoj grad ili koristi lokaciju, kako bi te ljudi u blizini mogli pronaći. Drugi vide samo koliko si daleko, nikad gdje.",
+    "useMine": "Koristi moju lokaciju",
+    "search": "Potraži svoj grad",
+    "noResults": "Nema grada s tim imenom. Pokušaj s engleskim imenom.",
+    "denied": "Lokacija je isključena za Qup Dating. Uključi je u Postavkama ili potraži svoj grad.",
+    "openSettings": "Otvori Postavke",
+    "yours": "Tvoja lokacija",
+    "change": "Promijeni",
+    "or": "ili"
   }
 }

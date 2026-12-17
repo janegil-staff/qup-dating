@@ -120,7 +120,8 @@
     "wrongPassword": "Fel lösenord.",
     "superLikeLimit": "Du har använt dagens supergillningar. Du får nya i morgon.",
     "verifyNeedsPhoto": "Lägg till en profilbild först.",
-    "verifyExpired": "Det tog för lång tid. Börja om för att få en ny pose."
+    "verifyExpired": "Det tog för lång tid. Börja om för att få en ny pose.",
+    "locationNeeded": "Välj var du är först."
   },
   "landing": {
     "subtitle": "Svep, matcha och chatta med folk i närheten, på ditt eget språk.",
@@ -240,5 +241,17 @@
     "poseFist": "Knytnäve vid kinden",
     "pushApproved": "Du är verifierad ✓",
     "pushRejected": "Din selfie godkändes inte"
+  },
+  "location": {
+    "title": "Var är du?",
+    "intro": "Välj din stad eller använd din plats, så att folk i närheten hittar dig. Andra ser bara hur långt bort du är, aldrig var.",
+    "useMine": "Använd min plats",
+    "search": "Sök efter din stad",
+    "noResults": "Ingen stad med det namnet. Prova det engelska namnet.",
+    "denied": "Platstjänster är avstängda för Qup Dating. Slå på dem i Inställningar, eller sök efter din stad.",
+    "openSettings": "Öppna Inställningar",
+    "yours": "Din plats",
+    "change": "Ändra",
+    "or": "eller"
   }
 }

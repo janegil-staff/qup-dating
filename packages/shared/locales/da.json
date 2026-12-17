@@ -120,7 +120,8 @@
     "wrongPassword": "Forkert adgangskode.",
     "superLikeLimit": "Du har brugt dagens superlikes. Du får nye i morgen.",
     "verifyNeedsPhoto": "Tilføj et profilbillede først.",
-    "verifyExpired": "Det tog for lang tid. Start forfra for at få en ny positur."
+    "verifyExpired": "Det tog for lang tid. Start forfra for at få en ny positur.",
+    "locationNeeded": "Vælg først, hvor du er."
   },
   "landing": {
     "subtitle": "Swipe, match og chat med folk i nærheden, på dit eget sprog.",
@@ -240,5 +241,17 @@
     "poseFist": "Knytnæve ved kinden",
     "pushApproved": "Du er verificeret ✓",
     "pushRejected": "Din selfie blev ikke godkendt"
+  },
+  "location": {
+    "title": "Hvor er du?",
+    "intro": "Vælg din by eller brug din placering, så folk i nærheden kan finde dig. Andre ser kun, hvor langt væk du er, aldrig hvor.",
+    "useMine": "Brug min placering",
+    "search": "Søg efter din by",
+    "noResults": "Ingen by med det navn. Prøv det engelske navn.",
+    "denied": "Placering er slået fra for Qup Dating. Slå det til i Indstillinger, eller søg efter din by.",
+    "openSettings": "Åbn Indstillinger",
+    "yours": "Din placering",
+    "change": "Skift",
+    "or": "eller"
   }
 }

@@ -14,6 +14,7 @@
   },
   "dependencies": {
     "@qup-dating/shared": "*",
+    "all-the-cities": "^3.1.0",
     "bcryptjs": "^3.0.3",
     "cloudinary": "^2.12.0",
     "cookie-parser": "^1.4.7",

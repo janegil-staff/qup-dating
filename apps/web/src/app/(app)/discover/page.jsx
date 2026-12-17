@@ -10,8 +10,9 @@ import { api } from "@/lib/api";
 import { useMe } from "@/lib/me";
 import { useRealtimeContext } from "@/lib/realtime";
 import { ProfileCard } from "@/components/profile/ProfileCard";
-import { HeartIcon, StarIcon, UndoIcon, XIcon } from "@/components/profile/icons";
+import { HeartIcon, PinIcon, StarIcon, UndoIcon, XIcon } from "@/components/profile/icons";
 import { LikeComment } from "@/components/profile/LikeComment";
+import { LocationPicker } from "@/components/LocationPicker";
 
 const LEAVE_MS = 320;
 const SWIPE = 110; // px to count as a swipe
@@ -63,18 +64,28 @@ export default function DiscoverPage() {
       .catch(() => setPeople([]));
 
   useEffect(() => {
-    // Ask for the location once so "near me" works
-    if (!me.hasLocation && "geolocation" in navigator) {
-      navigator.geolocation.getCurrentPosition(
-        async ({ coords }) => {
-          const { user } = await api.updateLocation({ lat: coords.latitude, lng: coords.longitude });
-          setMe(user);
-          load();
-        },
-        () => load()
-      );
-    } else load();
-  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+    // Everyone sets where they are once, so people near them can find them (the card below asks)
+    if (!me.hasLocation) return;
+    load();
+    // Location from the browser follows you when you move, without asking again
+    if (me.locationSource === "device" && navigator.permissions && "geolocation" in navigator) {
+      navigator.permissions
+        .query({ name: "geolocation" })
+        .then((p) => {
+          if (p.state !== "granted") return;
+          navigator.geolocation.getCurrentPosition(
+            ({ coords }) =>
+              api
+                .updateLocation({ lat: coords.latitude, lng: coords.longitude })
+                .then(({ user }) => setMe(user))
+                .catch(() => {}),
+            () => {},
+            { enableHighAccuracy: false, maximumAge: 30 * 60 * 1000 }
+          );
+        })
+        .catch(() => {});
+    }
+  }, [me.hasLocation]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
     if (!toast) return;
@@ -205,7 +216,22 @@ export default function DiscoverPage() {
         </Link>
       )}
 
-      {!people && <div className="card-size animate-pulse rounded-[28px] bg-white/10" />}
+      {!me.hasLocation && (
+        <section className="card-size flex flex-col justify-center gap-5 rounded-[28px] bg-surface p-7 text-ink shadow-2xl ring-1 ring-line" aria-labelledby="where-title">
+          <span className="grid size-14 place-items-center rounded-2xl bg-tint text-rose">
+            <PinIcon className="size-7" />
+          </span>
+          <div>
+            <h1 id="where-title" className="text-2xl font-bold tracking-tight">
+              {t("location.title")}
+            </h1>
+            <p className="mt-2 text-sm leading-relaxed text-muted">{t("location.intro")}</p>
+          </div>
+          <LocationPicker onSaved={setMe} />
+        </section>
+      )}
+
+      {me.hasLocation && !people && <div className="card-size animate-pulse rounded-[28px] bg-white/10" />}
 
       {people && !person && (
         <div className="card-size flex flex-col items-center justify-center gap-4 rounded-[28px] bg-white/5 p-10 text-center text-white/80 ring-1 ring-white/10">

@@ -1,6 +1,13 @@
 // apps/api/src/lib/seedStore.js
 // Writes and removes seed data. Models are passed in, so this can be tested without a database.
 import { pairKeyOf } from "../models/Match.js";
+import { nearestCity } from "./cities.js";
+
+/** "Oslo, NO" for a seed person's position, as if their phone had sent it. */
+const placeNear = ({ lat, lng }) => {
+  const c = nearestCity(lat, lng);
+  return c ? { name: c.name, country: c.country } : null;
+};
 
 /**
  * Deletes every seed user and everything they took part in: likes both ways, matches (with all
@@ -39,6 +46,8 @@ export async function insertSeed({ User, Like, Match, Message, Block, Report }, 
       seed: true,
       photos: (u.photos ?? []).map((url) => ({ url })),
       location: { type: "Point", coordinates: [location.lng, location.lat] },
+      locationSource: "device",
+      place: placeNear(location),
     }))
   );
   const id = (i) => docs[i]._id;

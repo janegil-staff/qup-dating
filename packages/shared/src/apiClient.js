@@ -48,7 +48,9 @@ export function createApi({ baseUrl = "", getToken } = {}) {
 
     // Profile
     updateProfile: (patch) => request("PUT", "/profile", patch),
-    updateLocation: (coords) => request("PUT", "/profile/location", coords),
+    updateLocation: (coords) => request("PUT", "/profile/location", coords), // { lat, lng }
+    setCity: (cityId) => request("PUT", "/profile/location", { cityId }),
+    searchCities: (q) => request("GET", `/cities?q=${encodeURIComponent(q)}`).then((r) => r.cities),
 
     // Discover + likes
     discover: () => request("GET", "/discover"),

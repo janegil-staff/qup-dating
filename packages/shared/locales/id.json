@@ -120,7 +120,8 @@
     "wrongPassword": "Kata sandi salah.",
     "superLikeLimit": "Super Like hari ini sudah habis. Besok kamu dapat yang baru.",
     "verifyNeedsPhoto": "Tambahkan foto profil dulu.",
-    "verifyExpired": "Terlalu lama. Mulai lagi untuk mendapat pose baru."
+    "verifyExpired": "Terlalu lama. Mulai lagi untuk mendapat pose baru.",
+    "locationNeeded": "Pilih dulu kamu di mana."
   },
   "landing": {
     "subtitle": "Geser, temukan kecocokan, dan mengobrol dengan orang di dekatmu, dalam bahasamu sendiri.",
@@ -240,5 +241,17 @@
     "poseFist": "Kepalan di samping pipi",
     "pushApproved": "Kamu sudah terverifikasi ✓",
     "pushRejected": "Selfie-mu tidak disetujui"
+  },
+  "location": {
+    "title": "Kamu di mana?",
+    "intro": "Pilih kotamu atau gunakan lokasimu agar orang di dekatmu bisa menemukanmu. Orang lain hanya melihat jaraknya, tidak pernah lokasinya.",
+    "useMine": "Gunakan lokasiku",
+    "search": "Cari kotamu",
+    "noResults": "Tidak ada kota dengan nama itu. Coba nama dalam bahasa Inggris.",
+    "denied": "Lokasi dimatikan untuk Qup Dating. Nyalakan di Pengaturan, atau cari kotamu.",
+    "openSettings": "Buka Pengaturan",
+    "yours": "Lokasimu",
+    "change": "Ubah",
+    "or": "atau"
   }
 }

@@ -120,7 +120,8 @@
     "wrongPassword": "Nesprávné heslo.",
     "superLikeLimit": "Dnešní Super Like jste už vyčerpali. Nové budou zítra.",
     "verifyNeedsPhoto": "Nejdřív přidejte profilovou fotku.",
-    "verifyExpired": "Trvalo to příliš dlouho. Začněte znovu a dostanete novou pózu."
+    "verifyExpired": "Trvalo to příliš dlouho. Začněte znovu a dostanete novou pózu.",
+    "locationNeeded": "Nejdřív vyberte, kde jste."
   },
   "landing": {
     "subtitle": "Swipuj, matchuj a chatuj s lidmi poblíž, ve svém jazyce.",
@@ -240,5 +241,17 @@
     "poseFist": "Pěst u tváře",
     "pushApproved": "Jste ověřeni ✓",
     "pushRejected": "Vaše selfie nebylo schváleno"
+  },
+  "location": {
+    "title": "Kde jste?",
+    "intro": "Vyberte své město nebo použijte polohu, aby vás lidé poblíž našli. Ostatní vidí jen, jak daleko jste, nikdy kde.",
+    "useMine": "Použít moji polohu",
+    "search": "Vyhledejte své město",
+    "noResults": "Město s tímto názvem jsme nenašli. Zkuste anglický název.",
+    "denied": "Poloha je pro Qup Dating vypnutá. Zapněte ji v Nastavení, nebo vyhledejte své město.",
+    "openSettings": "Otevřít Nastavení",
+    "yours": "Vaše poloha",
+    "change": "Změnit",
+    "or": "nebo"
   }
 }

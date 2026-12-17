@@ -17,16 +17,19 @@ import {
   MAX_PROMPTS,
   PROMPTS,
   PROMPT_MAX_LENGTH,
+  placeLabel,
   profileCompleteness,
 } from "@qup-dating/shared/profile-options";
 import { errorKey } from "@qup-dating/shared/i18n";
-import { useT } from "@/lib/i18n-client";
+import { useI18n, useT } from "@/lib/i18n-client";
 import { api } from "@/lib/api";
 import { LanguageSelect } from "@/components/LanguageSelect";
 import { PhotoGrid } from "@/components/PhotoGrid";
 import { DeleteAccount } from "@/components/DeleteAccount";
 import { ProfileCard } from "@/components/profile/ProfileCard";
 import { Verify } from "@/components/profile/Verify";
+import { LocationPicker } from "@/components/LocationPicker";
+import { PinIcon } from "@/components/profile/icons";
 import { XIcon } from "@/components/profile/icons";
 import { useMe } from "@/lib/me";
 import { useTheme } from "@/lib/theme";
@@ -190,6 +193,7 @@ export default function ProfilePage() {
                 ))}
               </div>
             </fieldset>
+            <YourLocation me={me} setMe={setMe} />
             <div className="space-y-2">
               <label className={`block space-y-1 transition-opacity ${form.worldwide ? "opacity-40" : ""}`}>
                 <span className="text-sm font-medium text-ink-soft">{t("profile.maxDistance", { km: form.maxDistanceKm })}</span>
@@ -245,6 +249,36 @@ export default function ProfilePage() {
       </div>
 
       {preview && <Preview person={{ ...me, ...draft, distanceKm: null }} onClose={() => setPreview(false)} />}
+    </div>
+  );
+}
+
+/** Where you are, as a city name, with a way to change it. Distances to other people start from here. */
+function YourLocation({ me, setMe }) {
+  const { t, locale } = useI18n();
+  const [open, setOpen] = useState(!me.hasLocation);
+  return (
+    <div className="space-y-3 rounded-2xl bg-surface-2 p-4">
+      <div className="flex items-center gap-3">
+        <PinIcon className="size-5 shrink-0 text-rose" />
+        <p className="min-w-0 flex-1">
+          <span className="block text-sm font-medium text-ink-soft">{t("location.yours")}</span>
+          <span className="block truncate font-semibold text-ink">{me.hasLocation ? placeLabel(me.place, locale) || "✓" : "–"}</span>
+        </p>
+        {me.hasLocation && (
+          <button type="button" onClick={() => setOpen(!open)} aria-expanded={open} className="rounded-full px-3 py-1.5 text-sm font-semibold text-rose hover:bg-surface">
+            {t("location.change")}
+          </button>
+        )}
+      </div>
+      {open && (
+        <LocationPicker
+          onSaved={(user) => {
+            setMe(user);
+            setOpen(false);
+          }}
+        />
+      )}
     </div>
   );
 }

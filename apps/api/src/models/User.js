@@ -46,7 +46,7 @@ const userSchema = new mongoose.Schema(
     ageMin: { type: Number, default: 18 },
     ageMax: { type: Number, default: 99 },
     maxDistanceKm: { type: Number, default: 50 },
-    worldwide: { type: Boolean, default: false }, // ignore maxDistanceKm in Discover
+    worldwide: { type: Boolean, default: true }, // ignore maxDistanceKm in Discover (people near you still come first)
     photos: { type: [photoSchema], default: [] }, // first = main photo
     prompts: { type: [promptSchema], default: [] },
     interests: { type: [{ type: String, enum: INTEREST_KEYS }], default: [] },
@@ -56,6 +56,8 @@ const userSchema = new mongoose.Schema(
     languages: { type: [{ type: String, enum: LOCALE_CODES }], default: [] },
     locale: { type: String, enum: LOCALE_CODES, default: "en" },
     location: { type: pointSchema, default: undefined },
+    locationSource: { type: String, enum: ["city", "device", null], default: null }, // a chosen city, or the phone's position
+    place: { type: new mongoose.Schema({ name: String, country: String }, { _id: false }), default: null }, // shown as "Oslo, Norway"
     lastActiveAt: { type: Date, default: Date.now },
     pushTokens: { type: [String], default: [], select: false }, // Expo push tokens, one per device
     role: { type: String, enum: ["user", "admin"], default: "user" }, // admins handle reports (npm run admin)

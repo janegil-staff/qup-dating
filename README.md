@@ -156,6 +156,12 @@ review the queue at `/admin/verifications`: approve, or reject with a reason. Th
 the person gets a push and a live update. Verified people get a blue check everywhere their name is shown.
 Seed data: 2 in 5 profiles are verified and 5 are waiting for review (their own photo stands in for the selfie).
 
+**Location**: everyone sets where they are once, so people can find them by distance. Discover asks "Where are you?"
+before the first card: pick a city (`GET /api/cities?q=`, 135,000 places from GeoNames via `all-the-cities`, loaded on the
+first search) or tap "Use my location". The phone is only asked when that button is tapped, so nobody has to turn on
+Location Services (App Store guideline 5.1.2(i)). A phone location is refreshed quietly when the app opens, if permission was
+already given. "Show people worldwide" is on by default and only changes who *you* see.
+
 **Liking a prompt or photo** (Hinge-style): in the full profile every prompt and extra photo has a heart. The like
 can carry a comment (up to 140 characters). The other person sees what you liked and your comment in Likes You,
 and if you match, the chat starts with it (a copy of the prompt or photo is kept, in case they change it later).

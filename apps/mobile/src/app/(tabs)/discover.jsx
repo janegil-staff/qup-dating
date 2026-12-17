@@ -2,7 +2,7 @@
 // Drag the card: right like, left pass, up super like. Or use the buttons. The next person waits behind,
 // Undo brings back the last one, and the whole profile opens from the info button.
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { ActivityIndicator, Animated, Easing, Modal, PanResponder, Pressable, StyleSheet, Text, View } from "react-native";
+import { ActivityIndicator, Animated, Easing, Modal, PanResponder, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { LinearGradient } from "expo-linear-gradient";
 import Ionicons from "@expo/vector-icons/Ionicons";
@@ -17,6 +17,8 @@ import { Logo } from "../../components/ui";
 import { ProfileCard, ProfileDetails, Stamp } from "../../components/ProfileCard";
 import { useRealtimeContext } from "../../lib/realtime";
 import { LikeComment } from "../../components/LikeComment";
+import { LocationPicker } from "../../components/LocationPicker";
+import { useColors } from "../../lib/themeMode";
 
 const LEAVE_MS = 260;
 const SWIPE = 110;
@@ -24,6 +26,7 @@ const SWIPE = 110;
 export default function Discover() {
   const t = useT();
   const { api, me, setMe } = useAuth();
+  const c = useColors();
   const realtime = useRealtimeContext();
   const [people, setPeople] = useState(null);
   const [superLeft, setSuperLeft] = useState(null);
@@ -50,21 +53,22 @@ export default function Discover() {
   );
 
   useEffect(() => {
-    (async () => {
-      // Ask for location once so "near me" works
-      if (me && !me.hasLocation) {
+    // Everyone sets where they are once, so people near them can find them (the card below asks)
+    if (!me?.hasLocation) return;
+    load();
+    // Location from the phone follows you when you move. Only if permission was already given: never asks here.
+    if (me.locationSource === "device") {
+      (async () => {
         try {
-          const { status } = await Location.requestForegroundPermissionsAsync();
-          if (status === "granted") {
-            const { coords } = await Location.getCurrentPositionAsync({ accuracy: Location.Accuracy.Balanced });
-            const { user } = await api.updateLocation({ lat: coords.latitude, lng: coords.longitude });
-            setMe(user);
-          }
+          const { status } = await Location.getForegroundPermissionsAsync();
+          if (status !== "granted") return;
+          const position = (await Location.getLastKnownPositionAsync({ maxAge: 30 * 60 * 1000 })) ?? (await Location.getCurrentPositionAsync({ accuracy: Location.Accuracy.Balanced }));
+          const { user } = await api.updateLocation({ lat: position.coords.latitude, lng: position.coords.longitude });
+          setMe(user);
         } catch {}
-      }
-      load();
-    })();
-  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+      })();
+    }
+  }, [me?.hasLocation]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
     if (!toast) return;
@@ -179,7 +183,18 @@ export default function Discover() {
           </Pressable>
         )}
 
-        {!people ? (
+        {!me?.hasLocation ? (
+          <ScrollView contentContainerStyle={styles.whereScroll} keyboardShouldPersistTaps="handled">
+            <View style={[styles.where, { backgroundColor: c.surface, borderColor: c.line }]}>
+              <View style={styles.whereIcon}>
+                <Ionicons name="location" size={28} color={colors.rose} />
+              </View>
+              <Text style={[styles.whereTitle, { color: c.ink }]}>{t("location.title")}</Text>
+              <Text style={[styles.whereText, { color: c.muted }]}>{t("location.intro")}</Text>
+              <LocationPicker onSaved={setMe} />
+            </View>
+          </ScrollView>
+        ) : !people ? (
           <ActivityIndicator style={{ flex: 1 }} color={colors.rose} />
         ) : person ? (
           <View style={styles.body}>
@@ -338,6 +353,11 @@ const styles = StyleSheet.create({
   pressed: { transform: [{ scale: 0.9 }] },
   count: { position: "absolute", top: -3, end: -3, minWidth: 20, height: 20, borderRadius: 10, backgroundColor: colors.superLike, alignItems: "center", justifyContent: "center", borderWidth: 2, borderColor: colors.night },
   countText: { color: colors.white, fontFamily: fonts.bold, fontSize: 11 },
+  whereScroll: { flexGrow: 1, justifyContent: "center", padding: 16 },
+  where: { borderRadius: 28, padding: 22, gap: 12, borderWidth: 1 },
+  whereIcon: { width: 56, height: 56, borderRadius: 18, backgroundColor: "rgba(236,28,92,0.15)", alignItems: "center", justifyContent: "center" },
+  whereTitle: { fontFamily: fonts.bold, fontSize: 26 },
+  whereText: { fontFamily: fonts.regular, fontSize: 14, lineHeight: 20, marginBottom: 4 },
   emptyBox: { flex: 1, alignItems: "center", justifyContent: "center", padding: 32, gap: 18 },
   emptyIcon: { width: 88, height: 88, borderRadius: 44, backgroundColor: "rgba(236,28,92,0.15)", borderWidth: 1, borderColor: "rgba(236,28,92,0.4)", alignItems: "center", justifyContent: "center" },
   empty: { textAlign: "center", color: "rgba(255,255,255,0.8)", fontFamily: fonts.regular, fontSize: 17, lineHeight: 24 },
