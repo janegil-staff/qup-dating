@@ -27,7 +27,10 @@ export async function AuthPage({ mode, titleKey, textKey, children }) {
     <main className="min-h-dvh bg-blush font-sans text-plum lg:grid lg:grid-cols-[1.05fr_1fr]">
       {/* Photo: a banner on phones, the left half on wide screens */}
       <aside className="relative h-64 overflow-hidden sm:h-80 lg:sticky lg:top-0 lg:h-dvh">
-        <Image src="/landing/hero.jpg" alt="" fill priority sizes="(min-width: 1024px) 52vw, 100vw" className="object-cover object-[60%_30%]" />
+        {/* fill needs a relative/absolute parent; the aside turns sticky on wide screens */}
+        <div className="absolute inset-0">
+          <Image src="/landing/hero.jpg" alt="" fill priority sizes="(min-width: 1024px) 52vw, 100vw" className="object-cover object-[60%_30%]" />
+        </div>
         <div className="absolute inset-0 bg-linear-to-b from-plum/75 via-plum/5 via-35% to-plum/85" />
         <Link href="/" className="absolute start-6 top-6 flex items-center gap-2 text-2xl sm:start-10 sm:top-8" aria-label="Qup Dating">
           <HeartLogo className="h-9 w-10" />
