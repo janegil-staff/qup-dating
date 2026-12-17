@@ -58,5 +58,18 @@
     "wrongLogin": "Falsche E-Mail oder falsches Passwort.",
     "emailTaken": "Mit dieser E-Mail gibt es bereits ein Konto.",
     "required": "Dieses Feld ist erforderlich."
+  },
+  "landing": {
+    "subtitle": "Swipe, matche und chatte mit Menschen in deiner Nähe, in deiner eigenen Sprache.",
+    "languageTitle": "Deine Sprache",
+    "languageText": "Die ganze App spricht 35 Sprachen, von Norwegisch bis Japanisch.",
+    "nearTitle": "In der Nähe",
+    "nearText": "Triff Menschen in der Entfernung, die du selbst wählst.",
+    "safeTitle": "Du entscheidest",
+    "safeText": "Alle sind mindestens 18, und du kannst jede Person mit einem Tipp blockieren oder melden.",
+    "slogan": "Matchen. Verbinden. Lieben.",
+    "aboutTitle": "Mehr als eine Dating-App",
+    "aboutText": "Ob du Liebe, Freundschaft oder etwas dazwischen suchst: Hier triffst du Menschen, die dich verstehen, in deiner eigenen Sprache.",
+    "ctaTitle": "Finde deinen Menschen"
   }
 }

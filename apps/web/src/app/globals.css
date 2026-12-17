@@ -2,14 +2,31 @@
 @import "tailwindcss";
 
 @theme {
+  /* Signed-in app */
   --color-brand-50: #fff1f3;
   --color-brand-100: #ffe0e5;
   --color-brand-500: #f43f5e;
   --color-brand-600: #e11d48;
   --color-brand-700: #be123c;
   --color-brand-900: #4c0519;
+
+  /* Landing page */
+  --color-blush: #fdf0f3;
+  --color-petal: #fbd5df;
+  --color-plum: #2d0a24;
+  --color-rose: #ec1c5c;
+  --color-rose-dark: #c9124a;
+
+  /* Outfit and Dancing Script cover Latin; other scripts use the system font */
+  --font-sans: "Outfit Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-script: "Dancing Script Variable", "Outfit Variable", cursive;
 }
 
 body {
   @apply bg-brand-50 text-slate-900 antialiased;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-rose);
+  outline-offset: 3px;
 }

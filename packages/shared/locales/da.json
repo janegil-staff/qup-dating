@@ -58,5 +58,18 @@
     "wrongLogin": "Forkert e-mail eller adgangskode.",
     "emailTaken": "Der findes allerede en konto med denne e-mail.",
     "required": "Dette felt skal udfyldes."
+  },
+  "landing": {
+    "subtitle": "Swipe, match og chat med folk i nærheden, på dit eget sprog.",
+    "languageTitle": "Dit sprog",
+    "languageText": "Hele appen taler 35 sprog, fra norsk til japansk.",
+    "nearTitle": "Tæt på",
+    "nearText": "Mød folk inden for den afstand, du selv vælger.",
+    "safeTitle": "Du bestemmer",
+    "safeText": "Alle er 18 år eller ældre, og du kan blokere eller anmelde hvem som helst med ét tryk.",
+    "slogan": "Match. Mød. Elsk.",
+    "aboutTitle": "Mere end en datingapp",
+    "aboutText": "Uanset om du leder efter kærlighed, venskab eller noget midt imellem, møder du her folk, der forstår dig, på dit eget sprog.",
+    "ctaTitle": "Find den eneste ene"
   }
 }

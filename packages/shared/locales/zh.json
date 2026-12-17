@@ -58,5 +58,18 @@
     "wrongLogin": "邮箱或密码错误。",
     "emailTaken": "该邮箱已注册账号。",
     "required": "此项为必填项。"
+  },
+  "landing": {
+    "subtitle": "用你自己的语言，与身边的人滑动、配对、聊天。",
+    "languageTitle": "你的语言",
+    "languageText": "整个应用支持 35 种语言，从挪威语到日语。",
+    "nearTitle": "就在身边",
+    "nearText": "在你自己选择的距离内认识新朋友。",
+    "safeTitle": "由你决定",
+    "safeText": "所有用户都年满 18 岁，轻点一下即可屏蔽或举报任何人。",
+    "slogan": "配对。相识。相爱。",
+    "aboutTitle": "不只是交友应用",
+    "aboutText": "无论你想找爱情、友情，还是介于两者之间的关系，都能在这里用自己的语言遇见懂你的人。",
+    "ctaTitle": "找到属于你的那个人"
   }
 }

@@ -58,5 +58,18 @@
     "wrongLogin": "Hibás e-mail vagy jelszó.",
     "emailTaken": "Ezzel az e-mail-címmel már létezik fiók.",
     "required": "Ez a mező kötelező."
+  },
+  "landing": {
+    "subtitle": "Lapozz, találj párt és csevegj a közeledben lévőkkel, a saját nyelveden.",
+    "languageTitle": "A nyelved",
+    "languageText": "Az egész alkalmazás 35 nyelven beszél, a norvégtól a japánig.",
+    "nearTitle": "A közelben",
+    "nearText": "Ismerj meg embereket az általad választott távolságon belül.",
+    "safeTitle": "Te döntesz",
+    "safeText": "Mindenki legalább 18 éves, és bárkit letilthatsz vagy jelenthetsz egyetlen koppintással.",
+    "slogan": "Párosodj. Kapcsolódj. Szeress.",
+    "aboutTitle": "Több mint egy randiapp",
+    "aboutText": "Akár szerelmet, barátságot vagy valamit a kettő között keresel, itt olyanokkal találkozol, akik megértenek, a saját nyelveden.",
+    "ctaTitle": "Találd meg az igazit"
   }
 }

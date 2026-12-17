@@ -58,5 +58,18 @@
     "wrongLogin": "E-posta veya şifre yanlış.",
     "emailTaken": "Bu e-postayla zaten bir hesap var.",
     "required": "Bu alan zorunludur."
+  },
+  "landing": {
+    "subtitle": "Yakınındaki insanlarla kendi dilinde kaydır, eşleş ve sohbet et.",
+    "languageTitle": "Senin dilin",
+    "languageText": "Uygulamanın tamamı Norveççeden Japoncaya 35 dil konuşuyor.",
+    "nearTitle": "Yakınında",
+    "nearText": "Seçtiğin mesafedeki insanlarla tanış.",
+    "safeTitle": "Sen karar ver",
+    "safeText": "Herkes 18 yaşında veya daha büyük ve dilediğin kişiyi tek dokunuşla engelleyebilir ya da bildirebilirsin.",
+    "slogan": "Eşleş. Bağlan. Sev.",
+    "aboutTitle": "Bir flört uygulamasından fazlası",
+    "aboutText": "İster aşk, ister arkadaşlık, ister ikisinin arası bir şey ara; burada seni anlayan insanlarla kendi dilinde tanışırsın.",
+    "ctaTitle": "Kendi insanını bul"
   }
 }

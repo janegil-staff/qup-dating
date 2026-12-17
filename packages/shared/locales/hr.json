@@ -58,5 +58,18 @@
     "wrongLogin": "Pogrešna e-pošta ili lozinka.",
     "emailTaken": "Račun s ovom e-poštom već postoji.",
     "required": "Ovo je polje obavezno."
+  },
+  "landing": {
+    "subtitle": "Listaj, spajaj se i dopisuj s ljudima u blizini, na svom jeziku.",
+    "languageTitle": "Tvoj jezik",
+    "languageText": "Cijela aplikacija govori 35 jezika, od norveškog do japanskog.",
+    "nearTitle": "U blizini",
+    "nearText": "Upoznaj ljude unutar udaljenosti koju sam odabereš.",
+    "safeTitle": "Ti odlučuješ",
+    "safeText": "Svi imaju 18 ili više godina, a svakoga možeš blokirati ili prijaviti jednim dodirom.",
+    "slogan": "Spoji se. Upoznaj. Voli.",
+    "aboutTitle": "Više od aplikacije za upoznavanje",
+    "aboutText": "Bilo da tražiš ljubav, prijateljstvo ili nešto između, ovdje upoznaješ ljude koji te razumiju, na svom jeziku.",
+    "ctaTitle": "Pronađi svoju osobu"
   }
 }

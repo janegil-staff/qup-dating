@@ -58,5 +58,18 @@
     "wrongLogin": "Email atau kata sandi salah.",
     "emailTaken": "Sudah ada akun dengan email ini.",
     "required": "Kolom ini wajib diisi."
+  },
+  "landing": {
+    "subtitle": "Geser, temukan kecocokan, dan mengobrol dengan orang di dekatmu, dalam bahasamu sendiri.",
+    "languageTitle": "Bahasamu",
+    "languageText": "Seluruh aplikasi tersedia dalam 35 bahasa, dari bahasa Norwegia hingga Jepang.",
+    "nearTitle": "Di dekatmu",
+    "nearText": "Temui orang dalam jarak yang kamu pilih sendiri.",
+    "safeTitle": "Kamu yang menentukan",
+    "safeText": "Semua pengguna berusia 18 tahun atau lebih, dan kamu bisa memblokir atau melaporkan siapa pun dengan sekali ketuk.",
+    "slogan": "Cocok. Terhubung. Cinta.",
+    "aboutTitle": "Lebih dari sekadar aplikasi kencan",
+    "aboutText": "Entah kamu mencari cinta, persahabatan, atau sesuatu di antaranya, di sini kamu bertemu orang yang memahamimu, dalam bahasamu sendiri.",
+    "ctaTitle": "Temukan orangmu"
   }
 }

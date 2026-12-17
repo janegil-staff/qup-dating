@@ -58,5 +58,18 @@
     "wrongLogin": "Väärä sähköposti tai salasana.",
     "emailTaken": "Tällä sähköpostilla on jo tili.",
     "required": "Tämä kenttä on pakollinen."
+  },
+  "landing": {
+    "subtitle": "Pyyhkäise, mätsää ja juttele lähelläsi olevien kanssa omalla kielelläsi.",
+    "languageTitle": "Sinun kielesi",
+    "languageText": "Koko sovellus puhuu 35 kieltä norjasta japaniin.",
+    "nearTitle": "Lähellä",
+    "nearText": "Tapaa ihmisiä valitsemasi etäisyyden sisällä.",
+    "safeTitle": "Sinä päätät",
+    "safeText": "Kaikki ovat vähintään 18-vuotiaita, ja voit estää tai ilmoittaa kenet tahansa yhdellä napautuksella.",
+    "slogan": "Mätsää. Tapaa. Rakasta.",
+    "aboutTitle": "Enemmän kuin deittisovellus",
+    "aboutText": "Etsitpä rakkautta, ystävyyttä tai jotain siltä väliltä, täällä tapaat ihmisiä, jotka ymmärtävät sinua, omalla kielelläsi.",
+    "ctaTitle": "Löydä se oikea"
   }
 }

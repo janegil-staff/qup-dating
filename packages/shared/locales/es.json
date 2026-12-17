@@ -58,5 +58,18 @@
     "wrongLogin": "Correo o contraseña incorrectos.",
     "emailTaken": "Ya existe una cuenta con este correo.",
     "required": "Este campo es obligatorio."
+  },
+  "landing": {
+    "subtitle": "Desliza, haz match y chatea con gente cerca de ti, en tu propio idioma.",
+    "languageTitle": "Tu idioma",
+    "languageText": "Toda la app habla 35 idiomas, del noruego al japonés.",
+    "nearTitle": "Cerca de ti",
+    "nearText": "Conoce gente dentro de la distancia que tú elijas.",
+    "safeTitle": "Tú decides",
+    "safeText": "Todos tienen 18 años o más, y puedes bloquear o denunciar a cualquiera con un toque.",
+    "slogan": "Haz match. Conecta. Ama.",
+    "aboutTitle": "Más que una app de citas",
+    "aboutText": "Tanto si buscas amor, amistad o algo intermedio, aquí conocerás a gente que te entiende, en tu propio idioma.",
+    "ctaTitle": "Encuentra a tu persona"
   }
 }

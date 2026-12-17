@@ -58,5 +58,18 @@
     "wrongLogin": "Email hoặc mật khẩu không đúng.",
     "emailTaken": "Đã có tài khoản dùng email này.",
     "required": "Trường này là bắt buộc."
+  },
+  "landing": {
+    "subtitle": "Vuốt, tương hợp và trò chuyện với những người ở gần, bằng ngôn ngữ của bạn.",
+    "languageTitle": "Ngôn ngữ của bạn",
+    "languageText": "Toàn bộ ứng dụng hỗ trợ 35 ngôn ngữ, từ tiếng Na Uy đến tiếng Nhật.",
+    "nearTitle": "Ở gần bạn",
+    "nearText": "Gặp gỡ mọi người trong khoảng cách bạn chọn.",
+    "safeTitle": "Bạn quyết định",
+    "safeText": "Mọi người đều từ 18 tuổi trở lên, và bạn có thể chặn hoặc báo cáo bất kỳ ai chỉ với một lần chạm.",
+    "slogan": "Tương hợp. Kết nối. Yêu thương.",
+    "aboutTitle": "Hơn cả một ứng dụng hẹn hò",
+    "aboutText": "Dù bạn tìm tình yêu, tình bạn hay điều gì đó ở giữa, tại đây bạn sẽ gặp những người hiểu bạn, bằng ngôn ngữ của chính mình.",
+    "ctaTitle": "Tìm người dành cho bạn"
   }
 }

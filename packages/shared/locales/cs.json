@@ -58,5 +58,18 @@
     "wrongLogin": "Nesprávný e-mail nebo heslo.",
     "emailTaken": "Účet s tímto e-mailem už existuje.",
     "required": "Toto pole je povinné."
+  },
+  "landing": {
+    "subtitle": "Swipuj, matchuj a chatuj s lidmi poblíž, ve svém jazyce.",
+    "languageTitle": "Tvůj jazyk",
+    "languageText": "Celá aplikace mluví 35 jazyky, od norštiny po japonštinu.",
+    "nearTitle": "Nablízku",
+    "nearText": "Poznávej lidi ve vzdálenosti, kterou si sám zvolíš.",
+    "safeTitle": "Rozhoduješ ty",
+    "safeText": "Všem je alespoň 18 let a kohokoli můžeš jedním klepnutím zablokovat nebo nahlásit.",
+    "slogan": "Match. Spojení. Láska.",
+    "aboutTitle": "Víc než seznamka",
+    "aboutText": "Ať hledáš lásku, přátelství, nebo něco mezi tím, tady potkáš lidi, kteří ti rozumí, ve tvém jazyce.",
+    "ctaTitle": "Najdi toho pravého"
   }
 }

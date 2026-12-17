@@ -58,5 +58,18 @@
     "wrongLogin": "Email o password errate.",
     "emailTaken": "Esiste già un account con questa email.",
     "required": "Questo campo è obbligatorio."
+  },
+  "landing": {
+    "subtitle": "Scorri, fai match e chatta con persone vicine a te, nella tua lingua.",
+    "languageTitle": "La tua lingua",
+    "languageText": "Tutta l'app parla 35 lingue, dal norvegese al giapponese.",
+    "nearTitle": "Vicino a te",
+    "nearText": "Incontra persone entro la distanza che scegli tu.",
+    "safeTitle": "Decidi tu",
+    "safeText": "Tutti hanno almeno 18 anni e puoi bloccare o segnalare chiunque con un tocco.",
+    "slogan": "Match. Connessione. Amore.",
+    "aboutTitle": "Più di un'app di incontri",
+    "aboutText": "Che tu cerchi l'amore, l'amicizia o qualcosa nel mezzo, qui incontri persone che ti capiscono, nella tua lingua.",
+    "ctaTitle": "Trova la tua persona"
   }
 }

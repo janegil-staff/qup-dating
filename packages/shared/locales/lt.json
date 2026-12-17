@@ -58,5 +58,18 @@
     "wrongLogin": "Neteisingas el. paštas arba slaptažodis.",
     "emailTaken": "Paskyra su šiuo el. paštu jau yra.",
     "required": "Šis laukas privalomas."
+  },
+  "landing": {
+    "subtitle": "Brauk, rask porą ir kalbėkis su žmonėmis netoliese savo kalba.",
+    "languageTitle": "Tavo kalba",
+    "languageText": "Visa programėlė kalba 35 kalbomis, nuo norvegų iki japonų.",
+    "nearTitle": "Netoliese",
+    "nearText": "Susipažink su žmonėmis tavo pasirinktu atstumu.",
+    "safeTitle": "Sprendi tu",
+    "safeText": "Visiems yra 18 ar daugiau metų, o bet ką gali užblokuoti ar apie jį pranešti vienu paspaudimu.",
+    "slogan": "Rask porą. Bendrauk. Mylėk.",
+    "aboutTitle": "Daugiau nei pažinčių programėlė",
+    "aboutText": "Ieškai meilės, draugystės ar kažko tarp jų? Čia sutiksi žmonių, kurie tave supranta, savo kalba.",
+    "ctaTitle": "Rask savo žmogų"
   }
 }

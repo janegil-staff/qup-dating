@@ -58,5 +58,18 @@
     "wrongLogin": "Verkeerd e-mailadres of wachtwoord.",
     "emailTaken": "Er bestaat al een account met dit e-mailadres.",
     "required": "Dit veld is verplicht."
+  },
+  "landing": {
+    "subtitle": "Swipe, match en chat met mensen in de buurt, in je eigen taal.",
+    "languageTitle": "Jouw taal",
+    "languageText": "De hele app spreekt 35 talen, van Noors tot Japans.",
+    "nearTitle": "Dichtbij",
+    "nearText": "Ontmoet mensen binnen de afstand die jij kiest.",
+    "safeTitle": "Jij beslist",
+    "safeText": "Iedereen is 18 of ouder, en je kunt iedereen met één tik blokkeren of melden.",
+    "slogan": "Matchen. Verbinden. Liefde.",
+    "aboutTitle": "Meer dan een datingapp",
+    "aboutText": "Of je nu liefde, vriendschap of iets daartussenin zoekt: hier ontmoet je mensen die je begrijpen, in je eigen taal.",
+    "ctaTitle": "Vind jouw persoon"
   }
 }

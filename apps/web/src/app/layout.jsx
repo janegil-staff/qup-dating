@@ -1,4 +1,6 @@
 // apps/web/src/app/layout.jsx
+import "@fontsource-variable/outfit";
+import "@fontsource-variable/dancing-script";
 import "./globals.css";
 import { MESSAGES } from "@qup-dating/shared/messages";
 import { createT } from "@qup-dating/shared/i18n";

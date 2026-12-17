@@ -58,5 +58,18 @@
     "wrongLogin": "E-mail ou mot de passe incorrect.",
     "emailTaken": "Un compte existe déjà avec cet e-mail.",
     "required": "Ce champ est obligatoire."
+  },
+  "landing": {
+    "subtitle": "Swipez, matchez et discutez avec des gens près de chez vous, dans votre langue.",
+    "languageTitle": "Votre langue",
+    "languageText": "Toute l'application parle 35 langues, du norvégien au japonais.",
+    "nearTitle": "Tout près",
+    "nearText": "Rencontrez des gens dans le rayon que vous choisissez.",
+    "safeTitle": "Vous décidez",
+    "safeText": "Tout le monde a 18 ans ou plus, et vous pouvez bloquer ou signaler n'importe qui d'un seul geste.",
+    "slogan": "Matcher. Se rencontrer. Aimer.",
+    "aboutTitle": "Plus qu'une appli de rencontre",
+    "aboutText": "Que vous cherchiez l'amour, l'amitié ou quelque chose entre les deux, vous rencontrerez ici des gens qui vous comprennent, dans votre langue.",
+    "ctaTitle": "Trouvez la bonne personne"
   }
 }

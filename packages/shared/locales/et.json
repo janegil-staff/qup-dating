@@ -58,5 +58,18 @@
     "wrongLogin": "Vale e-post või parool.",
     "emailTaken": "Selle e-postiga konto on juba olemas.",
     "required": "See väli on kohustuslik."
+  },
+  "landing": {
+    "subtitle": "Libista, leia sobivusi ja vestle lähedal olevate inimestega oma keeles.",
+    "languageTitle": "Sinu keel",
+    "languageText": "Kogu rakendus räägib 35 keelt, norra keelest jaapani keeleni.",
+    "nearTitle": "Lähedal",
+    "nearText": "Kohtu inimestega sinu valitud kauguse piires.",
+    "safeTitle": "Sina otsustad",
+    "safeText": "Kõik on vähemalt 18-aastased ja igaühe saad ühe puudutusega blokeerida või temast teatada.",
+    "slogan": "Leia. Suhtle. Armasta.",
+    "aboutTitle": "Rohkem kui tutvumisrakendus",
+    "aboutText": "Kas otsid armastust, sõprust või midagi vahepealset – siin kohtad inimesi, kes sind mõistavad, oma keeles.",
+    "ctaTitle": "Leia oma inimene"
   }
 }

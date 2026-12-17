@@ -58,5 +58,18 @@
     "wrongLogin": "Wrong email or password.",
     "emailTaken": "There is already an account with this email.",
     "required": "This field is required."
+  },
+  "landing": {
+    "subtitle": "Swipe, match and chat with people near you, in your own language.",
+    "languageTitle": "Your language",
+    "languageText": "The whole app speaks 35 languages, from Norwegian to Japanese.",
+    "nearTitle": "Close by",
+    "nearText": "Meet people within the distance you choose.",
+    "safeTitle": "You decide",
+    "safeText": "Everyone is 18 or older, and you can block or report anyone with one tap.",
+    "slogan": "Match. Connect. Love.",
+    "aboutTitle": "More than a dating app",
+    "aboutText": "Whether you're looking for love, friendship or something in between, you'll meet people here who get you, in your own language.",
+    "ctaTitle": "Find your person"
   }
 }

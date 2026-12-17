@@ -58,5 +58,18 @@
     "wrongLogin": "E-mail sau parolă greșită.",
     "emailTaken": "Există deja un cont cu acest e-mail.",
     "required": "Acest câmp este obligatoriu."
+  },
+  "landing": {
+    "subtitle": "Glisează, potrivește-te și conversează cu oameni din apropiere, în limba ta.",
+    "languageTitle": "Limba ta",
+    "languageText": "Întreaga aplicație vorbește 35 de limbi, de la norvegiană la japoneză.",
+    "nearTitle": "În apropiere",
+    "nearText": "Cunoaște oameni în raza pe care o alegi tu.",
+    "safeTitle": "Tu decizi",
+    "safeText": "Toată lumea are cel puțin 18 ani și poți bloca sau raporta pe oricine cu o singură atingere.",
+    "slogan": "Potrivește-te. Conectează-te. Iubește.",
+    "aboutTitle": "Mai mult decât o aplicație de întâlniri",
+    "aboutText": "Fie că vrei dragoste, prietenie sau ceva între ele, aici întâlnești oameni care te înțeleg, în limba ta.",
+    "ctaTitle": "Găsește-ți persoana"
   }
 }

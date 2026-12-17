@@ -58,5 +58,18 @@
     "wrongLogin": "E-mail ou senha incorretos.",
     "emailTaken": "Já existe uma conta com este e-mail.",
     "required": "Este campo é obrigatório."
+  },
+  "landing": {
+    "subtitle": "Deslize, dê match e converse com pessoas perto de você, no seu idioma.",
+    "languageTitle": "Seu idioma",
+    "languageText": "O app inteiro fala 35 idiomas, do norueguês ao japonês.",
+    "nearTitle": "Por perto",
+    "nearText": "Conheça pessoas dentro da distância que você escolher.",
+    "safeTitle": "Você decide",
+    "safeText": "Todos têm 18 anos ou mais, e você pode bloquear ou denunciar qualquer pessoa com um toque.",
+    "slogan": "Dê match. Conecte-se. Ame.",
+    "aboutTitle": "Mais que um app de namoro",
+    "aboutText": "Seja amor, amizade ou algo no meio do caminho, aqui você conhece pessoas que entendem você, no seu idioma.",
+    "ctaTitle": "Encontre a sua pessoa"
   }
 }

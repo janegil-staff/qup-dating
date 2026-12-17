@@ -58,5 +58,18 @@
     "wrongLogin": "Nieprawidłowy e-mail lub hasło.",
     "emailTaken": "Konto z tym adresem e-mail już istnieje.",
     "required": "To pole jest wymagane."
+  },
+  "landing": {
+    "subtitle": "Przesuwaj, dopasowuj się i rozmawiaj z ludźmi w pobliżu, w swoim języku.",
+    "languageTitle": "Twój język",
+    "languageText": "Cała aplikacja mówi w 35 językach, od norweskiego po japoński.",
+    "nearTitle": "Blisko",
+    "nearText": "Poznawaj ludzi w odległości, którą sam wybierzesz.",
+    "safeTitle": "Ty decydujesz",
+    "safeText": "Każdy ma co najmniej 18 lat, a każdego możesz zablokować lub zgłosić jednym dotknięciem.",
+    "slogan": "Dopasuj. Poznaj. Pokochaj.",
+    "aboutTitle": "Więcej niż aplikacja randkowa",
+    "aboutText": "Szukasz miłości, przyjaźni czy czegoś pomiędzy? Tutaj poznasz ludzi, którzy cię rozumieją, w twoim języku.",
+    "ctaTitle": "Znajdź swoją osobę"
   }
 }

@@ -8,6 +8,8 @@
     "start": "next start"
   },
   "dependencies": {
+    "@fontsource-variable/dancing-script": "^5.3.1",
+    "@fontsource-variable/outfit": "^5.3.1",
     "@qup-dating/shared": "*",
     "next": "^16.5.3",
     "react": "19.3.0",
