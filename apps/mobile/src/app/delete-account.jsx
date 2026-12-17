@@ -10,8 +10,11 @@ import { useT } from "../lib/i18n";
 import { useAuth } from "../lib/auth";
 import { colors, fonts } from "../lib/theme";
 import { Field } from "../components/ui";
+import { useColors, useStyles } from "../lib/themeMode";
 
 export default function DeleteAccount() {
+  const c = useColors();
+  const styles = useStyles(makeStyles);
   const t = useT();
   const { api, signOut } = useAuth();
   const [password, setPassword] = useState("");
@@ -38,7 +41,7 @@ export default function DeleteAccount() {
       <KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : undefined} style={{ flex: 1 }}>
         <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
           <Pressable onPress={back} hitSlop={12} style={styles.back} accessibilityLabel={t("account.cancel")}>
-            <Ionicons name={I18nManager.isRTL ? "arrow-forward" : "arrow-back"} size={26} color={colors.plum} />
+            <Ionicons name={I18nManager.isRTL ? "arrow-forward" : "arrow-back"} size={26} color={c.ink} />
           </Pressable>
 
           <View style={styles.icon}>
@@ -73,17 +76,17 @@ export default function DeleteAccount() {
   );
 }
 
-const styles = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: colors.blush },
+const makeStyles = (c) => ({
+  screen: { flex: 1, backgroundColor: c.canvas },
   content: { padding: 24, paddingBottom: 40, gap: 6 },
   back: { alignSelf: "flex-start", padding: 4, marginBottom: 8 },
   icon: { alignSelf: "center", width: 64, height: 64, borderRadius: 32, backgroundColor: "#fdecec", alignItems: "center", justifyContent: "center", marginTop: 12 },
-  title: { fontFamily: fonts.bold, fontSize: 28, color: colors.plum, textAlign: "center", marginTop: 18 },
-  text: { fontFamily: fonts.regular, fontSize: 16, lineHeight: 23, color: colors.muted, textAlign: "center", marginTop: 6 },
+  title: { fontFamily: fonts.bold, fontSize: 28, color: c.ink, textAlign: "center", marginTop: 18 },
+  text: { fontFamily: fonts.regular, fontSize: 16, lineHeight: 23, color: c.muted, textAlign: "center", marginTop: 6 },
   form: { gap: 14, marginTop: 28 },
   error: { flexDirection: "row", gap: 8, alignItems: "center", backgroundColor: "#fdecec", borderRadius: 12, padding: 12 },
   errorText: { flex: 1, color: colors.danger, fontFamily: fonts.medium, fontSize: 14 },
   danger: { backgroundColor: colors.danger, borderRadius: 999, paddingVertical: 16, alignItems: "center", marginTop: 8 },
   dangerText: { color: colors.white, fontFamily: fonts.semibold, fontSize: 17 },
-  cancel: { color: colors.muted, fontFamily: fonts.medium, fontSize: 15, textAlign: "center", paddingVertical: 8 },
+  cancel: { color: c.muted, fontFamily: fonts.medium, fontSize: 15, textAlign: "center", paddingVertical: 8 },
 });

@@ -89,7 +89,11 @@
     "block": "Blokeeri"
   },
   "settings": {
-    "language": "Keel"
+    "language": "Keel",
+    "theme": "Välimus",
+    "themeSystem": "Automaatne",
+    "themeLight": "Hele",
+    "themeDark": "Tume"
   },
   "errors": {
     "generic": "Midagi läks valesti. Proovi uuesti.",

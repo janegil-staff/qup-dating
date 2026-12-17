@@ -28,8 +28,9 @@ import { DeleteAccount } from "@/components/DeleteAccount";
 import { ProfileCard } from "@/components/profile/ProfileCard";
 import { XIcon } from "@/components/profile/icons";
 import { useMe } from "@/lib/me";
+import { useTheme } from "@/lib/theme";
 
-const input = "w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-100";
+const input = "w-full rounded-xl border border-line bg-surface px-3 py-2.5 outline-none focus:border-brand-500 focus:ring-2 focus:ring-line";
 const HEIGHTS = Array.from({ length: HEIGHT_MAX - HEIGHT_MIN + 1 }, (_, i) => HEIGHT_MIN + i).filter((h) => h >= 140 && h <= 215);
 
 const fromMe = (me) => ({
@@ -98,7 +99,7 @@ export default function ProfilePage() {
         <Card title={t("profile.bio")}>
           <div className="space-y-4">
             <label className="block space-y-1">
-              <span className="text-sm font-medium text-slate-600">{t("auth.name")}</span>
+              <span className="text-sm font-medium text-ink-soft">{t("auth.name")}</span>
               <input className={input} value={form.name} onChange={(e) => set({ name: e.target.value })} maxLength={50} />
             </label>
             <textarea className={input} rows={4} maxLength={500} value={form.bio} onChange={(e) => set({ bio: e.target.value })} aria-label={t("profile.bio")} />
@@ -131,7 +132,7 @@ export default function ProfilePage() {
                 aria-pressed={form.goal === key}
                 onClick={() => set({ goal: form.goal === key ? null : key })}
                 className={`flex items-center gap-3 rounded-2xl px-4 py-3 text-start font-medium ring-1 transition ${
-                  form.goal === key ? "bg-brand-50 ring-2 ring-brand-600" : "ring-slate-200 hover:bg-slate-50"
+                  form.goal === key ? "bg-tint ring-2 ring-brand-600" : "ring-line hover:bg-surface-2"
                 }`}
               >
                 <span className="text-2xl">{GOALS[key]}</span> {t(`goal.${key}`)}
@@ -143,7 +144,7 @@ export default function ProfilePage() {
         <Card title={t("profile.basics")}>
           <div className="grid gap-4 sm:grid-cols-2">
             <label className="block space-y-1">
-              <span className="text-sm font-medium text-slate-600">{t("profile.height")}</span>
+              <span className="text-sm font-medium text-ink-soft">{t("profile.height")}</span>
               <select className={input} value={form.heightCm ?? ""} onChange={(e) => set({ heightCm: e.target.value ? Number(e.target.value) : null })}>
                 <option value="">–</option>
                 {HEIGHTS.map((h) => (
@@ -154,11 +155,11 @@ export default function ProfilePage() {
               </select>
             </label>
             <label className="block space-y-1">
-              <span className="text-sm font-medium text-slate-600">{t("profile.job")}</span>
+              <span className="text-sm font-medium text-ink-soft">{t("profile.job")}</span>
               <input className={input} value={form.job} onChange={(e) => set({ job: e.target.value })} maxLength={60} />
             </label>
             <div className="space-y-2 sm:col-span-2">
-              <span className="block text-sm font-medium text-slate-600">{t("profile.languages")}</span>
+              <span className="block text-sm font-medium text-ink-soft">{t("profile.languages")}</span>
               <LanguagesEditor languages={form.languages} onChange={(languages) => set({ languages })} />
             </div>
           </div>
@@ -167,7 +168,7 @@ export default function ProfilePage() {
         <Card title={t("profile.preferences")}>
           <div className="space-y-5">
             <fieldset className="space-y-2">
-              <legend className="text-sm font-medium text-slate-600">{t("profile.gender")}</legend>
+              <legend className="text-sm font-medium text-ink-soft">{t("profile.gender")}</legend>
               <div className="flex flex-wrap gap-2">
                 {GENDERS.map((g) => (
                   <Chip key={g} active={form.gender === g} onClick={() => set({ gender: g })}>
@@ -177,7 +178,7 @@ export default function ProfilePage() {
               </div>
             </fieldset>
             <fieldset className="space-y-2">
-              <legend className="text-sm font-medium text-slate-600">{t("profile.interestedIn")}</legend>
+              <legend className="text-sm font-medium text-ink-soft">{t("profile.interestedIn")}</legend>
               <div className="flex flex-wrap gap-2">
                 {GENDERS.map((g) => (
                   <Chip key={g} active={form.interestedIn.includes(g)} onClick={() => set({ interestedIn: toggle(form.interestedIn, g, GENDERS.length) })}>
@@ -188,7 +189,7 @@ export default function ProfilePage() {
             </fieldset>
             <div className="space-y-2">
               <label className={`block space-y-1 transition-opacity ${form.worldwide ? "opacity-40" : ""}`}>
-                <span className="text-sm font-medium text-slate-600">{t("profile.maxDistance", { km: form.maxDistanceKm })}</span>
+                <span className="text-sm font-medium text-ink-soft">{t("profile.maxDistance", { km: form.maxDistanceKm })}</span>
                 <input
                   type="range"
                   min={1}
@@ -199,7 +200,7 @@ export default function ProfilePage() {
                   className="w-full accent-brand-600"
                 />
               </label>
-              <label className="flex w-fit cursor-pointer items-center gap-2.5 text-sm font-medium text-slate-700">
+              <label className="flex w-fit cursor-pointer items-center gap-2.5 text-sm font-medium text-ink-soft">
                 <input type="checkbox" checked={form.worldwide} onChange={(e) => set({ worldwide: e.target.checked })} className="size-4.5 accent-brand-600" />
                 {t("profile.worldwide")}
               </label>
@@ -212,20 +213,22 @@ export default function ProfilePage() {
         <LanguageSelect signedIn />
       </Card>
 
+      <Appearance />
+
       <DeleteAccount />
-      <p className="flex justify-center gap-5 text-sm text-slate-500">
-        <Link href="/terms" className="hover:text-slate-900">
+      <p className="flex justify-center gap-5 text-sm text-muted">
+        <Link href="/terms" className="hover:text-ink">
           {t("legal.terms")}
         </Link>
-        <Link href="/privacy" className="hover:text-slate-900">
+        <Link href="/privacy" className="hover:text-ink">
           {t("legal.privacy")}
         </Link>
       </p>
 
       {/* Save bar */}
-      <div className="fixed inset-x-0 bottom-0 z-10 border-t border-brand-100 bg-white/90 backdrop-blur">
+      <div className="fixed inset-x-0 bottom-0 z-10 border-t border-line bg-surface/90 backdrop-blur">
         <div className="mx-auto flex max-w-2xl items-center gap-3 px-4 py-3">
-          <span role="status" className={`flex-1 text-sm ${status.error ? "font-medium text-red-700" : "text-slate-500"}`}>
+          <span role="status" className={`flex-1 text-sm ${status.error ? "font-medium text-red-700" : "text-muted"}`}>
             {status.text}
           </span>
           <button
@@ -243,6 +246,34 @@ export default function ProfilePage() {
   );
 }
 
+function Appearance() {
+  const t = useT();
+  const { mode, setMode } = useTheme();
+  const options = [
+    ["system", t("settings.themeSystem")],
+    ["light", t("settings.themeLight")],
+    ["dark", t("settings.themeDark")],
+  ];
+  return (
+    <Card title={t("settings.theme")}>
+      <div role="radiogroup" aria-label={t("settings.theme")} className="grid grid-cols-3 gap-1 rounded-2xl bg-surface-2 p-1">
+        {options.map(([value, label]) => (
+          <button
+            key={value}
+            type="button"
+            role="radio"
+            aria-checked={mode === value}
+            onClick={() => setMode(value)}
+            className={`rounded-xl px-3 py-2.5 text-sm font-medium transition ${mode === value ? "bg-surface text-ink shadow-sm ring-1 ring-line" : "text-muted hover:text-ink"}`}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+    </Card>
+  );
+}
+
 function Meter({ percent, next, onPreview }) {
   const t = useT();
   return (
@@ -255,11 +286,11 @@ function Meter({ percent, next, onPreview }) {
             {next && <span className="text-white/55"> · {t("profile.next", { item: t(next) })}</span>}
           </p>
         </div>
-        <button onClick={onPreview} className="shrink-0 rounded-full bg-white/15 px-4 py-2 text-sm font-semibold ring-1 ring-white/30 hover:bg-white/25">
+        <button onClick={onPreview} className="shrink-0 rounded-full bg-surface/15 px-4 py-2 text-sm font-semibold ring-1 ring-white/30 hover:bg-surface/25">
           {t("swipe.viewProfile")}
         </button>
       </div>
-      <div className="mt-4 h-2.5 overflow-hidden rounded-full bg-white/15" role="progressbar" aria-valuenow={percent} aria-valuemin={0} aria-valuemax={100}>
+      <div className="mt-4 h-2.5 overflow-hidden rounded-full bg-surface/15" role="progressbar" aria-valuenow={percent} aria-valuemin={0} aria-valuemax={100}>
         <div className="h-full rounded-full bg-linear-to-r from-[#ff5c8a] to-rose transition-[width] duration-500" style={{ width: `${percent}%` }} />
       </div>
     </section>
@@ -273,7 +304,7 @@ function PromptsEditor({ prompts, onChange }) {
   return (
     <div className="space-y-3">
       {prompts.map((p, i) => (
-        <div key={i} className="rounded-2xl bg-blush p-4">
+        <div key={i} className="rounded-2xl bg-tint p-4">
           <div className="flex items-center gap-2">
             <select
               value={p.key}
@@ -287,7 +318,7 @@ function PromptsEditor({ prompts, onChange }) {
                 </option>
               ))}
             </select>
-            <button type="button" onClick={() => onChange(prompts.filter((_, j) => j !== i))} className="rounded-full p-1.5 text-plum/50 hover:bg-white hover:text-plum" aria-label={t("profile.remove")}>
+            <button type="button" onClick={() => onChange(prompts.filter((_, j) => j !== i))} className="rounded-full p-1.5 text-ink/50 hover:bg-surface hover:text-ink" aria-label={t("profile.remove")}>
               <XIcon className="size-4" />
             </button>
           </div>
@@ -297,9 +328,9 @@ function PromptsEditor({ prompts, onChange }) {
             maxLength={PROMPT_MAX_LENGTH}
             rows={2}
             placeholder={t("profile.answerPlaceholder")}
-            className="mt-2 w-full resize-none rounded-xl bg-white px-3 py-2.5 text-lg font-medium text-plum outline-none ring-1 ring-petal placeholder:font-normal placeholder:text-plum/35 focus:ring-2 focus:ring-rose/50"
+            className="mt-2 w-full resize-none rounded-xl bg-surface px-3 py-2.5 text-lg font-medium text-ink outline-none ring-1 ring-line placeholder:font-normal placeholder:text-ink/35 focus:ring-2 focus:ring-rose/50"
           />
-          <p className="mt-1 text-end text-xs text-plum/40">
+          <p className="mt-1 text-end text-xs text-ink/40">
             {p.answer.length}/{PROMPT_MAX_LENGTH}
           </p>
         </div>
@@ -308,7 +339,7 @@ function PromptsEditor({ prompts, onChange }) {
         <button
           type="button"
           onClick={() => onChange([...prompts, { key: PROMPTS.find((k) => !used.includes(k)), answer: "" }])}
-          className="flex w-full items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-petal py-4 font-semibold text-rose hover:border-rose hover:bg-blush"
+          className="flex w-full items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-line py-4 font-semibold text-rose hover:border-rose hover:bg-tint"
         >
           + {t("profile.choosePrompt")}
         </button>
@@ -325,7 +356,7 @@ function LanguagesEditor({ languages, onChange }) {
       {languages.map((code) => (
         <span key={code} className="flex items-center gap-1 rounded-full bg-brand-600 py-1.5 ps-4 pe-2 text-sm font-medium text-white">
           {LANGUAGES.find((l) => l.code === code)?.name ?? code}
-          <button type="button" onClick={() => onChange(languages.filter((c) => c !== code))} className="rounded-full p-1 hover:bg-white/20" aria-label={t("profile.remove")}>
+          <button type="button" onClick={() => onChange(languages.filter((c) => c !== code))} className="rounded-full p-1 hover:bg-surface/20" aria-label={t("profile.remove")}>
             <XIcon className="size-3" />
           </button>
         </span>
@@ -334,7 +365,7 @@ function LanguagesEditor({ languages, onChange }) {
         <select
           value=""
           onChange={(e) => e.target.value && onChange([...languages, e.target.value])}
-          className="rounded-full border border-dashed border-slate-300 bg-white px-4 py-1.5 text-sm text-slate-600 outline-none hover:border-brand-500"
+          className="rounded-full border border-dashed border-line bg-surface px-4 py-1.5 text-sm text-ink-soft outline-none hover:border-brand-500"
           aria-label={t("profile.languages")}
         >
           <option value="">+</option>
@@ -356,7 +387,7 @@ function Preview({ person, onClose }) {
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm" onClick={onClose} role="dialog" aria-modal="true">
       <div className="card-size relative" onClick={(e) => e.stopPropagation()}>
         <ProfileCard person={person} expanded={expanded} onExpand={setExpanded} />
-        <button onClick={onClose} className="absolute -top-12 end-0 rounded-full bg-white/15 p-2.5 text-white hover:bg-white/25" aria-label={t("swipe.close")}>
+        <button onClick={onClose} className="absolute -top-12 end-0 rounded-full bg-surface/15 p-2.5 text-white hover:bg-surface/25" aria-label={t("swipe.close")}>
           <XIcon className="size-5" />
         </button>
       </div>
@@ -366,9 +397,9 @@ function Preview({ person, onClose }) {
 
 function Card({ title, hint, children }) {
   return (
-    <section className="rounded-3xl bg-white p-6 shadow-sm ring-1 ring-brand-100">
-      {title && <h2 className="text-lg font-semibold text-slate-900">{title}</h2>}
-      {hint && <p className="mt-0.5 text-sm text-slate-500">{hint}</p>}
+    <section className="rounded-3xl bg-surface p-6 shadow-sm ring-1 ring-line">
+      {title && <h2 className="text-lg font-semibold text-ink">{title}</h2>}
+      {hint && <p className="mt-0.5 text-sm text-muted">{hint}</p>}
       <div className={title ? "mt-4" : ""}>{children}</div>
     </section>
   );
@@ -382,7 +413,7 @@ function Chip({ active, disabled, onClick, children }) {
       disabled={disabled}
       aria-pressed={active}
       className={`rounded-full px-4 py-2 text-sm font-medium ring-1 transition ${
-        active ? "bg-brand-600 text-white ring-brand-600" : "bg-white ring-slate-200 hover:bg-slate-50 disabled:opacity-40 disabled:hover:bg-white"
+        active ? "bg-brand-600 text-white ring-brand-600" : "bg-surface ring-line hover:bg-surface-2 disabled:opacity-40 disabled:hover:bg-surface"
       }`}
     >
       {children}

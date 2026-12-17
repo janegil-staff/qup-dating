@@ -89,7 +89,11 @@
     "block": "屏蔽"
   },
   "settings": {
-    "language": "语言"
+    "language": "语言",
+    "theme": "外观",
+    "themeSystem": "自动",
+    "themeLight": "浅色",
+    "themeDark": "深色"
   },
   "errors": {
     "generic": "出了点问题，请重试。",

@@ -89,7 +89,11 @@
     "block": "Blokker"
   },
   "settings": {
-    "language": "Språk"
+    "language": "Språk",
+    "theme": "Utseende",
+    "themeSystem": "Automatisk",
+    "themeLight": "Lyst",
+    "themeDark": "Mørkt"
   },
   "errors": {
     "generic": "Noe gikk galt. Prøv igjen.",

@@ -8,6 +8,7 @@ import { useT } from "@/lib/i18n-client";
 import { api } from "@/lib/api";
 import { LanguageSelect } from "@/components/LanguageSelect";
 import { MeContext } from "@/lib/me";
+import { ThemeProvider } from "@/lib/theme";
 import { RealtimeProvider, useRealtimeContext } from "@/lib/realtime";
 
 // Signed-in area: loads the user once, sends visitors without a session to /sign-in
@@ -29,7 +30,12 @@ export default function AppLayout({ children }) {
     router.replace("/");
   }, [router]);
 
-  if (!me) return <div className="flex min-h-dvh items-center justify-center text-slate-400">…</div>;
+  if (!me)
+    return (
+      <ThemeProvider className="flex items-center justify-center text-muted">
+        <span>…</span>
+      </ThemeProvider>
+    );
 
   const tabs = [
     { href: "/discover", label: t("nav.discover") },
@@ -40,9 +46,10 @@ export default function AppLayout({ children }) {
   ];
 
   return (
+    <ThemeProvider>
     <MeContext.Provider value={{ me, setMe }}>
       <RealtimeProvider me={me}>
-      <header className="sticky top-0 z-10 border-b border-brand-100 bg-white/90 backdrop-blur">
+      <header className="sticky top-0 z-10 border-b border-line bg-surface/90 backdrop-blur">
         <div className="mx-auto flex max-w-3xl items-center gap-2 px-3 py-3 sm:gap-4 sm:px-4">
           <Link href="/discover" className="shrink-0 whitespace-nowrap font-extrabold text-brand-600">
             ♥ Qup
@@ -53,7 +60,7 @@ export default function AppLayout({ children }) {
                 key={tab.href}
                 href={tab.href}
                 className={`flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-medium ${
-                  pathname.startsWith(tab.href) ? "bg-brand-600 text-white" : "text-slate-600 hover:bg-brand-50"
+                  pathname.startsWith(tab.href) ? "bg-brand-600 text-white" : "text-ink-soft hover:bg-tint"
                 }`}
               >
                 {tab.label}
@@ -65,7 +72,7 @@ export default function AppLayout({ children }) {
           <div className="hidden sm:block">
             <LanguageSelect signedIn />
           </div>
-          <button onClick={signOut} className="shrink-0 whitespace-nowrap text-sm text-slate-500 hover:text-slate-900">
+          <button onClick={signOut} className="shrink-0 whitespace-nowrap text-sm text-muted hover:text-ink">
             {t("auth.signOut")}
           </button>
         </div>
@@ -74,6 +81,7 @@ export default function AppLayout({ children }) {
         <main className={pathname.startsWith("/discover") ? "" : "mx-auto max-w-3xl px-4 py-6"}>{children}</main>
       </RealtimeProvider>
     </MeContext.Provider>
+    </ThemeProvider>
   );
 }
 
@@ -82,7 +90,7 @@ function LikesBadge({ active }) {
   const likes = useRealtimeContext()?.likes ?? 0;
   if (!likes) return null;
   return (
-    <span className={`min-w-5 rounded-full px-1.5 text-center text-xs font-bold tabular-nums ${active ? "bg-white text-brand-600" : "bg-brand-600 text-white"}`}>
+    <span className={`min-w-5 rounded-full px-1.5 text-center text-xs font-bold tabular-nums ${active ? "bg-surface text-brand-600" : "bg-brand-600 text-white"}`}>
       {likes > 99 ? "99+" : likes}
     </span>
   );

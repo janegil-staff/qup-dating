@@ -9,6 +9,7 @@ import { GOALS, INTERESTS } from "@qup-dating/shared/profile-options";
 import { LANGUAGES } from "@qup-dating/shared/languages";
 import { useT } from "../lib/i18n";
 import { colors, fonts, gradients } from "../lib/theme";
+import { useColors, useStyles } from "../lib/themeMode";
 
 const languageName = (code) => LANGUAGES.find((l) => l.code === code)?.name ?? code;
 
@@ -119,6 +120,8 @@ function Glass({ text, icon, subtle }) {
 /** The whole profile, Hinge-style: prompts as big quotes with more photos between them. */
 export function ProfileDetails({ person, footer, onClose }) {
   const t = useT();
+  const c = useColors();
+  const d = useStyles(makeDetailStyles);
   const extra = (person.photos ?? []).slice(1);
   const prompts = person.prompts ?? [];
   const blocks = [];
@@ -133,7 +136,7 @@ export function ProfileDetails({ person, footer, onClose }) {
   ].filter(Boolean);
 
   return (
-    <ScrollView style={{ flex: 1, backgroundColor: colors.white }} contentContainerStyle={{ paddingBottom: 40 }}>
+    <ScrollView style={{ flex: 1, backgroundColor: c.surface }} contentContainerStyle={{ paddingBottom: 40 }}>
       <View style={styles.detailPhoto}>
         <Photo src={person.photos?.[0]} name={person.name} />
         {onClose && (
@@ -145,31 +148,31 @@ export function ProfileDetails({ person, footer, onClose }) {
       <View style={styles.details}>
         <View>
           <Text style={styles.nameLine}>
-            <Text style={[styles.name, { color: colors.plum, fontSize: 30 }]}>{person.name} </Text>
-            <Text style={[styles.age, { color: colors.muted, fontSize: 24 }]}>{person.age}</Text>
+            <Text style={[styles.name, { color: c.ink, fontSize: 30 }]}>{person.name} </Text>
+            <Text style={[styles.age, { color: c.muted, fontSize: 24 }]}>{person.age}</Text>
           </Text>
-          {person.distanceKm != null && <Text style={styles.distance}>{t("profile.distanceAway", { km: person.distanceKm })}</Text>}
+          {person.distanceKm != null && <Text style={[styles.distance, d.distance]}>{t("profile.distanceAway", { km: person.distanceKm })}</Text>}
         </View>
 
         {person.goal && (
           <Section label={t("profile.goal")}>
-            <Text style={styles.goal}>
+            <Text style={[styles.goal, d.goal]}>
               {GOALS[person.goal]} {t(`goal.${person.goal}`)}
             </Text>
           </Section>
         )}
         {!!person.bio && (
           <Section label={t("profile.bio")}>
-            <Text style={styles.body}>{person.bio}</Text>
+            <Text style={[styles.body, d.body]}>{person.bio}</Text>
           </Section>
         )}
         {basics.length > 0 && (
           <Section label={t("profile.basics")}>
             <View style={styles.chips}>
               {basics.map((b) => (
-                <View key={b.text} style={styles.pill}>
+                <View key={b.text} style={[styles.pill, d.pill]}>
                   <Ionicons name={b.icon} size={15} color={colors.rose} />
-                  <Text style={styles.pillText}>{b.text}</Text>
+                  <Text style={[styles.pillText, d.pillText]}>{b.text}</Text>
                 </View>
               ))}
             </View>
@@ -177,9 +180,9 @@ export function ProfileDetails({ person, footer, onClose }) {
         )}
         {blocks.map((b, i) =>
           b.type === "prompt" ? (
-            <View key={`p${i}`} style={styles.prompt}>
+            <View key={`p${i}`} style={[styles.prompt, d.prompt]}>
               <Text style={styles.promptQ}>{t(`prompt.${b.key}`)}</Text>
-              <Text style={styles.promptA}>{b.answer}</Text>
+              <Text style={[styles.promptA, d.promptA]}>{b.answer}</Text>
             </View>
           ) : (
             <Image key={`f${i}`} source={{ uri: b.src }} style={styles.extraPhoto} />
@@ -189,8 +192,8 @@ export function ProfileDetails({ person, footer, onClose }) {
           <Section label={t("profile.interests")}>
             <View style={styles.chips}>
               {person.interests.map((key) => (
-                <View key={key} style={[styles.pill, styles.pillOutline]}>
-                  <Text style={styles.pillText}>
+                <View key={key} style={[styles.pill, d.pill, styles.pillOutline, d.pillOutline]}>
+                  <Text style={[styles.pillText, d.pillText]}>
                     {INTERESTS[key]} {t(`interest.${key}`)}
                   </Text>
                 </View>
@@ -205,9 +208,10 @@ export function ProfileDetails({ person, footer, onClose }) {
 }
 
 function Section({ label, children }) {
+  const d = useStyles(makeDetailStyles);
   return (
-    <View style={styles.section}>
-      <Text style={styles.sectionLabel}>{label}</Text>
+    <View style={[styles.section, d.section]}>
+      <Text style={[styles.sectionLabel, d.sectionLabel]}>{label}</Text>
       {children}
     </View>
   );
@@ -258,3 +262,17 @@ const styles = StyleSheet.create({
 
 const stampStyles = { like: styles.stampLike, pass: styles.stampPass, superlike: styles.stampSuper };
 const stampColors = { like: colors.like, pass: colors.rose, superlike: colors.superLike };
+
+// The parts of the full profile that follow the light/dark theme
+const makeDetailStyles = (c) => ({
+  distance: { color: c.muted },
+  section: { borderColor: c.line },
+  sectionLabel: { color: c.muted },
+  goal: { color: c.ink },
+  body: { color: c.ink },
+  pill: { backgroundColor: c.tint },
+  pillOutline: { backgroundColor: c.surface, borderColor: c.line },
+  pillText: { color: c.ink },
+  prompt: { backgroundColor: c.tint },
+  promptA: { color: c.ink },
+});

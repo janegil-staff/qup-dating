@@ -11,10 +11,16 @@ import { useAuth } from "../../lib/auth";
 import { useRealtime } from "../../lib/realtime";
 import { colors, fonts, gradients } from "../../lib/theme";
 import { Avatar } from "../../components/Avatar";
+import { useColors, useStyles } from "../../lib/themeMode";
 
-const OnlineDot = ({ size = 14, style }) => <View style={[styles.dot, { width: size, height: size, borderRadius: size / 2 }, style]} />;
+function OnlineDot({ size = 14, style }) {
+  const styles = useStyles(makeStyles);
+  return <View style={[styles.dot, { width: size, height: size, borderRadius: size / 2 }, style]} />;
+}
 
 export default function Matches() {
+  const c = useColors();
+  const styles = useStyles(makeStyles);
   const { t, locale } = useI18n();
   const { api } = useAuth();
   const [matches, setMatches] = useState(null);
@@ -87,7 +93,7 @@ export default function Matches() {
           )
         }
         renderItem={({ item: m }) => (
-          <Pressable onPress={() => open(m.id)} style={({ pressed }) => [styles.row, pressed && { backgroundColor: colors.petal + "55" }]}>
+          <Pressable onPress={() => open(m.id)} style={({ pressed }) => [styles.row, pressed && { backgroundColor: c.tint + "55" }]}>
             <View>
               <Avatar person={m.person} size={58} />
               {m.person.online && <OnlineDot style={{ position: "absolute", bottom: 1, end: 1 }} />}
@@ -100,7 +106,7 @@ export default function Matches() {
                 <Text style={[styles.time, m.unread > 0 && { color: colors.rose, fontFamily: fonts.semibold }]}>{timeAgo(m.lastMessage.createdAt, locale)}</Text>
               </View>
               <View style={styles.rowTop}>
-                <Text numberOfLines={1} style={[styles.preview, m.unread > 0 && { color: colors.plum, fontFamily: fonts.medium }]}>
+                <Text numberOfLines={1} style={[styles.preview, m.unread > 0 && { color: c.ink, fontFamily: fonts.medium }]}>
                   {m.lastMessage.mine ? "✓ " : ""}
                   {m.lastMessage.text}
                 </Text>
@@ -118,23 +124,23 @@ export default function Matches() {
   );
 }
 
-const styles = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: colors.blush },
-  title: { fontFamily: fonts.bold, fontSize: 28, color: colors.plum, textAlign: "center", paddingVertical: 12 },
-  section: { fontFamily: fonts.semibold, fontSize: 14, color: colors.muted, paddingHorizontal: 16, marginBottom: 10 },
+const makeStyles = (c) => ({
+  screen: { flex: 1, backgroundColor: c.canvas },
+  title: { fontFamily: fonts.bold, fontSize: 28, color: c.ink, textAlign: "center", paddingVertical: 12 },
+  section: { fontFamily: fonts.semibold, fontSize: 14, color: c.muted, paddingHorizontal: 16, marginBottom: 10 },
   fresh: { width: 78, alignItems: "center", gap: 6 },
   ring: { width: 78, height: 78, borderRadius: 39, alignItems: "center", justifyContent: "center" },
-  ringInner: { width: 72, height: 72, borderRadius: 36, backgroundColor: colors.white, alignItems: "center", justifyContent: "center" },
-  freshName: { fontFamily: fonts.medium, fontSize: 13, color: colors.plum },
-  dot: { backgroundColor: "#10b981", borderWidth: 2.5, borderColor: colors.white },
+  ringInner: { width: 72, height: 72, borderRadius: 36, backgroundColor: c.surface, alignItems: "center", justifyContent: "center" },
+  freshName: { fontFamily: fonts.medium, fontSize: 13, color: c.ink },
+  dot: { backgroundColor: "#10b981", borderWidth: 2.5, borderColor: c.surface },
   row: { flexDirection: "row", alignItems: "center", gap: 14, paddingHorizontal: 16, paddingVertical: 11 },
   rowTop: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 10 },
-  name: { flex: 1, fontSize: 17, fontFamily: fonts.semibold, color: colors.plum },
-  time: { fontSize: 12, fontFamily: fonts.regular, color: colors.muted },
-  preview: { flex: 1, fontSize: 14, fontFamily: fonts.regular, color: colors.muted },
+  name: { flex: 1, fontSize: 17, fontFamily: fonts.semibold, color: c.ink },
+  time: { fontSize: 12, fontFamily: fonts.regular, color: c.muted },
+  preview: { flex: 1, fontSize: 14, fontFamily: fonts.regular, color: c.muted },
   badge: { minWidth: 22, height: 22, borderRadius: 11, paddingHorizontal: 6, backgroundColor: colors.rose, alignItems: "center", justifyContent: "center" },
   badgeText: { color: colors.white, fontFamily: fonts.bold, fontSize: 12 },
   emptyBox: { flex: 1, alignItems: "center", justifyContent: "center", padding: 32, gap: 18 },
-  emptyIcon: { width: 80, height: 80, borderRadius: 40, backgroundColor: colors.petal, alignItems: "center", justifyContent: "center" },
-  empty: { textAlign: "center", color: colors.muted, fontFamily: fonts.regular, fontSize: 17 },
+  emptyIcon: { width: 80, height: 80, borderRadius: 40, backgroundColor: c.tint, alignItems: "center", justifyContent: "center" },
+  empty: { textAlign: "center", color: c.muted, fontFamily: fonts.regular, fontSize: 17 },
 });

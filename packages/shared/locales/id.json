@@ -89,7 +89,11 @@
     "block": "Blokir"
   },
   "settings": {
-    "language": "Bahasa"
+    "language": "Bahasa",
+    "theme": "Tampilan",
+    "themeSystem": "Otomatis",
+    "themeLight": "Terang",
+    "themeDark": "Gelap"
   },
   "errors": {
     "generic": "Terjadi kesalahan. Silakan coba lagi.",

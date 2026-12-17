@@ -38,16 +38,16 @@ export default function MatchesPage() {
     setMatches((list) => list?.map((m) => (m.person.id === userId ? { ...m, person: { ...m.person, online, lastActiveAt } } : m)))
   );
 
-  if (!matches) return <p className="py-20 text-center text-slate-400">…</p>;
+  if (!matches) return <p className="py-20 text-center text-muted">…</p>;
 
   const fresh = matches.filter((m) => !m.lastMessage);
   const chats = matches.filter((m) => m.lastMessage);
 
   if (!matches.length)
     return (
-      <div className="flex flex-col items-center gap-4 rounded-3xl bg-white p-10 text-center shadow">
-        <span className="flex size-16 items-center justify-center rounded-full bg-brand-100 text-3xl text-brand-600">♥</span>
-        <p className="text-slate-500">{t("chat.empty")}</p>
+      <div className="flex flex-col items-center gap-4 rounded-3xl bg-surface p-10 text-center shadow">
+        <span className="flex size-16 items-center justify-center rounded-full bg-tint text-3xl text-brand-600">♥</span>
+        <p className="text-muted">{t("chat.empty")}</p>
       </div>
     );
 
@@ -55,13 +55,13 @@ export default function MatchesPage() {
     <div className="space-y-8">
       {fresh.length > 0 && (
         <section>
-          <h2 className="mb-3 text-sm font-semibold text-slate-500">{t("chat.newMatches")}</h2>
+          <h2 className="mb-3 text-sm font-semibold text-muted">{t("chat.newMatches")}</h2>
           <ul className="-mx-4 flex gap-4 overflow-x-auto px-4 pb-2">
             {fresh.map((m) => (
               <li key={m.id} className="shrink-0">
                 <Link href={`/matches/${m.id}`} className="group flex w-20 flex-col items-center gap-2">
                   <span className="relative rounded-full bg-gradient-to-br from-[#ff4f86] to-[#ec1c5c] p-[3px] transition group-hover:scale-105">
-                    <span className="block rounded-full bg-white p-[2px]">
+                    <span className="block rounded-full bg-surface p-[2px]">
                       <span className="block size-16 overflow-hidden rounded-full">
                         <Avatar person={m.person} size="lg" />
                       </span>
@@ -78,11 +78,11 @@ export default function MatchesPage() {
 
       {chats.length > 0 && (
         <section>
-          <h2 className="mb-3 text-sm font-semibold text-slate-500">{t("chat.messages")}</h2>
-          <ul className="divide-y divide-brand-100 overflow-hidden rounded-3xl bg-white shadow-sm">
+          <h2 className="mb-3 text-sm font-semibold text-muted">{t("chat.messages")}</h2>
+          <ul className="divide-y divide-brand-100 overflow-hidden rounded-3xl bg-surface shadow-sm">
             {chats.map((m) => (
               <li key={m.id}>
-                <Link href={`/matches/${m.id}`} className="flex items-center gap-4 px-4 py-3.5 transition hover:bg-brand-50">
+                <Link href={`/matches/${m.id}`} className="flex items-center gap-4 px-4 py-3.5 transition hover:bg-tint">
                   <span className="relative shrink-0">
                     <span className="block size-14 overflow-hidden rounded-full">
                       <Avatar person={m.person} size="lg" />
@@ -92,13 +92,13 @@ export default function MatchesPage() {
                   <span className="min-w-0 flex-1">
                     <span className="flex items-baseline justify-between gap-3">
                       <span className={`truncate ${m.unread ? "font-bold" : "font-semibold"}`}>{m.person.name}</span>
-                      <span className={`shrink-0 text-xs ${m.unread ? "font-semibold text-brand-600" : "text-slate-400"}`}>
+                      <span className={`shrink-0 text-xs ${m.unread ? "font-semibold text-brand-600" : "text-muted"}`}>
                         {timeAgo(m.lastMessage.createdAt, locale)}
                       </span>
                     </span>
                     <span className="mt-0.5 flex items-center justify-between gap-3">
-                      <span className={`truncate text-sm ${m.unread ? "font-medium text-slate-900" : "text-slate-500"}`}>
-                        {m.lastMessage.mine && <span className="text-slate-400">✓ </span>}
+                      <span className={`truncate text-sm ${m.unread ? "font-medium text-ink" : "text-muted"}`}>
+                        {m.lastMessage.mine && <span className="text-muted">✓ </span>}
                         {m.lastMessage.text}
                       </span>
                       {m.unread > 0 && (

@@ -89,7 +89,11 @@
     "block": "차단"
   },
   "settings": {
-    "language": "언어"
+    "language": "언어",
+    "theme": "화면 모드",
+    "themeSystem": "자동",
+    "themeLight": "라이트",
+    "themeDark": "다크"
   },
   "errors": {
     "generic": "문제가 발생했어요. 다시 시도해 주세요.",

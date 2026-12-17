@@ -7,14 +7,17 @@ import { LANGUAGES } from "@qup-dating/shared/languages";
 import { useI18n } from "../lib/i18n";
 import { useAuth } from "../lib/auth";
 import { colors, fonts } from "../lib/theme";
+import { useColors, useStyles } from "../lib/themeMode";
 
 // Each language is shown in its own script (日本語, العربية …)
 export function LanguagePicker({ light = false, compact = false }) {
+  const c = useColors();
+  const styles = useStyles(makeStyles);
   const { locale, setLocale, t } = useI18n();
   const { api, me, setMe } = useAuth();
   const [open, setOpen] = useState(false);
   const current = LANGUAGES.find((l) => l.code === locale);
-  const tint = light ? colors.white : colors.plum;
+  const tint = light ? colors.white : c.ink;
 
   const choose = async (code) => {
     setOpen(false);
@@ -34,11 +37,11 @@ export function LanguagePicker({ light = false, compact = false }) {
         <Ionicons name="chevron-down" size={14} color={tint} />
       </Pressable>
       <Modal visible={open} animationType="slide" presentationStyle="pageSheet" onRequestClose={() => setOpen(false)}>
-        <SafeAreaView style={{ flex: 1, backgroundColor: colors.blush }}>
+        <SafeAreaView style={{ flex: 1, backgroundColor: c.tint }}>
           <View style={styles.header}>
             <Text style={styles.title}>{t("settings.language")}</Text>
             <Pressable onPress={() => setOpen(false)} hitSlop={10}>
-              <Ionicons name="close" size={26} color={colors.muted} />
+              <Ionicons name="close" size={26} color={c.muted} />
             </Pressable>
           </View>
           <FlatList
@@ -61,15 +64,15 @@ export function LanguagePicker({ light = false, compact = false }) {
   );
 }
 
-const styles = StyleSheet.create({
+const makeStyles = (c) => ({
   button: { flexDirection: "row", alignItems: "center", gap: 6, borderRadius: 999, paddingHorizontal: 14, paddingVertical: 9, alignSelf: "flex-start" },
   compact: { paddingHorizontal: 10, paddingVertical: 6, alignSelf: "auto" },
   light: { backgroundColor: "rgba(255,255,255,0.18)", borderWidth: 1, borderColor: "rgba(255,255,255,0.5)" },
-  dark: { backgroundColor: colors.white, borderWidth: 1, borderColor: colors.border },
+  dark: { backgroundColor: c.surface, borderWidth: 1, borderColor: c.line },
   buttonText: { fontSize: 15, fontFamily: fonts.medium },
   header: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", padding: 20 },
-  title: { fontSize: 24, fontFamily: fonts.bold, color: colors.plum },
+  title: { fontSize: 24, fontFamily: fonts.bold, color: c.ink },
   row: { flexDirection: "row", justifyContent: "space-between", alignItems: "center", paddingHorizontal: 16, paddingVertical: 14, borderRadius: 14, marginBottom: 4 },
-  rowActive: { backgroundColor: colors.white },
-  rowText: { fontSize: 17, fontFamily: fonts.regular, color: colors.plum },
+  rowActive: { backgroundColor: c.surface },
+  rowText: { fontSize: 17, fontFamily: fonts.regular, color: c.ink },
 });

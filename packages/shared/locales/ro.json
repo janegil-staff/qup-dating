@@ -89,7 +89,11 @@
     "block": "Blochează"
   },
   "settings": {
-    "language": "Limbă"
+    "language": "Limbă",
+    "theme": "Aspect",
+    "themeSystem": "Automat",
+    "themeLight": "Luminos",
+    "themeDark": "Întunecat"
   },
   "errors": {
     "generic": "Ceva n-a mers bine. Încearcă din nou.",

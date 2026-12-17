@@ -89,7 +89,11 @@
     "block": "Engelle"
   },
   "settings": {
-    "language": "Dil"
+    "language": "Dil",
+    "theme": "Görünüm",
+    "themeSystem": "Otomatik",
+    "themeLight": "Açık",
+    "themeDark": "Koyu"
   },
   "errors": {
     "generic": "Bir şeyler ters gitti. Lütfen tekrar dene.",

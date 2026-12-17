@@ -12,10 +12,13 @@ import { useAuth } from "../../lib/auth";
 import { useRealtime, useRealtimeContext } from "../../lib/realtime";
 import { colors, fonts, gradients, shadow } from "../../lib/theme";
 import { ProfileDetails } from "../../components/ProfileCard";
+import { useColors, useStyles } from "../../lib/themeMode";
 
 const align = { textAlign: I18nManager.isRTL ? "right" : "left" };
 
 export default function Likes() {
+  const c = useColors();
+  const styles = useStyles(makeStyles);
   const t = useT();
   const { api } = useAuth();
   const realtime = useRealtimeContext();
@@ -132,11 +135,11 @@ export default function Likes() {
   );
 }
 
-const styles = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: colors.blush },
+const makeStyles = (c) => ({
+  screen: { flex: 1, backgroundColor: c.canvas },
   header: { paddingHorizontal: 16, paddingTop: 10, paddingBottom: 12 },
-  title: { fontFamily: fonts.bold, fontSize: 28, color: colors.plum },
-  subtitle: { fontFamily: fonts.regular, fontSize: 15, color: colors.muted, marginTop: 2 },
+  title: { fontFamily: fonts.bold, fontSize: 28, color: c.ink },
+  subtitle: { fontFamily: fonts.regular, fontSize: 15, color: c.muted, marginTop: 2 },
   grid: { paddingHorizontal: 12, paddingBottom: 24, gap: 10 },
   tile: { flex: 1, aspectRatio: 3 / 4, borderRadius: 22, overflow: "hidden", backgroundColor: colors.plum },
   superBadge: { position: "absolute", top: 10, start: 10, flexDirection: "row", alignItems: "center", gap: 4, backgroundColor: colors.superLike, borderRadius: 999, paddingHorizontal: 8, paddingVertical: 4 },
@@ -148,10 +151,10 @@ const styles = StyleSheet.create({
   tileActions: { position: "absolute", left: 10, right: 10, bottom: 10, flexDirection: "row", gap: 8 },
   tileButton: { flex: 1, height: 36, borderRadius: 18, alignItems: "center", justifyContent: "center" },
   emptyBox: { flex: 1, alignItems: "center", justifyContent: "center", padding: 32, gap: 16 },
-  emptyIcon: { width: 80, height: 80, borderRadius: 40, backgroundColor: colors.petal, alignItems: "center", justifyContent: "center" },
-  empty: { textAlign: "center", color: colors.muted, fontFamily: fonts.regular, fontSize: 16, lineHeight: 23 },
+  emptyIcon: { width: 80, height: 80, borderRadius: 40, backgroundColor: c.tint, alignItems: "center", justifyContent: "center" },
+  empty: { textAlign: "center", color: c.muted, fontFamily: fonts.regular, fontSize: 16, lineHeight: 23 },
   detailActions: { position: "absolute", bottom: 28, left: 0, right: 0, flexDirection: "row", justifyContent: "center", gap: 24 },
   round: { alignItems: "center", justifyContent: "center", borderRadius: 999 },
-  pass: { width: 58, height: 58, backgroundColor: colors.white },
+  pass: { width: 58, height: 58, backgroundColor: c.surface },
   like: { width: 66, height: 66 },
 });

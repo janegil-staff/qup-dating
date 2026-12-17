@@ -89,7 +89,11 @@
     "block": "مسدود کردن"
   },
   "settings": {
-    "language": "زبان"
+    "language": "زبان",
+    "theme": "ظاهر",
+    "themeSystem": "خودکار",
+    "themeLight": "روشن",
+    "themeDark": "تیره"
   },
   "errors": {
     "generic": "مشکلی پیش آمد. دوباره تلاش کن.",

@@ -89,7 +89,11 @@
     "block": "Блокирай"
   },
   "settings": {
-    "language": "Език"
+    "language": "Език",
+    "theme": "Облик",
+    "themeSystem": "Автоматично",
+    "themeLight": "Светъл",
+    "themeDark": "Тъмен"
   },
   "errors": {
     "generic": "Нещо се обърка. Опитай отново.",

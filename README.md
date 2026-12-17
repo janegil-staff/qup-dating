@@ -118,6 +118,18 @@ they matched. Every decision can have a note that only admins see:
 
 Removing photos and banning close every open report about that person. The admin page is in English only.
 
+## Light and dark mode
+
+Profile → Appearance: Automatic (follows the phone or computer), Light or Dark, saved on the device. The
+signed-in screens use theme colors instead of fixed ones:
+
+- Website: `bg-canvas`, `bg-surface`, `bg-surface-2`, `bg-tint`, `border-line`, `text-ink`, `text-ink-soft`,
+  `text-muted` (values in `apps/web/src/app/globals.css`).
+- App: `const c = useColors()` and `const styles = useStyles(makeStyles)` with `makeStyles = (c) => ({ … })`
+  (`apps/mobile/src/lib/themeMode.jsx`).
+
+Discover's stage, the match screen, the landing and sign-in pages and the admin page look the same in both.
+
 ## Swiping
 
 Drag a card right to like, left to pass, or up to super like (or use the buttons; ← → work on the website).

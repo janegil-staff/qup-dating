@@ -89,7 +89,11 @@
     "block": "Αποκλεισμός"
   },
   "settings": {
-    "language": "Γλώσσα"
+    "language": "Γλώσσα",
+    "theme": "Εμφάνιση",
+    "themeSystem": "Αυτόματη",
+    "themeLight": "Φωτεινή",
+    "themeDark": "Σκοτεινή"
   },
   "errors": {
     "generic": "Κάτι πήγε στραβά. Δοκίμασε ξανά.",

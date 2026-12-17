@@ -13,11 +13,14 @@ import { useRealtime, useRealtimeContext } from "../../lib/realtime";
 import { clock } from "../../lib/time";
 import { colors, fonts, gradients } from "../../lib/theme";
 import { Avatar } from "../../components/Avatar";
+import { useColors, useStyles } from "../../lib/themeMode";
 
 const TYPING_IDLE_MS = 3000;
 
 /** New bubbles slide up softly. */
 function SlideIn({ children, style }) {
+  const c = useColors();
+  const styles = useStyles(makeStyles);
   const v = useRef(new Animated.Value(0)).current;
   useEffect(() => {
     Animated.timing(v, { toValue: 1, duration: 220, easing: Easing.out(Easing.cubic), useNativeDriver: true }).start();
@@ -26,6 +29,8 @@ function SlideIn({ children, style }) {
 }
 
 function TypingDots() {
+  const c = useColors();
+  const styles = useStyles(makeStyles);
   const dots = [useRef(new Animated.Value(0)).current, useRef(new Animated.Value(0)).current, useRef(new Animated.Value(0)).current];
   useEffect(() => {
     const anims = dots.map((d, i) =>
@@ -51,6 +56,8 @@ function TypingDots() {
 }
 
 export default function Chat() {
+  const c = useColors();
+  const styles = useStyles(makeStyles);
   const { t, locale } = useI18n();
   const { api } = useAuth();
   const realtime = useRealtimeContext();
@@ -177,7 +184,7 @@ export default function Chat() {
     <SafeAreaView style={styles.screen}>
       <View style={styles.header}>
         <Pressable onPress={() => router.back()} hitSlop={12}>
-          <Ionicons name={I18nManager.isRTL ? "arrow-forward" : "arrow-back"} size={26} color={colors.plum} />
+          <Ionicons name={I18nManager.isRTL ? "arrow-forward" : "arrow-back"} size={26} color={c.ink} />
         </Pressable>
         {person && (
           <View>
@@ -192,7 +199,7 @@ export default function Chat() {
           {!!status && <Text style={[styles.status, (otherTyping || person?.online) && { color: otherTyping ? colors.rose : "#059669" }]}>{status}</Text>}
         </View>
         <Pressable onPress={() => setMenu(!menu)} hitSlop={12} disabled={!person}>
-          <Ionicons name="ellipsis-horizontal" size={24} color={colors.plum} />
+          <Ionicons name="ellipsis-horizontal" size={24} color={c.ink} />
         </Pressable>
       </View>
       {menu && (
@@ -232,7 +239,7 @@ export default function Chat() {
             value={text}
             onChangeText={onType}
             placeholder={t("chat.placeholder")}
-            placeholderTextColor={colors.muted}
+            placeholderTextColor={c.muted}
             maxLength={2000}
             multiline
             style={styles.input}
@@ -248,27 +255,27 @@ export default function Chat() {
   );
 }
 
-const styles = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: colors.blush },
-  header: { flexDirection: "row", alignItems: "center", gap: 12, paddingHorizontal: 16, paddingVertical: 10, backgroundColor: colors.white, borderBottomWidth: 1, borderColor: colors.border },
+const makeStyles = (c) => ({
+  screen: { flex: 1, backgroundColor: c.canvas },
+  header: { flexDirection: "row", alignItems: "center", gap: 12, paddingHorizontal: 16, paddingVertical: 10, backgroundColor: c.surface, borderBottomWidth: 1, borderColor: c.line },
   onlineDot: { position: "absolute", bottom: 0, end: 0, width: 13, height: 13, borderRadius: 7, backgroundColor: "#10b981", borderWidth: 2, borderColor: colors.white },
-  headerName: { fontFamily: fonts.semibold, fontSize: 17, color: colors.plum },
-  status: { fontFamily: fonts.regular, fontSize: 12, color: colors.muted },
-  menu: { position: "absolute", top: 100, end: 16, zIndex: 10, flexDirection: "row", gap: 10, alignItems: "center", backgroundColor: colors.white, borderRadius: 14, paddingHorizontal: 16, paddingVertical: 12, elevation: 6, shadowColor: "#000", shadowOpacity: 0.15, shadowRadius: 12 },
+  headerName: { fontFamily: fonts.semibold, fontSize: 17, color: c.ink },
+  status: { fontFamily: fonts.regular, fontSize: 12, color: c.muted },
+  menu: { position: "absolute", top: 100, end: 16, zIndex: 10, flexDirection: "row", gap: 10, alignItems: "center", backgroundColor: c.surface, borderRadius: 14, paddingHorizontal: 16, paddingVertical: 12, elevation: 6, shadowColor: "#000", shadowOpacity: 0.15, shadowRadius: 12 },
   menuText: { fontFamily: fonts.medium, fontSize: 16, color: colors.danger },
-  day: { textAlign: "center", fontFamily: fonts.medium, fontSize: 12, color: colors.muted, marginTop: 14, marginBottom: 4 },
+  day: { textAlign: "center", fontFamily: fonts.medium, fontSize: 12, color: c.muted, marginTop: 14, marginBottom: 4 },
   bubble: { maxWidth: "80%", borderRadius: 22, paddingHorizontal: 16, paddingVertical: 10 },
   mine: { borderBottomEndRadius: 6 },
-  theirs: { backgroundColor: colors.white, borderBottomStartRadius: 6, borderWidth: 1, borderColor: colors.border },
-  bubbleText: { fontFamily: fonts.regular, fontSize: 16, lineHeight: 22, color: colors.plum },
-  time: { fontFamily: fonts.regular, fontSize: 11, color: colors.muted, marginTop: 3, marginHorizontal: 6 },
+  theirs: { backgroundColor: c.surface, borderBottomStartRadius: 6, borderWidth: 1, borderColor: c.line },
+  bubbleText: { fontFamily: fonts.regular, fontSize: 16, lineHeight: 22, color: c.ink },
+  time: { fontFamily: fonts.regular, fontSize: 11, color: c.muted, marginTop: 3, marginHorizontal: 6 },
   typingDot: { width: 8, height: 8, borderRadius: 4, backgroundColor: colors.rose },
   seen: { flexDirection: "row", alignItems: "center", justifyContent: "flex-end", gap: 5, marginTop: 4 },
-  seenText: { fontFamily: fonts.regular, fontSize: 11, color: colors.muted },
+  seenText: { fontFamily: fonts.regular, fontSize: 11, color: c.muted },
   hello: { flex: 1, alignItems: "center", justifyContent: "center", gap: 14, paddingVertical: 40 },
-  helloText: { fontFamily: fonts.medium, fontSize: 17, color: colors.muted, textAlign: "center" },
+  helloText: { fontFamily: fonts.medium, fontSize: 17, color: c.muted, textAlign: "center" },
   error: { color: colors.danger, paddingHorizontal: 16, fontFamily: fonts.medium },
-  composer: { flexDirection: "row", alignItems: "flex-end", gap: 10, paddingHorizontal: 12, paddingVertical: 10, backgroundColor: colors.white, borderTopWidth: 1, borderColor: colors.border },
-  input: { flex: 1, maxHeight: 120, backgroundColor: colors.blush, borderRadius: 24, paddingHorizontal: 18, paddingTop: 12, paddingBottom: 12, fontSize: 16, fontFamily: fonts.regular, color: colors.plum, textAlign: I18nManager.isRTL ? "right" : "left" },
+  composer: { flexDirection: "row", alignItems: "flex-end", gap: 10, paddingHorizontal: 12, paddingVertical: 10, backgroundColor: c.surface, borderTopWidth: 1, borderColor: c.line },
+  input: { flex: 1, maxHeight: 120, backgroundColor: c.tint, borderRadius: 24, paddingHorizontal: 18, paddingTop: 12, paddingBottom: 12, fontSize: 16, fontFamily: fonts.regular, color: c.ink, textAlign: I18nManager.isRTL ? "right" : "left" },
   send: { width: 46, height: 46, borderRadius: 23, alignItems: "center", justifyContent: "center" },
 });

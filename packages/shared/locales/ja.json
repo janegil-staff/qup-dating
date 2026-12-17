@@ -89,7 +89,11 @@
     "block": "ブロック"
   },
   "settings": {
-    "language": "言語"
+    "language": "言語",
+    "theme": "外観",
+    "themeSystem": "自動",
+    "themeLight": "ライト",
+    "themeDark": "ダーク"
   },
   "errors": {
     "generic": "問題が発生しました。もう一度お試しください。",

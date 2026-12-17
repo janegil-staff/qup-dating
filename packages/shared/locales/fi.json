@@ -89,7 +89,11 @@
     "block": "Estä"
   },
   "settings": {
-    "language": "Kieli"
+    "language": "Kieli",
+    "theme": "Ulkoasu",
+    "themeSystem": "Automaattinen",
+    "themeLight": "Vaalea",
+    "themeDark": "Tumma"
   },
   "errors": {
     "generic": "Jokin meni pieleen. Yritä uudelleen.",

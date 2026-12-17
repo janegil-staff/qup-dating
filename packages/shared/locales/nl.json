@@ -89,7 +89,11 @@
     "block": "Blokkeren"
   },
   "settings": {
-    "language": "Taal"
+    "language": "Taal",
+    "theme": "Weergave",
+    "themeSystem": "Automatisch",
+    "themeLight": "Licht",
+    "themeDark": "Donker"
   },
   "errors": {
     "generic": "Er ging iets mis. Probeer het opnieuw.",

@@ -89,7 +89,11 @@
     "block": "حظر"
   },
   "settings": {
-    "language": "اللغة"
+    "language": "اللغة",
+    "theme": "المظهر",
+    "themeSystem": "تلقائي",
+    "themeLight": "فاتح",
+    "themeDark": "داكن"
   },
   "errors": {
     "generic": "حدث خطأ ما. يُرجى المحاولة مرة أخرى.",

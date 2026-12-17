@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { I18nManager, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+import { StatusBar } from "expo-status-bar";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { router, useLocalSearchParams } from "expo-router";
 import { errorKey } from "@qup-dating/shared/i18n";
@@ -37,6 +38,7 @@ export default function ForgotPassword() {
 
   return (
     <SafeAreaView style={styles.screen}>
+      <StatusBar style="dark" />
       <View pointerEvents="none" style={styles.blob} />
       <KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : undefined} style={{ flex: 1 }}>
         <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">

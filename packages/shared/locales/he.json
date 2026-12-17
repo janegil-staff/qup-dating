@@ -89,7 +89,11 @@
     "block": "חסימה"
   },
   "settings": {
-    "language": "שפה"
+    "language": "שפה",
+    "theme": "מראה",
+    "themeSystem": "אוטומטי",
+    "themeLight": "בהיר",
+    "themeDark": "כהה"
   },
   "errors": {
     "generic": "משהו השתבש. נסו שוב.",

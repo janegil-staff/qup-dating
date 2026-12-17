@@ -89,7 +89,11 @@
     "block": "Bloķēt"
   },
   "settings": {
-    "language": "Valoda"
+    "language": "Valoda",
+    "theme": "Izskats",
+    "themeSystem": "Automātisks",
+    "themeLight": "Gaišs",
+    "themeDark": "Tumšs"
   },
   "errors": {
     "generic": "Kaut kas nogāja greizi. Mēģini vēlreiz.",

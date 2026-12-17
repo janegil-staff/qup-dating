@@ -89,7 +89,11 @@
     "block": "Zablokovat"
   },
   "settings": {
-    "language": "Jazyk"
+    "language": "Jazyk",
+    "theme": "Vzhled",
+    "themeSystem": "Automaticky",
+    "themeLight": "Světlý",
+    "themeDark": "Tmavý"
   },
   "errors": {
     "generic": "Něco se pokazilo. Zkus to znovu.",

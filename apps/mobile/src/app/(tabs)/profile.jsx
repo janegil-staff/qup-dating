@@ -32,6 +32,7 @@ import { unregisterPush } from "../../lib/push";
 import { LanguagePicker } from "../../components/LanguagePicker";
 import { LegalLinks } from "../../components/LegalLinks";
 import { ProfileCard, ProfileDetails } from "../../components/ProfileCard";
+import { useColors, useStyles, useTheme } from "../../lib/themeMode";
 
 const DISTANCES = [5, 10, 25, 50, 100, 250, 500];
 const align = { textAlign: I18nManager.isRTL ? "right" : "left" };
@@ -52,6 +53,8 @@ const fromMe = (me) => ({
 });
 
 export default function Profile() {
+  const c = useColors();
+  const styles = useStyles(makeStyles);
   const t = useT();
   const { api, me, setMe, signOut } = useAuth();
   const [form, setForm] = useState(() => fromMe(me));
@@ -107,7 +110,7 @@ export default function Profile() {
   };
 
   return (
-    <SafeAreaView edges={["top"]} style={{ flex: 1, backgroundColor: colors.blush }}>
+    <SafeAreaView edges={["top"]} style={{ flex: 1, backgroundColor: c.tint }}>
       <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
         {/* Meter */}
         <View style={styles.meter}>
@@ -131,7 +134,7 @@ export default function Profile() {
         <PhotoGrid />
 
         <Card title={t("profile.bio")}>
-          <TextInput style={styles.input} value={form.name} onChangeText={(name) => set({ name })} maxLength={50} placeholder={t("auth.name")} placeholderTextColor={colors.muted} />
+          <TextInput style={styles.input} value={form.name} onChangeText={(name) => set({ name })} maxLength={50} placeholder={t("auth.name")} placeholderTextColor={c.muted} />
           <TextInput style={[styles.input, { minHeight: 96, textAlignVertical: "top" }]} multiline maxLength={500} value={form.bio} onChangeText={(bio) => set({ bio })} />
         </Card>
 
@@ -144,7 +147,7 @@ export default function Profile() {
                   <Ionicons name="chevron-down" size={14} color={colors.rose} />
                 </Pressable>
                 <Pressable onPress={() => set({ prompts: form.prompts.filter((_, j) => j !== i) })} hitSlop={10} accessibilityLabel={t("profile.remove")}>
-                  <Ionicons name="close" size={20} color={colors.muted} />
+                  <Ionicons name="close" size={20} color={c.muted} />
                 </Pressable>
               </View>
               <TextInput
@@ -153,7 +156,7 @@ export default function Profile() {
                 maxLength={PROMPT_MAX_LENGTH}
                 value={p.answer}
                 placeholder={t("profile.answerPlaceholder")}
-                placeholderTextColor={colors.muted}
+                placeholderTextColor={c.muted}
                 onChangeText={(answer) => set({ prompts: form.prompts.map((x, j) => (j === i ? { ...x, answer } : x)) })}
               />
               <Text style={styles.counter}>
@@ -249,10 +252,10 @@ export default function Profile() {
             <Switch
               value={form.worldwide}
               onValueChange={(worldwide) => set({ worldwide })}
-              trackColor={{ true: colors.rose, false: colors.border }}
+              trackColor={{ true: colors.rose, false: c.line }}
               thumbColor={colors.white}
               activeThumbColor={colors.white}
-              ios_backgroundColor={colors.border}
+              ios_backgroundColor={c.line}
               accessibilityLabel={t("profile.worldwide")}
             />
           </View>
@@ -261,6 +264,8 @@ export default function Profile() {
         <Card title={t("settings.language")}>
           <LanguagePicker />
         </Card>
+
+        <Appearance />
 
         <PrimaryButton label={t("profile.save")} onPress={save} arrow={false} />
         {!!status.text && <Text style={[styles.status, status.error && { color: colors.danger }]}>{status.text}</Text>}
@@ -321,7 +326,31 @@ export default function Profile() {
   );
 }
 
+function Appearance() {
+  const t = useT();
+  const styles = useStyles(makeStyles);
+  const { mode, setMode } = useTheme();
+  const options = [
+    ["system", t("settings.themeSystem")],
+    ["light", t("settings.themeLight")],
+    ["dark", t("settings.themeDark")],
+  ];
+  return (
+    <Card title={t("settings.theme")}>
+      <View style={styles.segment} accessibilityRole="radiogroup">
+        {options.map(([value, label]) => (
+          <Pressable key={value} onPress={() => setMode(value)} style={[styles.segmentItem, mode === value && styles.segmentOn]} accessibilityRole="radio" accessibilityState={{ checked: mode === value }}>
+            <Text style={[styles.segmentText, mode === value && styles.segmentTextOn]}>{label}</Text>
+          </Pressable>
+        ))}
+      </View>
+    </Card>
+  );
+}
+
 function Card({ title, hint, children }) {
+  const c = useColors();
+  const styles = useStyles(makeStyles);
   return (
     <View style={styles.card}>
       <Text style={[styles.cardTitle, align]}>{title}</Text>
@@ -332,6 +361,8 @@ function Card({ title, hint, children }) {
 }
 
 function Chip({ active, disabled, onPress, label }) {
+  const c = useColors();
+  const styles = useStyles(makeStyles);
   return (
     <Pressable onPress={onPress} disabled={disabled} style={[styles.chip, active && styles.chipActive, disabled && { opacity: 0.4 }]} accessibilityState={{ selected: active, disabled }}>
       <Text style={[styles.chipText, active && { color: colors.white }]}>{label}</Text>
@@ -339,7 +370,7 @@ function Chip({ active, disabled, onPress, label }) {
   );
 }
 
-const styles = StyleSheet.create({
+const makeStyles = (c) => ({
   content: { padding: 16, gap: 16, paddingBottom: 48 },
   meter: { backgroundColor: colors.plum, borderRadius: 24, padding: 18, gap: 14 },
   meterRow: { flexDirection: "row", alignItems: "center", gap: 12 },
@@ -348,41 +379,46 @@ const styles = StyleSheet.create({
   previewButton: { width: 42, height: 42, borderRadius: 21, backgroundColor: "rgba(255,255,255,0.15)", borderWidth: 1, borderColor: "rgba(255,255,255,0.3)", alignItems: "center", justifyContent: "center" },
   track: { height: 9, borderRadius: 5, backgroundColor: "rgba(255,255,255,0.15)", overflow: "hidden" },
   fill: { height: "100%", borderRadius: 5 },
-  card: { backgroundColor: colors.white, borderRadius: 24, padding: 16, borderWidth: 1, borderColor: colors.border },
-  cardTitle: { fontFamily: fonts.semibold, fontSize: 17, color: colors.plum },
-  hint: { fontFamily: fonts.regular, fontSize: 13, color: colors.muted, marginTop: 2 },
-  label: { fontSize: 13.5, fontFamily: fonts.semibold, color: colors.muted },
-  input: { backgroundColor: colors.white, borderWidth: 1, borderColor: colors.border, borderRadius: 14, padding: 12, fontSize: 16, fontFamily: fonts.regular, color: colors.text, ...align },
+  card: { backgroundColor: c.surface, borderRadius: 24, padding: 16, borderWidth: 1, borderColor: c.line },
+  cardTitle: { fontFamily: fonts.semibold, fontSize: 17, color: c.ink },
+  hint: { fontFamily: fonts.regular, fontSize: 13, color: c.muted, marginTop: 2 },
+  label: { fontSize: 13.5, fontFamily: fonts.semibold, color: c.muted },
+  input: { backgroundColor: c.surface, borderWidth: 1, borderColor: c.line, borderRadius: 14, padding: 12, fontSize: 16, fontFamily: fonts.regular, color: c.ink, ...align },
   withUnit: { flexDirection: "row", alignItems: "center", paddingVertical: 0 },
-  unitInput: { flex: 1, fontSize: 16, fontFamily: fonts.regular, color: colors.text, paddingVertical: 12 },
-  unit: { fontFamily: fonts.medium, color: colors.muted },
-  promptBox: { backgroundColor: colors.blush, borderRadius: 18, padding: 12, gap: 6 },
+  unitInput: { flex: 1, fontSize: 16, fontFamily: fonts.regular, color: c.ink, paddingVertical: 12 },
+  unit: { fontFamily: fonts.medium, color: c.muted },
+  promptBox: { backgroundColor: c.tint, borderRadius: 18, padding: 12, gap: 6 },
   promptHead: { flexDirection: "row", alignItems: "center", gap: 8 },
   promptQ: { fontFamily: fonts.semibold, fontSize: 14, color: colors.rose, flexShrink: 1 },
-  promptInput: { backgroundColor: colors.white, borderRadius: 12, padding: 12, minHeight: 64, textAlignVertical: "top", fontFamily: fonts.medium, fontSize: 17, color: colors.plum, ...align },
-  counter: { alignSelf: "flex-end", fontSize: 11, color: colors.muted, fontFamily: fonts.regular },
-  addPrompt: { borderWidth: 2, borderStyle: "dashed", borderColor: colors.petal, borderRadius: 18, paddingVertical: 16, alignItems: "center" },
+  promptInput: { backgroundColor: c.surface, borderRadius: 12, padding: 12, minHeight: 64, textAlignVertical: "top", fontFamily: fonts.medium, fontSize: 17, color: c.ink, ...align },
+  counter: { alignSelf: "flex-end", fontSize: 11, color: c.muted, fontFamily: fonts.regular },
+  addPrompt: { borderWidth: 2, borderStyle: "dashed", borderColor: c.line, borderRadius: 18, paddingVertical: 16, alignItems: "center" },
   addPromptText: { fontFamily: fonts.semibold, fontSize: 15, color: colors.rose },
   chips: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
-  chip: { borderWidth: 1, borderColor: colors.border, backgroundColor: colors.white, borderRadius: 999, paddingHorizontal: 14, paddingVertical: 9 },
+  chip: { borderWidth: 1, borderColor: c.line, backgroundColor: c.surface, borderRadius: 999, paddingHorizontal: 14, paddingVertical: 9 },
   chipActive: { backgroundColor: colors.brand, borderColor: colors.brand },
-  chipText: { color: colors.text, fontFamily: fonts.medium, fontSize: 14 },
+  chipText: { color: c.ink, fontFamily: fonts.medium, fontSize: 14 },
   langChip: { flexDirection: "row", alignItems: "center", gap: 6 },
   dashed: { borderStyle: "dashed", borderColor: colors.rose, minWidth: 48, alignItems: "center" },
-  goal: { flexDirection: "row", alignItems: "center", gap: 12, borderWidth: 1, borderColor: colors.border, borderRadius: 16, paddingHorizontal: 14, paddingVertical: 12 },
-  goalOn: { borderColor: colors.rose, borderWidth: 2, backgroundColor: colors.blush },
+  goal: { flexDirection: "row", alignItems: "center", gap: 12, borderWidth: 1, borderColor: c.line, borderRadius: 16, paddingHorizontal: 14, paddingVertical: 12 },
+  goalOn: { borderColor: colors.rose, borderWidth: 2, backgroundColor: c.tint },
   goalEmoji: { fontSize: 22 },
-  goalText: { flex: 1, fontFamily: fonts.medium, fontSize: 15.5, color: colors.plum },
+  goalText: { flex: 1, fontFamily: fonts.medium, fontSize: 15.5, color: c.ink },
+  segment: { flexDirection: "row", gap: 4, backgroundColor: c.surface2, borderRadius: 16, padding: 4 },
+  segmentItem: { flex: 1, alignItems: "center", paddingVertical: 10, borderRadius: 12 },
+  segmentOn: { backgroundColor: c.surface, borderWidth: 1, borderColor: c.line },
+  segmentText: { fontFamily: fonts.medium, fontSize: 14, color: c.muted },
+  segmentTextOn: { color: c.ink },
   switchRow: { flexDirection: "row", alignItems: "center", gap: 12, marginTop: 4 },
-  switchText: { flex: 1, fontFamily: fonts.medium, fontSize: 15, color: colors.plum },
-  status: { textAlign: "center", color: colors.muted, fontFamily: fonts.medium },
-  signOut: { textAlign: "center", color: colors.muted, paddingVertical: 8, fontFamily: fonts.medium },
+  switchText: { flex: 1, fontFamily: fonts.medium, fontSize: 15, color: c.ink },
+  status: { textAlign: "center", color: c.muted, fontFamily: fonts.medium },
+  signOut: { textAlign: "center", color: c.muted, paddingVertical: 8, fontFamily: fonts.medium },
   delete: { textAlign: "center", color: colors.danger, paddingVertical: 8, fontFamily: fonts.medium },
   backdrop: { flex: 1, backgroundColor: "rgba(45,10,36,0.4)", justifyContent: "flex-end" },
-  sheet: { backgroundColor: colors.white, borderTopLeftRadius: 24, borderTopRightRadius: 24, padding: 18, paddingBottom: 36 },
-  sheetTitle: { fontFamily: fonts.semibold, fontSize: 17, color: colors.plum, marginBottom: 8 },
-  sheetRow: { paddingVertical: 14, borderBottomWidth: 1, borderBottomColor: colors.border },
-  sheetRowText: { fontFamily: fonts.regular, fontSize: 16, color: colors.plum },
+  sheet: { backgroundColor: c.surface, borderTopLeftRadius: 24, borderTopRightRadius: 24, padding: 18, paddingBottom: 36 },
+  sheetTitle: { fontFamily: fonts.semibold, fontSize: 17, color: c.ink, marginBottom: 8 },
+  sheetRow: { paddingVertical: 14, borderBottomWidth: 1, borderBottomColor: c.line },
+  sheetRowText: { fontFamily: fonts.regular, fontSize: 16, color: c.ink },
   previewScreen: { flex: 1, backgroundColor: colors.night },
   previewClose: { alignSelf: "flex-end", padding: 6, marginBottom: 6 },
 });

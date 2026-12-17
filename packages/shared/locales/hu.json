@@ -89,7 +89,11 @@
     "block": "Letiltás"
   },
   "settings": {
-    "language": "Nyelv"
+    "language": "Nyelv",
+    "theme": "Megjelenés",
+    "themeSystem": "Automatikus",
+    "themeLight": "Világos",
+    "themeDark": "Sötét"
   },
   "errors": {
     "generic": "Hiba történt. Próbáld újra.",

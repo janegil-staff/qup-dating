@@ -36,24 +36,24 @@ export default function LikesPage() {
   return (
     <div className="space-y-5">
       <header>
-        <h1 className="text-3xl font-bold tracking-tight text-plum">{t("likes.title")}</h1>
-        <p className="mt-1 text-slate-600">{t("likes.subtitle")}</p>
+        <h1 className="text-3xl font-bold tracking-tight text-ink">{t("likes.title")}</h1>
+        <p className="mt-1 text-ink-soft">{t("likes.subtitle")}</p>
       </header>
 
       {!people && (
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
           {[0, 1, 2].map((i) => (
-            <div key={i} className="aspect-[3/4] animate-pulse rounded-3xl bg-brand-100" />
+            <div key={i} className="aspect-[3/4] animate-pulse rounded-3xl bg-tint" />
           ))}
         </div>
       )}
 
       {people?.length === 0 && (
-        <div className="flex flex-col items-center gap-4 rounded-3xl bg-white px-6 py-16 text-center shadow-sm ring-1 ring-brand-100">
-          <span className="flex size-16 items-center justify-center rounded-full bg-brand-50 text-rose">
+        <div className="flex flex-col items-center gap-4 rounded-3xl bg-surface px-6 py-16 text-center shadow-sm ring-1 ring-line">
+          <span className="flex size-16 items-center justify-center rounded-full bg-tint text-rose">
             <HeartIcon className="size-8" />
           </span>
-          <p className="max-w-xs text-slate-600">{t("likes.empty")}</p>
+          <p className="max-w-xs text-ink-soft">{t("likes.empty")}</p>
         </div>
       )}
 
@@ -83,7 +83,7 @@ export default function LikesPage() {
               <div className="absolute inset-x-3 bottom-3 flex gap-2">
                 <button
                   onClick={() => answer(p, "pass")}
-                  className="flex h-9 flex-1 items-center justify-center rounded-full bg-white/90 text-rose transition hover:bg-white"
+                  className="flex h-9 flex-1 items-center justify-center rounded-full bg-surface/90 text-rose transition hover:bg-surface"
                   aria-label={`${t("swipe.pass")}: ${p.name}`}
                 >
                   <XIcon className="size-4" />
@@ -107,7 +107,7 @@ export default function LikesPage() {
             <ProfileCard person={open} expanded={expanded} onExpand={setExpanded} />
           </div>
           <div className="flex gap-6" onClick={(e) => e.stopPropagation()}>
-            <button onClick={() => answer(open, "pass")} className="action-button flex size-16 items-center justify-center rounded-full bg-white text-rose shadow-xl" aria-label={t("swipe.pass")}>
+            <button onClick={() => answer(open, "pass")} className="action-button flex size-16 items-center justify-center rounded-full bg-surface text-rose shadow-xl" aria-label={t("swipe.pass")}>
               <XIcon className="size-7" />
             </button>
             <button

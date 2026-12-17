@@ -89,7 +89,11 @@
     "block": "Chặn"
   },
   "settings": {
-    "language": "Ngôn ngữ"
+    "language": "Ngôn ngữ",
+    "theme": "Giao diện",
+    "themeSystem": "Tự động",
+    "themeLight": "Sáng",
+    "themeDark": "Tối"
   },
   "errors": {
     "generic": "Đã xảy ra lỗi. Vui lòng thử lại.",

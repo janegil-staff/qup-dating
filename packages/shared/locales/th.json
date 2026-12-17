@@ -89,7 +89,11 @@
     "block": "บล็อก"
   },
   "settings": {
-    "language": "ภาษา"
+    "language": "ภาษา",
+    "theme": "รูปลักษณ์",
+    "themeSystem": "อัตโนมัติ",
+    "themeLight": "สว่าง",
+    "themeDark": "มืด"
   },
   "errors": {
     "generic": "เกิดข้อผิดพลาด โปรดลองอีกครั้ง",

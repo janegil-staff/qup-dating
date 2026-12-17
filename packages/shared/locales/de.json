@@ -89,7 +89,11 @@
     "block": "Blockieren"
   },
   "settings": {
-    "language": "Sprache"
+    "language": "Sprache",
+    "theme": "Darstellung",
+    "themeSystem": "Automatisch",
+    "themeLight": "Hell",
+    "themeDark": "Dunkel"
   },
   "errors": {
     "generic": "Etwas ist schiefgelaufen. Bitte versuche es erneut.",

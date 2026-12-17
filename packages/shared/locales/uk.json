@@ -89,7 +89,11 @@
     "block": "Заблокувати"
   },
   "settings": {
-    "language": "Мова"
+    "language": "Мова",
+    "theme": "Оформлення",
+    "themeSystem": "Автоматично",
+    "themeLight": "Світле",
+    "themeDark": "Темне"
   },
   "errors": {
     "generic": "Щось пішло не так. Спробуй ще раз.",

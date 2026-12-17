@@ -89,7 +89,11 @@
     "block": "Blocca"
   },
   "settings": {
-    "language": "Lingua"
+    "language": "Lingua",
+    "theme": "Aspetto",
+    "themeSystem": "Automatico",
+    "themeLight": "Chiaro",
+    "themeDark": "Scuro"
   },
   "errors": {
     "generic": "Qualcosa è andato storto. Riprova.",

@@ -10,10 +10,13 @@ import { errorKey } from "@qup-dating/shared/i18n";
 import { useT } from "../lib/i18n";
 import { useAuth } from "../lib/auth";
 import { colors, fonts } from "../lib/theme";
+import { useColors, useStyles } from "../lib/themeMode";
 
 const MAX = 6;
 
 export function PhotoGrid() {
+  const c = useColors();
+  const styles = useStyles(makeStyles);
   const t = useT();
   const { api, me, setMe } = useAuth();
   const [busy, setBusy] = useState(false);
@@ -100,7 +103,7 @@ export function PhotoGrid() {
           <View style={styles.sheet}>
             {selected > 0 && (
               <Pressable onPress={() => makeMain(selected)} style={styles.sheetRow}>
-                <Ionicons name="star-outline" size={22} color={colors.plum} />
+                <Ionicons name="star-outline" size={22} color={c.ink} />
                 <Text style={styles.sheetText}>{t("photos.makeMain")}</Text>
               </Pressable>
             )}
@@ -115,18 +118,18 @@ export function PhotoGrid() {
   );
 }
 
-const styles = StyleSheet.create({
-  title: { fontFamily: fonts.semibold, fontSize: 14, color: colors.muted },
+const makeStyles = (c) => ({
+  title: { fontFamily: fonts.semibold, fontSize: 14, color: c.muted },
   grid: { flexDirection: "row", flexWrap: "wrap", gap: 10 },
   slot: { width: "31%", aspectRatio: 3 / 4, borderRadius: 16, overflow: "hidden" },
   photo: { width: "100%", height: "100%" },
-  empty: { borderWidth: 2, borderStyle: "dashed", borderColor: colors.petal, backgroundColor: colors.white, alignItems: "center", justifyContent: "center", gap: 4 },
+  empty: { borderWidth: 2, borderStyle: "dashed", borderColor: c.line, backgroundColor: c.surface, alignItems: "center", justifyContent: "center", gap: 4 },
   emptyText: { fontFamily: fonts.semibold, fontSize: 12, color: colors.rose, textAlign: "center", paddingHorizontal: 4 },
   mainBadge: { position: "absolute", top: 6, start: 6, backgroundColor: colors.rose, borderRadius: 999, paddingHorizontal: 8, paddingVertical: 3 },
   mainText: { color: colors.white, fontFamily: fonts.semibold, fontSize: 11 },
   error: { color: colors.danger, fontFamily: fonts.medium },
   backdrop: { flex: 1, backgroundColor: "rgba(45,10,36,0.35)", justifyContent: "flex-end" },
-  sheet: { backgroundColor: colors.white, borderTopLeftRadius: 24, borderTopRightRadius: 24, padding: 12, paddingBottom: 40 },
+  sheet: { backgroundColor: c.surface, borderTopLeftRadius: 24, borderTopRightRadius: 24, padding: 12, paddingBottom: 40 },
   sheetRow: { flexDirection: "row", alignItems: "center", gap: 14, padding: 16 },
-  sheetText: { fontFamily: fonts.medium, fontSize: 17, color: colors.plum },
+  sheetText: { fontFamily: fonts.medium, fontSize: 17, color: c.ink },
 });

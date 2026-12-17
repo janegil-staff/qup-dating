@@ -142,3 +142,38 @@ article a[href^="mailto:"] {
   .card-enter, .stamp, .radar { animation: none; }
   .leave-like, .leave-pass { transition: opacity 0.2s; transform: none; }
 }
+
+/* ---- Light and dark theme for the signed-in app ----
+   Pages use these names (bg-canvas, bg-surface, text-ink, …). The values switch with data-theme on the
+   .app-theme wrapper in app/(app)/layout.jsx. Discover's stage and photo overlays stay dark either way. */
+@theme inline {
+  --color-canvas: var(--qd-canvas);
+  --color-surface: var(--qd-surface);
+  --color-surface-2: var(--qd-surface-2);
+  --color-tint: var(--qd-tint);
+  --color-line: var(--qd-line);
+  --color-ink: var(--qd-ink);
+  --color-ink-soft: var(--qd-ink-soft);
+  --color-muted: var(--qd-muted);
+}
+:root {
+  --qd-canvas: #fff1f3;
+  --qd-surface: #ffffff;
+  --qd-surface-2: #f8f4f6;
+  --qd-tint: #fdf0f3;
+  --qd-line: #f1dde4;
+  --qd-ink: #2d0a24;
+  --qd-ink-soft: #4d3a46;
+  --qd-muted: #7a6573;
+}
+.app-theme[data-theme="dark"] {
+  --qd-canvas: #120810;
+  --qd-surface: #1d1018;
+  --qd-surface-2: #27161f;
+  --qd-tint: #2b1521;
+  --qd-line: #3b2430;
+  --qd-ink: #f7edf2;
+  --qd-ink-soft: #dcc8d2;
+  --qd-muted: #a58c9a;
+  color-scheme: dark; /* native selects, checkboxes and scrollbars */
+}

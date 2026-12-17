@@ -113,15 +113,15 @@ export default function ChatPage() {
     router.replace("/matches");
   };
 
-  if (!person) return <p className="py-20 text-center text-slate-400">…</p>;
+  if (!person) return <p className="py-20 text-center text-muted">…</p>;
 
   const lastMine = [...messages].reverse().find((m) => m.mine);
   const seen = lastMine && otherReadAt && new Date(otherReadAt) >= new Date(lastMine.createdAt);
 
   return (
-    <div className="flex h-[calc(100dvh-7rem)] flex-col overflow-hidden rounded-3xl bg-white shadow">
-      <header className="relative flex items-center gap-3 border-b border-brand-100 px-4 py-3">
-        <Link href="/matches" className="rounded-full p-1 text-xl text-slate-500 hover:bg-brand-50 rtl:-scale-x-100" aria-label={t("nav.matches")}>
+    <div className="flex h-[calc(100dvh-7rem)] flex-col overflow-hidden rounded-3xl bg-surface shadow">
+      <header className="relative flex items-center gap-3 border-b border-line px-4 py-3">
+        <Link href="/matches" className="rounded-full p-1 text-xl text-muted hover:bg-tint rtl:-scale-x-100" aria-label={t("nav.matches")}>
           ←
         </Link>
         <span className="relative">
@@ -132,27 +132,27 @@ export default function ChatPage() {
         </span>
         <span className="min-w-0 flex-1">
           <span className="block truncate font-semibold">{person.name}</span>
-          <span className={`block text-xs ${person.online ? "text-emerald-600" : "text-slate-400"}`}>
+          <span className={`block text-xs ${person.online ? "text-emerald-600" : "text-muted"}`}>
             {otherTyping ? <span className="text-brand-600">{t("chat.typing")}</span> : person.online ? t("chat.online") : person.lastActiveAt ? t("chat.lastActive", { time: timeAgo(person.lastActiveAt, locale) }) : ""}
           </span>
         </span>
-        <button onClick={() => setMenu(!menu)} className="rounded-full px-2 py-1 text-xl text-slate-500 hover:bg-brand-50" aria-label="…">
+        <button onClick={() => setMenu(!menu)} className="rounded-full px-2 py-1 text-xl text-muted hover:bg-tint" aria-label="…">
           ⋯
         </button>
         {menu && (
-          <button onClick={block} className="absolute end-4 top-14 z-10 rounded-xl bg-white px-4 py-2.5 text-sm font-semibold text-red-600 shadow-lg ring-1 ring-brand-100">
+          <button onClick={block} className="absolute end-4 top-14 z-10 rounded-xl bg-surface px-4 py-2.5 text-sm font-semibold text-red-600 shadow-lg ring-1 ring-line">
             {t("safety.block")}
           </button>
         )}
       </header>
 
-      <div className="flex-1 space-y-1.5 overflow-y-auto bg-brand-50/40 px-4 py-5">
+      <div className="flex-1 space-y-1.5 overflow-y-auto bg-tint/40 px-4 py-5">
         {messages.length === 0 && (
           <div className="flex flex-col items-center gap-3 py-10 text-center">
             <span className="block size-24 overflow-hidden rounded-full ring-4 ring-white shadow">
               <Avatar person={person} size="lg" />
             </span>
-            <p className="text-slate-500">{t("chat.sayHi", { name: person.name })}</p>
+            <p className="text-muted">{t("chat.sayHi", { name: person.name })}</p>
           </div>
         )}
         {messages.map((m, i) => {
@@ -162,7 +162,7 @@ export default function ChatPage() {
           return (
             <Fragment key={m.id}>
               {newDay && (
-                <p className="py-3 text-center text-xs font-medium text-slate-400">{dayLabel(m.createdAt, locale)}</p>
+                <p className="py-3 text-center text-xs font-medium text-muted">{dayLabel(m.createdAt, locale)}</p>
               )}
               <div className={`bubble-in flex ${m.mine ? "justify-end" : "justify-start"} ${grouped ? "" : "pt-1.5"}`}>
                 <p
@@ -170,14 +170,14 @@ export default function ChatPage() {
                   className={`max-w-[75%] whitespace-pre-wrap break-words px-4 py-2.5 text-[15px] leading-snug ${
                     m.mine
                       ? "rounded-3xl rounded-ee-lg bg-gradient-to-br from-[#ff4f86] to-[#ec1c5c] text-white shadow-[0_6px_16px_-8px_rgba(236,28,92,0.7)]"
-                      : "rounded-3xl rounded-es-lg bg-white text-slate-800 shadow-sm ring-1 ring-brand-100"
+                      : "rounded-3xl rounded-es-lg bg-surface text-ink shadow-sm ring-1 ring-line"
                   }`}
                 >
                   {m.text}
                 </p>
               </div>
               {m === lastMine && seen && (
-                <p className="flex items-center justify-end gap-1.5 pe-1 text-xs text-slate-400">
+                <p className="flex items-center justify-end gap-1.5 pe-1 text-xs text-muted">
                   <span className="block size-4 overflow-hidden rounded-full">
                     <Avatar person={person} size="lg" />
                   </span>
@@ -189,7 +189,7 @@ export default function ChatPage() {
         })}
         {otherTyping && (
           <div className="bubble-in flex justify-start pt-1.5" aria-label={t("chat.typing")}>
-            <span className="flex gap-1 rounded-3xl rounded-es-lg bg-white px-4 py-3.5 shadow-sm ring-1 ring-brand-100">
+            <span className="flex gap-1 rounded-3xl rounded-es-lg bg-surface px-4 py-3.5 shadow-sm ring-1 ring-line">
               <span className="typing-dot size-2 rounded-full bg-brand-500" />
               <span className="typing-dot size-2 rounded-full bg-brand-500" />
               <span className="typing-dot size-2 rounded-full bg-brand-500" />
@@ -200,13 +200,13 @@ export default function ChatPage() {
       </div>
 
       {error && <p className="px-4 pt-2 text-sm text-red-600">{error}</p>}
-      <form onSubmit={send} className="flex items-center gap-2 border-t border-brand-100 bg-white p-3">
+      <form onSubmit={send} className="flex items-center gap-2 border-t border-line bg-surface p-3">
         <input
           value={text}
           onChange={(e) => onType(e.target.value)}
           placeholder={t("chat.placeholder")}
           maxLength={2000}
-          className="flex-1 rounded-full bg-brand-50 px-5 py-3 outline-none ring-brand-500/30 focus:ring-4"
+          className="flex-1 rounded-full bg-tint px-5 py-3 outline-none ring-brand-500/30 focus:ring-4"
         />
         <button
           disabled={!text.trim()}

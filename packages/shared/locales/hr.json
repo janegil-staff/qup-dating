@@ -89,7 +89,11 @@
     "block": "Blokiraj"
   },
   "settings": {
-    "language": "Jezik"
+    "language": "Jezik",
+    "theme": "Izgled",
+    "themeSystem": "Automatski",
+    "themeLight": "Svijetli",
+    "themeDark": "Tamni"
   },
   "errors": {
     "generic": "Nešto je pošlo po zlu. Pokušaj ponovno.",

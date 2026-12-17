@@ -89,7 +89,11 @@
     "block": "ब्लॉक करें"
   },
   "settings": {
-    "language": "भाषा"
+    "language": "भाषा",
+    "theme": "रूप",
+    "themeSystem": "अपने आप",
+    "themeLight": "हल्का",
+    "themeDark": "गहरा"
   },
   "errors": {
     "generic": "कुछ गलत हो गया। कृपया फिर से प्रयास करें।",

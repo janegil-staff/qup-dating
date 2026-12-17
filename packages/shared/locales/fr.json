@@ -89,7 +89,11 @@
     "block": "Bloquer"
   },
   "settings": {
-    "language": "Langue"
+    "language": "Langue",
+    "theme": "Apparence",
+    "themeSystem": "Automatique",
+    "themeLight": "Clair",
+    "themeDark": "Sombre"
   },
   "errors": {
     "generic": "Une erreur s'est produite. Veuillez réessayer.",

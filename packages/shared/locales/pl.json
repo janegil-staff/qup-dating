@@ -89,7 +89,11 @@
     "block": "Zablokuj"
   },
   "settings": {
-    "language": "Język"
+    "language": "Język",
+    "theme": "Wygląd",
+    "themeSystem": "Automatyczny",
+    "themeLight": "Jasny",
+    "themeDark": "Ciemny"
   },
   "errors": {
     "generic": "Coś poszło nie tak. Spróbuj ponownie.",

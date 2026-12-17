@@ -89,7 +89,11 @@
     "block": "Block"
   },
   "settings": {
-    "language": "Language"
+    "language": "Language",
+    "theme": "Appearance",
+    "themeSystem": "Automatic",
+    "themeLight": "Light",
+    "themeDark": "Dark"
   },
   "errors": {
     "generic": "Something went wrong. Please try again.",

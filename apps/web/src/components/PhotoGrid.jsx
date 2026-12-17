@@ -66,7 +66,7 @@ export function PhotoGrid({ me, setMe }) {
                 if (dragFrom !== null) move(dragFrom, i);
                 setDragFrom(null);
               }}
-              className="group relative aspect-[3/4] cursor-grab overflow-hidden rounded-2xl bg-brand-100 shadow-sm active:cursor-grabbing"
+              className="group relative aspect-[3/4] cursor-grab overflow-hidden rounded-2xl bg-tint shadow-sm active:cursor-grabbing"
             >
               <img src={url} alt="" className="size-full object-cover" draggable={false} />
               {i === 0 && (
@@ -74,21 +74,21 @@ export function PhotoGrid({ me, setMe }) {
               )}
               <div className="absolute inset-x-0 bottom-0 flex flex-wrap justify-end gap-1.5 bg-gradient-to-t from-black/60 to-transparent p-2 opacity-100 transition sm:opacity-0 sm:group-hover:opacity-100 sm:group-focus-within:opacity-100">
                 {i > 0 && (
-                  <button type="button" onClick={() => move(i, 0)} className="rounded-full bg-white/90 px-2.5 py-1 text-xs font-semibold text-slate-800 hover:bg-white">
+                  <button type="button" onClick={() => move(i, 0)} className="rounded-full bg-surface/90 px-2.5 py-1 text-xs font-semibold text-ink hover:bg-surface">
                     {t("photos.makeMain")}
                   </button>
                 )}
                 <button
                   type="button"
                   onClick={() => run(() => api.deletePhoto(i))}
-                  className="rounded-full bg-white/90 px-2.5 py-1 text-xs font-semibold text-red-600 hover:bg-white"
+                  className="rounded-full bg-surface/90 px-2.5 py-1 text-xs font-semibold text-red-600 hover:bg-surface"
                 >
                   {t("photos.delete")}
                 </button>
               </div>
             </div>
           ) : i < firstEmpty ? (
-            <div key={`busy-${i}`} className="flex aspect-[3/4] items-center justify-center rounded-2xl bg-brand-100 text-sm text-brand-700">
+            <div key={`busy-${i}`} className="flex aspect-[3/4] items-center justify-center rounded-2xl bg-tint text-sm text-brand-700">
               <span className="animate-pulse">{t("photos.uploading")}</span>
             </div>
           ) : (
@@ -102,7 +102,7 @@ export function PhotoGrid({ me, setMe }) {
                 if (e.dataTransfer.files?.length) upload(e.dataTransfer.files);
               }}
               disabled={busy > 0}
-              className="flex aspect-[3/4] flex-col items-center justify-center gap-1 rounded-2xl border-2 border-dashed border-brand-500/40 bg-white text-brand-600 transition hover:border-brand-500 hover:bg-brand-50 disabled:opacity-50"
+              className="flex aspect-[3/4] flex-col items-center justify-center gap-1 rounded-2xl border-2 border-dashed border-brand-500/40 bg-surface text-brand-600 transition hover:border-brand-500 hover:bg-tint disabled:opacity-50"
             >
               <span className="text-3xl leading-none">+</span>
               {i === firstEmpty && <span className="text-xs font-semibold">{t("photos.add")}</span>}

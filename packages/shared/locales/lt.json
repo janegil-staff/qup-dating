@@ -89,7 +89,11 @@
     "block": "Blokuoti"
   },
   "settings": {
-    "language": "Kalba"
+    "language": "Kalba",
+    "theme": "Išvaizda",
+    "themeSystem": "Automatinė",
+    "themeLight": "Šviesi",
+    "themeDark": "Tamsi"
   },
   "errors": {
     "generic": "Kažkas nepavyko. Bandyk dar kartą.",

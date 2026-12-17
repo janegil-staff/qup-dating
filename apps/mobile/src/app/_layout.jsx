@@ -7,6 +7,7 @@ import { useFonts, Outfit_400Regular, Outfit_500Medium, Outfit_600SemiBold, Outf
 import { I18nProvider } from "../lib/i18n";
 import { AuthProvider } from "../lib/auth";
 import { RealtimeProvider } from "../lib/realtime";
+import { ThemeProvider, useColors } from "../lib/themeMode";
 import { colors } from "../lib/theme";
 
 export default function RootLayout() {
@@ -15,22 +16,33 @@ export default function RootLayout() {
 
   return (
     <SafeAreaProvider>
-      <I18nProvider>
-        <AuthProvider>
-          <RealtimeProvider>
-          <StatusBar style="dark" />
-          <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.blush } }}>
-            <Stack.Screen name="index" />
-            <Stack.Screen name="welcome" />
-            <Stack.Screen name="sign-in" />
-            <Stack.Screen name="forgot-password" />
-            <Stack.Screen name="delete-account" />
-            <Stack.Screen name="(tabs)" />
-            <Stack.Screen name="chat/[id]" />
-          </Stack>
-          </RealtimeProvider>
-        </AuthProvider>
-      </I18nProvider>
+      <ThemeProvider>
+        <I18nProvider>
+          <AuthProvider>
+            <RealtimeProvider>
+              <Screens />
+            </RealtimeProvider>
+          </AuthProvider>
+        </I18nProvider>
+      </ThemeProvider>
     </SafeAreaProvider>
+  );
+}
+
+function Screens() {
+  const c = useColors();
+  return (
+    <>
+      <StatusBar style={c.dark ? "light" : "dark"} />
+      <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: c.canvas } }}>
+        <Stack.Screen name="index" />
+        <Stack.Screen name="welcome" />
+        <Stack.Screen name="sign-in" />
+        <Stack.Screen name="forgot-password" />
+        <Stack.Screen name="delete-account" />
+        <Stack.Screen name="(tabs)" />
+        <Stack.Screen name="chat/[id]" />
+      </Stack>
+    </>
   );
 }

@@ -89,7 +89,11 @@
     "block": "Bloquear"
   },
   "settings": {
-    "language": "Idioma"
+    "language": "Idioma",
+    "theme": "Apariencia",
+    "themeSystem": "Automática",
+    "themeLight": "Clara",
+    "themeDark": "Oscura"
   },
   "errors": {
     "generic": "Algo salió mal. Inténtalo de nuevo.",

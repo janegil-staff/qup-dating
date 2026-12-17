@@ -32,7 +32,7 @@ export function ProfileCard({ person, expanded, onExpand, stamp, stampOpacity = 
   return (
     <article className={`relative h-full overflow-hidden rounded-[28px] bg-plum shadow-[0_30px_60px_-20px_rgba(0,0,0,0.6)] ${className}`}>
       {expanded ? (
-        <div className="h-full overflow-y-auto overscroll-contain bg-white">
+        <div className="h-full overflow-y-auto overscroll-contain bg-surface">
           <div className="relative aspect-[4/5]">
             <Photo src={photos[0]} name={person.name} />
             <button
@@ -164,14 +164,14 @@ export function ProfileDetails({ person }) {
   ].filter(Boolean);
 
   return (
-    <div className="space-y-5 px-5 pb-6 pt-8 text-plum">
+    <div className="space-y-5 px-5 pb-6 pt-8 text-ink">
       <div>
         <h2 className="flex items-baseline gap-2.5">
           <span className="text-3xl font-bold tracking-tight">{person.name}</span>
-          <span className="text-2xl font-light text-plum/70">{person.age}</span>
+          <span className="text-2xl font-light text-ink/70">{person.age}</span>
         </h2>
         {person.distanceKm != null && (
-          <p className="mt-1 flex items-center gap-1 text-plum/60">
+          <p className="mt-1 flex items-center gap-1 text-ink/60">
             <PinIcon className="size-4" /> {t("profile.distanceAway", { km: person.distanceKm })}
           </p>
         )}
@@ -195,7 +195,7 @@ export function ProfileDetails({ person }) {
         <Section label={t("profile.basics")}>
           <ul className="flex flex-wrap gap-2">
             {basics.map(({ icon: Icon, text }) => (
-              <li key={text} className="flex items-center gap-1.5 rounded-full bg-blush px-3 py-1.5 text-[15px]">
+              <li key={text} className="flex items-center gap-1.5 rounded-full bg-tint px-3 py-1.5 text-[15px]">
                 <Icon className="size-4 text-rose" /> {text}
               </li>
             ))}
@@ -205,7 +205,7 @@ export function ProfileDetails({ person }) {
 
       {blocks.map((b, i) =>
         b.type === "prompt" ? (
-          <section key={`p${i}`} className="rounded-3xl bg-blush px-5 py-6">
+          <section key={`p${i}`} className="rounded-3xl bg-tint px-5 py-6">
             <p className="text-sm font-semibold text-rose">{t(`prompt.${b.key}`)}</p>
             <p className="mt-2 text-2xl font-semibold leading-snug tracking-tight text-pretty">{b.answer}</p>
           </section>
@@ -218,7 +218,7 @@ export function ProfileDetails({ person }) {
         <Section label={t("profile.interests")}>
           <ul className="flex flex-wrap gap-2">
             {person.interests.map((key) => (
-              <li key={key} className="rounded-full px-3 py-1.5 text-[15px] ring-1 ring-petal">
+              <li key={key} className="rounded-full px-3 py-1.5 text-[15px] ring-1 ring-line">
                 {INTERESTS[key]} {t(`interest.${key}`)}
               </li>
             ))}
@@ -231,8 +231,8 @@ export function ProfileDetails({ person }) {
 
 function Section({ label, children }) {
   return (
-    <section className="rounded-3xl bg-white px-5 py-4 ring-1 ring-petal">
-      <h3 className="mb-2 text-sm font-semibold text-plum/55">{label}</h3>
+    <section className="rounded-3xl bg-surface px-5 py-4 ring-1 ring-line">
+      <h3 className="mb-2 text-sm font-semibold text-ink/55">{label}</h3>
       {children}
     </section>
   );

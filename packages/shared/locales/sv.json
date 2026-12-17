@@ -89,7 +89,11 @@
     "block": "Blockera"
   },
   "settings": {
-    "language": "Språk"
+    "language": "Språk",
+    "theme": "Utseende",
+    "themeSystem": "Automatiskt",
+    "themeLight": "Ljust",
+    "themeDark": "Mörkt"
   },
   "errors": {
     "generic": "Något gick fel. Försök igen.",
