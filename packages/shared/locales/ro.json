@@ -33,7 +33,23 @@
     "interestedIn": "Arată-mi",
     "maxDistance": "Distanță maximă: {{km}} km",
     "save": "Salvează",
-    "distanceAway": "La {{km}} km"
+    "distanceAway": "La {{km}} km",
+    "edit": "Editează profilul",
+    "complete": "Profil completat {{percent}}%",
+    "prompts": "Întrebări",
+    "promptsHint": "Răspunde la cel mult 3 întrebări. Le dau celorlalți subiecte de discuție.",
+    "choosePrompt": "Alege o întrebare",
+    "answerPlaceholder": "Răspunsul tău",
+    "interests": "Interese",
+    "interestsHint": "Alege până la {{max}}",
+    "basics": "Informații de bază",
+    "height": "Înălțime",
+    "job": "Job",
+    "goal": "Caut",
+    "languages": "Limbi pe care le vorbesc",
+    "preferences": "Pe cine vrei să cunoști",
+    "remove": "Elimină",
+    "next": "Următorul: {{item}}"
   },
   "gender": {
     "woman": "Femeie",
@@ -47,7 +63,9 @@
     "matchWith": "Tu și {{name}} vă plăceți reciproc.",
     "empty": "Nu mai sunt alte persoane în apropiere acum. Revino mai târziu.",
     "sendMessage": "Trimite un mesaj",
-    "keepSwiping": "Continuă să glisezi"
+    "keepSwiping": "Continuă să glisezi",
+    "viewProfile": "Vezi tot profilul",
+    "close": "Închide"
   },
   "chat": {
     "placeholder": "Scrie un mesaj…",
@@ -124,5 +142,48 @@
     "privacy": "Politica de confidențialitate",
     "agree": "Prin crearea unui cont, accepți {{terms}} și {{privacy}}.",
     "englishOnly": "Această pagină este disponibilă doar în engleză."
+  },
+  "prompt": {
+    "perfectSunday": "Duminica mea perfectă",
+    "firstDate": "Prima întâlnire perfectă",
+    "greenFlag": "Un green flag pe care îl caut",
+    "geekOut": "Sunt pasionat(ă) de",
+    "bestTrip": "Cea mai bună călătorie a mea",
+    "simplePleasures": "Micile mele plăceri",
+    "unpopularOpinion": "Cea mai nepopulară părere a mea",
+    "twoTruths": "Două adevăruri și o minciună"
+  },
+  "interest": {
+    "hiking": "Drumeții",
+    "skiing": "Schi",
+    "running": "Alergare",
+    "gym": "Sală",
+    "yoga": "Yoga",
+    "football": "Fotbal",
+    "climbing": "Escaladă",
+    "swimming": "Înot",
+    "cooking": "Gătit",
+    "coffee": "Cafea",
+    "wine": "Vin",
+    "foodie": "Mâncare",
+    "travel": "Călătorii",
+    "music": "Muzică",
+    "concerts": "Concerte",
+    "festivals": "Festivaluri",
+    "movies": "Filme",
+    "gaming": "Jocuri",
+    "reading": "Citit",
+    "art": "Artă",
+    "photography": "Fotografie",
+    "dogs": "Câini",
+    "cats": "Pisici",
+    "dancing": "Dans"
+  },
+  "goal": {
+    "longTerm": "Relație pe termen lung",
+    "longTermOpen": "Pe termen lung, deschis(ă) la scurt",
+    "shortTermOpen": "Pe termen scurt, deschis(ă) la lung",
+    "newFriends": "Prieteni noi",
+    "notSure": "Încă mă gândesc"
   }
 }

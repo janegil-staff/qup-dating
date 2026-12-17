@@ -33,7 +33,23 @@
     "interestedIn": "Vis mig",
     "maxDistance": "Maks. afstand: {{km}} km",
     "save": "Gem",
-    "distanceAway": "{{km}} km væk"
+    "distanceAway": "{{km}} km væk",
+    "edit": "Rediger profil",
+    "complete": "Profilen er {{percent}} % færdig",
+    "prompts": "Spørgsmål",
+    "promptsHint": "Svar på op til 3 spørgsmål. Det giver folk noget at tale om.",
+    "choosePrompt": "Vælg et spørgsmål",
+    "answerPlaceholder": "Dit svar",
+    "interests": "Interesser",
+    "interestsHint": "Vælg op til {{max}}",
+    "basics": "Om mig",
+    "height": "Højde",
+    "job": "Job",
+    "goal": "Leder efter",
+    "languages": "Sprog, jeg taler",
+    "preferences": "Hvem du vil møde",
+    "remove": "Fjern",
+    "next": "Næste: {{item}}"
   },
   "gender": {
     "woman": "Kvinde",
@@ -47,7 +63,9 @@
     "matchWith": "Du og {{name}} kan lide hinanden.",
     "empty": "Ikke flere personer i nærheden lige nu. Kig forbi senere.",
     "sendMessage": "Send en besked",
-    "keepSwiping": "Bliv ved med at swipe"
+    "keepSwiping": "Bliv ved med at swipe",
+    "viewProfile": "Se hele profilen",
+    "close": "Luk"
   },
   "chat": {
     "placeholder": "Skriv en besked …",
@@ -124,5 +142,48 @@
     "privacy": "Privatlivspolitik",
     "agree": "Når du opretter en konto, accepterer du {{terms}} og {{privacy}}.",
     "englishOnly": "Denne side findes kun på engelsk."
+  },
+  "prompt": {
+    "perfectSunday": "Min perfekte søndag",
+    "firstDate": "Den perfekte første date",
+    "greenFlag": "Et grønt flag, jeg kigger efter",
+    "geekOut": "Jeg nørder med",
+    "bestTrip": "Den bedste rejse, jeg har været på",
+    "simplePleasures": "Mine små glæder",
+    "unpopularOpinion": "Min mest upopulære mening",
+    "twoTruths": "To sandheder og en løgn"
+  },
+  "interest": {
+    "hiking": "Vandring",
+    "skiing": "Ski",
+    "running": "Løb",
+    "gym": "Fitness",
+    "yoga": "Yoga",
+    "football": "Fodbold",
+    "climbing": "Klatring",
+    "swimming": "Svømning",
+    "cooking": "Madlavning",
+    "coffee": "Kaffe",
+    "wine": "Vin",
+    "foodie": "Mad",
+    "travel": "Rejser",
+    "music": "Musik",
+    "concerts": "Koncerter",
+    "festivals": "Festivaler",
+    "movies": "Film",
+    "gaming": "Gaming",
+    "reading": "Læsning",
+    "art": "Kunst",
+    "photography": "Foto",
+    "dogs": "Hunde",
+    "cats": "Katte",
+    "dancing": "Dans"
+  },
+  "goal": {
+    "longTerm": "Langvarig partner",
+    "longTermOpen": "Langvarigt, åben for kort",
+    "shortTermOpen": "Kortvarigt, åben for langt",
+    "newFriends": "Nye venner",
+    "notSure": "Finder stadig ud af det"
   }
 }

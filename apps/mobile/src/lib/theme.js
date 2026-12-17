@@ -12,6 +12,8 @@ export const colors = {
   muted: "#7a6573",
   border: "#f1dde4",
   danger: "#dc2626",
+  night: "#17050f", // Discover's dark stage
+  like: "#34d399",
   // older names used around the app
   brand: "#ec1c5c",
   brandDark: "#c9124a",
@@ -22,6 +24,8 @@ export const gradients = {
   rose: ["#ff4f86", "#ec1c5c"],
   photoFade: ["rgba(45,10,36,0)", "rgba(45,10,36,0.55)", "rgba(45,10,36,0.95)"],
   cardFade: ["rgba(0,0,0,0)", "rgba(0,0,0,0.7)"],
+  cardInfo: ["rgba(0,0,0,0)", "rgba(0,0,0,0.45)", "rgba(0,0,0,0.88)"],
+  stage: ["#3a0a22", "#17050f", "#17050f"],
 };
 
 // Outfit covers Latin; iOS and Android fall back to the system font for other scripts

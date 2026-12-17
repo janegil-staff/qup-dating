@@ -33,7 +33,23 @@
     "interestedIn": "Muéstrame",
     "maxDistance": "Distancia máxima: {{km}} km",
     "save": "Guardar",
-    "distanceAway": "A {{km}} km"
+    "distanceAway": "A {{km}} km",
+    "edit": "Editar perfil",
+    "complete": "Perfil completo al {{percent}} %",
+    "prompts": "Preguntas",
+    "promptsHint": "Responde hasta 3 preguntas. Así los demás tienen de qué hablar.",
+    "choosePrompt": "Elige una pregunta",
+    "answerPlaceholder": "Tu respuesta",
+    "interests": "Intereses",
+    "interestsHint": "Elige hasta {{max}}",
+    "basics": "Lo básico",
+    "height": "Altura",
+    "job": "Trabajo",
+    "goal": "Busco",
+    "languages": "Idiomas que hablo",
+    "preferences": "A quién quieres conocer",
+    "remove": "Quitar",
+    "next": "Siguiente: {{item}}"
   },
   "gender": {
     "woman": "Mujer",
@@ -47,7 +63,9 @@
     "matchWith": "Tú y {{name}} se gustan mutuamente.",
     "empty": "No hay más personas cerca en este momento. Vuelve más tarde.",
     "sendMessage": "Enviar un mensaje",
-    "keepSwiping": "Seguir deslizando"
+    "keepSwiping": "Seguir deslizando",
+    "viewProfile": "Ver el perfil completo",
+    "close": "Cerrar"
   },
   "chat": {
     "placeholder": "Escribe un mensaje…",
@@ -124,5 +142,48 @@
     "privacy": "Política de privacidad",
     "agree": "Al crear una cuenta, aceptas las {{terms}} y la {{privacy}}.",
     "englishOnly": "Esta página solo está disponible en inglés."
+  },
+  "prompt": {
+    "perfectSunday": "Mi domingo perfecto",
+    "firstDate": "La primera cita perfecta",
+    "greenFlag": "Una green flag que busco",
+    "geekOut": "Me apasiona",
+    "bestTrip": "El mejor viaje que he hecho",
+    "simplePleasures": "Mis pequeños placeres",
+    "unpopularOpinion": "Mi opinión más impopular",
+    "twoTruths": "Dos verdades y una mentira"
+  },
+  "interest": {
+    "hiking": "Senderismo",
+    "skiing": "Esquí",
+    "running": "Correr",
+    "gym": "Gimnasio",
+    "yoga": "Yoga",
+    "football": "Fútbol",
+    "climbing": "Escalada",
+    "swimming": "Natación",
+    "cooking": "Cocinar",
+    "coffee": "Café",
+    "wine": "Vino",
+    "foodie": "Comida",
+    "travel": "Viajar",
+    "music": "Música",
+    "concerts": "Conciertos",
+    "festivals": "Festivales",
+    "movies": "Cine",
+    "gaming": "Videojuegos",
+    "reading": "Leer",
+    "art": "Arte",
+    "photography": "Fotografía",
+    "dogs": "Perros",
+    "cats": "Gatos",
+    "dancing": "Bailar"
+  },
+  "goal": {
+    "longTerm": "Relación a largo plazo",
+    "longTermOpen": "Largo plazo, abierto a algo corto",
+    "shortTermOpen": "Corto plazo, abierto a algo largo",
+    "newFriends": "Nuevos amigos",
+    "notSure": "Aún no lo sé"
   }
 }

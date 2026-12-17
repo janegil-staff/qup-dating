@@ -33,7 +33,23 @@
     "interestedIn": "Näita mulle",
     "maxDistance": "Suurim kaugus: {{km}} km",
     "save": "Salvesta",
-    "distanceAway": "{{km}} km kaugusel"
+    "distanceAway": "{{km}} km kaugusel",
+    "edit": "Muuda profiili",
+    "complete": "Profiil on {{percent}}% valmis",
+    "prompts": "Küsimused",
+    "promptsHint": "Vasta kuni 3 küsimusele. Need annavad teistele jututeemat.",
+    "choosePrompt": "Vali küsimus",
+    "answerPlaceholder": "Sinu vastus",
+    "interests": "Huvid",
+    "interestsHint": "Vali kuni {{max}}",
+    "basics": "Põhiandmed",
+    "height": "Pikkus",
+    "job": "Töö",
+    "goal": "Otsin",
+    "languages": "Keeled, mida räägin",
+    "preferences": "Keda tahad kohata",
+    "remove": "Eemalda",
+    "next": "Järgmiseks: {{item}}"
   },
   "gender": {
     "woman": "Naine",
@@ -47,7 +63,9 @@
     "matchWith": "Sina ja {{name}} meeldite teineteisele.",
     "empty": "Praegu pole läheduses rohkem inimesi. Vaata hiljem uuesti.",
     "sendMessage": "Saada sõnum",
-    "keepSwiping": "Jätka libistamist"
+    "keepSwiping": "Jätka libistamist",
+    "viewProfile": "Vaata kogu profiili",
+    "close": "Sulge"
   },
   "chat": {
     "placeholder": "Kirjuta sõnum…",
@@ -124,5 +142,48 @@
     "privacy": "Privaatsuspoliitika",
     "agree": "Konto luues nõustud dokumentidega „{{terms}}“ ja „{{privacy}}“.",
     "englishOnly": "See leht on saadaval ainult inglise keeles."
+  },
+  "prompt": {
+    "perfectSunday": "Minu täiuslik pühapäev",
+    "firstDate": "Täiuslik esimene kohting",
+    "greenFlag": "Roheline lipp, mida otsin",
+    "geekOut": "Võin tundide kaupa rääkida",
+    "bestTrip": "Parim reis, mille olen teinud",
+    "simplePleasures": "Minu väikesed rõõmud",
+    "unpopularOpinion": "Minu kõige ebapopulaarsem arvamus",
+    "twoTruths": "Kaks tõde ja üks vale"
+  },
+  "interest": {
+    "hiking": "Matkamine",
+    "skiing": "Suusatamine",
+    "running": "Jooksmine",
+    "gym": "Jõusaal",
+    "yoga": "Jooga",
+    "football": "Jalgpall",
+    "climbing": "Ronimine",
+    "swimming": "Ujumine",
+    "cooking": "Süüa tegemine",
+    "coffee": "Kohv",
+    "wine": "Vein",
+    "foodie": "Toit",
+    "travel": "Reisimine",
+    "music": "Muusika",
+    "concerts": "Kontserdid",
+    "festivals": "Festivalid",
+    "movies": "Filmid",
+    "gaming": "Mängimine",
+    "reading": "Lugemine",
+    "art": "Kunst",
+    "photography": "Fotograafia",
+    "dogs": "Koerad",
+    "cats": "Kassid",
+    "dancing": "Tantsimine"
+  },
+  "goal": {
+    "longTerm": "Pikaajaline suhe",
+    "longTermOpen": "Pikaajaline, avatud lühikesele",
+    "shortTermOpen": "Lühiajaline, avatud pikale",
+    "newFriends": "Uued sõbrad",
+    "notSure": "Alles mõtlen"
   }
 }

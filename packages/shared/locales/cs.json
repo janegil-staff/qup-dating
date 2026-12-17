@@ -33,7 +33,23 @@
     "interestedIn": "Ukazuj mi",
     "maxDistance": "Maximální vzdálenost: {{km}} km",
     "save": "Uložit",
-    "distanceAway": "{{km}} km odsud"
+    "distanceAway": "{{km}} km odsud",
+    "edit": "Upravit profil",
+    "complete": "Profil hotový na {{percent}} %",
+    "prompts": "Otázky",
+    "promptsHint": "Odpovězte až na 3 otázky. Ostatní pak mají o čem mluvit.",
+    "choosePrompt": "Vyberte otázku",
+    "answerPlaceholder": "Vaše odpověď",
+    "interests": "Zájmy",
+    "interestsHint": "Vyberte až {{max}}",
+    "basics": "Základní info",
+    "height": "Výška",
+    "job": "Práce",
+    "goal": "Hledám",
+    "languages": "Jazyky, kterými mluvím",
+    "preferences": "Koho chcete poznat",
+    "remove": "Odebrat",
+    "next": "Další: {{item}}"
   },
   "gender": {
     "woman": "Žena",
@@ -47,7 +63,9 @@
     "matchWith": "Ty a {{name}} se navzájem líbíte.",
     "empty": "V okolí teď nikdo další není. Zkus to později.",
     "sendMessage": "Poslat zprávu",
-    "keepSwiping": "Swipuj dál"
+    "keepSwiping": "Swipuj dál",
+    "viewProfile": "Zobrazit celý profil",
+    "close": "Zavřít"
   },
   "chat": {
     "placeholder": "Napiš zprávu…",
@@ -124,5 +142,48 @@
     "privacy": "Zásady ochrany osobních údajů",
     "agree": "Vytvořením účtu souhlasíte s dokumenty {{terms}} a {{privacy}}.",
     "englishOnly": "Tato stránka je dostupná pouze v angličtině."
+  },
+  "prompt": {
+    "perfectSunday": "Moje dokonalá neděle",
+    "firstDate": "Dokonalé první rande",
+    "greenFlag": "Green flag, který hledám",
+    "geekOut": "Jsem nadšenec do",
+    "bestTrip": "Nejlepší výlet, který jsem zažil(a)",
+    "simplePleasures": "Moje malé radosti",
+    "unpopularOpinion": "Můj nejméně populární názor",
+    "twoTruths": "Dvě pravdy a jedna lež"
+  },
+  "interest": {
+    "hiking": "Turistika",
+    "skiing": "Lyžování",
+    "running": "Běh",
+    "gym": "Posilovna",
+    "yoga": "Jóga",
+    "football": "Fotbal",
+    "climbing": "Lezení",
+    "swimming": "Plavání",
+    "cooking": "Vaření",
+    "coffee": "Káva",
+    "wine": "Víno",
+    "foodie": "Jídlo",
+    "travel": "Cestování",
+    "music": "Hudba",
+    "concerts": "Koncerty",
+    "festivals": "Festivaly",
+    "movies": "Filmy",
+    "gaming": "Hry",
+    "reading": "Čtení",
+    "art": "Umění",
+    "photography": "Fotografie",
+    "dogs": "Psi",
+    "cats": "Kočky",
+    "dancing": "Tanec"
+  },
+  "goal": {
+    "longTerm": "Dlouhodobý vztah",
+    "longTermOpen": "Dlouhodobě, otevřený krátkému",
+    "shortTermOpen": "Krátkodobě, otevřený dlouhému",
+    "newFriends": "Noví přátelé",
+    "notSure": "Ještě nevím"
   }
 }

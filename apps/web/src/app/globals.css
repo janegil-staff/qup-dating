@@ -91,3 +91,54 @@ article a[href^="mailto:"] {
 .legal-prose h3 {
   @apply pt-2 text-lg font-semibold text-plum;
 }
+
+/* ---- Discover: dark stage, big card, fly-out animation ---- */
+.discover-stage {
+  background:
+    radial-gradient(60rem 40rem at 50% -10%, rgba(236, 28, 92, 0.28), transparent 60%),
+    radial-gradient(40rem 30rem at 100% 100%, rgba(255, 92, 138, 0.12), transparent 60%),
+    #17050f;
+}
+.card-size {
+  width: min(420px, 100%);
+  height: min(640px, calc(100dvh - 230px));
+  min-height: 460px;
+}
+.card-enter {
+  animation: card-in 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@keyframes card-in {
+  from { transform: scale(0.94); opacity: 0.6; }
+  to { transform: none; opacity: 1; }
+}
+.leave-like,
+.leave-pass {
+  transition: transform 0.32s cubic-bezier(0.4, 0, 1, 1), opacity 0.32s;
+  opacity: 0;
+}
+.leave-like { transform: translateX(130%) rotate(18deg); }
+.leave-pass { transform: translateX(-130%) rotate(-18deg); }
+.stamp { animation: stamp-in 0.15s ease-out; }
+@keyframes stamp-in {
+  from { transform: scale(1.6) rotate(var(--tw-rotate, 0)); opacity: 0; }
+}
+.action-button {
+  transition: transform 0.15s;
+}
+.action-button:hover { transform: scale(1.08); }
+.action-button:active { transform: scale(0.92); }
+.radar {
+  width: 96px;
+  height: 96px;
+  border-radius: 999px;
+  background: radial-gradient(circle, #ec1c5c 0 22%, transparent 23%);
+  box-shadow: 0 0 0 0 rgba(236, 28, 92, 0.6);
+  animation: radar 2s infinite;
+}
+@keyframes radar {
+  to { box-shadow: 0 0 0 48px rgba(236, 28, 92, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .card-enter, .stamp, .radar { animation: none; }
+  .leave-like, .leave-pass { transition: opacity 0.2s; transform: none; }
+}

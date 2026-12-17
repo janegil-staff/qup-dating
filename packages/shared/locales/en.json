@@ -33,7 +33,23 @@
     "interestedIn": "Show me",
     "maxDistance": "Maximum distance: {{km}} km",
     "save": "Save",
-    "distanceAway": "{{km}} km away"
+    "distanceAway": "{{km}} km away",
+    "edit": "Edit profile",
+    "complete": "Profile {{percent}}% complete",
+    "prompts": "Prompts",
+    "promptsHint": "Answer up to 3 questions. They give people something to talk about.",
+    "choosePrompt": "Pick a question",
+    "answerPlaceholder": "Your answer",
+    "interests": "Interests",
+    "interestsHint": "Pick up to {{max}}",
+    "basics": "Basics",
+    "height": "Height",
+    "job": "Job",
+    "goal": "Looking for",
+    "languages": "Languages I speak",
+    "preferences": "Who you want to meet",
+    "remove": "Remove",
+    "next": "Next: {{item}}"
   },
   "gender": {
     "woman": "Woman",
@@ -47,7 +63,9 @@
     "matchWith": "You and {{name}} like each other.",
     "empty": "No more people nearby right now. Check back later.",
     "sendMessage": "Send a message",
-    "keepSwiping": "Keep swiping"
+    "keepSwiping": "Keep swiping",
+    "viewProfile": "See full profile",
+    "close": "Close"
   },
   "chat": {
     "placeholder": "Write a message…",
@@ -124,5 +142,48 @@
     "privacy": "Privacy policy",
     "agree": "By creating an account, you agree to the {{terms}} and the {{privacy}}.",
     "englishOnly": "This page is only available in English."
+  },
+  "prompt": {
+    "perfectSunday": "My perfect Sunday",
+    "firstDate": "The perfect first date",
+    "greenFlag": "A green flag I look for",
+    "geekOut": "I geek out about",
+    "bestTrip": "The best trip I've taken",
+    "simplePleasures": "My simple pleasures",
+    "unpopularOpinion": "My most unpopular opinion",
+    "twoTruths": "Two truths and a lie"
+  },
+  "interest": {
+    "hiking": "Hiking",
+    "skiing": "Skiing",
+    "running": "Running",
+    "gym": "Gym",
+    "yoga": "Yoga",
+    "football": "Football",
+    "climbing": "Climbing",
+    "swimming": "Swimming",
+    "cooking": "Cooking",
+    "coffee": "Coffee",
+    "wine": "Wine",
+    "foodie": "Food",
+    "travel": "Travel",
+    "music": "Music",
+    "concerts": "Concerts",
+    "festivals": "Festivals",
+    "movies": "Movies",
+    "gaming": "Gaming",
+    "reading": "Reading",
+    "art": "Art",
+    "photography": "Photography",
+    "dogs": "Dogs",
+    "cats": "Cats",
+    "dancing": "Dancing"
+  },
+  "goal": {
+    "longTerm": "Long-term partner",
+    "longTermOpen": "Long-term, open to short",
+    "shortTermOpen": "Short-term, open to long",
+    "newFriends": "New friends",
+    "notSure": "Still figuring it out"
   }
 }

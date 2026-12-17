@@ -33,7 +33,23 @@
     "interestedIn": "表示する相手",
     "maxDistance": "最大距離：{{km}} km",
     "save": "保存",
-    "distanceAway": "{{km}} km 先"
+    "distanceAway": "{{km}} km 先",
+    "edit": "プロフィールを編集",
+    "complete": "プロフィール完成度 {{percent}}%",
+    "prompts": "質問",
+    "promptsHint": "最大3つの質問に答えましょう。会話のきっかけになります。",
+    "choosePrompt": "質問を選ぶ",
+    "answerPlaceholder": "あなたの答え",
+    "interests": "趣味・興味",
+    "interestsHint": "{{max}}個まで選べます",
+    "basics": "基本情報",
+    "height": "身長",
+    "job": "仕事",
+    "goal": "探しているもの",
+    "languages": "話せる言語",
+    "preferences": "出会いたい人",
+    "remove": "削除",
+    "next": "次は：{{item}}"
   },
   "gender": {
     "woman": "女性",
@@ -47,7 +63,9 @@
     "matchWith": "あなたと{{name}}さんはお互いにいいねしました。",
     "empty": "近くにいる人は今のところいません。また後で確認してください。",
     "sendMessage": "メッセージを送る",
-    "keepSwiping": "スワイプを続ける"
+    "keepSwiping": "スワイプを続ける",
+    "viewProfile": "プロフィールをすべて見る",
+    "close": "閉じる"
   },
   "chat": {
     "placeholder": "メッセージを入力…",
@@ -124,5 +142,48 @@
     "privacy": "プライバシーポリシー",
     "agree": "アカウントを作成すると、{{terms}}と{{privacy}}に同意したことになります。",
     "englishOnly": "このページは英語のみです。"
+  },
+  "prompt": {
+    "perfectSunday": "理想の日曜日",
+    "firstDate": "理想の初デート",
+    "greenFlag": "相手に求めるグリーンフラッグ",
+    "geekOut": "語り出したら止まらないこと",
+    "bestTrip": "今までで最高の旅",
+    "simplePleasures": "ささやかな楽しみ",
+    "unpopularOpinion": "あまり共感されない意見",
+    "twoTruths": "2つの本当と1つの嘘"
+  },
+  "interest": {
+    "hiking": "ハイキング",
+    "skiing": "スキー",
+    "running": "ランニング",
+    "gym": "ジム",
+    "yoga": "ヨガ",
+    "football": "サッカー",
+    "climbing": "クライミング",
+    "swimming": "水泳",
+    "cooking": "料理",
+    "coffee": "コーヒー",
+    "wine": "ワイン",
+    "foodie": "グルメ",
+    "travel": "旅行",
+    "music": "音楽",
+    "concerts": "ライブ",
+    "festivals": "フェス",
+    "movies": "映画",
+    "gaming": "ゲーム",
+    "reading": "読書",
+    "art": "アート",
+    "photography": "写真",
+    "dogs": "犬",
+    "cats": "猫",
+    "dancing": "ダンス"
+  },
+  "goal": {
+    "longTerm": "長く付き合える相手",
+    "longTermOpen": "長期希望、短期もOK",
+    "shortTermOpen": "短期希望、長期もOK",
+    "newFriends": "新しい友達",
+    "notSure": "まだ考え中"
   }
 }

@@ -1,0 +1,46 @@
+// apps/web/src/components/profile/icons.jsx
+const line = { fill: "none", stroke: "currentColor", strokeWidth: 2, strokeLinecap: "round", strokeLinejoin: "round" };
+
+export const XIcon = (p) => (
+  <svg viewBox="0 0 24 24" aria-hidden="true" {...p}>
+    <path d="M6 6l12 12M18 6 6 18" {...line} strokeWidth={2.6} />
+  </svg>
+);
+export const HeartIcon = (p) => (
+  <svg viewBox="0 0 24 24" aria-hidden="true" {...p}>
+    <path d="M12 20.5C5.5 16 2.5 12.6 2.5 8.8 2.5 6 4.7 3.8 7.4 3.8c1.9 0 3.6 1 4.6 2.6 1-1.6 2.7-2.6 4.6-2.6 2.7 0 4.9 2.2 4.9 5 0 3.8-3 7.2-9.5 11.7Z" fill="currentColor" />
+  </svg>
+);
+export const ChevronUpIcon = (p) => (
+  <svg viewBox="0 0 24 24" aria-hidden="true" {...p}>
+    <path d="m6 14 6-6 6 6" {...line} strokeWidth={2.4} />
+  </svg>
+);
+export const ChevronDownIcon = (p) => (
+  <svg viewBox="0 0 24 24" aria-hidden="true" {...p}>
+    <path d="m6 10 6 6 6-6" {...line} strokeWidth={2.4} />
+  </svg>
+);
+export const PinIcon = (p) => (
+  <svg viewBox="0 0 24 24" aria-hidden="true" {...p}>
+    <path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z" {...line} />
+    <circle cx="12" cy="10" r="2.3" {...line} />
+  </svg>
+);
+export const RulerIcon = (p) => (
+  <svg viewBox="0 0 24 24" aria-hidden="true" {...p}>
+    <path d="M4 16 16 4l4 4L8 20Z" {...line} />
+    <path d="m8 12 2 2m1-5 2 2m1-5 2 2" {...line} />
+  </svg>
+);
+export const BriefcaseIcon = (p) => (
+  <svg viewBox="0 0 24 24" aria-hidden="true" {...p}>
+    <rect x="3" y="7" width="18" height="13" rx="2.5" {...line} />
+    <path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7M3 12.5h18" {...line} />
+  </svg>
+);
+export const SpeechIcon = (p) => (
+  <svg viewBox="0 0 24 24" aria-hidden="true" {...p}>
+    <path d="M4 5.5A1.5 1.5 0 0 1 5.5 4h13A1.5 1.5 0 0 1 20 5.5v9a1.5 1.5 0 0 1-1.5 1.5H10l-4.5 4v-4h0A1.5 1.5 0 0 1 4 14.5Z" {...line} />
+  </svg>
+);

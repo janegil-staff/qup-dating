@@ -244,3 +244,17 @@ test("the real Cloudinary SDK has the functions the seed scripts call", async ()
   const { v2 } = await import("cloudinary");
   for (const fn of [v2.uploader.upload, v2.url, v2.api.delete_resources_by_prefix, v2.api.delete_folder]) assert.equal(typeof fn, "function");
 });
+
+test("seed profiles are filled in: prompts, interests, goal and basics that pass validation", async () => {
+  const { profileSchema } = await import("@qup-dating/shared/schemas");
+  for (const u of data.users.slice(1)) {
+    const { prompts, interests, goal, heightCm, job, languages } = u;
+    assert.ok(prompts.length >= 2 && prompts.length <= 3, u.name);
+    assert.ok(interests.length >= 3 && interests.length <= 6, u.name);
+    const parsed = profileSchema.safeParse({ prompts, interests, goal, heightCm, job, languages });
+    assert.ok(parsed.success, `${u.name}: ${JSON.stringify(parsed.error?.issues)}`);
+    assert.ok(languages.includes(u.locale));
+  }
+  assert.ok(new Set(data.users.slice(1).map((u) => u.goal)).size >= 4, "a mix of goals");
+  assert.deepEqual(data.users[0].prompts ?? [], [], "the test account starts empty, so the editor has something to show");
+});

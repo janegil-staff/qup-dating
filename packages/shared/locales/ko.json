@@ -33,7 +33,23 @@
     "interestedIn": "보고 싶은 상대",
     "maxDistance": "최대 거리: {{km}}km",
     "save": "저장",
-    "distanceAway": "{{km}}km 거리"
+    "distanceAway": "{{km}}km 거리",
+    "edit": "프로필 편집",
+    "complete": "프로필 {{percent}}% 완성",
+    "prompts": "질문",
+    "promptsHint": "최대 3개의 질문에 답해 보세요. 대화를 시작할 거리가 생겨요.",
+    "choosePrompt": "질문 고르기",
+    "answerPlaceholder": "나의 답변",
+    "interests": "관심사",
+    "interestsHint": "최대 {{max}}개 선택",
+    "basics": "기본 정보",
+    "height": "키",
+    "job": "직업",
+    "goal": "찾는 관계",
+    "languages": "사용하는 언어",
+    "preferences": "만나고 싶은 사람",
+    "remove": "삭제",
+    "next": "다음: {{item}}"
   },
   "gender": {
     "woman": "여성",
@@ -47,7 +63,9 @@
     "matchWith": "나와 {{name}}님이 서로 좋아요를 눌렀어요.",
     "empty": "지금은 근처에 더 이상 사람이 없어요. 나중에 다시 확인해 보세요.",
     "sendMessage": "메시지 보내기",
-    "keepSwiping": "계속 스와이프하기"
+    "keepSwiping": "계속 스와이프하기",
+    "viewProfile": "프로필 전체 보기",
+    "close": "닫기"
   },
   "chat": {
     "placeholder": "메시지를 입력하세요…",
@@ -124,5 +142,48 @@
     "privacy": "개인정보 처리방침",
     "agree": "계정을 만들면 {{terms}} 및 {{privacy}}에 동의하게 됩니다.",
     "englishOnly": "이 페이지는 영어로만 제공됩니다."
+  },
+  "prompt": {
+    "perfectSunday": "나의 완벽한 일요일",
+    "firstDate": "완벽한 첫 데이트",
+    "greenFlag": "내가 찾는 그린 플래그",
+    "geekOut": "밤새 이야기할 수 있는 주제",
+    "bestTrip": "가장 좋았던 여행",
+    "simplePleasures": "나의 소소한 행복",
+    "unpopularOpinion": "가장 인기 없는 나의 의견",
+    "twoTruths": "두 개의 진실과 하나의 거짓말"
+  },
+  "interest": {
+    "hiking": "하이킹",
+    "skiing": "스키",
+    "running": "러닝",
+    "gym": "헬스",
+    "yoga": "요가",
+    "football": "축구",
+    "climbing": "클라이밍",
+    "swimming": "수영",
+    "cooking": "요리",
+    "coffee": "커피",
+    "wine": "와인",
+    "foodie": "맛집",
+    "travel": "여행",
+    "music": "음악",
+    "concerts": "콘서트",
+    "festivals": "페스티벌",
+    "movies": "영화",
+    "gaming": "게임",
+    "reading": "독서",
+    "art": "예술",
+    "photography": "사진",
+    "dogs": "강아지",
+    "cats": "고양이",
+    "dancing": "댄스"
+  },
+  "goal": {
+    "longTerm": "장기적인 관계",
+    "longTermOpen": "장기, 단기도 괜찮아요",
+    "shortTermOpen": "단기, 장기도 괜찮아요",
+    "newFriends": "새로운 친구",
+    "notSure": "아직 고민 중"
   }
 }

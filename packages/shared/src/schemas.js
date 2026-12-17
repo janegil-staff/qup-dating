@@ -3,6 +3,7 @@
 // Error messages are translation keys (errors.*), so every client shows them in its own language.
 import { z } from "zod";
 import { LOCALE_CODES } from "./languages.js";
+import { GOAL_KEYS, HEIGHT_MAX, HEIGHT_MIN, INTEREST_KEYS, MAX_INTERESTS, MAX_LANGUAGES, MAX_PROMPTS, PROMPTS, PROMPT_MAX_LENGTH } from "./profileOptions.js";
 
 export const MIN_AGE = 18;
 export const GENDERS = ["woman", "man", "nonbinary"];
@@ -56,6 +57,8 @@ export const resetPasswordSchema = z.object({
 // Deleting your account asks for your password again
 export const deleteAccountSchema = z.object({ password: z.string({ error: "errors.required" }).min(1, "errors.required") });
 
+const unique = (list) => new Set(list).size === list.length;
+
 export const profileSchema = z
   .object({
     name,
@@ -66,6 +69,16 @@ export const profileSchema = z
     ageMax: z.number().int().min(MIN_AGE).max(99),
     maxDistanceKm: z.number().int().min(1).max(500),
     locale: z.enum(LOCALE_CODES),
+    // Richer profile
+    prompts: z
+      .array(z.object({ key: z.enum(PROMPTS), answer: z.string().trim().min(1, "errors.required").max(PROMPT_MAX_LENGTH, "errors.generic") }))
+      .max(MAX_PROMPTS, "errors.generic")
+      .refine((list) => unique(list.map((p) => p.key)), "errors.generic"),
+    interests: z.array(z.enum(INTEREST_KEYS)).max(MAX_INTERESTS, "errors.generic").refine(unique, "errors.generic"),
+    heightCm: z.number().int().min(HEIGHT_MIN, "errors.generic").max(HEIGHT_MAX, "errors.generic").nullable(),
+    job: z.string().trim().max(60, "errors.generic"),
+    goal: z.enum(GOAL_KEYS).nullable(),
+    languages: z.array(z.enum(LOCALE_CODES)).max(MAX_LANGUAGES, "errors.generic").refine(unique, "errors.generic"),
   })
   .partial()
   .refine((p) => p.ageMin == null || p.ageMax == null || p.ageMin <= p.ageMax, "errors.generic");

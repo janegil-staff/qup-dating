@@ -33,7 +33,23 @@
     "interestedIn": "أظهر لي",
     "maxDistance": "أقصى مسافة: {{km}} كم",
     "save": "حفظ",
-    "distanceAway": "على بُعد {{km}} كم"
+    "distanceAway": "على بُعد {{km}} كم",
+    "edit": "تعديل الملف الشخصي",
+    "complete": "اكتمل الملف بنسبة {{percent}}٪",
+    "prompts": "الأسئلة",
+    "promptsHint": "أجب عن 3 أسئلة كحد أقصى. فهي تمنح الآخرين موضوعًا للحديث.",
+    "choosePrompt": "اختر سؤالًا",
+    "answerPlaceholder": "إجابتك",
+    "interests": "الاهتمامات",
+    "interestsHint": "اختر حتى {{max}}",
+    "basics": "الأساسيات",
+    "height": "الطول",
+    "job": "العمل",
+    "goal": "أبحث عن",
+    "languages": "اللغات التي أتحدثها",
+    "preferences": "من تريد أن تقابل",
+    "remove": "إزالة",
+    "next": "التالي: {{item}}"
   },
   "gender": {
     "woman": "امرأة",
@@ -47,7 +63,9 @@
     "matchWith": "أنت و{{name}} معجبان ببعضكما.",
     "empty": "لا يوجد أشخاص آخرون بالقرب منك حاليًا. عد لاحقًا.",
     "sendMessage": "أرسل رسالة",
-    "keepSwiping": "واصل التمرير"
+    "keepSwiping": "واصل التمرير",
+    "viewProfile": "عرض الملف كاملًا",
+    "close": "إغلاق"
   },
   "chat": {
     "placeholder": "اكتب رسالة…",
@@ -124,5 +142,48 @@
     "privacy": "سياسة الخصوصية",
     "agree": "بإنشاء حساب، فإنك توافق على {{terms}} و{{privacy}}.",
     "englishOnly": "هذه الصفحة متاحة باللغة الإنجليزية فقط."
+  },
+  "prompt": {
+    "perfectSunday": "يوم الأحد المثالي بالنسبة لي",
+    "firstDate": "الموعد الأول المثالي",
+    "greenFlag": "علامة إيجابية أبحث عنها",
+    "geekOut": "أعشق الحديث عن",
+    "bestTrip": "أفضل رحلة قمت بها",
+    "simplePleasures": "متعي البسيطة",
+    "unpopularOpinion": "رأيي الأقل شعبية",
+    "twoTruths": "حقيقتان وكذبة"
+  },
+  "interest": {
+    "hiking": "المشي في الطبيعة",
+    "skiing": "التزلج",
+    "running": "الجري",
+    "gym": "النادي الرياضي",
+    "yoga": "اليوغا",
+    "football": "كرة القدم",
+    "climbing": "التسلق",
+    "swimming": "السباحة",
+    "cooking": "الطبخ",
+    "coffee": "القهوة",
+    "wine": "النبيذ",
+    "foodie": "الطعام",
+    "travel": "السفر",
+    "music": "الموسيقى",
+    "concerts": "الحفلات",
+    "festivals": "المهرجانات",
+    "movies": "الأفلام",
+    "gaming": "الألعاب",
+    "reading": "القراءة",
+    "art": "الفن",
+    "photography": "التصوير",
+    "dogs": "الكلاب",
+    "cats": "القطط",
+    "dancing": "الرقص"
+  },
+  "goal": {
+    "longTerm": "علاقة طويلة الأمد",
+    "longTermOpen": "طويلة الأمد، ومنفتح على القصيرة",
+    "shortTermOpen": "قصيرة الأمد، ومنفتح على الطويلة",
+    "newFriends": "أصدقاء جدد",
+    "notSure": "ما زلت أفكر"
   }
 }

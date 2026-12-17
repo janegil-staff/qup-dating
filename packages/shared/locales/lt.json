@@ -33,7 +33,23 @@
     "interestedIn": "Rodyti man",
     "maxDistance": "Didžiausias atstumas: {{km}} km",
     "save": "Išsaugoti",
-    "distanceAway": "Už {{km}} km"
+    "distanceAway": "Už {{km}} km",
+    "edit": "Redaguoti profilį",
+    "complete": "Profilis užpildytas {{percent}} %",
+    "prompts": "Klausimai",
+    "promptsHint": "Atsakykite į ne daugiau kaip 3 klausimus. Taip kiti turės apie ką kalbėti.",
+    "choosePrompt": "Pasirinkite klausimą",
+    "answerPlaceholder": "Jūsų atsakymas",
+    "interests": "Pomėgiai",
+    "interestsHint": "Pasirinkite iki {{max}}",
+    "basics": "Pagrindinė informacija",
+    "height": "Ūgis",
+    "job": "Darbas",
+    "goal": "Ieškau",
+    "languages": "Kalbos, kuriomis kalbu",
+    "preferences": "Ką norite sutikti",
+    "remove": "Pašalinti",
+    "next": "Toliau: {{item}}"
   },
   "gender": {
     "woman": "Moteris",
@@ -47,7 +63,9 @@
     "matchWith": "Tu ir {{name}} patinkate vienas kitam.",
     "empty": "Šiuo metu netoliese daugiau nieko nėra. Užsuk vėliau.",
     "sendMessage": "Siųsti žinutę",
-    "keepSwiping": "Brauk toliau"
+    "keepSwiping": "Brauk toliau",
+    "viewProfile": "Žiūrėti visą profilį",
+    "close": "Uždaryti"
   },
   "chat": {
     "placeholder": "Rašyk žinutę…",
@@ -124,5 +142,48 @@
     "privacy": "Privatumo politika",
     "agree": "Kurdami paskyrą sutinkate su dokumentais „{{terms}}“ ir „{{privacy}}“.",
     "englishOnly": "Šis puslapis prieinamas tik anglų kalba."
+  },
+  "prompt": {
+    "perfectSunday": "Mano tobulas sekmadienis",
+    "firstDate": "Tobulas pirmasis pasimatymas",
+    "greenFlag": "Žalia vėliavėlė, kurios ieškau",
+    "geekOut": "Galiu valandų valandas kalbėti apie",
+    "bestTrip": "Geriausia mano kelionė",
+    "simplePleasures": "Mano mažieji malonumai",
+    "unpopularOpinion": "Mano nepopuliariausia nuomonė",
+    "twoTruths": "Dvi tiesos ir vienas melas"
+  },
+  "interest": {
+    "hiking": "Žygiai",
+    "skiing": "Slidinėjimas",
+    "running": "Bėgimas",
+    "gym": "Sporto salė",
+    "yoga": "Joga",
+    "football": "Futbolas",
+    "climbing": "Laipiojimas",
+    "swimming": "Plaukimas",
+    "cooking": "Gaminimas",
+    "coffee": "Kava",
+    "wine": "Vynas",
+    "foodie": "Maistas",
+    "travel": "Kelionės",
+    "music": "Muzika",
+    "concerts": "Koncertai",
+    "festivals": "Festivaliai",
+    "movies": "Filmai",
+    "gaming": "Žaidimai",
+    "reading": "Skaitymas",
+    "art": "Menas",
+    "photography": "Fotografija",
+    "dogs": "Šunys",
+    "cats": "Katės",
+    "dancing": "Šokiai"
+  },
+  "goal": {
+    "longTerm": "Ilgalaikių santykių",
+    "longTermOpen": "Ilgalaikių, atviras(-a) trumpiems",
+    "shortTermOpen": "Trumpų, atviras(-a) ilgalaikiams",
+    "newFriends": "Naujų draugų",
+    "notSure": "Dar nežinau"
   }
 }

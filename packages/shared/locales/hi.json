@@ -33,7 +33,23 @@
     "interestedIn": "मुझे दिखाएं",
     "maxDistance": "अधिकतम दूरी: {{km}} किमी",
     "save": "सहेजें",
-    "distanceAway": "{{km}} किमी दूर"
+    "distanceAway": "{{km}} किमी दूर",
+    "edit": "प्रोफ़ाइल बदलें",
+    "complete": "प्रोफ़ाइल {{percent}}% पूरी",
+    "prompts": "सवाल",
+    "promptsHint": "ज़्यादा से ज़्यादा 3 सवालों के जवाब दें। इससे लोगों को बात करने का विषय मिलता है।",
+    "choosePrompt": "एक सवाल चुनें",
+    "answerPlaceholder": "आपका जवाब",
+    "interests": "रुचियाँ",
+    "interestsHint": "{{max}} तक चुनें",
+    "basics": "बुनियादी जानकारी",
+    "height": "कद",
+    "job": "काम",
+    "goal": "तलाश",
+    "languages": "मैं ये भाषाएँ बोलता/बोलती हूँ",
+    "preferences": "आप किससे मिलना चाहते हैं",
+    "remove": "हटाएँ",
+    "next": "अगला: {{item}}"
   },
   "gender": {
     "woman": "महिला",
@@ -47,7 +63,9 @@
     "matchWith": "आप और {{name}} एक-दूसरे को पसंद करते हैं।",
     "empty": "अभी आसपास और कोई नहीं है। बाद में फिर देखें।",
     "sendMessage": "संदेश भेजें",
-    "keepSwiping": "स्वाइप करते रहें"
+    "keepSwiping": "स्वाइप करते रहें",
+    "viewProfile": "पूरी प्रोफ़ाइल देखें",
+    "close": "बंद करें"
   },
   "chat": {
     "placeholder": "संदेश लिखें…",
@@ -124,5 +142,48 @@
     "privacy": "गोपनीयता नीति",
     "agree": "खाता बनाकर, आप {{terms}} और {{privacy}} से सहमत होते हैं।",
     "englishOnly": "यह पेज केवल अंग्रेज़ी में उपलब्ध है।"
+  },
+  "prompt": {
+    "perfectSunday": "मेरा परफ़ेक्ट रविवार",
+    "firstDate": "परफ़ेक्ट पहली डेट",
+    "greenFlag": "एक ग्रीन फ़्लैग जो मैं ढूँढता/ढूँढती हूँ",
+    "geekOut": "मैं घंटों बात कर सकता/सकती हूँ",
+    "bestTrip": "मेरी सबसे अच्छी यात्रा",
+    "simplePleasures": "मेरी छोटी-छोटी खुशियाँ",
+    "unpopularOpinion": "मेरी सबसे अलोकप्रिय राय",
+    "twoTruths": "दो सच और एक झूठ"
+  },
+  "interest": {
+    "hiking": "हाइकिंग",
+    "skiing": "स्कीइंग",
+    "running": "दौड़ना",
+    "gym": "जिम",
+    "yoga": "योग",
+    "football": "फ़ुटबॉल",
+    "climbing": "क्लाइंबिंग",
+    "swimming": "तैराकी",
+    "cooking": "खाना बनाना",
+    "coffee": "कॉफ़ी",
+    "wine": "वाइन",
+    "foodie": "खाना",
+    "travel": "यात्रा",
+    "music": "संगीत",
+    "concerts": "कॉन्सर्ट",
+    "festivals": "फ़ेस्टिवल",
+    "movies": "फ़िल्में",
+    "gaming": "गेमिंग",
+    "reading": "पढ़ना",
+    "art": "कला",
+    "photography": "फ़ोटोग्राफ़ी",
+    "dogs": "कुत्ते",
+    "cats": "बिल्लियाँ",
+    "dancing": "डांस"
+  },
+  "goal": {
+    "longTerm": "लंबा रिश्ता",
+    "longTermOpen": "लंबा रिश्ता, छोटे के लिए भी तैयार",
+    "shortTermOpen": "छोटा रिश्ता, लंबे के लिए भी तैयार",
+    "newFriends": "नए दोस्त",
+    "notSure": "अभी तय नहीं किया"
   }
 }

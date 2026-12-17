@@ -11,6 +11,12 @@ export function publicProfile(user, distanceMeters) {
     gender: user.gender ?? null,
     photos: (user.photos ?? []).map((p) => (typeof p === "string" ? p : p.url)),
     distanceKm: distanceMeters == null ? null : Math.max(1, Math.round(distanceMeters / 1000)),
+    prompts: (user.prompts ?? []).map(({ key, answer }) => ({ key, answer })),
+    interests: [...(user.interests ?? [])],
+    heightCm: user.heightCm ?? null,
+    job: user.job ?? "",
+    goal: user.goal ?? null,
+    languages: [...(user.languages ?? [])],
     lastActiveAt: user.lastActiveAt ?? null,
   };
 }

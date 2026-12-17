@@ -33,7 +33,23 @@
     "interestedIn": "Mutasd nekem",
     "maxDistance": "Maximális távolság: {{km}} km",
     "save": "Mentés",
-    "distanceAway": "{{km}} km-re"
+    "distanceAway": "{{km}} km-re",
+    "edit": "Profil szerkesztése",
+    "complete": "A profil {{percent}}%-ban kész",
+    "prompts": "Kérdések",
+    "promptsHint": "Válaszolj legfeljebb 3 kérdésre. Így másoknak lesz miről beszélgetni veled.",
+    "choosePrompt": "Válassz egy kérdést",
+    "answerPlaceholder": "A válaszod",
+    "interests": "Érdeklődés",
+    "interestsHint": "Legfeljebb {{max}} választható",
+    "basics": "Alapadatok",
+    "height": "Magasság",
+    "job": "Munka",
+    "goal": "Ezt keresem",
+    "languages": "Nyelvek, amiket beszélek",
+    "preferences": "Kivel szeretnél találkozni",
+    "remove": "Eltávolítás",
+    "next": "Következő: {{item}}"
   },
   "gender": {
     "woman": "Nő",
@@ -47,7 +63,9 @@
     "matchWith": "Te és {{name}} tetszetek egymásnak.",
     "empty": "Most nincs több ember a közelben. Nézz vissza később.",
     "sendMessage": "Üzenet küldése",
-    "keepSwiping": "Lapozz tovább"
+    "keepSwiping": "Lapozz tovább",
+    "viewProfile": "Teljes profil megnyitása",
+    "close": "Bezárás"
   },
   "chat": {
     "placeholder": "Írj egy üzenetet…",
@@ -124,5 +142,48 @@
     "privacy": "Adatvédelmi irányelvek",
     "agree": "A fiók létrehozásával elfogadod a következőket: {{terms}} és {{privacy}}.",
     "englishOnly": "Ez az oldal csak angolul érhető el."
+  },
+  "prompt": {
+    "perfectSunday": "A tökéletes vasárnapom",
+    "firstDate": "A tökéletes első randi",
+    "greenFlag": "Egy green flag, amit keresek",
+    "geekOut": "Rajongok ezért",
+    "bestTrip": "A legjobb utam",
+    "simplePleasures": "Az apró örömeim",
+    "unpopularOpinion": "A legnépszerűtlenebb véleményem",
+    "twoTruths": "Két igazság és egy hazugság"
+  },
+  "interest": {
+    "hiking": "Túrázás",
+    "skiing": "Síelés",
+    "running": "Futás",
+    "gym": "Edzőterem",
+    "yoga": "Jóga",
+    "football": "Foci",
+    "climbing": "Mászás",
+    "swimming": "Úszás",
+    "cooking": "Főzés",
+    "coffee": "Kávé",
+    "wine": "Bor",
+    "foodie": "Gasztro",
+    "travel": "Utazás",
+    "music": "Zene",
+    "concerts": "Koncertek",
+    "festivals": "Fesztiválok",
+    "movies": "Filmek",
+    "gaming": "Gaming",
+    "reading": "Olvasás",
+    "art": "Művészet",
+    "photography": "Fotózás",
+    "dogs": "Kutyák",
+    "cats": "Macskák",
+    "dancing": "Tánc"
+  },
+  "goal": {
+    "longTerm": "Hosszú távú kapcsolat",
+    "longTermOpen": "Hosszú táv, nyitott rövidre",
+    "shortTermOpen": "Rövid táv, nyitott hosszúra",
+    "newFriends": "Új barátok",
+    "notSure": "Még nem tudom"
   }
 }

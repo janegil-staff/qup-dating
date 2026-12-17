@@ -33,7 +33,23 @@
     "interestedIn": "Tampilkan",
     "maxDistance": "Jarak maksimum: {{km}} km",
     "save": "Simpan",
-    "distanceAway": "{{km}} km dari sini"
+    "distanceAway": "{{km}} km dari sini",
+    "edit": "Edit profil",
+    "complete": "Profil {{percent}}% lengkap",
+    "prompts": "Pertanyaan",
+    "promptsHint": "Jawab hingga 3 pertanyaan. Ini memberi orang lain bahan obrolan.",
+    "choosePrompt": "Pilih pertanyaan",
+    "answerPlaceholder": "Jawabanmu",
+    "interests": "Minat",
+    "interestsHint": "Pilih hingga {{max}}",
+    "basics": "Info dasar",
+    "height": "Tinggi badan",
+    "job": "Pekerjaan",
+    "goal": "Mencari",
+    "languages": "Bahasa yang kukuasai",
+    "preferences": "Siapa yang ingin kamu temui",
+    "remove": "Hapus",
+    "next": "Berikutnya: {{item}}"
   },
   "gender": {
     "woman": "Perempuan",
@@ -47,7 +63,9 @@
     "matchWith": "Kamu dan {{name}} saling suka.",
     "empty": "Saat ini tidak ada orang lain di dekatmu. Coba lagi nanti.",
     "sendMessage": "Kirim pesan",
-    "keepSwiping": "Terus geser"
+    "keepSwiping": "Terus geser",
+    "viewProfile": "Lihat profil lengkap",
+    "close": "Tutup"
   },
   "chat": {
     "placeholder": "Tulis pesan…",
@@ -124,5 +142,48 @@
     "privacy": "Kebijakan privasi",
     "agree": "Dengan membuat akun, kamu menyetujui {{terms}} dan {{privacy}}.",
     "englishOnly": "Halaman ini hanya tersedia dalam bahasa Inggris."
+  },
+  "prompt": {
+    "perfectSunday": "Hari Minggu sempurnaku",
+    "firstDate": "Kencan pertama yang sempurna",
+    "greenFlag": "Green flag yang kucari",
+    "geekOut": "Aku bisa bicara berjam-jam tentang",
+    "bestTrip": "Perjalanan terbaik yang pernah kulakukan",
+    "simplePleasures": "Kesenangan kecilku",
+    "unpopularOpinion": "Pendapatku yang paling tidak populer",
+    "twoTruths": "Dua kebenaran dan satu kebohongan"
+  },
+  "interest": {
+    "hiking": "Mendaki",
+    "skiing": "Ski",
+    "running": "Lari",
+    "gym": "Gym",
+    "yoga": "Yoga",
+    "football": "Sepak bola",
+    "climbing": "Panjat tebing",
+    "swimming": "Berenang",
+    "cooking": "Memasak",
+    "coffee": "Kopi",
+    "wine": "Wine",
+    "foodie": "Kuliner",
+    "travel": "Traveling",
+    "music": "Musik",
+    "concerts": "Konser",
+    "festivals": "Festival",
+    "movies": "Film",
+    "gaming": "Gaming",
+    "reading": "Membaca",
+    "art": "Seni",
+    "photography": "Fotografi",
+    "dogs": "Anjing",
+    "cats": "Kucing",
+    "dancing": "Menari"
+  },
+  "goal": {
+    "longTerm": "Hubungan jangka panjang",
+    "longTermOpen": "Jangka panjang, terbuka untuk jangka pendek",
+    "shortTermOpen": "Jangka pendek, terbuka untuk jangka panjang",
+    "newFriends": "Teman baru",
+    "notSure": "Masih mencari tahu"
   }
 }

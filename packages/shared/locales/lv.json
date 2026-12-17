@@ -33,7 +33,23 @@
     "interestedIn": "Rādīt man",
     "maxDistance": "Maksimālais attālums: {{km}} km",
     "save": "Saglabāt",
-    "distanceAway": "{{km}} km attālumā"
+    "distanceAway": "{{km}} km attālumā",
+    "edit": "Rediģēt profilu",
+    "complete": "Profils aizpildīts par {{percent}}%",
+    "prompts": "Jautājumi",
+    "promptsHint": "Atbildiet uz līdz 3 jautājumiem. Tā citiem būs, par ko runāt.",
+    "choosePrompt": "Izvēlieties jautājumu",
+    "answerPlaceholder": "Jūsu atbilde",
+    "interests": "Intereses",
+    "interestsHint": "Izvēlieties līdz {{max}}",
+    "basics": "Pamatinformācija",
+    "height": "Augums",
+    "job": "Darbs",
+    "goal": "Meklēju",
+    "languages": "Valodas, kurās runāju",
+    "preferences": "Ko vēlaties satikt",
+    "remove": "Noņemt",
+    "next": "Tālāk: {{item}}"
   },
   "gender": {
     "woman": "Sieviete",
@@ -47,7 +63,9 @@
     "matchWith": "Tu un {{name}} patīkat viens otram.",
     "empty": "Pašlaik tuvumā vairs neviena nav. Ieskaties vēlāk.",
     "sendMessage": "Sūtīt ziņu",
-    "keepSwiping": "Turpini vilkt"
+    "keepSwiping": "Turpini vilkt",
+    "viewProfile": "Skatīt visu profilu",
+    "close": "Aizvērt"
   },
   "chat": {
     "placeholder": "Raksti ziņu…",
@@ -124,5 +142,48 @@
     "privacy": "Privātuma politika",
     "agree": "Izveidojot kontu, jūs piekrītat dokumentiem “{{terms}}” un “{{privacy}}”.",
     "englishOnly": "Šī lapa ir pieejama tikai angļu valodā."
+  },
+  "prompt": {
+    "perfectSunday": "Mana ideālā svētdiena",
+    "firstDate": "Ideālais pirmais randiņš",
+    "greenFlag": "Zaļais karogs, ko meklēju",
+    "geekOut": "Varu stundām runāt par",
+    "bestTrip": "Labākais ceļojums, kurā esmu bijis",
+    "simplePleasures": "Mani mazie prieki",
+    "unpopularOpinion": "Mans nepopulārākais viedoklis",
+    "twoTruths": "Divas patiesības un vieni meli"
+  },
+  "interest": {
+    "hiking": "Pārgājieni",
+    "skiing": "Slēpošana",
+    "running": "Skriešana",
+    "gym": "Sporta zāle",
+    "yoga": "Joga",
+    "football": "Futbols",
+    "climbing": "Kāpšana",
+    "swimming": "Peldēšana",
+    "cooking": "Ēst gatavošana",
+    "coffee": "Kafija",
+    "wine": "Vīns",
+    "foodie": "Ēdiens",
+    "travel": "Ceļošana",
+    "music": "Mūzika",
+    "concerts": "Koncerti",
+    "festivals": "Festivāli",
+    "movies": "Filmas",
+    "gaming": "Spēles",
+    "reading": "Lasīšana",
+    "art": "Māksla",
+    "photography": "Fotografēšana",
+    "dogs": "Suņi",
+    "cats": "Kaķi",
+    "dancing": "Dejas"
+  },
+  "goal": {
+    "longTerm": "Ilgstošas attiecības",
+    "longTermOpen": "Ilgstošas, atvērts(-a) īsām",
+    "shortTermOpen": "Īsas, atvērts(-a) ilgstošām",
+    "newFriends": "Jauni draugi",
+    "notSure": "Vēl nezinu"
   }
 }

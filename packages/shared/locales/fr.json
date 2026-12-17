@@ -33,7 +33,23 @@
     "interestedIn": "Montrez-moi",
     "maxDistance": "Distance maximale : {{km}} km",
     "save": "Enregistrer",
-    "distanceAway": "À {{km}} km"
+    "distanceAway": "À {{km}} km",
+    "edit": "Modifier le profil",
+    "complete": "Profil complété à {{percent}} %",
+    "prompts": "Questions",
+    "promptsHint": "Réponds à 3 questions maximum. Ça donne aux autres de quoi parler.",
+    "choosePrompt": "Choisis une question",
+    "answerPlaceholder": "Ta réponse",
+    "interests": "Centres d'intérêt",
+    "interestsHint": "Choisis-en jusqu'à {{max}}",
+    "basics": "À propos",
+    "height": "Taille",
+    "job": "Métier",
+    "goal": "Je recherche",
+    "languages": "Langues que je parle",
+    "preferences": "Qui tu veux rencontrer",
+    "remove": "Retirer",
+    "next": "Ensuite : {{item}}"
   },
   "gender": {
     "woman": "Femme",
@@ -47,7 +63,9 @@
     "matchWith": "{{name}} et vous vous plaisez mutuellement.",
     "empty": "Plus personne à proximité pour le moment. Revenez plus tard.",
     "sendMessage": "Envoyer un message",
-    "keepSwiping": "Continuer à swiper"
+    "keepSwiping": "Continuer à swiper",
+    "viewProfile": "Voir le profil complet",
+    "close": "Fermer"
   },
   "chat": {
     "placeholder": "Écrivez un message…",
@@ -124,5 +142,48 @@
     "privacy": "Politique de confidentialité",
     "agree": "En créant un compte, tu acceptes les {{terms}} et la {{privacy}}.",
     "englishOnly": "Cette page n'existe qu'en anglais."
+  },
+  "prompt": {
+    "perfectSunday": "Mon dimanche parfait",
+    "firstDate": "Le premier rendez-vous idéal",
+    "greenFlag": "Un green flag que je recherche",
+    "geekOut": "Je suis passionné·e par",
+    "bestTrip": "Le meilleur voyage que j'ai fait",
+    "simplePleasures": "Mes petits plaisirs",
+    "unpopularOpinion": "Mon opinion la plus impopulaire",
+    "twoTruths": "Deux vérités et un mensonge"
+  },
+  "interest": {
+    "hiking": "Randonnée",
+    "skiing": "Ski",
+    "running": "Course à pied",
+    "gym": "Salle de sport",
+    "yoga": "Yoga",
+    "football": "Football",
+    "climbing": "Escalade",
+    "swimming": "Natation",
+    "cooking": "Cuisine",
+    "coffee": "Café",
+    "wine": "Vin",
+    "foodie": "Gastronomie",
+    "travel": "Voyages",
+    "music": "Musique",
+    "concerts": "Concerts",
+    "festivals": "Festivals",
+    "movies": "Cinéma",
+    "gaming": "Jeux vidéo",
+    "reading": "Lecture",
+    "art": "Art",
+    "photography": "Photographie",
+    "dogs": "Chiens",
+    "cats": "Chats",
+    "dancing": "Danse"
+  },
+  "goal": {
+    "longTerm": "Relation durable",
+    "longTermOpen": "Durable, ouvert·e au court",
+    "shortTermOpen": "Court terme, ouvert·e au durable",
+    "newFriends": "Nouveaux amis",
+    "notSure": "Je ne sais pas encore"
   }
 }

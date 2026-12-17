@@ -41,16 +41,16 @@ export default function AppLayout({ children }) {
   return (
     <MeContext.Provider value={{ me, setMe }}>
       <header className="sticky top-0 z-10 border-b border-brand-100 bg-white/90 backdrop-blur">
-        <div className="mx-auto flex max-w-3xl items-center gap-4 px-4 py-3">
-          <Link href="/discover" className="font-extrabold text-brand-600">
+        <div className="mx-auto flex max-w-3xl items-center gap-2 px-3 py-3 sm:gap-4 sm:px-4">
+          <Link href="/discover" className="shrink-0 whitespace-nowrap font-extrabold text-brand-600">
             ♥ Qup
           </Link>
-          <nav className="flex flex-1 gap-1">
+          <nav className="flex min-w-0 flex-1 gap-1 overflow-x-auto">
             {tabs.map((tab) => (
               <Link
                 key={tab.href}
                 href={tab.href}
-                className={`rounded-full px-3 py-1.5 text-sm font-medium ${
+                className={`shrink-0 rounded-full px-3 py-1.5 text-sm font-medium ${
                   pathname.startsWith(tab.href) ? "bg-brand-600 text-white" : "text-slate-600 hover:bg-brand-50"
                 }`}
               >
@@ -58,14 +58,18 @@ export default function AppLayout({ children }) {
               </Link>
             ))}
           </nav>
-          <LanguageSelect signedIn className="hidden sm:inline-flex" />
-          <button onClick={signOut} className="text-sm text-slate-500 hover:text-slate-900">
+          {/* On phones the language is changed on the profile page */}
+          <div className="hidden sm:block">
+            <LanguageSelect signedIn />
+          </div>
+          <button onClick={signOut} className="shrink-0 whitespace-nowrap text-sm text-slate-500 hover:text-slate-900">
             {t("auth.signOut")}
           </button>
         </div>
       </header>
       <RealtimeProvider me={me}>
-        <main className="mx-auto max-w-3xl px-4 py-6">{children}</main>
+        {/* Discover gets the whole width for its dark stage; other pages a readable column */}
+        <main className={pathname.startsWith("/discover") ? "" : "mx-auto max-w-3xl px-4 py-6"}>{children}</main>
       </RealtimeProvider>
     </MeContext.Provider>
   );

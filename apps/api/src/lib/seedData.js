@@ -1,6 +1,7 @@
 // apps/api/src/lib/seedData.js
 // Builds test data for local development. Pure: no database, same output for the same seed number,
 // so it can be unit tested. scripts/seed.js writes it to MongoDB through lib/seedStore.js.
+import { GOAL_KEYS, INTEREST_KEYS } from "@qup-dating/shared/profile-options";
 
 export const SEED_PASSWORD = "qupdating123";
 export const TEST_EMAIL = "test@qup.no";
@@ -22,6 +23,20 @@ const BIOS = [
   "Engineer by day, amateur baker by night.",
   "",
 ];
+
+// Richer profiles: answers to prompts (Norwegian and English, like real users), jobs and heights
+const ANSWERS = {
+  perfectSunday: ["Lang tur i Nordmarka, så boller og kaffe på Frognerseteren.", "Brunch, a long walk along Akerselva and a film in the evening.", "Sove lenge, pannekaker, og ingen planer i det hele tatt.", "Swimming at Sørenga, even in October."],
+  firstDate: ["Kaffe og en gåtur, så ser vi hvor det tar oss.", "A small wine bar where we can actually hear each other.", "Minigolf. Jeg taper gjerne, men ikke med vilje.", "Food trucks at Vippa and a sunset walk."],
+  greenFlag: ["Folk som er snille mot servitører.", "You text back, even if it's just to say you're busy.", "Du ler av dine egne vitser.", "Someone who has a friend group they love."],
+  geekOut: ["Kartbøker og gamle turistforeningshytter.", "Coffee brewing. I own three grinders and I'm not sorry.", "Formel 1, og jeg kan forklare reglene.", "Board games with way too many rules."],
+  bestTrip: ["Lofoten i juli, midnattssol og fiskesuppe.", "Two weeks in Japan, mostly eating.", "Interrail gjennom Europa med én sekk.", "Hiking in the Dolomites with my sister."],
+  simplePleasures: ["Nysteikt brød og første snø.", "A clean kitchen and a good podcast.", "Kald cola etter en lang tur.", "Sunday crosswords with a big cup of tea."],
+  unpopularOpinion: ["Brunost hører hjemme på vafler, ikke på brød.", "Summer is overrated. Give me December.", "Pizza med ananas er helt greit.", "Running is fun. Yes, really."],
+  twoTruths: ["Jeg har møtt kongen, jeg kan sjonglere, jeg har aldri sett Titanic.", "I've been to 30 countries, I can't swim, I have a twin.", "Jeg har bodd i Tokyo, jeg er redd for høyder, jeg har vunnet en quiz på TV."],
+};
+const JOBS = ["Sykepleier", "Software developer", "Lærer", "Designer", "Ingeniør", "Student", "Kokk", "Marketing manager", "Fysioterapeut", "Arkitekt", "Journalist", "Barista", "Economist", "Tømrer", "Psychologist", ""];
+const HEIGHTS = { woman: [156, 182], man: [168, 196], nonbinary: [158, 188] };
 
 const LOCALES = ["nb", "nb", "nb", "nb", "en", "en", "sv", "da", "de", "ja", "ar", "es", "pl"];
 
@@ -92,6 +107,16 @@ function buildReports(people, offset, now) {
     }
   });
   return { reports, blocks, matches };
+}
+
+/** Shuffled copy, using the seeded random generator. */
+function shuffle(list, rand) {
+  const out = [...list];
+  for (let i = out.length - 1; i > 0; i--) {
+    const j = Math.floor(rand() * (i + 1));
+    [out[i], out[j]] = [out[j], out[i]];
+  }
+  return out;
 }
 
 /** Small deterministic random generator (mulberry32). */
@@ -193,6 +218,11 @@ export function buildSeedData({ now = new Date(), center = OSLO, likersOfTest = 
     // Some people live further than the default 50 km, to show the distance filter working
     const km = fitsTest ? 0.5 + rand() * 25 : 0.5 + rand() * 70;
 
+    // Richer profile: two or three prompts, three to six interests, a goal, basics
+    const promptKeys = shuffle(Object.keys(ANSWERS), rand).slice(0, 2 + Math.floor(rand() * 2));
+    const locale = pick(LOCALES);
+    const [hMin, hMax] = HEIGHTS[gender];
+
     return {
       email: `seed-${String(i + 1).padStart(pad, "0")}@seed.qup.no`,
       name,
@@ -203,7 +233,13 @@ export function buildSeedData({ now = new Date(), center = OSLO, likersOfTest = 
       ageMin: 18,
       ageMax: 99,
       maxDistanceKm: 50,
-      locale: pick(LOCALES),
+      locale,
+      prompts: promptKeys.map((key) => ({ key, answer: pick(ANSWERS[key]) })),
+      interests: shuffle(INTEREST_KEYS, rand).slice(0, 3 + Math.floor(rand() * 4)),
+      goal: pick(GOAL_KEYS),
+      heightCm: hMin + Math.floor(rand() * (hMax - hMin + 1)),
+      job: pick(JOBS),
+      languages: [...new Set([locale, ...(rand() < 0.7 ? ["en"] : []), ...(locale !== "nb" && rand() < 0.4 ? ["nb"] : [])])],
       location: offset(center, km, rand() * 2 * Math.PI),
       photos: [photoUrl],
       lastActiveAt: new Date(now.getTime() - Math.floor(rand() * 7 * 24 * 60) * 60_000),

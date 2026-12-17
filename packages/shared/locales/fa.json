@@ -33,7 +33,23 @@
     "interestedIn": "به من نشان بده",
     "maxDistance": "حداکثر فاصله: {{km}} کیلومتر",
     "save": "ذخیره",
-    "distanceAway": "{{km}} کیلومتر فاصله"
+    "distanceAway": "{{km}} کیلومتر فاصله",
+    "edit": "ویرایش نمایه",
+    "complete": "نمایه {{percent}}٪ کامل است",
+    "prompts": "پرسش‌ها",
+    "promptsHint": "به حداکثر ۳ پرسش پاسخ دهید. این به دیگران موضوعی برای صحبت می‌دهد.",
+    "choosePrompt": "یک پرسش انتخاب کنید",
+    "answerPlaceholder": "پاسخ شما",
+    "interests": "علاقه‌مندی‌ها",
+    "interestsHint": "حداکثر {{max}} مورد انتخاب کنید",
+    "basics": "اطلاعات پایه",
+    "height": "قد",
+    "job": "شغل",
+    "goal": "به دنبال",
+    "languages": "زبان‌هایی که صحبت می‌کنم",
+    "preferences": "می‌خواهید با چه کسی آشنا شوید",
+    "remove": "حذف",
+    "next": "بعدی: {{item}}"
   },
   "gender": {
     "woman": "زن",
@@ -47,7 +63,9 @@
     "matchWith": "تو و {{name}} همدیگر را پسندیده‌اید.",
     "empty": "فعلاً کس دیگری در نزدیکی نیست. بعداً دوباره سر بزن.",
     "sendMessage": "ارسال پیام",
-    "keepSwiping": "به کشیدن ادامه بده"
+    "keepSwiping": "به کشیدن ادامه بده",
+    "viewProfile": "دیدن نمایهٔ کامل",
+    "close": "بستن"
   },
   "chat": {
     "placeholder": "پیامی بنویس…",
@@ -124,5 +142,48 @@
     "privacy": "سیاست حفظ حریم خصوصی",
     "agree": "با ساختن حساب، {{terms}} و {{privacy}} را می‌پذیرید.",
     "englishOnly": "این صفحه فقط به زبان انگلیسی در دسترس است."
+  },
+  "prompt": {
+    "perfectSunday": "یکشنبهٔ ایده‌آل من",
+    "firstDate": "اولین قرار ایده‌آل",
+    "greenFlag": "یک نشانهٔ مثبت که دنبالش هستم",
+    "geekOut": "می‌توانم ساعت‌ها دربارهٔ آن حرف بزنم",
+    "bestTrip": "بهترین سفری که رفته‌ام",
+    "simplePleasures": "لذت‌های ساده‌ام",
+    "unpopularOpinion": "کم‌طرفدارترین نظر من",
+    "twoTruths": "دو حقیقت و یک دروغ"
+  },
+  "interest": {
+    "hiking": "کوه‌پیمایی",
+    "skiing": "اسکی",
+    "running": "دویدن",
+    "gym": "باشگاه",
+    "yoga": "یوگا",
+    "football": "فوتبال",
+    "climbing": "صخره‌نوردی",
+    "swimming": "شنا",
+    "cooking": "آشپزی",
+    "coffee": "قهوه",
+    "wine": "شراب",
+    "foodie": "غذا",
+    "travel": "سفر",
+    "music": "موسیقی",
+    "concerts": "کنسرت",
+    "festivals": "جشنواره",
+    "movies": "فیلم",
+    "gaming": "بازی",
+    "reading": "کتاب‌خوانی",
+    "art": "هنر",
+    "photography": "عکاسی",
+    "dogs": "سگ‌ها",
+    "cats": "گربه‌ها",
+    "dancing": "رقص"
+  },
+  "goal": {
+    "longTerm": "رابطهٔ طولانی‌مدت",
+    "longTermOpen": "طولانی‌مدت، پذیرای کوتاه‌مدت",
+    "shortTermOpen": "کوتاه‌مدت، پذیرای طولانی‌مدت",
+    "newFriends": "دوستان جدید",
+    "notSure": "هنوز مطمئن نیستم"
   }
 }

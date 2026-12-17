@@ -39,7 +39,8 @@ Cloudinary (folder `qup-dating/seed`), so `CLOUDINARY_URL` must be set in `apps/
 
 Sign in as `test@qup.no` / `qupdating123`. Up to eight women in Discover already like the test account, so
 liking them back gives a match, and one match with a short chat is ready in Matches. Some profiles live more
-than 50 km away, to show the distance filter working. Five open reports (two about the same person, two
+than 50 km away, to show the distance filter working. Seed profiles have prompts, interests, a relationship
+goal, height, job and languages; the test account starts empty, so the profile editor has something to fill in. Five open reports (two about the same person, two
 with the chat that led to them) are ready on the admin page.
 
 Seed users are marked with `seed: true` in the database. `npm run seed:clear` (and every new `npm run seed`)

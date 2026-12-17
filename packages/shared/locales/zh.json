@@ -33,7 +33,23 @@
     "interestedIn": "向我展示",
     "maxDistance": "最大距离：{{km}} 公里",
     "save": "保存",
-    "distanceAway": "距离 {{km}} 公里"
+    "distanceAway": "距离 {{km}} 公里",
+    "edit": "编辑资料",
+    "complete": "资料完成度 {{percent}}%",
+    "prompts": "问答",
+    "promptsHint": "最多回答 3 个问题，让别人有话题可聊。",
+    "choosePrompt": "选择一个问题",
+    "answerPlaceholder": "你的回答",
+    "interests": "兴趣",
+    "interestsHint": "最多选 {{max}} 个",
+    "basics": "基本信息",
+    "height": "身高",
+    "job": "工作",
+    "goal": "想找",
+    "languages": "我会说的语言",
+    "preferences": "你想认识谁",
+    "remove": "移除",
+    "next": "下一步：{{item}}"
   },
   "gender": {
     "woman": "女性",
@@ -47,7 +63,9 @@
     "matchWith": "你和 {{name}} 互相喜欢。",
     "empty": "附近暂时没有更多的人了，请稍后再来看看。",
     "sendMessage": "发送消息",
-    "keepSwiping": "继续滑动"
+    "keepSwiping": "继续滑动",
+    "viewProfile": "查看完整资料",
+    "close": "关闭"
   },
   "chat": {
     "placeholder": "输入消息…",
@@ -124,5 +142,48 @@
     "privacy": "隐私政策",
     "agree": "创建账号即表示你同意{{terms}}和{{privacy}}。",
     "englishOnly": "此页面仅提供英文版。"
+  },
+  "prompt": {
+    "perfectSunday": "我理想的周日",
+    "firstDate": "完美的第一次约会",
+    "greenFlag": "我看重的加分项",
+    "geekOut": "我能聊上好几个小时的话题",
+    "bestTrip": "我最难忘的旅行",
+    "simplePleasures": "我的小确幸",
+    "unpopularOpinion": "我最不受欢迎的观点",
+    "twoTruths": "两真一假"
+  },
+  "interest": {
+    "hiking": "徒步",
+    "skiing": "滑雪",
+    "running": "跑步",
+    "gym": "健身",
+    "yoga": "瑜伽",
+    "football": "足球",
+    "climbing": "攀岩",
+    "swimming": "游泳",
+    "cooking": "烹饪",
+    "coffee": "咖啡",
+    "wine": "葡萄酒",
+    "foodie": "美食",
+    "travel": "旅行",
+    "music": "音乐",
+    "concerts": "演唱会",
+    "festivals": "音乐节",
+    "movies": "电影",
+    "gaming": "游戏",
+    "reading": "阅读",
+    "art": "艺术",
+    "photography": "摄影",
+    "dogs": "狗狗",
+    "cats": "猫咪",
+    "dancing": "跳舞"
+  },
+  "goal": {
+    "longTerm": "长期关系",
+    "longTermOpen": "长期为主，也可短期",
+    "shortTermOpen": "短期为主，也可长期",
+    "newFriends": "交新朋友",
+    "notSure": "还没想好"
   }
 }

@@ -33,7 +33,23 @@
     "interestedIn": "Bana göster",
     "maxDistance": "Maksimum mesafe: {{km}} km",
     "save": "Kaydet",
-    "distanceAway": "{{km}} km uzakta"
+    "distanceAway": "{{km}} km uzakta",
+    "edit": "Profili düzenle",
+    "complete": "Profil %{{percent}} tamamlandı",
+    "prompts": "Sorular",
+    "promptsHint": "En fazla 3 soruyu yanıtla. Böylece insanların konuşacak bir konusu olur.",
+    "choosePrompt": "Bir soru seç",
+    "answerPlaceholder": "Yanıtın",
+    "interests": "İlgi alanları",
+    "interestsHint": "En fazla {{max}} tane seç",
+    "basics": "Temel bilgiler",
+    "height": "Boy",
+    "job": "İş",
+    "goal": "Aradığım",
+    "languages": "Konuştuğum diller",
+    "preferences": "Kiminle tanışmak istiyorsun",
+    "remove": "Kaldır",
+    "next": "Sıradaki: {{item}}"
   },
   "gender": {
     "woman": "Kadın",
@@ -47,7 +63,9 @@
     "matchWith": "Sen ve {{name}} birbirinizi beğendiniz.",
     "empty": "Şu anda yakınında başka kimse yok. Daha sonra tekrar bak.",
     "sendMessage": "Mesaj gönder",
-    "keepSwiping": "Kaydırmaya devam et"
+    "keepSwiping": "Kaydırmaya devam et",
+    "viewProfile": "Profilin tamamını gör",
+    "close": "Kapat"
   },
   "chat": {
     "placeholder": "Bir mesaj yaz…",
@@ -124,5 +142,48 @@
     "privacy": "Gizlilik politikası",
     "agree": "Hesap oluşturarak şunları kabul etmiş olursun: {{terms}} ve {{privacy}}.",
     "englishOnly": "Bu sayfa yalnızca İngilizce olarak mevcut."
+  },
+  "prompt": {
+    "perfectSunday": "Mükemmel pazar günüm",
+    "firstDate": "Mükemmel ilk buluşma",
+    "greenFlag": "Aradığım bir yeşil bayrak",
+    "geekOut": "Hakkında konuşmaya doyamadığım şey",
+    "bestTrip": "Yaptığım en güzel seyahat",
+    "simplePleasures": "Küçük keyiflerim",
+    "unpopularOpinion": "En sevilmeyen fikrim",
+    "twoTruths": "İki doğru bir yalan"
+  },
+  "interest": {
+    "hiking": "Doğa yürüyüşü",
+    "skiing": "Kayak",
+    "running": "Koşu",
+    "gym": "Spor salonu",
+    "yoga": "Yoga",
+    "football": "Futbol",
+    "climbing": "Tırmanış",
+    "swimming": "Yüzme",
+    "cooking": "Yemek yapmak",
+    "coffee": "Kahve",
+    "wine": "Şarap",
+    "foodie": "Yemek",
+    "travel": "Seyahat",
+    "music": "Müzik",
+    "concerts": "Konserler",
+    "festivals": "Festivaller",
+    "movies": "Filmler",
+    "gaming": "Oyun",
+    "reading": "Kitap okumak",
+    "art": "Sanat",
+    "photography": "Fotoğrafçılık",
+    "dogs": "Köpekler",
+    "cats": "Kediler",
+    "dancing": "Dans"
+  },
+  "goal": {
+    "longTerm": "Uzun süreli ilişki",
+    "longTermOpen": "Uzun süreli, kısaya açık",
+    "shortTermOpen": "Kısa süreli, uzuna açık",
+    "newFriends": "Yeni arkadaşlar",
+    "notSure": "Henüz karar vermedim"
   }
 }

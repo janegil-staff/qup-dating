@@ -2,6 +2,7 @@
 import mongoose from "mongoose";
 import { GENDERS } from "@qup-dating/shared/schemas";
 import { LOCALE_CODES } from "@qup-dating/shared/languages";
+import { GOAL_KEYS, INTEREST_KEYS, PROMPTS } from "@qup-dating/shared/profile-options";
 
 // GeoJSON point. No defaults, so users without a location stay out of the 2dsphere index.
 const pointSchema = new mongoose.Schema(
@@ -14,6 +15,9 @@ const pointSchema = new mongoose.Schema(
 
 // A profile photo. publicId is set for photos the user uploaded, so they can be deleted on Cloudinary.
 const photoSchema = new mongoose.Schema({ url: { type: String, required: true }, publicId: String }, { _id: false });
+
+// A profile prompt: one of the questions in PROMPTS and the person's answer
+const promptSchema = new mongoose.Schema({ key: { type: String, enum: PROMPTS, required: true }, answer: { type: String, required: true, maxlength: 150 } }, { _id: false });
 
 const userSchema = new mongoose.Schema(
   {
@@ -28,6 +32,12 @@ const userSchema = new mongoose.Schema(
     ageMax: { type: Number, default: 99 },
     maxDistanceKm: { type: Number, default: 50 },
     photos: { type: [photoSchema], default: [] }, // first = main photo
+    prompts: { type: [promptSchema], default: [] },
+    interests: { type: [{ type: String, enum: INTEREST_KEYS }], default: [] },
+    heightCm: { type: Number, default: null },
+    job: { type: String, default: "", maxlength: 60 },
+    goal: { type: String, enum: [...GOAL_KEYS, null], default: null },
+    languages: { type: [{ type: String, enum: LOCALE_CODES }], default: [] },
     locale: { type: String, enum: LOCALE_CODES, default: "en" },
     location: { type: pointSchema, default: undefined },
     lastActiveAt: { type: Date, default: Date.now },

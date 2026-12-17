@@ -33,7 +33,23 @@
     "interestedIn": "Näytä minulle",
     "maxDistance": "Enimmäisetäisyys: {{km}} km",
     "save": "Tallenna",
-    "distanceAway": "{{km}} km päässä"
+    "distanceAway": "{{km}} km päässä",
+    "edit": "Muokkaa profiilia",
+    "complete": "Profiili {{percent}} % valmis",
+    "prompts": "Kysymykset",
+    "promptsHint": "Vastaa enintään kolmeen kysymykseen. Ne antavat muille puheenaihetta.",
+    "choosePrompt": "Valitse kysymys",
+    "answerPlaceholder": "Vastauksesi",
+    "interests": "Kiinnostuksen kohteet",
+    "interestsHint": "Valitse enintään {{max}}",
+    "basics": "Perustiedot",
+    "height": "Pituus",
+    "job": "Työ",
+    "goal": "Etsin",
+    "languages": "Puhumani kielet",
+    "preferences": "Kenet haluat tavata",
+    "remove": "Poista",
+    "next": "Seuraavaksi: {{item}}"
   },
   "gender": {
     "woman": "Nainen",
@@ -47,7 +63,9 @@
     "matchWith": "Sinä ja {{name}} tykkäätte toisistanne.",
     "empty": "Lähistöllä ei ole juuri nyt enempää ihmisiä. Katso myöhemmin uudelleen.",
     "sendMessage": "Lähetä viesti",
-    "keepSwiping": "Jatka pyyhkäisemistä"
+    "keepSwiping": "Jatka pyyhkäisemistä",
+    "viewProfile": "Näytä koko profiili",
+    "close": "Sulje"
   },
   "chat": {
     "placeholder": "Kirjoita viesti…",
@@ -124,5 +142,48 @@
     "privacy": "Tietosuojaseloste",
     "agree": "Luomalla tilin hyväksyt seuraavat: {{terms}} ja {{privacy}}.",
     "englishOnly": "Tämä sivu on saatavilla vain englanniksi."
+  },
+  "prompt": {
+    "perfectSunday": "Täydellinen sunnuntaini",
+    "firstDate": "Täydelliset ensitreffit",
+    "greenFlag": "Vihreä lippu, jota etsin",
+    "geekOut": "Nörtteilen aiheesta",
+    "bestTrip": "Paras matka, jonka olen tehnyt",
+    "simplePleasures": "Pienet iloni",
+    "unpopularOpinion": "Epäsuosituin mielipiteeni",
+    "twoTruths": "Kaksi totuutta ja yksi valhe"
+  },
+  "interest": {
+    "hiking": "Vaellus",
+    "skiing": "Hiihto",
+    "running": "Juoksu",
+    "gym": "Kuntosali",
+    "yoga": "Jooga",
+    "football": "Jalkapallo",
+    "climbing": "Kiipeily",
+    "swimming": "Uinti",
+    "cooking": "Ruoanlaitto",
+    "coffee": "Kahvi",
+    "wine": "Viini",
+    "foodie": "Ruoka",
+    "travel": "Matkailu",
+    "music": "Musiikki",
+    "concerts": "Konsertit",
+    "festivals": "Festarit",
+    "movies": "Elokuvat",
+    "gaming": "Pelaaminen",
+    "reading": "Lukeminen",
+    "art": "Taide",
+    "photography": "Valokuvaus",
+    "dogs": "Koirat",
+    "cats": "Kissat",
+    "dancing": "Tanssi"
+  },
+  "goal": {
+    "longTerm": "Pitkä suhde",
+    "longTermOpen": "Pitkä suhde, avoin lyhyelle",
+    "shortTermOpen": "Lyhyt suhde, avoin pitkälle",
+    "newFriends": "Uusia ystäviä",
+    "notSure": "Mietin vielä"
   }
 }

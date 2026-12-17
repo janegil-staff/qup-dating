@@ -33,7 +33,23 @@
     "interestedIn": "הצג לי",
     "maxDistance": "מרחק מרבי: {{km}} ק\"מ",
     "save": "שמירה",
-    "distanceAway": "במרחק {{km}} ק\"מ"
+    "distanceAway": "במרחק {{km}} ק\"מ",
+    "edit": "עריכת פרופיל",
+    "complete": "הפרופיל מוכן ב-{{percent}}%",
+    "prompts": "שאלות",
+    "promptsHint": "ענו על עד 3 שאלות. ככה יהיה לאחרים על מה לדבר.",
+    "choosePrompt": "בחרו שאלה",
+    "answerPlaceholder": "התשובה שלך",
+    "interests": "תחומי עניין",
+    "interestsHint": "בחרו עד {{max}}",
+    "basics": "פרטים בסיסיים",
+    "height": "גובה",
+    "job": "עבודה",
+    "goal": "מחפש/ת",
+    "languages": "שפות שאני מדבר/ת",
+    "preferences": "את מי תרצו לפגוש",
+    "remove": "הסרה",
+    "next": "הבא: {{item}}"
   },
   "gender": {
     "woman": "אישה",
@@ -47,7 +63,9 @@
     "matchWith": "את/ה ו{{name}} אוהבים זה את זה.",
     "empty": "אין כרגע אנשים נוספים בסביבה. נסו שוב מאוחר יותר.",
     "sendMessage": "שליחת הודעה",
-    "keepSwiping": "להמשיך להחליק"
+    "keepSwiping": "להמשיך להחליק",
+    "viewProfile": "לפרופיל המלא",
+    "close": "סגירה"
   },
   "chat": {
     "placeholder": "כתבו הודעה…",
@@ -124,5 +142,48 @@
     "privacy": "מדיניות פרטיות",
     "agree": "ביצירת חשבון, את/ה מסכים/ה ל{{terms}} ול{{privacy}}.",
     "englishOnly": "הדף הזה זמין באנגלית בלבד."
+  },
+  "prompt": {
+    "perfectSunday": "יום ראשון המושלם שלי",
+    "firstDate": "הדייט הראשון המושלם",
+    "greenFlag": "דגל ירוק שאני מחפש/ת",
+    "geekOut": "אני יכול/ה לדבר שעות על",
+    "bestTrip": "הטיול הכי טוב שעשיתי",
+    "simplePleasures": "ההנאות הקטנות שלי",
+    "unpopularOpinion": "הדעה הכי לא פופולרית שלי",
+    "twoTruths": "שתי אמיתות ושקר אחד"
+  },
+  "interest": {
+    "hiking": "טיולים",
+    "skiing": "סקי",
+    "running": "ריצה",
+    "gym": "חדר כושר",
+    "yoga": "יוגה",
+    "football": "כדורגל",
+    "climbing": "טיפוס",
+    "swimming": "שחייה",
+    "cooking": "בישול",
+    "coffee": "קפה",
+    "wine": "יין",
+    "foodie": "אוכל",
+    "travel": "טיולים בעולם",
+    "music": "מוזיקה",
+    "concerts": "הופעות",
+    "festivals": "פסטיבלים",
+    "movies": "סרטים",
+    "gaming": "גיימינג",
+    "reading": "קריאה",
+    "art": "אמנות",
+    "photography": "צילום",
+    "dogs": "כלבים",
+    "cats": "חתולים",
+    "dancing": "ריקוד"
+  },
+  "goal": {
+    "longTerm": "קשר ארוך טווח",
+    "longTermOpen": "ארוך טווח, פתוח/ה לקצר",
+    "shortTermOpen": "קצר טווח, פתוח/ה לארוך",
+    "newFriends": "חברים חדשים",
+    "notSure": "עדיין מבין/ה"
   }
 }

@@ -56,3 +56,23 @@ test("locations are stored rounded to about 1 km", () => {
   assert.equal(roundCoordinate(-33.868819), -33.87);
   assert.equal(roundCoordinate(0.005), 0.01);
 });
+
+test("profiles carry prompts, interests and basics to the apps", async () => {
+  const { publicProfile } = await import("../src/lib/serialize.js");
+  const p = publicProfile({
+    _id: "u1",
+    name: "Kari",
+    birthDate: new Date("1990-01-01"),
+    photos: [{ url: "https://img/1.jpg" }],
+    prompts: [{ key: "perfectSunday", answer: "Ski og kakao", _id: "ignored" }],
+    interests: ["skiing", "coffee"],
+    heightCm: 172,
+    job: "Nurse",
+    goal: "longTerm",
+    languages: ["nb", "en"],
+  });
+  assert.deepEqual(p.prompts, [{ key: "perfectSunday", answer: "Ski og kakao" }]);
+  assert.deepEqual([p.interests, p.heightCm, p.job, p.goal, p.languages], [["skiing", "coffee"], 172, "Nurse", "longTerm", ["nb", "en"]]);
+  const empty = publicProfile({ _id: "u2", name: "Ola", birthDate: new Date("1990-01-01") });
+  assert.deepEqual([empty.prompts, empty.interests, empty.heightCm, empty.job, empty.goal, empty.languages], [[], [], null, "", null, []]);
+});

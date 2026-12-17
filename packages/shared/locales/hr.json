@@ -33,7 +33,23 @@
     "interestedIn": "Prikaži mi",
     "maxDistance": "Najveća udaljenost: {{km}} km",
     "save": "Spremi",
-    "distanceAway": "{{km}} km od tebe"
+    "distanceAway": "{{km}} km od tebe",
+    "edit": "Uredi profil",
+    "complete": "Profil je {{percent}} % gotov",
+    "prompts": "Pitanja",
+    "promptsHint": "Odgovori na najviše 3 pitanja. Tako drugi imaju o čemu razgovarati.",
+    "choosePrompt": "Odaberi pitanje",
+    "answerPlaceholder": "Tvoj odgovor",
+    "interests": "Interesi",
+    "interestsHint": "Odaberi do {{max}}",
+    "basics": "Osnovno",
+    "height": "Visina",
+    "job": "Posao",
+    "goal": "Tražim",
+    "languages": "Jezici koje govorim",
+    "preferences": "Koga želiš upoznati",
+    "remove": "Ukloni",
+    "next": "Sljedeće: {{item}}"
   },
   "gender": {
     "woman": "Žena",
@@ -47,7 +63,9 @@
     "matchWith": "Ti i {{name}} sviđate se jedno drugome.",
     "empty": "Trenutačno nema više ljudi u blizini. Provjeri kasnije.",
     "sendMessage": "Pošalji poruku",
-    "keepSwiping": "Nastavi listati"
+    "keepSwiping": "Nastavi listati",
+    "viewProfile": "Pogledaj cijeli profil",
+    "close": "Zatvori"
   },
   "chat": {
     "placeholder": "Napiši poruku…",
@@ -124,5 +142,48 @@
     "privacy": "Pravila privatnosti",
     "agree": "Izradom računa prihvaćaš dokumente {{terms}} i {{privacy}}.",
     "englishOnly": "Ova je stranica dostupna samo na engleskom."
+  },
+  "prompt": {
+    "perfectSunday": "Moja savršena nedjelja",
+    "firstDate": "Savršen prvi spoj",
+    "greenFlag": "Zelena zastavica koju tražim",
+    "geekOut": "Mogu satima pričati o",
+    "bestTrip": "Najbolje putovanje na kojem sam bio/la",
+    "simplePleasures": "Moja mala zadovoljstva",
+    "unpopularOpinion": "Moje najnepopularnije mišljenje",
+    "twoTruths": "Dvije istine i jedna laž"
+  },
+  "interest": {
+    "hiking": "Planinarenje",
+    "skiing": "Skijanje",
+    "running": "Trčanje",
+    "gym": "Teretana",
+    "yoga": "Joga",
+    "football": "Nogomet",
+    "climbing": "Penjanje",
+    "swimming": "Plivanje",
+    "cooking": "Kuhanje",
+    "coffee": "Kava",
+    "wine": "Vino",
+    "foodie": "Hrana",
+    "travel": "Putovanja",
+    "music": "Glazba",
+    "concerts": "Koncerti",
+    "festivals": "Festivali",
+    "movies": "Filmovi",
+    "gaming": "Igrice",
+    "reading": "Čitanje",
+    "art": "Umjetnost",
+    "photography": "Fotografija",
+    "dogs": "Psi",
+    "cats": "Mačke",
+    "dancing": "Ples"
+  },
+  "goal": {
+    "longTerm": "Dugoročna veza",
+    "longTermOpen": "Dugoročno, otvoren/a za kratko",
+    "shortTermOpen": "Kratkoročno, otvoren/a za dugo",
+    "newFriends": "Novi prijatelji",
+    "notSure": "Još razmišljam"
   }
 }

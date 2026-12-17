@@ -33,7 +33,23 @@
     "interestedIn": "Laat me zien",
     "maxDistance": "Maximale afstand: {{km}} km",
     "save": "Opslaan",
-    "distanceAway": "{{km}} km verderop"
+    "distanceAway": "{{km}} km verderop",
+    "edit": "Profiel bewerken",
+    "complete": "Profiel {{percent}}% compleet",
+    "prompts": "Vragen",
+    "promptsHint": "Beantwoord tot 3 vragen. Zo hebben anderen iets om over te praten.",
+    "choosePrompt": "Kies een vraag",
+    "answerPlaceholder": "Jouw antwoord",
+    "interests": "Interesses",
+    "interestsHint": "Kies er tot {{max}}",
+    "basics": "Over mij",
+    "height": "Lengte",
+    "job": "Werk",
+    "goal": "Op zoek naar",
+    "languages": "Talen die ik spreek",
+    "preferences": "Wie je wilt ontmoeten",
+    "remove": "Verwijderen",
+    "next": "Volgende: {{item}}"
   },
   "gender": {
     "woman": "Vrouw",
@@ -47,7 +63,9 @@
     "matchWith": "Jij en {{name}} vinden elkaar leuk.",
     "empty": "Er zijn nu geen andere mensen in de buurt. Kijk later nog eens.",
     "sendMessage": "Stuur een bericht",
-    "keepSwiping": "Blijf swipen"
+    "keepSwiping": "Blijf swipen",
+    "viewProfile": "Bekijk het hele profiel",
+    "close": "Sluiten"
   },
   "chat": {
     "placeholder": "Schrijf een bericht…",
@@ -124,5 +142,48 @@
     "privacy": "Privacybeleid",
     "agree": "Door een account aan te maken, ga je akkoord met de {{terms}} en het {{privacy}}.",
     "englishOnly": "Deze pagina is alleen in het Engels beschikbaar."
+  },
+  "prompt": {
+    "perfectSunday": "Mijn perfecte zondag",
+    "firstDate": "De perfecte eerste date",
+    "greenFlag": "Een green flag waar ik op let",
+    "geekOut": "Ik ben nerdy over",
+    "bestTrip": "De beste reis die ik heb gemaakt",
+    "simplePleasures": "Mijn kleine geneugten",
+    "unpopularOpinion": "Mijn minst populaire mening",
+    "twoTruths": "Twee waarheden en een leugen"
+  },
+  "interest": {
+    "hiking": "Wandelen",
+    "skiing": "Skiën",
+    "running": "Hardlopen",
+    "gym": "Sportschool",
+    "yoga": "Yoga",
+    "football": "Voetbal",
+    "climbing": "Klimmen",
+    "swimming": "Zwemmen",
+    "cooking": "Koken",
+    "coffee": "Koffie",
+    "wine": "Wijn",
+    "foodie": "Eten",
+    "travel": "Reizen",
+    "music": "Muziek",
+    "concerts": "Concerten",
+    "festivals": "Festivals",
+    "movies": "Films",
+    "gaming": "Gamen",
+    "reading": "Lezen",
+    "art": "Kunst",
+    "photography": "Fotografie",
+    "dogs": "Honden",
+    "cats": "Katten",
+    "dancing": "Dansen"
+  },
+  "goal": {
+    "longTerm": "Vaste relatie",
+    "longTermOpen": "Vast, open voor kort",
+    "shortTermOpen": "Kort, open voor vast",
+    "newFriends": "Nieuwe vrienden",
+    "notSure": "Weet ik nog niet"
   }
 }

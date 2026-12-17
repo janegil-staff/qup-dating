@@ -11,7 +11,8 @@
     "./messages": "./src/messages.js",
     "./api": "./src/apiClient.js",
     "./realtime": "./src/realtime.js",
-    "./locales/*": "./locales/*"
+    "./locales/*": "./locales/*",
+    "./profile-options": "./src/profileOptions.js"
   },
   "scripts": {
     "test": "node --test"

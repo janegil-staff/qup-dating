@@ -33,7 +33,23 @@
     "interestedIn": "Cho tôi xem",
     "maxDistance": "Khoảng cách tối đa: {{km}} km",
     "save": "Lưu",
-    "distanceAway": "Cách {{km}} km"
+    "distanceAway": "Cách {{km}} km",
+    "edit": "Sửa hồ sơ",
+    "complete": "Hồ sơ hoàn thành {{percent}}%",
+    "prompts": "Câu hỏi",
+    "promptsHint": "Trả lời tối đa 3 câu hỏi. Chúng giúp người khác có chuyện để nói.",
+    "choosePrompt": "Chọn một câu hỏi",
+    "answerPlaceholder": "Câu trả lời của bạn",
+    "interests": "Sở thích",
+    "interestsHint": "Chọn tối đa {{max}}",
+    "basics": "Thông tin cơ bản",
+    "height": "Chiều cao",
+    "job": "Công việc",
+    "goal": "Đang tìm",
+    "languages": "Ngôn ngữ tôi nói",
+    "preferences": "Bạn muốn gặp ai",
+    "remove": "Xóa",
+    "next": "Tiếp theo: {{item}}"
   },
   "gender": {
     "woman": "Nữ",
@@ -47,7 +63,9 @@
     "matchWith": "Bạn và {{name}} đã thích nhau.",
     "empty": "Hiện không còn ai ở gần bạn. Hãy quay lại sau.",
     "sendMessage": "Gửi tin nhắn",
-    "keepSwiping": "Tiếp tục vuốt"
+    "keepSwiping": "Tiếp tục vuốt",
+    "viewProfile": "Xem toàn bộ hồ sơ",
+    "close": "Đóng"
   },
   "chat": {
     "placeholder": "Viết tin nhắn…",
@@ -124,5 +142,48 @@
     "privacy": "Chính sách quyền riêng tư",
     "agree": "Khi tạo tài khoản, bạn đồng ý với {{terms}} và {{privacy}}.",
     "englishOnly": "Trang này chỉ có bằng tiếng Anh."
+  },
+  "prompt": {
+    "perfectSunday": "Chủ nhật lý tưởng của tôi",
+    "firstDate": "Buổi hẹn đầu lý tưởng",
+    "greenFlag": "Một green flag tôi tìm kiếm",
+    "geekOut": "Chủ đề tôi có thể nói hàng giờ",
+    "bestTrip": "Chuyến đi tuyệt nhất của tôi",
+    "simplePleasures": "Niềm vui nhỏ của tôi",
+    "unpopularOpinion": "Quan điểm ít người đồng tình nhất của tôi",
+    "twoTruths": "Hai sự thật và một lời nói dối"
+  },
+  "interest": {
+    "hiking": "Leo núi",
+    "skiing": "Trượt tuyết",
+    "running": "Chạy bộ",
+    "gym": "Tập gym",
+    "yoga": "Yoga",
+    "football": "Bóng đá",
+    "climbing": "Leo vách",
+    "swimming": "Bơi lội",
+    "cooking": "Nấu ăn",
+    "coffee": "Cà phê",
+    "wine": "Rượu vang",
+    "foodie": "Ẩm thực",
+    "travel": "Du lịch",
+    "music": "Âm nhạc",
+    "concerts": "Hòa nhạc",
+    "festivals": "Lễ hội",
+    "movies": "Phim",
+    "gaming": "Chơi game",
+    "reading": "Đọc sách",
+    "art": "Nghệ thuật",
+    "photography": "Nhiếp ảnh",
+    "dogs": "Chó",
+    "cats": "Mèo",
+    "dancing": "Khiêu vũ"
+  },
+  "goal": {
+    "longTerm": "Mối quan hệ lâu dài",
+    "longTermOpen": "Lâu dài, cởi mở với ngắn hạn",
+    "shortTermOpen": "Ngắn hạn, cởi mở với lâu dài",
+    "newFriends": "Bạn mới",
+    "notSure": "Vẫn đang tìm hiểu"
   }
 }

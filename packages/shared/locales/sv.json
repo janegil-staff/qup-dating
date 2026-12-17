@@ -33,7 +33,23 @@
     "interestedIn": "Visa mig",
     "maxDistance": "Max avstånd: {{km}} km",
     "save": "Spara",
-    "distanceAway": "{{km}} km bort"
+    "distanceAway": "{{km}} km bort",
+    "edit": "Redigera profil",
+    "complete": "Profilen är {{percent}} % klar",
+    "prompts": "Frågor",
+    "promptsHint": "Svara på upp till 3 frågor. Det ger andra något att prata om.",
+    "choosePrompt": "Välj en fråga",
+    "answerPlaceholder": "Ditt svar",
+    "interests": "Intressen",
+    "interestsHint": "Välj upp till {{max}}",
+    "basics": "Grundinfo",
+    "height": "Längd",
+    "job": "Jobb",
+    "goal": "Letar efter",
+    "languages": "Språk jag talar",
+    "preferences": "Vem du vill träffa",
+    "remove": "Ta bort",
+    "next": "Nästa: {{item}}"
   },
   "gender": {
     "woman": "Kvinna",
@@ -47,7 +63,9 @@
     "matchWith": "Du och {{name}} gillar varandra.",
     "empty": "Inga fler personer i närheten just nu. Kolla igen senare.",
     "sendMessage": "Skicka ett meddelande",
-    "keepSwiping": "Fortsätt svepa"
+    "keepSwiping": "Fortsätt svepa",
+    "viewProfile": "Se hela profilen",
+    "close": "Stäng"
   },
   "chat": {
     "placeholder": "Skriv ett meddelande …",
@@ -124,5 +142,48 @@
     "privacy": "Integritetspolicy",
     "agree": "Genom att skapa ett konto godkänner du {{terms}} och {{privacy}}.",
     "englishOnly": "Den här sidan finns bara på engelska."
+  },
+  "prompt": {
+    "perfectSunday": "Min perfekta söndag",
+    "firstDate": "Den perfekta första dejten",
+    "greenFlag": "En grön flagga jag letar efter",
+    "geekOut": "Jag nördar ner mig i",
+    "bestTrip": "Den bästa resan jag gjort",
+    "simplePleasures": "Mina små glädjeämnen",
+    "unpopularOpinion": "Min mest impopulära åsikt",
+    "twoTruths": "Två sanningar och en lögn"
+  },
+  "interest": {
+    "hiking": "Vandring",
+    "skiing": "Skidor",
+    "running": "Löpning",
+    "gym": "Gym",
+    "yoga": "Yoga",
+    "football": "Fotboll",
+    "climbing": "Klättring",
+    "swimming": "Simning",
+    "cooking": "Matlagning",
+    "coffee": "Kaffe",
+    "wine": "Vin",
+    "foodie": "Mat",
+    "travel": "Resor",
+    "music": "Musik",
+    "concerts": "Konserter",
+    "festivals": "Festivaler",
+    "movies": "Film",
+    "gaming": "Gaming",
+    "reading": "Läsning",
+    "art": "Konst",
+    "photography": "Foto",
+    "dogs": "Hundar",
+    "cats": "Katter",
+    "dancing": "Dans"
+  },
+  "goal": {
+    "longTerm": "Långsiktig partner",
+    "longTermOpen": "Långsiktigt, öppen för kort",
+    "shortTermOpen": "Kortsiktigt, öppen för långt",
+    "newFriends": "Nya vänner",
+    "notSure": "Funderar fortfarande"
   }
 }
