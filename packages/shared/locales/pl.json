@@ -36,12 +36,21 @@
     "pass": "Pomiń",
     "itsAMatch": "Jest dopasowanie!",
     "matchWith": "Ty i {{name}} wzajemnie się polubiliście.",
-    "empty": "W pobliżu nie ma teraz więcej osób. Zajrzyj później."
+    "empty": "W pobliżu nie ma teraz więcej osób. Zajrzyj później.",
+    "sendMessage": "Wyślij wiadomość",
+    "keepSwiping": "Przesuwaj dalej"
   },
   "chat": {
     "placeholder": "Napisz wiadomość…",
     "send": "Wyślij",
-    "empty": "Nie masz jeszcze dopasowań. Przesuwaj dalej!"
+    "empty": "Nie masz jeszcze dopasowań. Przesuwaj dalej!",
+    "typing": "pisze…",
+    "seen": "Wyświetlono",
+    "online": "Teraz online",
+    "lastActive": "Aktywność {{time}}",
+    "newMatches": "Nowe dopasowania",
+    "messages": "Wiadomości",
+    "sayHi": "Przywitaj się z {{name}} 👋"
   },
   "safety": {
     "report": "Zgłoś",

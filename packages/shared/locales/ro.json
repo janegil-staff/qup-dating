@@ -36,12 +36,21 @@
     "pass": "Treci peste",
     "itsAMatch": "E o potrivire!",
     "matchWith": "Tu și {{name}} vă plăceți reciproc.",
-    "empty": "Nu mai sunt alte persoane în apropiere acum. Revino mai târziu."
+    "empty": "Nu mai sunt alte persoane în apropiere acum. Revino mai târziu.",
+    "sendMessage": "Trimite un mesaj",
+    "keepSwiping": "Continuă să glisezi"
   },
   "chat": {
     "placeholder": "Scrie un mesaj…",
     "send": "Trimite",
-    "empty": "Încă nu ai potriviri. Continuă să glisezi!"
+    "empty": "Încă nu ai potriviri. Continuă să glisezi!",
+    "typing": "scrie…",
+    "seen": "Văzut",
+    "online": "Online acum",
+    "lastActive": "Activ {{time}}",
+    "newMatches": "Potriviri noi",
+    "messages": "Mesaje",
+    "sayHi": "Salută-l pe {{name}} 👋"
   },
   "safety": {
     "report": "Raportează",

@@ -36,12 +36,21 @@
     "pass": "Geç",
     "itsAMatch": "Eşleştiniz!",
     "matchWith": "Sen ve {{name}} birbirinizi beğendiniz.",
-    "empty": "Şu anda yakınında başka kimse yok. Daha sonra tekrar bak."
+    "empty": "Şu anda yakınında başka kimse yok. Daha sonra tekrar bak.",
+    "sendMessage": "Mesaj gönder",
+    "keepSwiping": "Kaydırmaya devam et"
   },
   "chat": {
     "placeholder": "Bir mesaj yaz…",
     "send": "Gönder",
-    "empty": "Henüz eşleşme yok. Kaydırmaya devam et!"
+    "empty": "Henüz eşleşme yok. Kaydırmaya devam et!",
+    "typing": "yazıyor…",
+    "seen": "Görüldü",
+    "online": "Şu an çevrimiçi",
+    "lastActive": "{{time}} aktifti",
+    "newMatches": "Yeni eşleşmeler",
+    "messages": "Mesajlar",
+    "sayHi": "{{name}} ile merhabalaş 👋"
   },
   "safety": {
     "report": "Bildir",

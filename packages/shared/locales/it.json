@@ -36,12 +36,21 @@
     "pass": "Salta",
     "itsAMatch": "È un match!",
     "matchWith": "Tu e {{name}} vi piacete.",
-    "empty": "Al momento non ci sono altre persone nelle vicinanze. Riprova più tardi."
+    "empty": "Al momento non ci sono altre persone nelle vicinanze. Riprova più tardi.",
+    "sendMessage": "Invia un messaggio",
+    "keepSwiping": "Continua a scorrere"
   },
   "chat": {
     "placeholder": "Scrivi un messaggio…",
     "send": "Invia",
-    "empty": "Ancora nessun match. Continua a scorrere!"
+    "empty": "Ancora nessun match. Continua a scorrere!",
+    "typing": "sta scrivendo…",
+    "seen": "Visualizzato",
+    "online": "Online ora",
+    "lastActive": "Attivo {{time}}",
+    "newMatches": "Nuovi match",
+    "messages": "Messaggi",
+    "sayHi": "Saluta {{name}} 👋"
   },
   "safety": {
     "report": "Segnala",

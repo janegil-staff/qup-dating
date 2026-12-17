@@ -36,12 +36,21 @@
     "pass": "Preskoči",
     "itsAMatch": "Podudaranje!",
     "matchWith": "Ti i {{name}} sviđate se jedno drugome.",
-    "empty": "Trenutačno nema više ljudi u blizini. Provjeri kasnije."
+    "empty": "Trenutačno nema više ljudi u blizini. Provjeri kasnije.",
+    "sendMessage": "Pošalji poruku",
+    "keepSwiping": "Nastavi listati"
   },
   "chat": {
     "placeholder": "Napiši poruku…",
     "send": "Pošalji",
-    "empty": "Još nemaš podudaranja. Nastavi listati!"
+    "empty": "Još nemaš podudaranja. Nastavi listati!",
+    "typing": "piše…",
+    "seen": "Viđeno",
+    "online": "Trenutačno na mreži",
+    "lastActive": "Aktivan {{time}}",
+    "newMatches": "Nova podudaranja",
+    "messages": "Poruke",
+    "sayHi": "Pozdravi {{name}} 👋"
   },
   "safety": {
     "report": "Prijavi korisnika",

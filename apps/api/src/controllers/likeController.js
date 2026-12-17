@@ -5,6 +5,8 @@ import { Block } from "../models/Block.js";
 import { User } from "../models/User.js";
 import { HttpError } from "../lib/HttpError.js";
 import { publicProfile } from "../lib/serialize.js";
+import { emitToUser } from "../lib/realtime.js";
+import { pushTo } from "../lib/chat.js";
 
 // POST /api/likes — { to, action: "like" | "pass" }
 export async function decide(req, res) {
@@ -24,11 +26,21 @@ export async function decide(req, res) {
   if (!likedBack) return res.json({ matched: false });
 
   const pairKey = pairKeyOf(me._id, to);
-  const match = await Match.findOneAndUpdate(
-    { pairKey },
-    { $setOnInsert: { pairKey, users: [me._id, other._id].sort((a, b) => String(a).localeCompare(String(b))) } },
-    { upsert: true, returnDocument: "after" }
-  );
+  const existing = await Match.findOne({ pairKey });
+  const match =
+    existing ??
+    (await Match.create({ pairKey, users: [me._id, other._id].sort((a, b) => String(a).localeCompare(String(b))) }));
 
-  res.json({ matched: true, matchId: String(match._id), person: publicProfile(other) });
+  if (!existing) {
+    // The other person learns about it right away: live in the app, or as a push notification
+    const matchId = String(match._id);
+    emitToUser(String(other._id), "match:new", { matchId, person: publicProfile(me), me: publicProfile(other) });
+    pushTo(String(other._id), (t) => ({
+      title: `${t("swipe.itsAMatch")} 💕`,
+      body: t("swipe.matchWith", { name: me.name }),
+      data: { url: `/chat/${matchId}`, matchId },
+    })).catch(() => {});
+  }
+
+  res.json({ matched: true, matchId: String(match._id), person: publicProfile(other), me: publicProfile(me) });
 }

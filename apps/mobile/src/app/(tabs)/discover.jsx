@@ -9,14 +9,15 @@ import { router } from "expo-router";
 import { useT } from "../../lib/i18n";
 import { useAuth } from "../../lib/auth";
 import { colors, fonts, gradients, shadow } from "../../lib/theme";
-import { Logo, PrimaryButton } from "../../components/ui";
+import { Logo } from "../../components/ui";
 import { Avatar } from "../../components/Avatar";
+import { useRealtimeContext } from "../../lib/realtime";
 
 export default function Discover() {
   const t = useT();
   const { api, me, setMe } = useAuth();
   const [people, setPeople] = useState(null);
-  const [match, setMatch] = useState(null);
+  const realtime = useRealtimeContext();
   const [menu, setMenu] = useState(false);
 
   const load = useCallback(() => api.discover().then((r) => setPeople(r.people)).catch(() => setPeople([])), [api]);
@@ -44,7 +45,7 @@ export default function Discover() {
   const decide = async (action) => {
     try {
       const res = action === "like" ? await api.like(person.id) : await api.pass(person.id);
-      if (res.matched) setMatch(res);
+      if (res.matched) realtime?.celebrate(res);
     } catch {}
     next();
   };
@@ -138,25 +139,6 @@ export default function Discover() {
         </Pressable>
       </Modal>
 
-      {/* It's a match */}
-      <Modal visible={!!match} transparent animationType="fade" onRequestClose={() => setMatch(null)}>
-        <Pressable style={styles.overlay} onPress={() => setMatch(null)}>
-          <View style={styles.matchBox}>
-            {match && <Avatar person={match.person} size={110} />}
-            <Text style={styles.matchTitle}>{t("swipe.itsAMatch")}</Text>
-            <Text style={styles.matchText}>{match && t("swipe.matchWith", { name: match.person.name })}</Text>
-            <PrimaryButton
-              label={t("chat.send")}
-              style={{ alignSelf: "stretch" }}
-              onPress={() => {
-                const id = match.matchId;
-                setMatch(null);
-                router.push(`/chat/${id}`);
-              }}
-            />
-          </View>
-        </Pressable>
-      </Modal>
     </SafeAreaView>
   );
 }

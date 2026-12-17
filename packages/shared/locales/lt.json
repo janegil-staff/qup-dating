@@ -36,12 +36,21 @@
     "pass": "Praleisti",
     "itsAMatch": "Jūs pora!",
     "matchWith": "Tu ir {{name}} patinkate vienas kitam.",
-    "empty": "Šiuo metu netoliese daugiau nieko nėra. Užsuk vėliau."
+    "empty": "Šiuo metu netoliese daugiau nieko nėra. Užsuk vėliau.",
+    "sendMessage": "Siųsti žinutę",
+    "keepSwiping": "Brauk toliau"
   },
   "chat": {
     "placeholder": "Rašyk žinutę…",
     "send": "Siųsti",
-    "empty": "Kol kas porų nėra. Brauk toliau!"
+    "empty": "Kol kas porų nėra. Brauk toliau!",
+    "typing": "rašo…",
+    "seen": "Matė",
+    "online": "Dabar prisijungęs",
+    "lastActive": "Aktyvus {{time}}",
+    "newMatches": "Naujos poros",
+    "messages": "Žinutės",
+    "sayHi": "Pasisveikink su {{name}} 👋"
   },
   "safety": {
     "report": "Pranešti",

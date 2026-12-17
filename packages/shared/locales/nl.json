@@ -36,12 +36,21 @@
     "pass": "Overslaan",
     "itsAMatch": "Het is een match!",
     "matchWith": "Jij en {{name}} vinden elkaar leuk.",
-    "empty": "Er zijn nu geen andere mensen in de buurt. Kijk later nog eens."
+    "empty": "Er zijn nu geen andere mensen in de buurt. Kijk later nog eens.",
+    "sendMessage": "Stuur een bericht",
+    "keepSwiping": "Blijf swipen"
   },
   "chat": {
     "placeholder": "Schrijf een bericht…",
     "send": "Versturen",
-    "empty": "Nog geen matches. Blijf swipen!"
+    "empty": "Nog geen matches. Blijf swipen!",
+    "typing": "typt…",
+    "seen": "Gezien",
+    "online": "Nu online",
+    "lastActive": "Actief {{time}}",
+    "newMatches": "Nieuwe matches",
+    "messages": "Berichten",
+    "sayHi": "Zeg hoi tegen {{name}} 👋"
   },
   "safety": {
     "report": "Melden",

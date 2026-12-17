@@ -7,9 +7,18 @@ const MAX_AGE_DAYS = 30;
 
 export const signToken = (userId) => jwt.sign({ sub: String(userId) }, env.jwtSecret, { expiresIn: `${MAX_AGE_DAYS}d` });
 
-export function verifyToken(token) {
+/**
+ * Short-lived token for the real-time connection. The website's session cookie belongs to the website's
+ * domain, so it can't reach the API's socket directly; it fetches one of these through /api first.
+ */
+export const signRealtimeToken = (userId) => jwt.sign({ sub: String(userId), typ: "rt" }, env.jwtSecret, { expiresIn: "10m" });
+
+/** The user id in a valid token, or null. Real-time tokens only count where `realtime` is true. */
+export function verifyToken(token, { realtime = false } = {}) {
   try {
-    return jwt.verify(token, env.jwtSecret).sub;
+    const claims = jwt.verify(token, env.jwtSecret);
+    if (claims.typ === "rt" && !realtime) return null;
+    return claims.sub;
   } catch {
     return null;
   }

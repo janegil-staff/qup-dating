@@ -55,6 +55,12 @@ export function createApi({ baseUrl = "", getToken } = {}) {
     messages: (matchId, after) =>
       request("GET", `/matches/${matchId}/messages${after ? `?after=${encodeURIComponent(after)}` : ""}`),
     sendMessage: (matchId, text) => request("POST", `/matches/${matchId}/messages`, { text }),
+    markRead: (matchId) => request("POST", `/matches/${matchId}/read`),
+
+    // Real-time + push
+    realtimeToken: () => request("GET", "/realtime/token").then((r) => r.token),
+    addPushToken: (token) => request("POST", "/push-token", { token }),
+    removePushToken: (token) => request("DELETE", "/push-token", { token }),
 
     // Photos (upload with uploadPhoto below)
     photoSign: () => request("POST", "/photos/sign"),

@@ -7,12 +7,13 @@ import { useT } from "@/lib/i18n-client";
 import { api } from "@/lib/api";
 import { Avatar } from "@/components/Avatar";
 import { useMe } from "@/lib/me";
+import { useRealtimeContext } from "@/lib/realtime";
 
 export default function DiscoverPage() {
   const t = useT();
   const { me, setMe } = useMe();
   const [people, setPeople] = useState(null);
-  const [match, setMatch] = useState(null); // { matchId, person }
+  const realtime = useRealtimeContext();
 
   const load = () => api.discover().then((r) => setPeople(r.people)).catch(() => setPeople([]));
 
@@ -36,7 +37,7 @@ export default function DiscoverPage() {
   const decide = async (action) => {
     try {
       const res = action === "like" ? await api.like(person.id) : await api.pass(person.id);
-      if (res.matched) setMatch(res);
+      if (res.matched) realtime?.celebrate(res);
     } catch {}
     next();
   };
@@ -83,17 +84,6 @@ export default function DiscoverPage() {
         <p className="rounded-3xl bg-white p-8 text-center text-slate-500 shadow">{t("swipe.empty")}</p>
       )}
 
-      {match && (
-        <div className="fixed inset-0 z-20 flex items-center justify-center bg-brand-900/80 p-6" onClick={() => setMatch(null)}>
-          <div className="w-full max-w-sm space-y-4 rounded-3xl bg-white p-8 text-center" onClick={(e) => e.stopPropagation()}>
-            <p className="text-3xl font-extrabold text-brand-600">{t("swipe.itsAMatch")}</p>
-            <p className="text-slate-600">{t("swipe.matchWith", { name: match.person.name })}</p>
-            <Link href={`/matches/${match.matchId}`} className="block rounded-full bg-brand-600 py-3 font-semibold text-white">
-              {t("chat.send")} →
-            </Link>
-          </div>
-        </div>
-      )}
     </div>
   );
 }

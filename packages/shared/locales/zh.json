@@ -36,12 +36,21 @@
     "pass": "跳过",
     "itsAMatch": "配对成功！",
     "matchWith": "你和 {{name}} 互相喜欢。",
-    "empty": "附近暂时没有更多的人了，请稍后再来看看。"
+    "empty": "附近暂时没有更多的人了，请稍后再来看看。",
+    "sendMessage": "发送消息",
+    "keepSwiping": "继续滑动"
   },
   "chat": {
     "placeholder": "输入消息…",
     "send": "发送",
-    "empty": "还没有配对，继续滑动吧！"
+    "empty": "还没有配对，继续滑动吧！",
+    "typing": "正在输入…",
+    "seen": "已读",
+    "online": "在线",
+    "lastActive": "{{time}}活跃",
+    "newMatches": "新配对",
+    "messages": "消息",
+    "sayHi": "跟 {{name}} 打个招呼 👋"
   },
   "safety": {
     "report": "举报",

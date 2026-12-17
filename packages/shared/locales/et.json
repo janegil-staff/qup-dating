@@ -36,12 +36,21 @@
     "pass": "Jäta vahele",
     "itsAMatch": "Sobivus!",
     "matchWith": "Sina ja {{name}} meeldite teineteisele.",
-    "empty": "Praegu pole läheduses rohkem inimesi. Vaata hiljem uuesti."
+    "empty": "Praegu pole läheduses rohkem inimesi. Vaata hiljem uuesti.",
+    "sendMessage": "Saada sõnum",
+    "keepSwiping": "Jätka libistamist"
   },
   "chat": {
     "placeholder": "Kirjuta sõnum…",
     "send": "Saada",
-    "empty": "Sobivusi veel pole. Jätka libistamist!"
+    "empty": "Sobivusi veel pole. Jätka libistamist!",
+    "typing": "kirjutab…",
+    "seen": "Nähtud",
+    "online": "Praegu võrgus",
+    "lastActive": "Aktiivne {{time}}",
+    "newMatches": "Uued sobivused",
+    "messages": "Sõnumid",
+    "sayHi": "Ütle {{name}} tere 👋"
   },
   "safety": {
     "report": "Teata",

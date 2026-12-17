@@ -62,6 +62,21 @@ Both commands refuse to run with `NODE_ENV=production`.
 To add a text: add the key to `en.json` and every other locale file. `npm test` fails if a language is
 missing a key or drops a `{{placeholder}}`.
 
+## Real-time chat and push
+
+The API runs Socket.IO next to Express (`apps/api/src/lib/realtime.js`): new messages and matches arrive
+instantly, with typing dots, "Seen" read receipts and online status. Every device of a user joins the room
+`user:<id>`.
+
+- **App:** connects with its session token. It disconnects in the background, so pushes arrive instead.
+- **Website:** fetches a 10-minute real-time token through `/api/realtime/token` (the session cookie belongs to
+  the website's domain) and connects to `NEXT_PUBLIC_API_URL`. Add the website's address to the API's
+  `CORS_ORIGINS`, e.g. `CORS_ORIGINS=https://dating.qupda.com`.
+- **Push notifications:** sent through Expo's free push service when the person isn't online, in their own
+  language: "It's a match! 💕" and message previews. They need a development or store build, not Expo Go:
+  run `npx eas-cli@latest init` once in `apps/mobile` (adds the project id), then
+  `npx eas-cli@latest build --profile development`.
+
 ## Auth
 
 The API signs a JWT. The website gets it as an httpOnly cookie (Next.js rewrites `/api/*` to the API, so the
@@ -78,5 +93,4 @@ cookie is first-party). The app stores it in SecureStore and sends `Authorizatio
 
 Apple and Google expect apps where people talk to each other to have reporting, blocking and moderation.
 Report and Block are in the app and API (reporting also blocks), and reports are stored for review.
-An admin view for handling reports is still to come, as are photo uploads (e.g. DigitalOcean Spaces),
-photo moderation, real-time chat (Socket.IO, chat polls every 4 seconds for now) and push notifications.
+An admin view for handling reports is still to come, as is photo moderation.

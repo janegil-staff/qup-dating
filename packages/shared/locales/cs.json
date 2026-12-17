@@ -36,12 +36,21 @@
     "pass": "Přeskočit",
     "itsAMatch": "Máte shodu!",
     "matchWith": "Ty a {{name}} se navzájem líbíte.",
-    "empty": "V okolí teď nikdo další není. Zkus to později."
+    "empty": "V okolí teď nikdo další není. Zkus to později.",
+    "sendMessage": "Poslat zprávu",
+    "keepSwiping": "Swipuj dál"
   },
   "chat": {
     "placeholder": "Napiš zprávu…",
     "send": "Odeslat",
-    "empty": "Zatím žádné shody. Swipuj dál!"
+    "empty": "Zatím žádné shody. Swipuj dál!",
+    "typing": "píše…",
+    "seen": "Zobrazeno",
+    "online": "Právě online",
+    "lastActive": "Aktivní {{time}}",
+    "newMatches": "Nové shody",
+    "messages": "Zprávy",
+    "sayHi": "Pozdrav {{name}} 👋"
   },
   "safety": {
     "report": "Nahlásit",

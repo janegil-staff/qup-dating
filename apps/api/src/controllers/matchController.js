@@ -3,12 +3,19 @@ import { Match } from "../models/Match.js";
 import { Message } from "../models/Message.js";
 import { HttpError } from "../lib/HttpError.js";
 import { publicProfile } from "../lib/serialize.js";
+import { emitToUser, isOnline } from "../lib/realtime.js";
+import { markRead, pushTo } from "../lib/chat.js";
+import { preview } from "../lib/push.js";
 
-async function findMyMatch(req) {
-  const match = await Match.findOne({ _id: req.params.id, users: req.user._id, endedAt: null });
+async function findMyMatch(req, populate = false) {
+  let q = Match.findOne({ _id: req.params.id, users: req.user._id, endedAt: null });
+  if (populate) q = q.populate("users");
+  const match = await q;
   if (!match) throw new HttpError(404, "errors.generic");
   return match;
 }
+
+const otherUser = (match, myId) => match.users.find((u) => String(u._id ?? u) !== String(myId));
 
 const toMessage = (m, myId) => ({
   id: String(m._id),
@@ -17,39 +24,74 @@ const toMessage = (m, myId) => ({
   createdAt: m.createdAt,
 });
 
-// GET /api/matches
-export async function listMatches(req, res) {
-  const matches = await Match.find({ users: req.user._id, endedAt: null })
-    .sort({ lastMessageAt: -1, createdAt: -1 })
-    .populate("users")
-    .lean();
+const personWithPresence = (user) => ({ ...publicProfile(user), online: isOnline(user._id) });
 
-  res.json({
-    matches: matches
-      .map((m) => {
-        const other = m.users.find((u) => u && String(u._id) !== String(req.user._id));
-        return other ? { id: String(m._id), person: publicProfile(other), lastMessageAt: m.lastMessageAt, createdAt: m.createdAt } : null;
-      })
-      .filter(Boolean),
-  });
+// GET /api/matches — new matches and conversations, newest activity first
+export async function listMatches(req, res) {
+  const me = req.user._id;
+  const matches = await Match.find({ users: me, endedAt: null }).sort({ lastMessageAt: -1, createdAt: -1 }).populate("users");
+
+  const items = await Promise.all(
+    matches.map(async (m) => {
+      const other = otherUser(m, me);
+      if (!other?.name) return null;
+      const readAt = m.lastReadAt?.get(String(me)) ?? new Date(0);
+      const unread = m.lastMessage?.createdAt > readAt ? await Message.countDocuments({ match: m._id, from: { $ne: me }, createdAt: { $gt: readAt } }) : 0;
+      return {
+        id: String(m._id),
+        person: personWithPresence(other),
+        lastMessage: m.lastMessage?.text
+          ? { text: m.lastMessage.text, mine: String(m.lastMessage.from) === String(me), createdAt: m.lastMessage.createdAt }
+          : null,
+        unread,
+        createdAt: m.createdAt,
+        lastMessageAt: m.lastMessageAt,
+      };
+    })
+  );
+  res.json({ matches: items.filter(Boolean) });
 }
 
-// GET /api/matches/:id/messages?after=ISO
+// GET /api/matches/:id/messages?after=ISO — also who you're talking to, and when they last read the chat
 export async function listMessages(req, res) {
-  const match = await findMyMatch(req);
+  const match = await findMyMatch(req, true);
+  const other = otherUser(match, req.user._id);
   const query = { match: match._id };
   const after = req.query.after ? new Date(String(req.query.after)) : null;
   if (after && !Number.isNaN(after.getTime())) query.createdAt = { $gt: after };
 
-  const messages = await Message.find(query).sort({ createdAt: 1 }).limit(200).lean();
-  res.json({ messages: messages.map((m) => toMessage(m, req.user._id)) });
+  const messages = await Message.find(query).sort({ createdAt: 1 }).limit(300).lean();
+  res.json({
+    person: personWithPresence(other),
+    otherReadAt: match.lastReadAt?.get(String(other._id)) ?? null,
+    messages: messages.map((m) => toMessage(m, req.user._id)),
+  });
 }
 
-// POST /api/matches/:id/messages — { text }
+// POST /api/matches/:id/messages — { text }; delivered live, or as a push notification
 export async function sendMessage(req, res) {
   const match = await findMyMatch(req);
-  const message = await Message.create({ match: match._id, from: req.user._id, text: req.body.text });
+  const me = req.user;
+  const otherId = String(otherUser(match, me._id));
+  const message = await Message.create({ match: match._id, from: me._id, text: req.body.text });
+
   match.lastMessageAt = message.createdAt;
+  match.lastMessage = { text: message.text, from: me._id, createdAt: message.createdAt };
+  match.lastReadAt.set(String(me._id), message.createdAt);
   await match.save();
-  res.status(201).json({ message: toMessage(message, req.user._id) });
+
+  const matchId = String(match._id);
+  emitToUser(otherId, "message:new", { matchId, message: toMessage(message, otherId) });
+  emitToUser(String(me._id), "message:new", { matchId, message: toMessage(message, me._id) }); // your other devices
+  pushTo(otherId, () => ({ title: me.name, body: preview(message.text), data: { url: `/chat/${matchId}`, matchId } })).catch(() => {});
+
+  res.status(201).json({ message: toMessage(message, me._id) });
+}
+
+// POST /api/matches/:id/read — the other person sees "Seen"
+export async function readMatch(req, res) {
+  const match = await findMyMatch(req);
+  const at = await markRead(match._id, req.user._id);
+  emitToUser(String(otherUser(match, req.user._id)), "read", { matchId: String(match._id), userId: String(req.user._id), at });
+  res.json({ at });
 }

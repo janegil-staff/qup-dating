@@ -36,12 +36,21 @@
     "pass": "Pasar",
     "itsAMatch": "¡Es un match!",
     "matchWith": "Tú y {{name}} se gustan mutuamente.",
-    "empty": "No hay más personas cerca en este momento. Vuelve más tarde."
+    "empty": "No hay más personas cerca en este momento. Vuelve más tarde.",
+    "sendMessage": "Enviar un mensaje",
+    "keepSwiping": "Seguir deslizando"
   },
   "chat": {
     "placeholder": "Escribe un mensaje…",
     "send": "Enviar",
-    "empty": "Aún no tienes matches. ¡Sigue deslizando!"
+    "empty": "Aún no tienes matches. ¡Sigue deslizando!",
+    "typing": "escribiendo…",
+    "seen": "Visto",
+    "online": "En línea",
+    "lastActive": "Activo {{time}}",
+    "newMatches": "Nuevos matches",
+    "messages": "Mensajes",
+    "sayHi": "Saluda a {{name}} 👋"
   },
   "safety": {
     "report": "Denunciar",

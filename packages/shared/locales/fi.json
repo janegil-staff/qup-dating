@@ -36,12 +36,21 @@
     "pass": "Ohita",
     "itsAMatch": "Osuma!",
     "matchWith": "Sinä ja {{name}} tykkäätte toisistanne.",
-    "empty": "Lähistöllä ei ole juuri nyt enempää ihmisiä. Katso myöhemmin uudelleen."
+    "empty": "Lähistöllä ei ole juuri nyt enempää ihmisiä. Katso myöhemmin uudelleen.",
+    "sendMessage": "Lähetä viesti",
+    "keepSwiping": "Jatka pyyhkäisemistä"
   },
   "chat": {
     "placeholder": "Kirjoita viesti…",
     "send": "Lähetä",
-    "empty": "Ei vielä osumia. Jatka pyyhkäisemistä!"
+    "empty": "Ei vielä osumia. Jatka pyyhkäisemistä!",
+    "typing": "kirjoittaa…",
+    "seen": "Nähty",
+    "online": "Paikalla nyt",
+    "lastActive": "Aktiivinen {{time}}",
+    "newMatches": "Uudet osumat",
+    "messages": "Viestit",
+    "sayHi": "Sano hei käyttäjälle {{name}} 👋"
   },
   "safety": {
     "report": "Ilmoita",

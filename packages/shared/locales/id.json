@@ -36,12 +36,21 @@
     "pass": "Lewati",
     "itsAMatch": "Kalian cocok!",
     "matchWith": "Kamu dan {{name}} saling suka.",
-    "empty": "Saat ini tidak ada orang lain di dekatmu. Coba lagi nanti."
+    "empty": "Saat ini tidak ada orang lain di dekatmu. Coba lagi nanti.",
+    "sendMessage": "Kirim pesan",
+    "keepSwiping": "Terus geser"
   },
   "chat": {
     "placeholder": "Tulis pesan…",
     "send": "Kirim",
-    "empty": "Belum ada kecocokan. Terus geser!"
+    "empty": "Belum ada kecocokan. Terus geser!",
+    "typing": "mengetik…",
+    "seen": "Dilihat",
+    "online": "Sedang online",
+    "lastActive": "Aktif {{time}}",
+    "newMatches": "Kecocokan baru",
+    "messages": "Pesan",
+    "sayHi": "Sapa {{name}} 👋"
   },
   "safety": {
     "report": "Laporkan",

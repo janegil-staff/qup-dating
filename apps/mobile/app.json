@@ -108,6 +108,12 @@
         {
           "photosPermission": "Qup Dating needs access to your photos so you can add them to your profile."
         }
+      ],
+      [
+        "expo-notifications",
+        {
+          "color": "#ec1c5c"
+        }
       ]
     ],
     "experiments": {

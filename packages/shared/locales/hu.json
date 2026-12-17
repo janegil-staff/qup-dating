@@ -36,12 +36,21 @@
     "pass": "Kihagyás",
     "itsAMatch": "Összejött!",
     "matchWith": "Te és {{name}} tetszetek egymásnak.",
-    "empty": "Most nincs több ember a közelben. Nézz vissza később."
+    "empty": "Most nincs több ember a közelben. Nézz vissza később.",
+    "sendMessage": "Üzenet küldése",
+    "keepSwiping": "Lapozz tovább"
   },
   "chat": {
     "placeholder": "Írj egy üzenetet…",
     "send": "Küldés",
-    "empty": "Még nincs párod. Lapozz tovább!"
+    "empty": "Még nincs párod. Lapozz tovább!",
+    "typing": "ír…",
+    "seen": "Látta",
+    "online": "Most elérhető",
+    "lastActive": "Aktív volt: {{time}}",
+    "newMatches": "Új párok",
+    "messages": "Üzenetek",
+    "sayHi": "Köszönj {{name}} felhasználónak 👋"
   },
   "safety": {
     "report": "Jelentés",

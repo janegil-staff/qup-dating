@@ -8,6 +8,7 @@ import { useT } from "@/lib/i18n-client";
 import { api } from "@/lib/api";
 import { LanguageSelect } from "@/components/LanguageSelect";
 import { MeContext } from "@/lib/me";
+import { RealtimeProvider } from "@/lib/realtime";
 
 // Signed-in area: loads the user once, sends visitors without a session to /sign-in
 export default function AppLayout({ children }) {
@@ -62,7 +63,9 @@ export default function AppLayout({ children }) {
           </button>
         </div>
       </header>
-      <main className="mx-auto max-w-3xl px-4 py-6">{children}</main>
+      <RealtimeProvider me={me}>
+        <main className="mx-auto max-w-3xl px-4 py-6">{children}</main>
+      </RealtimeProvider>
     </MeContext.Provider>
   );
 }

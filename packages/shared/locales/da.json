@@ -36,12 +36,21 @@
     "pass": "Spring over",
     "itsAMatch": "Det er et match!",
     "matchWith": "Du og {{name}} kan lide hinanden.",
-    "empty": "Ikke flere personer i nærheden lige nu. Kig forbi senere."
+    "empty": "Ikke flere personer i nærheden lige nu. Kig forbi senere.",
+    "sendMessage": "Send en besked",
+    "keepSwiping": "Bliv ved med at swipe"
   },
   "chat": {
     "placeholder": "Skriv en besked …",
     "send": "Send",
-    "empty": "Ingen matches endnu. Bliv ved med at swipe!"
+    "empty": "Ingen matches endnu. Bliv ved med at swipe!",
+    "typing": "skriver …",
+    "seen": "Set",
+    "online": "Online nu",
+    "lastActive": "Aktiv {{time}}",
+    "newMatches": "Nye matches",
+    "messages": "Beskeder",
+    "sayHi": "Sig hej til {{name}} 👋"
   },
   "safety": {
     "report": "Anmeld",

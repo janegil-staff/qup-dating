@@ -73,6 +73,8 @@ export const messageSchema = z.object({
 export const photoAddSchema = z.object({ publicId: z.string().min(1).max(200) });
 export const photoOrderSchema = z.object({ order: z.array(z.number().int().min(0)).max(6) });
 
+export const pushTokenSchema = z.object({ token: z.string().min(10).max(200) });
+
 export const blockSchema = z.object({ userId: objectId });
 
 export const reportSchema = z.object({

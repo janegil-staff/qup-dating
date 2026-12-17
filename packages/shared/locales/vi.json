@@ -36,12 +36,21 @@
     "pass": "Bỏ qua",
     "itsAMatch": "Tương hợp rồi!",
     "matchWith": "Bạn và {{name}} đã thích nhau.",
-    "empty": "Hiện không còn ai ở gần bạn. Hãy quay lại sau."
+    "empty": "Hiện không còn ai ở gần bạn. Hãy quay lại sau.",
+    "sendMessage": "Gửi tin nhắn",
+    "keepSwiping": "Tiếp tục vuốt"
   },
   "chat": {
     "placeholder": "Viết tin nhắn…",
     "send": "Gửi",
-    "empty": "Chưa có tương hợp nào. Tiếp tục vuốt nhé!"
+    "empty": "Chưa có tương hợp nào. Tiếp tục vuốt nhé!",
+    "typing": "đang nhập…",
+    "seen": "Đã xem",
+    "online": "Đang trực tuyến",
+    "lastActive": "Hoạt động {{time}}",
+    "newMatches": "Tương hợp mới",
+    "messages": "Tin nhắn",
+    "sayHi": "Chào {{name}} một tiếng 👋"
   },
   "safety": {
     "report": "Báo cáo",

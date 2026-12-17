@@ -36,12 +36,21 @@
     "pass": "Hoppa över",
     "itsAMatch": "Det är en matchning!",
     "matchWith": "Du och {{name}} gillar varandra.",
-    "empty": "Inga fler personer i närheten just nu. Kolla igen senare."
+    "empty": "Inga fler personer i närheten just nu. Kolla igen senare.",
+    "sendMessage": "Skicka ett meddelande",
+    "keepSwiping": "Fortsätt svepa"
   },
   "chat": {
     "placeholder": "Skriv ett meddelande …",
     "send": "Skicka",
-    "empty": "Inga matchningar än. Fortsätt svepa!"
+    "empty": "Inga matchningar än. Fortsätt svepa!",
+    "typing": "skriver …",
+    "seen": "Sett",
+    "online": "Online nu",
+    "lastActive": "Aktiv {{time}}",
+    "newMatches": "Nya matchningar",
+    "messages": "Meddelanden",
+    "sayHi": "Säg hej till {{name}} 👋"
   },
   "safety": {
     "report": "Rapportera",

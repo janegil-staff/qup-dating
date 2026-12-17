@@ -36,12 +36,21 @@
     "pass": "Passer",
     "itsAMatch": "C'est un match !",
     "matchWith": "{{name}} et vous vous plaisez mutuellement.",
-    "empty": "Plus personne à proximité pour le moment. Revenez plus tard."
+    "empty": "Plus personne à proximité pour le moment. Revenez plus tard.",
+    "sendMessage": "Envoyer un message",
+    "keepSwiping": "Continuer à swiper"
   },
   "chat": {
     "placeholder": "Écrivez un message…",
     "send": "Envoyer",
-    "empty": "Pas encore de match. Continuez à swiper !"
+    "empty": "Pas encore de match. Continuez à swiper !",
+    "typing": "écrit…",
+    "seen": "Vu",
+    "online": "En ligne",
+    "lastActive": "Actif {{time}}",
+    "newMatches": "Nouveaux matchs",
+    "messages": "Messages",
+    "sayHi": "Dites bonjour à {{name}} 👋"
   },
   "safety": {
     "report": "Signaler",

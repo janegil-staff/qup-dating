@@ -10,6 +10,7 @@ import { useAuth } from "../../lib/auth";
 import { colors, fonts } from "../../lib/theme";
 import { PrimaryButton } from "../../components/ui";
 import { PhotoGrid } from "../../components/PhotoGrid";
+import { unregisterPush } from "../../lib/push";
 import { LanguagePicker } from "../../components/LanguagePicker";
 
 const DISTANCES = [5, 10, 25, 50, 100, 250, 500];
@@ -43,6 +44,7 @@ export default function Profile() {
   };
 
   const logout = async () => {
+    await unregisterPush(api);
     await api.logout().catch(() => {});
     await signOut();
     router.replace("/welcome");

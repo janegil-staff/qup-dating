@@ -1,0 +1,73 @@
+// apps/api/src/lib/realtime.js
+// Socket.IO: instant messages, typing, read receipts and online status.
+// Every signed-in device joins the room "user:<id>", so emitToUser reaches all of that person's devices.
+// Database lookups are passed in, so this can be tested without MongoDB.
+import { Server } from "socket.io";
+import { verifyToken } from "./token.js";
+
+let io = null;
+const sockets = new Map(); // userId → number of open connections
+
+export const isOnline = (userId) => (sockets.get(String(userId)) ?? 0) > 0;
+export const emitToUser = (userId, event, payload) => io?.to(`user:${userId}`).emit(event, payload);
+
+/**
+ * deps:
+ *   otherInMatch(matchId, userId) → the other user's id, or null if userId isn't in that match
+ *   peersOf(userId)               → ids of everyone userId has a match with (they see the online dot)
+ *   markRead(matchId, userId)     → Date the chat was read
+ *   touch(userId)                 → saves lastActiveAt when the last device disconnects
+ */
+export function initRealtime(httpServer, { corsOrigins = [], otherInMatch, peersOf, markRead, touch }) {
+  io = new Server(httpServer, { cors: { origin: corsOrigins, credentials: true } });
+
+  io.use((socket, next) => {
+    const userId = verifyToken(socket.handshake.auth?.token, { realtime: true });
+    if (!userId) return next(new Error("unauthorized"));
+    socket.data.userId = userId;
+    next();
+  });
+
+  const announce = async (userId, online) => {
+    const at = new Date();
+    for (const peer of await peersOf(userId).catch(() => [])) emitToUser(peer, "presence", { userId, online, lastActiveAt: at });
+  };
+
+  io.on("connection", (socket) => {
+    const { userId } = socket.data;
+    socket.join(`user:${userId}`);
+    const count = (sockets.get(userId) ?? 0) + 1;
+    sockets.set(userId, count);
+    if (count === 1) announce(userId, true);
+
+    // { matchId, typing } → the other person sees the typing dots
+    socket.on("typing", async ({ matchId, typing } = {}) => {
+      const other = await otherInMatch(matchId, userId).catch(() => null);
+      if (other) emitToUser(other, "typing", { matchId, userId, typing: Boolean(typing) });
+    });
+
+    // { matchId } → saved, and the other person sees "Seen"
+    socket.on("read", async ({ matchId } = {}) => {
+      const other = await otherInMatch(matchId, userId).catch(() => null);
+      if (!other) return;
+      const at = await markRead(matchId, userId);
+      emitToUser(other, "read", { matchId, userId, at });
+    });
+
+    socket.on("disconnect", async () => {
+      const left = (sockets.get(userId) ?? 1) - 1;
+      if (left > 0) return sockets.set(userId, left);
+      sockets.delete(userId);
+      await touch(userId).catch(() => {});
+      announce(userId, false);
+    });
+  });
+
+  return io;
+}
+
+/** For tests: forget connections between runs. */
+export const _resetRealtime = () => {
+  sockets.clear();
+  io = null;
+};

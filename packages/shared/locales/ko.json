@@ -36,12 +36,21 @@
     "pass": "넘기기",
     "itsAMatch": "매치되었어요!",
     "matchWith": "나와 {{name}}님이 서로 좋아요를 눌렀어요.",
-    "empty": "지금은 근처에 더 이상 사람이 없어요. 나중에 다시 확인해 보세요."
+    "empty": "지금은 근처에 더 이상 사람이 없어요. 나중에 다시 확인해 보세요.",
+    "sendMessage": "메시지 보내기",
+    "keepSwiping": "계속 스와이프하기"
   },
   "chat": {
     "placeholder": "메시지를 입력하세요…",
     "send": "보내기",
-    "empty": "아직 매치가 없어요. 계속 스와이프해 보세요!"
+    "empty": "아직 매치가 없어요. 계속 스와이프해 보세요!",
+    "typing": "입력 중…",
+    "seen": "읽음",
+    "online": "지금 접속 중",
+    "lastActive": "{{time}} 활동",
+    "newMatches": "새로운 매치",
+    "messages": "메시지",
+    "sayHi": "{{name}}님에게 인사해 보세요 👋"
   },
   "safety": {
     "report": "신고",

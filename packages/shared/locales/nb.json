@@ -36,12 +36,21 @@
     "pass": "Hopp over",
     "itsAMatch": "Det er en match!",
     "matchWith": "Du og {{name}} liker hverandre.",
-    "empty": "Ingen flere i nærheten akkurat nå. Sjekk igjen senere."
+    "empty": "Ingen flere i nærheten akkurat nå. Sjekk igjen senere.",
+    "sendMessage": "Send en melding",
+    "keepSwiping": "Fortsett å sveipe"
   },
   "chat": {
     "placeholder": "Skriv en melding …",
     "send": "Send",
-    "empty": "Ingen matcher ennå. Fortsett å sveipe!"
+    "empty": "Ingen matcher ennå. Fortsett å sveipe!",
+    "typing": "skriver …",
+    "seen": "Sett",
+    "online": "Pålogget nå",
+    "lastActive": "Aktiv {{time}}",
+    "newMatches": "Nye matcher",
+    "messages": "Meldinger",
+    "sayHi": "Si hei til {{name}} 👋"
   },
   "safety": {
     "report": "Rapporter",

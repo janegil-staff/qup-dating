@@ -11,6 +11,7 @@ export function publicProfile(user, distanceMeters) {
     gender: user.gender ?? null,
     photos: (user.photos ?? []).map((p) => (typeof p === "string" ? p : p.url)),
     distanceKm: distanceMeters == null ? null : Math.max(1, Math.round(distanceMeters / 1000)),
+    lastActiveAt: user.lastActiveAt ?? null,
   };
 }
 
