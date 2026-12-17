@@ -182,10 +182,10 @@ cookie is first-party). The app stores it in SecureStore and sends `Authorizatio
 
 ## Deploying
 
-- **API (DigitalOcean App Platform):** `source_dir: apps/api`, run `npm start`, set `MONGODB_URI`, `JWT_SECRET`,
-  `CORS_ORIGINS`, `NODE_ENV=production`.
-- **Web (Vercel):** Root Directory `apps/web`, set `API_URL` to the API's URL.
-- **App (EAS):** run `npx eas-cli@latest build` from `apps/mobile`, set `EXPO_PUBLIC_API_URL`.
+Step by step in [DEPLOY.md](DEPLOY.md): the API on DigitalOcean App Platform (`.do/app.yaml`), the website on Vercel
+(Root Directory `apps/web`), the app with EAS (`apps/mobile/eas.json`). In production the API refuses to start with a
+weak `JWT_SECRET` or missing `CORS_ORIGINS`/`WEB_URL`, and `PROXY_SECRET` (on both the API and the website) makes the
+rate limits count per visitor instead of per Vercel server. GitHub Actions runs the tests and a website build on every push.
 
 ## Before the stores
 

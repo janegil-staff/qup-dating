@@ -1,6 +1,6 @@
 // apps/api/src/routes/verification.routes.js
 import { Router } from "express";
-import rateLimit from "express-rate-limit";
+import { rateLimit } from "express-rate-limit";
 import { verifySubmitSchema } from "@qup-dating/shared/schemas";
 import { validate } from "../middleware/validate.js";
 import { requireAuth } from "../middleware/auth.js";

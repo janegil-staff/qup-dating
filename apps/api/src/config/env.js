@@ -7,6 +7,23 @@ const required = (name, fallback) => {
 
 const isProd = process.env.NODE_ENV === "production";
 
+// In production, refuse to start with settings that would be unsafe or broken, instead of failing later
+if (isProd) {
+  const problems = [];
+  if ((process.env.JWT_SECRET ?? "").length < 32) problems.push("JWT_SECRET must be at least 32 characters (openssl rand -hex 32)");
+  if (!process.env.CORS_ORIGINS) problems.push("CORS_ORIGINS must list the website's address, e.g. https://dating.qupda.com");
+  if (!process.env.WEB_URL?.startsWith("https://")) problems.push("WEB_URL must be the website's https address (used in emails)");
+  if (problems.length) throw new Error(`Can't start in production:\n - ${problems.join("\n - ")}`);
+  for (const [name, what] of [
+    ["CLOUDINARY_URL", "photo uploads"],
+    ["RESEND_API_KEY", "password reset emails"],
+    ["KLIPY_API_KEY", "GIFs in chat"],
+    ["PROXY_SECRET", "per-visitor rate limits for the website"],
+  ]) {
+    if (!process.env[name] && !(name === "CLOUDINARY_URL" && process.env.CLOUDINARY_CLOUD_NAME)) console.warn(`${name} is not set: ${what} won't work.`);
+  }
+}
+
 export const env = {
   isProd,
   port: Number(process.env.PORT ?? 4000),
@@ -23,4 +40,8 @@ export const env = {
   mailFrom: process.env.MAIL_FROM ?? "Qup Dating <onboarding@resend.dev>",
   // GIFs in chat (free key at partner.klipy.com). Without it, the GIF button doesn't show.
   klipyApiKey: process.env.KLIPY_API_KEY ?? "",
+  // Shared with the website (same value in both): lets it pass on the visitor's IP. See lib/clientIp.js.
+  proxySecret: process.env.PROXY_SECRET ?? "",
+  // A header the host sets to the visitor's IP. DigitalOcean App Platform: do-connecting-ip
+  clientIpHeader: process.env.CLIENT_IP_HEADER ?? "",
 };

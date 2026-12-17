@@ -1,0 +1,53 @@
+# .do/app.yaml
+# DigitalOcean App Platform: the API. Create the app with
+#   doctl apps create --spec .do/app.yaml
+# or in the control panel (Apps → Create → GitHub repo), then paste the secrets under Settings → api → Environment.
+# Change the repo below if yours is named differently.
+name: qup-dating
+region: ams # Amsterdam: close to Norway and inside the EU/EEA
+services:
+  - name: api
+    github:
+      repo: janegil-staff/qup-dating
+      branch: main
+      deploy_on_push: true
+    source_dir: /
+    environment_slug: node-js
+    # Only the API and the shared package, not the whole Expo app
+    build_command: npm ci --workspace=@qup-dating/api --omit=dev
+    run_command: npm start -w @qup-dating/api
+    http_port: 8080
+    # Keep this at 1: real-time chat rooms and rate limits live in the server's memory
+    instance_count: 1
+    instance_size_slug: apps-s-1vcpu-1gb
+    health_check:
+      http_path: /api/health
+      initial_delay_seconds: 10
+    envs:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: "8080"
+      - key: CLIENT_IP_HEADER
+        value: do-connecting-ip
+      - key: WEB_URL
+        value: https://dating.qupda.com
+      - key: CORS_ORIGINS
+        value: https://dating.qupda.com
+      - key: MAIL_FROM
+        value: Qup Dating <noreply@qupda.com>
+      - key: MONGODB_URI
+        type: SECRET
+      - key: JWT_SECRET
+        type: SECRET
+      - key: PROXY_SECRET
+        type: SECRET
+      - key: CLOUDINARY_URL
+        type: SECRET
+      - key: RESEND_API_KEY
+        type: SECRET
+      - key: KLIPY_API_KEY
+        type: SECRET
+domains:
+  - domain: api.dating.qupda.com
+    type: PRIMARY

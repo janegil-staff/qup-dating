@@ -1,6 +1,6 @@
 // apps/api/src/routes/gifs.routes.js
 import { Router } from "express";
-import rateLimit from "express-rate-limit";
+import { rateLimit } from "express-rate-limit";
 import { requireAuth } from "../middleware/auth.js";
 import { searchGifs } from "../controllers/gifController.js";
 

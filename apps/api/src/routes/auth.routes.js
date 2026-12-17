@@ -1,6 +1,6 @@
 // apps/api/src/routes/auth.routes.js
 import { Router } from "express";
-import rateLimit from "express-rate-limit";
+import { rateLimit } from "express-rate-limit";
 import { forgotPasswordSchema, loginSchema, registerSchema, resetPasswordSchema } from "@qup-dating/shared/schemas";
 import { validate } from "../middleware/validate.js";
 import { requireAuth } from "../middleware/auth.js";
