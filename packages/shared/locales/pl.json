@@ -128,7 +128,8 @@
     "verifyExpired": "Trwało to za długo. Zacznij od nowa, aby dostać nową pozę.",
     "locationNeeded": "Najpierw wybierz, gdzie jesteś.",
     "socialFailed": "Logowanie się nie udało. Spróbuj ponownie lub użyj e-maila.",
-    "signupExpired": "Trwało to za długo. Zacznij od nowa."
+    "signupExpired": "Trwało to za długo. Zacznij od nowa.",
+    "offline": "Nie można połączyć się z Qup Dating. Sprawdź połączenie i spróbuj ponownie."
   },
   "landing": {
     "subtitle": "Przesuwaj, dopasowuj się i rozmawiaj z ludźmi w pobliżu, w swoim języku.",

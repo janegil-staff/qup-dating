@@ -128,7 +128,8 @@
     "verifyExpired": "Mất quá nhiều thời gian. Hãy bắt đầu lại để nhận tư thế mới.",
     "locationNeeded": "Hãy chọn nơi bạn ở trước.",
     "socialFailed": "Không đăng nhập được. Hãy thử lại hoặc dùng email.",
-    "signupExpired": "Mất quá nhiều thời gian. Hãy bắt đầu lại."
+    "signupExpired": "Mất quá nhiều thời gian. Hãy bắt đầu lại.",
+    "offline": "Không thể kết nối với Qup Dating. Hãy kiểm tra kết nối và thử lại."
   },
   "landing": {
     "subtitle": "Vuốt, tương hợp và trò chuyện với những người ở gần, bằng ngôn ngữ của bạn.",

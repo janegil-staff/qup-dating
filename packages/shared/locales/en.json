@@ -128,7 +128,8 @@
     "verifyExpired": "That took too long. Start again to get a new pose.",
     "locationNeeded": "Choose where you are first.",
     "socialFailed": "That sign-in didn't work. Try again, or use your email.",
-    "signupExpired": "That took too long. Start again."
+    "signupExpired": "That took too long. Start again.",
+    "offline": "Can't reach Qup Dating. Check your connection and try again."
   },
   "landing": {
     "subtitle": "Swipe, match and chat with people near you, in your own language.",

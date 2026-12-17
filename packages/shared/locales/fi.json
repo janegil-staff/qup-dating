@@ -128,7 +128,8 @@
     "verifyExpired": "Se kesti liian kauan. Aloita alusta saadaksesi uuden asennon.",
     "locationNeeded": "Valitse ensin, missä olet.",
     "socialFailed": "Kirjautuminen ei onnistunut. Yritä uudelleen tai käytä sähköpostia.",
-    "signupExpired": "Se kesti liian kauan. Aloita alusta."
+    "signupExpired": "Se kesti liian kauan. Aloita alusta.",
+    "offline": "Qup Datingiin ei saada yhteyttä. Tarkista yhteys ja yritä uudelleen."
   },
   "landing": {
     "subtitle": "Pyyhkäise, mätsää ja juttele lähelläsi olevien kanssa omalla kielelläsi.",

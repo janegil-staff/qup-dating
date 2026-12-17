@@ -12,13 +12,17 @@ export class ApiError extends Error {
   }
 }
 
-export function createApi({ baseUrl = "", getToken } = {}) {
+export function createApi({ baseUrl = "", getToken, timeoutMs = 20000 } = {}) {
   async function request(method, path, body) {
     const headers = { Accept: "application/json" };
     if (body !== undefined) headers["Content-Type"] = "application/json";
     const token = getToken ? await getToken() : null;
     if (token) headers.Authorization = `Bearer ${token}`;
 
+    // Give up after a while: an address that doesn't answer (e.g. a phone trying "localhost") would otherwise
+    // wait a minute or more with nothing on screen
+    const abort = typeof AbortController === "function" ? new AbortController() : null;
+    const timer = abort && setTimeout(() => abort.abort(), timeoutMs);
     let res;
     try {
       res = await fetch(`${baseUrl}/api${path}`, {
@@ -26,9 +30,13 @@ export function createApi({ baseUrl = "", getToken } = {}) {
         headers,
         body: body === undefined ? undefined : JSON.stringify(body),
         credentials: "include",
+        signal: abort?.signal,
       });
-    } catch {
-      throw new ApiError(0, "errors.generic");
+    } catch (err) {
+      const why = abort?.signal.aborted ? `no answer in ${timeoutMs / 1000} s` : (err?.message ?? String(err));
+      throw new ApiError(0, "errors.offline", `${baseUrl || "this site"}/api${path}: ${why}`);
+    } finally {
+      if (timer) clearTimeout(timer);
     }
     const data = res.status === 204 ? null : await res.json().catch(() => null);
     if (!res.ok) throw new ApiError(res.status, data?.error ?? "errors.generic");

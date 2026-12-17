@@ -12,6 +12,7 @@ import { useAuth } from "../lib/auth";
 import { colors, fonts } from "../lib/theme";
 import { useColors, useStyles } from "../lib/themeMode";
 import { Field, Logo, PrimaryButton } from "../components/ui";
+import { withDetail } from "../lib/pickPhoto";
 
 export default function ForgotPassword() {
   const c = useColors();
@@ -31,7 +32,7 @@ export default function ForgotPassword() {
       await api.forgotPassword(email.trim());
       setSent(true);
     } catch (err) {
-      setError(t(errorKey(err)));
+      setError(withDetail(t(errorKey(err)), err));
     } finally {
       setBusy(false);
     }

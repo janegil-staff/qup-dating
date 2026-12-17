@@ -75,7 +75,7 @@ export default function SignIn() {
       await signIn(res);
       router.replace("/discover");
     } catch (err) {
-      setError(t(errorKey(err)));
+      setError(withDetail(t(errorKey(err)), err)); // development builds also show where it tried
     } finally {
       setBusy(false);
     }
@@ -91,7 +91,7 @@ export default function SignIn() {
       await signIn(res);
       router.replace("/discover");
     } catch (err) {
-      setError(t(errorKey(err)));
+      setError(withDetail(t(errorKey(err)), err)); // development builds also show where it tried
     } finally {
       setBusy(false);
     }

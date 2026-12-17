@@ -128,7 +128,8 @@
     "verifyExpired": "Das hat zu lange gedauert. Fang neu an, um eine neue Pose zu bekommen.",
     "locationNeeded": "Wähle zuerst, wo du bist.",
     "socialFailed": "Die Anmeldung hat nicht geklappt. Versuch es noch mal oder nutze deine E-Mail.",
-    "signupExpired": "Das hat zu lange gedauert. Fang neu an."
+    "signupExpired": "Das hat zu lange gedauert. Fang neu an.",
+    "offline": "Qup Dating ist nicht erreichbar. Prüfe deine Verbindung und versuche es erneut."
   },
   "landing": {
     "subtitle": "Swipe, matche und chatte mit Menschen in deiner Nähe, in deiner eigenen Sprache.",

@@ -128,7 +128,8 @@
     "verifyExpired": "Det tog för lång tid. Börja om för att få en ny pose.",
     "locationNeeded": "Välj var du är först.",
     "socialFailed": "Inloggningen fungerade inte. Försök igen, eller använd din e-post.",
-    "signupExpired": "Det tog för lång tid. Börja om."
+    "signupExpired": "Det tog för lång tid. Börja om.",
+    "offline": "Når inte Qup Dating. Kontrollera anslutningen och försök igen."
   },
   "landing": {
     "subtitle": "Svep, matcha och chatta med folk i närheten, på ditt eget språk.",

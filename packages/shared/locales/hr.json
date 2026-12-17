@@ -128,7 +128,8 @@
     "verifyExpired": "Trajalo je predugo. Kreni ispočetka za novu pozu.",
     "locationNeeded": "Najprije odaberi gdje si.",
     "socialFailed": "Prijava nije uspjela. Pokušaj ponovo ili koristi e-poštu.",
-    "signupExpired": "Trajalo je predugo. Kreni ispočetka."
+    "signupExpired": "Trajalo je predugo. Kreni ispočetka.",
+    "offline": "Nije moguće spojiti se na Qup Dating. Provjeri vezu i pokušaj ponovno."
   },
   "landing": {
     "subtitle": "Listaj, spajaj se i dopisuj s ljudima u blizini, na svom jeziku.",

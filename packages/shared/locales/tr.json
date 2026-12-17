@@ -128,7 +128,8 @@
     "verifyExpired": "Çok uzun sürdü. Yeni bir poz için baştan başla.",
     "locationNeeded": "Önce nerede olduğunu seç.",
     "socialFailed": "Giriş yapılamadı. Tekrar dene veya e-postanı kullan.",
-    "signupExpired": "Çok uzun sürdü. Baştan başla."
+    "signupExpired": "Çok uzun sürdü. Baştan başla.",
+    "offline": "Qup Dating'e ulaşılamıyor. Bağlantını kontrol edip tekrar dene."
   },
   "landing": {
     "subtitle": "Yakınındaki insanlarla kendi dilinde kaydır, eşleş ve sohbet et.",

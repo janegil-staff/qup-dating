@@ -128,7 +128,8 @@
     "verifyExpired": "Tardaste demasiado. Empieza de nuevo para obtener otra pose.",
     "locationNeeded": "Primero elige dónde estás.",
     "socialFailed": "No se pudo iniciar sesión. Inténtalo de nuevo o usa tu correo.",
-    "signupExpired": "Tardaste demasiado. Empieza de nuevo."
+    "signupExpired": "Tardaste demasiado. Empieza de nuevo.",
+    "offline": "No se puede conectar con Qup Dating. Revisa tu conexión e inténtalo de nuevo."
   },
   "landing": {
     "subtitle": "Desliza, haz match y chatea con gente cerca de ti, en tu propio idioma.",

@@ -128,7 +128,8 @@
     "verifyExpired": "Demorou demais. Comece de novo para receber outra pose.",
     "locationNeeded": "Escolha primeiro onde você está.",
     "socialFailed": "Não foi possível entrar. Tente de novo ou use seu e-mail.",
-    "signupExpired": "Demorou demais. Comece de novo."
+    "signupExpired": "Demorou demais. Comece de novo.",
+    "offline": "Não foi possível conectar ao Qup Dating. Verifique sua conexão e tente de novo."
   },
   "landing": {
     "subtitle": "Deslize, dê match e converse com pessoas perto de você, no seu idioma.",

@@ -128,7 +128,8 @@
     "verifyExpired": "Užtruko per ilgai. Pradėkite iš naujo ir gausite naują pozą.",
     "locationNeeded": "Pirmiausia pasirinkite, kur esate.",
     "socialFailed": "Prisijungti nepavyko. Bandykite dar kartą arba naudokite el. paštą.",
-    "signupExpired": "Užtruko per ilgai. Pradėkite iš naujo."
+    "signupExpired": "Užtruko per ilgai. Pradėkite iš naujo.",
+    "offline": "Nepavyksta pasiekti Qup Dating. Patikrink ryšį ir bandyk dar kartą."
   },
   "landing": {
     "subtitle": "Brauk, rask porą ir kalbėkis su žmonėmis netoliese savo kalba.",

@@ -128,7 +128,8 @@
     "verifyExpired": "Ci hai messo troppo. Ricomincia per avere una nuova posa.",
     "locationNeeded": "Scegli prima dove sei.",
     "socialFailed": "Accesso non riuscito. Riprova o usa la tua email.",
-    "signupExpired": "Ci hai messo troppo. Ricomincia."
+    "signupExpired": "Ci hai messo troppo. Ricomincia.",
+    "offline": "Impossibile raggiungere Qup Dating. Controlla la connessione e riprova."
   },
   "landing": {
     "subtitle": "Scorri, fai match e chatta con persone vicine a te, nella tua lingua.",

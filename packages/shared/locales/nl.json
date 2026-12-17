@@ -128,7 +128,8 @@
     "verifyExpired": "Dat duurde te lang. Begin opnieuw voor een nieuwe pose.",
     "locationNeeded": "Kies eerst waar je bent.",
     "socialFailed": "Inloggen lukte niet. Probeer het opnieuw of gebruik je e-mail.",
-    "signupExpired": "Dat duurde te lang. Begin opnieuw."
+    "signupExpired": "Dat duurde te lang. Begin opnieuw.",
+    "offline": "Qup Dating is niet bereikbaar. Controleer je verbinding en probeer het opnieuw."
   },
   "landing": {
     "subtitle": "Swipe, match en chat met mensen in de buurt, in je eigen taal.",

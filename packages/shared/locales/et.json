@@ -128,7 +128,8 @@
     "verifyExpired": "See võttis liiga kaua. Alusta uuesti, et saada uus poos.",
     "locationNeeded": "Vali kõigepealt, kus sa oled.",
     "socialFailed": "Sisselogimine ei õnnestunud. Proovi uuesti või kasuta e-posti.",
-    "signupExpired": "See võttis liiga kaua. Alusta uuesti."
+    "signupExpired": "See võttis liiga kaua. Alusta uuesti.",
+    "offline": "Qup Datingiga ei saa ühendust. Kontrolli ühendust ja proovi uuesti."
   },
   "landing": {
     "subtitle": "Libista, leia sobivusi ja vestle lähedal olevate inimestega oma keeles.",

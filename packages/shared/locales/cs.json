@@ -128,7 +128,8 @@
     "verifyExpired": "Trvalo to příliš dlouho. Začněte znovu a dostanete novou pózu.",
     "locationNeeded": "Nejdřív vyberte, kde jste.",
     "socialFailed": "Přihlášení se nepovedlo. Zkuste to znovu nebo použijte e-mail.",
-    "signupExpired": "Trvalo to příliš dlouho. Začněte znovu."
+    "signupExpired": "Trvalo to příliš dlouho. Začněte znovu.",
+    "offline": "Nelze se spojit s Qup Dating. Zkontrolujte připojení a zkuste to znovu."
   },
   "landing": {
     "subtitle": "Swipuj, matchuj a chatuj s lidmi poblíž, ve svém jazyce.",

@@ -128,7 +128,8 @@
     "verifyExpired": "A durat prea mult. Începe din nou ca să primești o altă poză.",
     "locationNeeded": "Alege mai întâi unde ești.",
     "socialFailed": "Conectarea nu a reușit. Încearcă din nou sau folosește e-mailul.",
-    "signupExpired": "A durat prea mult. Începe din nou."
+    "signupExpired": "A durat prea mult. Începe din nou.",
+    "offline": "Nu se poate accesa Qup Dating. Verifică conexiunea și încearcă din nou."
   },
   "landing": {
     "subtitle": "Glisează, potrivește-te și conversează cu oameni din apropiere, în limba ta.",

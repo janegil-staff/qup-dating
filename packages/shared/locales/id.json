@@ -128,7 +128,8 @@
     "verifyExpired": "Terlalu lama. Mulai lagi untuk mendapat pose baru.",
     "locationNeeded": "Pilih dulu kamu di mana.",
     "socialFailed": "Gagal masuk. Coba lagi, atau gunakan email.",
-    "signupExpired": "Terlalu lama. Mulai lagi."
+    "signupExpired": "Terlalu lama. Mulai lagi.",
+    "offline": "Tidak dapat terhubung ke Qup Dating. Periksa koneksimu dan coba lagi."
   },
   "landing": {
     "subtitle": "Geser, temukan kecocokan, dan mengobrol dengan orang di dekatmu, dalam bahasamu sendiri.",

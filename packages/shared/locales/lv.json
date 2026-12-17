@@ -128,7 +128,8 @@
     "verifyExpired": "Tas aizņēma pārāk ilgu laiku. Sāc no jauna, lai saņemtu jaunu pozu.",
     "locationNeeded": "Vispirms izvēlies, kur tu esi.",
     "socialFailed": "Pieteikšanās neizdevās. Mēģini vēlreiz vai izmanto e-pastu.",
-    "signupExpired": "Tas aizņēma pārāk ilgu laiku. Sāc no jauna."
+    "signupExpired": "Tas aizņēma pārāk ilgu laiku. Sāc no jauna.",
+    "offline": "Nevar sazināties ar Qup Dating. Pārbaudi savienojumu un mēģini vēlreiz."
   },
   "landing": {
     "subtitle": "Velc, atrodi sakritības un tērzē ar cilvēkiem tuvumā savā valodā.",

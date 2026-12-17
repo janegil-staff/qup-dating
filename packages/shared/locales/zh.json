@@ -128,7 +128,8 @@
     "verifyExpired": "时间太久了。请重新开始以获取新姿势。",
     "locationNeeded": "请先选择你在哪里。",
     "socialFailed": "登录失败。请重试，或使用你的邮箱。",
-    "signupExpired": "时间太久了。请重新开始。"
+    "signupExpired": "时间太久了。请重新开始。",
+    "offline": "无法连接到 Qup Dating。请检查网络连接后重试。"
   },
   "landing": {
     "subtitle": "用你自己的语言，与身边的人滑动、配对、聊天。",
