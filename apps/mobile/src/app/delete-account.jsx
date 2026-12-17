@@ -57,7 +57,7 @@ export default function DeleteAccount() {
             )}
             {!!error && (
               <View style={styles.error}>
-                <Ionicons name="alert-circle" size={18} color={colors.danger} />
+                <Ionicons name="alert-circle" size={18} color={c.errorInk} />
                 <Text style={styles.errorText}>{error}</Text>
               </View>
             )}
@@ -83,12 +83,12 @@ const makeStyles = (c) => ({
   screen: { flex: 1, backgroundColor: c.canvas },
   content: { padding: 24, paddingBottom: 40, gap: 6 },
   back: { alignSelf: "flex-start", padding: 4, marginBottom: 8 },
-  icon: { alignSelf: "center", width: 64, height: 64, borderRadius: 32, backgroundColor: "#fdecec", alignItems: "center", justifyContent: "center", marginTop: 12 },
+  icon: { alignSelf: "center", width: 64, height: 64, borderRadius: 32, backgroundColor: c.errorBg, alignItems: "center", justifyContent: "center", marginTop: 12 },
   title: { fontFamily: fonts.bold, fontSize: 28, color: c.ink, textAlign: "center", marginTop: 18 },
   text: { fontFamily: fonts.regular, fontSize: 16, lineHeight: 23, color: c.muted, textAlign: "center", marginTop: 6 },
   form: { gap: 14, marginTop: 28 },
-  error: { flexDirection: "row", gap: 8, alignItems: "center", backgroundColor: "#fdecec", borderRadius: 12, padding: 12 },
-  errorText: { flex: 1, color: colors.danger, fontFamily: fonts.medium, fontSize: 14 },
+  error: { flexDirection: "row", gap: 8, alignItems: "center", backgroundColor: c.errorBg, borderRadius: 12, padding: 12 },
+  errorText: { flex: 1, color: c.errorInk, fontFamily: fonts.medium, fontSize: 14 },
   danger: { backgroundColor: colors.danger, borderRadius: 999, paddingVertical: 16, alignItems: "center", marginTop: 8 },
   dangerText: { color: colors.white, fontFamily: fonts.semibold, fontSize: 17 },
   cancel: { color: c.muted, fontFamily: fonts.medium, fontSize: 15, textAlign: "center", paddingVertical: 8 },

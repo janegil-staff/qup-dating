@@ -74,11 +74,11 @@ export function AuthForm({ mode }) {
         <>
           <GoogleButton locale={locale} onToken={withGoogle} />
           <p
-            className="flex items-center gap-3 py-1 text-sm text-plum/45"
+            className="flex items-center gap-3 py-1 text-sm text-muted"
             aria-hidden="true"
           >
-            <span className="h-px flex-1 bg-plum/15" /> {t("auth.orEmail")}{" "}
-            <span className="h-px flex-1 bg-plum/15" />
+            <span className="h-px flex-1 bg-line" /> {t("auth.orEmail")}{" "}
+            <span className="h-px flex-1 bg-line" />
           </p>
         </>
       )}
@@ -110,7 +110,7 @@ export function AuthForm({ mode }) {
           <button
             type="button"
             onClick={() => setShowPassword(!showPassword)}
-            className="rounded-full p-1 text-plum/50 hover:text-rose"
+            className="rounded-full p-1 text-muted hover:text-rose"
             aria-label={t("auth.password")}
             aria-pressed={showPassword}
           >
@@ -131,7 +131,7 @@ export function AuthForm({ mode }) {
         <p className="-mt-1 text-end">
           <Link
             href="/forgot-password"
-            className="text-sm font-medium text-plum/60 underline-offset-4 hover:text-rose hover:underline"
+            className="text-sm font-medium text-muted underline-offset-4 hover:text-rose hover:underline"
           >
             {t("auth.forgot")}
           </Link>
@@ -200,8 +200,8 @@ function FinishSignup({ start, onDone, onBack }) {
     <form onSubmit={submit} className="space-y-4">
       <div className="text-center">
         <h2 className="text-2xl font-semibold">{t("auth.finishTitle")}</h2>
-        <p className="mt-1 text-plum/60">{t("auth.finishText")}</p>
-        <p className="mt-2 text-sm font-medium text-plum/50">{start.email}</p>
+        <p className="mt-1 text-muted">{t("auth.finishText")}</p>
+        <p className="mt-2 text-sm font-medium text-muted">{start.email}</p>
       </div>
       <Field icon={UserIcon} label={t("auth.name")}>
         <input
@@ -244,7 +244,7 @@ function FinishSignup({ start, onDone, onBack }) {
 function Agreement({ t }) {
   const links = { terms: "/terms", privacy: "/privacy" };
   return (
-    <p className="px-2 text-center text-sm leading-relaxed text-plum/60">
+    <p className="px-2 text-center text-sm leading-relaxed text-muted">
       {withSlots(t, "legal.agree", ["terms", "privacy"]).map((part, i) =>
         typeof part === "string" ? (
           part
@@ -253,7 +253,7 @@ function Agreement({ t }) {
             key={i}
             href={links[part.slot]}
             target="_blank"
-            className="font-medium text-plum underline underline-offset-2 hover:text-rose"
+            className="font-medium text-ink underline underline-offset-2 hover:text-rose"
           >
             {t(`legal.${part.slot}`)}
           </Link>
@@ -267,7 +267,7 @@ export function FormError({ children }) {
   return (
     <p
       role="alert"
-      className="flex items-center gap-2 rounded-2xl bg-red-50 px-4 py-3 text-sm font-medium text-red-700"
+      className="flex items-center gap-2 rounded-2xl bg-error-bg px-4 py-3 text-sm font-medium text-error-ink"
     >
       <AlertIcon className="size-5 shrink-0" />
       {children}
@@ -296,15 +296,15 @@ export function Field({ icon: Icon, label, hint, after, children }) {
       <span
         className={
           hint
-            ? "mb-1.5 block ps-1 text-sm font-medium text-plum/60"
+            ? "mb-1.5 block ps-1 text-sm font-medium text-muted"
             : "sr-only"
         }
       >
         {label}
       </span>
-      <span className="flex items-center gap-3 rounded-2xl border border-petal bg-white px-4 shadow-[0_1px_2px_rgba(45,10,36,0.04)] transition focus-within:border-rose focus-within:ring-4 focus-within:ring-rose/10">
-        <Icon className="size-5 shrink-0 text-plum/45" />
-        <span className="flex-1 [&>input]:w-full [&>input]:bg-transparent [&>input]:py-3.5 [&>input]:text-plum [&>input]:outline-none [&>input]:focus-visible:outline-none [&>input]:placeholder:text-plum/40">
+      <span className="flex items-center gap-3 rounded-2xl border border-line bg-surface px-4 shadow-[0_1px_2px_rgba(45,10,36,0.04)] transition focus-within:border-rose focus-within:ring-4 focus-within:ring-rose/10">
+        <Icon className="size-5 shrink-0 text-muted" />
+        <span className="flex-1 [&>input]:w-full [&>input]:bg-transparent [&>input]:py-3.5 [&>input]:text-ink [&>input]:outline-none [&>input]:focus-visible:outline-none [&>input]:placeholder:text-muted">
           {children}
         </span>
         {after}

@@ -5,14 +5,16 @@ import { I18nManager, Pressable, StyleSheet, Text, TextInput, View } from "react
 import { LinearGradient } from "expo-linear-gradient";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { colors, fonts, gradients, shadow } from "../lib/theme";
+import { useColors } from "../lib/themeMode";
 
-/** Heart + "Qup Dating". `light` for use on photos. */
+/** Heart + "Qup Dating". `light` for use on photos; otherwise it follows the theme. */
 export function Logo({ size = 24, light = false, style }) {
+  const c = useColors();
   return (
     <View style={[styles.logo, style]}>
       <Ionicons name="heart-outline" size={size * 1.35} color={colors.rose} />
       <Text style={[styles.logoText, { fontSize: size }]}>
-        <Text style={{ color: light ? colors.white : colors.plum }}>Qup </Text>
+        <Text style={{ color: light ? colors.white : c.ink }}>Qup </Text>
         <Text style={{ color: colors.rose }}>Dating</Text>
       </Text>
     </View>
@@ -35,16 +37,24 @@ export function PrimaryButton({ label, onPress, disabled, arrow = true, style })
   );
 }
 
-/** Text field with an icon in front; `secure` adds a show/hide toggle. */
+/** Text field with an icon in front; `secure` adds a show/hide toggle. Follows the theme. */
 export function Field({ icon, secure = false, ...props }) {
+  const c = useColors();
   const [hidden, setHidden] = useState(secure);
   return (
-    <View style={styles.field}>
-      <Ionicons name={icon} size={20} color={colors.muted} />
-      <TextInput style={styles.fieldInput} placeholderTextColor={colors.muted} secureTextEntry={hidden} {...props} />
+    <View style={[styles.field, { backgroundColor: c.surface, borderColor: c.line }]}>
+      <Ionicons name={icon} size={20} color={c.muted} />
+      <TextInput
+        style={[styles.fieldInput, { color: c.ink }]}
+        placeholderTextColor={c.muted}
+        selectionColor={colors.rose}
+        keyboardAppearance={c.dark ? "dark" : "light"}
+        secureTextEntry={hidden}
+        {...props}
+      />
       {secure && (
-        <Pressable onPress={() => setHidden(!hidden)} hitSlop={10}>
-          <Ionicons name={hidden ? "eye-outline" : "eye-off-outline"} size={20} color={colors.muted} />
+        <Pressable onPress={() => setHidden(!hidden)} hitSlop={10} accessibilityRole="button">
+          <Ionicons name={hidden ? "eye-outline" : "eye-off-outline"} size={20} color={c.muted} />
         </Pressable>
       )}
     </View>
@@ -52,6 +62,7 @@ export function Field({ icon, secure = false, ...props }) {
 }
 
 export function Dots({ count, active, light = false }) {
+  const c = useColors();
   return (
     <View style={styles.dots}>
       {Array.from({ length: count }, (_, i) => (
@@ -59,7 +70,7 @@ export function Dots({ count, active, light = false }) {
           key={i}
           style={[
             styles.dot,
-            { backgroundColor: i === active ? colors.rose : light ? "rgba(255,255,255,0.5)" : colors.petal },
+            { backgroundColor: i === active ? colors.rose : light || c.dark ? "rgba(255,255,255,0.3)" : colors.petal },
             i === active && { width: 18 },
           ]}
         />

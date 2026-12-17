@@ -46,7 +46,7 @@ export function ForgotForm() {
   if (sent) {
     return (
       <div className="space-y-4">
-        <div role="status" className="flex gap-3 rounded-2xl bg-white px-5 py-4 text-plum shadow-[0_1px_2px_rgba(45,10,36,0.04)] ring-1 ring-petal">
+        <div role="status" className="flex gap-3 rounded-2xl bg-surface px-5 py-4 text-ink shadow-[0_1px_2px_rgba(45,10,36,0.04)] ring-1 ring-line">
           <MailIcon className="mt-0.5 size-6 shrink-0 text-rose" />
           <p className="leading-relaxed">{t("auth.linkSent")}</p>
         </div>
@@ -101,7 +101,7 @@ export function ResetForm({ token }) {
             <button
               type="button"
               onClick={() => setShow(!show)}
-              className="rounded-full p-1 text-plum/50 hover:text-rose"
+              className="rounded-full p-1 text-muted hover:text-rose"
               aria-label={t("auth.newPassword")}
               aria-pressed={show}
             >

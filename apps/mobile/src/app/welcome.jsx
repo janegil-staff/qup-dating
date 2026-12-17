@@ -1,5 +1,5 @@
 // apps/mobile/src/app/welcome.jsx
-// Two swipeable intro pages: the photo welcome, then what Qup Dating is about.
+// Two swipeable intro pages: the photo welcome, then what Qup Dating is about (follows the theme, dark by default).
 import { useRef, useState } from "react";
 import { FlatList, I18nManager, Image, Pressable, StyleSheet, Text, useWindowDimensions, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -11,6 +11,7 @@ import { useT } from "../lib/i18n";
 import { colors, fonts, gradients, shadow } from "../lib/theme";
 import { Dots, Logo, PrimaryButton, Underline } from "../components/ui";
 import { LanguagePicker } from "../components/LanguagePicker";
+import { useColors, useStyles } from "../lib/themeMode";
 
 const hero = require("../../assets/landing/hero.jpg");
 const photos = [require("../../assets/landing/profile-2.jpg"), require("../../assets/landing/profile-1.jpg"), require("../../assets/landing/profile-3.jpg")];
@@ -19,13 +20,14 @@ const signUp = () => router.push({ pathname: "/sign-in", params: { mode: "signUp
 const signIn = () => router.push("/sign-in");
 
 export default function Welcome() {
+  const c = useColors();
   const { width, height } = useWindowDimensions();
   const [page, setPage] = useState(0);
   const list = useRef(null);
 
   return (
     <View style={{ flex: 1, backgroundColor: colors.plum }}>
-      <StatusBar style={page === 0 ? "light" : "dark"} />
+      <StatusBar style={page === 0 || c.dark ? "light" : "dark"} />
       <FlatList
         ref={list}
         data={[0, 1]}
@@ -43,6 +45,7 @@ export default function Welcome() {
 }
 
 function PhotoPage() {
+  const styles = useStyles(makeStyles);
   const t = useT();
   return (
     <View style={{ flex: 1 }}>
@@ -70,6 +73,7 @@ function PhotoPage() {
 }
 
 function AboutPage() {
+  const styles = useStyles(makeStyles);
   const t = useT();
   const features = [
     { icon: "globe-outline", title: t("landing.languageTitle"), text: t("landing.languageText") },
@@ -121,7 +125,7 @@ function AboutPage() {
   );
 }
 
-const styles = StyleSheet.create({
+const makeStyles = (c) => ({
   heroImage: { position: "absolute", top: 0, left: 0, width: "100%", height: "100%" },
   topShade: { position: "absolute", top: 0, left: 0, right: 0, height: 180 },
   photoPage: { flex: 1, paddingHorizontal: 24, paddingBottom: 12 },
@@ -131,16 +135,16 @@ const styles = StyleSheet.create({
   heroText: { color: "rgba(255,255,255,0.88)", fontFamily: fonts.regular, fontSize: 17, lineHeight: 24, textAlign: "center", marginBottom: 6 },
   heroLink: { color: colors.white, fontFamily: fonts.medium, fontSize: 15, textAlign: "center", textDecorationLine: "underline" },
 
-  aboutPage: { flex: 1, backgroundColor: colors.blush, paddingHorizontal: 24, paddingBottom: 12, paddingTop: 8 },
-  aboutTitle: { fontFamily: fonts.bold, fontSize: 30, lineHeight: 36, color: colors.plum, textAlign: "center", marginTop: 18, marginBottom: 8 },
+  aboutPage: { flex: 1, backgroundColor: c.canvas, paddingHorizontal: 24, paddingBottom: 12, paddingTop: 8 },
+  aboutTitle: { fontFamily: fonts.bold, fontSize: 30, lineHeight: 36, color: c.ink, textAlign: "center", marginTop: 18, marginBottom: 8 },
   features: { gap: 18, marginTop: 26 },
   feature: { flexDirection: "row", alignItems: "center", gap: 14 },
-  featureIcon: { width: 52, height: 52, borderRadius: 16, backgroundColor: colors.petal, alignItems: "center", justifyContent: "center" },
-  featureTitle: { fontFamily: fonts.semibold, fontSize: 17, color: colors.plum, textAlign: I18nManager.isRTL ? "right" : "left" },
-  featureText: { fontFamily: fonts.regular, fontSize: 14, lineHeight: 19, color: colors.muted, marginTop: 2, textAlign: I18nManager.isRTL ? "right" : "left" },
+  featureIcon: { width: 52, height: 52, borderRadius: 16, backgroundColor: c.dark ? c.tint : colors.petal, alignItems: "center", justifyContent: "center" },
+  featureTitle: { fontFamily: fonts.semibold, fontSize: 17, color: c.ink, textAlign: I18nManager.isRTL ? "right" : "left" },
+  featureText: { fontFamily: fonts.regular, fontSize: 14, lineHeight: 19, color: c.muted, marginTop: 2, textAlign: I18nManager.isRTL ? "right" : "left" },
   fan: { height: 210, marginTop: 30, alignItems: "center", justifyContent: "center" },
-  fanSide: { position: "absolute", top: 30, width: "30%", aspectRatio: 3 / 4, borderRadius: 18, borderWidth: 4, borderColor: colors.white, ...shadow },
-  fanCenter: { width: 130, aspectRatio: 3 / 4, borderRadius: 20, borderWidth: 4, borderColor: colors.white, ...shadow },
+  fanSide: { position: "absolute", top: 30, width: "30%", aspectRatio: 3 / 4, borderRadius: 18, borderWidth: 4, borderColor: c.dark ? c.surface2 : colors.white, ...shadow },
+  fanCenter: { width: 130, aspectRatio: 3 / 4, borderRadius: 20, borderWidth: 4, borderColor: c.dark ? c.surface2 : colors.white, ...shadow },
   fanHeart: {
     position: "absolute",
     bottom: -18,
@@ -150,7 +154,7 @@ const styles = StyleSheet.create({
     borderRadius: 21,
     backgroundColor: colors.rose,
     borderWidth: 3,
-    borderColor: colors.white,
+    borderColor: c.canvas,
     alignItems: "center",
     justifyContent: "center",
   },

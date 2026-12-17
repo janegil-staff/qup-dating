@@ -1,5 +1,5 @@
 // apps/mobile/src/app/sign-in.jsx
-// Sign in, or create an account with ?mode=signUp
+// Sign in, or create an account with ?mode=signUp. Follows the theme (dark by default).
 import { useState } from "react";
 import {
   I18nManager,
@@ -7,7 +7,6 @@ import {
   Platform,
   Pressable,
   ScrollView,
-  StyleSheet,
   Text,
   View,
 } from "react-native";
@@ -19,12 +18,15 @@ import { errorKey } from "@qup-dating/shared/i18n";
 import { useI18n } from "../lib/i18n";
 import { useAuth } from "../lib/auth";
 import { colors, fonts } from "../lib/theme";
+import { useColors, useStyles } from "../lib/themeMode";
 import { Field, Logo, PrimaryButton } from "../components/ui";
 import { Agreement } from "../components/LegalLinks";
 import { SocialButtons } from "../components/SocialButtons";
 import { withDetail } from "../lib/pickPhoto";
 
 export default function SignIn() {
+  const c = useColors();
+  const styles = useStyles(makeStyles);
   const { t, locale } = useI18n();
   const { api, signIn } = useAuth();
   const params = useLocalSearchParams();
@@ -100,7 +102,7 @@ export default function SignIn() {
 
   return (
     <SafeAreaView style={styles.screen}>
-      <StatusBar style="dark" />
+      <StatusBar style={c.dark ? "light" : "dark"} />
       <View pointerEvents="none" style={styles.blob} />
       <KeyboardAvoidingView
         behavior={Platform.OS === "ios" ? "padding" : undefined}
@@ -114,7 +116,7 @@ export default function SignIn() {
             <Ionicons
               name={I18nManager.isRTL ? "arrow-forward" : "arrow-back"}
               size={26}
-              color={colors.plum}
+              color={c.ink}
             />
           </Pressable>
 
@@ -154,7 +156,7 @@ export default function SignIn() {
                   <Ionicons
                     name="alert-circle"
                     size={18}
-                    color={colors.danger}
+                    color={c.errorInk}
                   />
                   <Text style={styles.errorText}>{error}</Text>
                 </View>
@@ -236,7 +238,7 @@ export default function SignIn() {
                     <Ionicons
                       name="alert-circle"
                       size={18}
-                      color={colors.danger}
+                      color={c.errorInk}
                     />
                     <Text style={styles.errorText}>{error}</Text>
                   </View>
@@ -269,8 +271,8 @@ export default function SignIn() {
   );
 }
 
-const styles = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: colors.blush },
+const makeStyles = (c) => ({
+  screen: { flex: 1, backgroundColor: c.canvas },
   blob: {
     position: "absolute",
     bottom: -160,
@@ -278,7 +280,7 @@ const styles = StyleSheet.create({
     right: -80,
     height: 300,
     borderRadius: 300,
-    backgroundColor: colors.petal,
+    backgroundColor: c.glow,
     opacity: 0.7,
   },
   content: { padding: 24, paddingBottom: 40, gap: 6 },
@@ -286,14 +288,14 @@ const styles = StyleSheet.create({
   title: {
     fontFamily: fonts.bold,
     fontSize: 30,
-    color: colors.plum,
+    color: c.ink,
     textAlign: "center",
     marginTop: 22,
   },
   subtitle: {
     fontFamily: fonts.regular,
     fontSize: 16,
-    color: colors.muted,
+    color: c.muted,
     textAlign: "center",
     marginTop: 4,
   },
@@ -302,13 +304,13 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     gap: 8,
     alignItems: "center",
-    backgroundColor: "#fdecec",
+    backgroundColor: c.errorBg,
     borderRadius: 12,
     padding: 12,
   },
   errorText: {
     flex: 1,
-    color: colors.danger,
+    color: c.errorInk,
     fontFamily: fonts.medium,
     fontSize: 14,
   },
@@ -316,11 +318,11 @@ const styles = StyleSheet.create({
   email: {
     fontFamily: fonts.medium,
     fontSize: 14,
-    color: colors.muted,
+    color: c.muted,
     textAlign: "center",
     marginTop: -14,
   },
-  forgotText: { color: colors.muted, fontFamily: fonts.medium, fontSize: 14 },
+  forgotText: { color: c.muted, fontFamily: fonts.medium, fontSize: 14 },
   switch: {
     color: colors.rose,
     fontFamily: fonts.semibold,

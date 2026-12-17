@@ -23,7 +23,7 @@ export function LanguageSelect({ signedIn = false, className = "" }) {
       <select
         value={locale}
         onChange={(e) => change(e.target.value)}
-        className={`rounded-lg border px-2 py-1.5 text-sm ${signedIn ? "border-line bg-surface text-ink" : "border-slate-200 bg-white"}`}
+        className="rounded-lg border border-line bg-surface px-2 py-1.5 text-sm text-ink"
       >
         {LANGUAGES.map((l) => (
           <option key={l.code} value={l.code}>

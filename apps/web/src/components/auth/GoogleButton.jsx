@@ -1,9 +1,10 @@
 // apps/web/src/components/auth/GoogleButton.jsx
 // Google's own "Continue with Google" button (Google Identity Services). Google draws it in the visitor's
-// language; we only get the ID token, which the API checks. Hidden when NEXT_PUBLIC_GOOGLE_CLIENT_ID isn't set.
+// language, in its dark style on the dark theme; we only get the ID token, which the API checks. Hidden when NEXT_PUBLIC_GOOGLE_CLIENT_ID isn't set.
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useTheme } from "@/lib/theme";
 
 export const GOOGLE_CLIENT_ID = process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID ?? "";
 const SCRIPT = "https://accounts.google.com/gsi/client";
@@ -30,6 +31,7 @@ export function GoogleButton({ locale, onToken }) {
   const handler = useRef(onToken);
   handler.current = onToken;
   const [width, setWidth] = useState(0);
+  const { resolved } = useTheme();
 
   // The button has a fixed width in pixels, so follow the form's width (max 400, Google's limit)
   useEffect(() => {
@@ -57,7 +59,7 @@ export function GoogleButton({ locale, onToken }) {
         });
         box.current.innerHTML = "";
         window.google.accounts.id.renderButton(box.current, {
-          theme: "outline",
+          theme: resolved === "dark" ? "filled_black" : "outline",
           size: "large",
           shape: "pill",
           text: "continue_with",
@@ -69,7 +71,7 @@ export function GoogleButton({ locale, onToken }) {
     return () => {
       live = false;
     };
-  }, [width, locale]);
+  }, [width, locale, resolved]);
 
   if (!GOOGLE_CLIENT_ID) return null;
   return <div ref={box} className="flex min-h-11 w-full justify-center" />;

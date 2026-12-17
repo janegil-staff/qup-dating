@@ -11,8 +11,8 @@ const KEY = "theme";
 export const DEFAULT_THEME = "dark";
 
 export const palettes = {
-  light: { canvas: "#fdf0f3", surface: "#ffffff", surface2: "#f8f4f6", tint: "#fdf0f3", line: "#f1dde4", ink: "#2d0a24", inkSoft: "#4d3a46", muted: "#7a6573" },
-  dark: { canvas: "#120810", surface: "#1d1018", surface2: "#27161f", tint: "#2b1521", line: "#3b2430", ink: "#f7edf2", inkSoft: "#dcc8d2", muted: "#a58c9a" },
+  light: { canvas: "#fdf0f3", surface: "#ffffff", surface2: "#f8f4f6", tint: "#fdf0f3", line: "#f1dde4", ink: "#2d0a24", inkSoft: "#4d3a46", muted: "#7a6573", errorBg: "#fdecec", errorInk: "#dc2626", glow: "#fbd5df" },
+  dark: { canvas: "#120810", surface: "#1d1018", surface2: "#27161f", tint: "#2b1521", line: "#3b2430", ink: "#f7edf2", inkSoft: "#dcc8d2", muted: "#a58c9a", errorBg: "rgba(220,38,38,0.16)", errorInk: "#fca5a5", glow: "#330a21" },
 };
 const themes = {
   light: { ...colors, ...palettes.light, dark: false },
