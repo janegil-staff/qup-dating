@@ -1,17 +1,31 @@
 // apps/mobile/src/lib/socialSignIn.js
 // Gets an ID token from Google or Apple; the API checks it. Both are native modules, so they only work in a
-// development or store build (not Expo Go, not the web build); they're loaded only when used.
-import { Platform } from "react-native";
+// development or store build of Qup Dating, not in Expo Go or the web build. The buttons only show when the
+// native module is really there, and the modules are loaded only when used.
+import { Platform, TurboModuleRegistry } from "react-native";
+import { requireOptionalNativeModule } from "expo";
+import Constants, { ExecutionEnvironment } from "expo-constants";
+
+// Expo Go signs in as Expo Go, not as com.qup.dating, so the API would refuse its tokens
+const inExpoGo = Constants.executionEnvironment === ExecutionEnvironment.StoreClient;
+const hasGoogleModule = () => {
+  try {
+    return TurboModuleRegistry.get("RNGoogleSignin") != null;
+  } catch {
+    return false;
+  }
+};
 
 export const GOOGLE_WEB_CLIENT_ID = process.env.EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID ?? "";
 export const GOOGLE_IOS_CLIENT_ID = process.env.EXPO_PUBLIC_GOOGLE_IOS_CLIENT_ID ?? "";
 
 /** Google is offered when its client IDs are set (iOS also needs its own). */
-export const googleAvailable = () => Platform.OS !== "web" && !!GOOGLE_WEB_CLIENT_ID && (Platform.OS !== "ios" || !!GOOGLE_IOS_CLIENT_ID);
+export const googleAvailable = () =>
+  Platform.OS !== "web" && !inExpoGo && !!GOOGLE_WEB_CLIENT_ID && (Platform.OS !== "ios" || !!GOOGLE_IOS_CLIENT_ID) && hasGoogleModule();
 
 /** Sign in with Apple: iPhone and iPad only. */
 export async function appleAvailable() {
-  if (Platform.OS !== "ios") return false;
+  if (Platform.OS !== "ios" || inExpoGo || !requireOptionalNativeModule("ExpoAppleAuthentication")) return false;
   try {
     return await require("expo-apple-authentication").isAvailableAsync();
   } catch {
