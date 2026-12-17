@@ -32,6 +32,7 @@ import { PhotoGrid } from "../../components/PhotoGrid";
 import { Verify } from "../../components/Verify";
 import { LocationPicker } from "../../components/LocationPicker";
 import { unregisterPush } from "../../lib/push";
+import { signOutOfGoogle } from "../../lib/socialSignIn";
 import { LanguagePicker } from "../../components/LanguagePicker";
 import { LegalLinks } from "../../components/LegalLinks";
 import { ProfileCard, ProfileDetails } from "../../components/ProfileCard";
@@ -94,6 +95,7 @@ export default function Profile() {
   const logout = async () => {
     await unregisterPush(api);
     await api.logout().catch(() => {});
+    await signOutOfGoogle();
     await signOut();
     router.replace("/welcome");
   };

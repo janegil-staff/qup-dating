@@ -26,7 +26,12 @@
     "newPasswordTitle": "Odaberi novu lozinku",
     "newPassword": "Nova lozinka",
     "savePassword": "Spremi lozinku",
-    "backToSignIn": "Natrag na prijavu"
+    "backToSignIn": "Natrag na prijavu",
+    "continueGoogle": "Nastavi s Googleom",
+    "orEmail": "ili e-poštom",
+    "finishTitle": "Skoro gotovo",
+    "finishText": "Provjeri ime i dodaj datum rođenja. Za Qup Dating moraš imati najmanje 18 godina.",
+    "finish": "Završi"
   },
   "profile": {
     "bio": "O meni",
@@ -121,7 +126,9 @@
     "superLikeLimit": "Iskoristio/la si današnje Super Likeove. Sutra dobivaš nove.",
     "verifyNeedsPhoto": "Najprije dodaj profilnu fotografiju.",
     "verifyExpired": "Trajalo je predugo. Kreni ispočetka za novu pozu.",
-    "locationNeeded": "Najprije odaberi gdje si."
+    "locationNeeded": "Najprije odaberi gdje si.",
+    "socialFailed": "Prijava nije uspjela. Pokušaj ponovo ili koristi e-poštu.",
+    "signupExpired": "Trajalo je predugo. Kreni ispočetka."
   },
   "landing": {
     "subtitle": "Listaj, spajaj se i dopisuj s ljudima u blizini, na svom jeziku.",

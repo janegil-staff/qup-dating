@@ -42,6 +42,9 @@ export function createApi({ baseUrl = "", getToken } = {}) {
     login: (input) => request("POST", "/auth/login", input),
     logout: () => request("POST", "/auth/logout"),
     me: () => request("GET", "/auth/me"),
+    // { provider: "google" | "apple", idToken, name? } → { token, user } or { needsProfile, signupToken, name, email }
+    social: (input) => request("POST", "/auth/social", input),
+    socialComplete: (input) => request("POST", "/auth/social/complete", input),
     forgotPassword: (email) => request("POST", "/auth/forgot-password", { email }),
     resetPassword: (token, password) => request("POST", "/auth/reset-password", { token, password }),
     deleteAccount: (password) => request("DELETE", "/account", { password }),

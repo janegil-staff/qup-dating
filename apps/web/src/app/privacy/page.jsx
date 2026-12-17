@@ -42,7 +42,8 @@ const sections = [
         <ul>
           <li>
             <strong>Account:</strong> your name, email address, date of birth (to check that you are 18 or older) and password. We store the password
-            only as a one-way hash, so nobody at Qup DA can read it.
+            only as a one-way hash, so nobody at Qup DA can read it. If you continue with Google or Apple instead, we get your name, your email address
+            (with Apple, it can be a private relay address that forwards to you) and an ID for your account with them, and no password.
           </li>
           <li>
             <strong>Profile:</strong> your photos, bio, prompts and your answers, interests, height, job, what you are looking for, the languages you
@@ -172,6 +173,7 @@ const sections = [
           </li>
           <li>Resend: sends emails, such as password reset links.</li>
           <li>Expo, Apple and Google: deliver push notifications to your phone.</li>
+          <li>Google and Apple: sign you in, if you choose &quot;Continue with Google&quot; or &quot;Sign in with Apple&quot;.</li>
         </ul>
         <p>
           Some of these companies are based in, or store data in, the United States. Where data leaves the EEA, the transfer relies on the EU–US Data

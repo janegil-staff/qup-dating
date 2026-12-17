@@ -26,7 +26,12 @@
     "newPasswordTitle": "Yeni bir şifre seç",
     "newPassword": "Yeni şifre",
     "savePassword": "Şifreyi kaydet",
-    "backToSignIn": "Girişe dön"
+    "backToSignIn": "Girişe dön",
+    "continueGoogle": "Google ile devam et",
+    "orEmail": "veya e-postayla",
+    "finishTitle": "Neredeyse bitti",
+    "finishText": "Adını kontrol et ve doğum tarihini ekle. Qup Dating'i kullanmak için 18 yaşında veya daha büyük olmalısın.",
+    "finish": "Bitir"
   },
   "profile": {
     "bio": "Hakkımda",
@@ -121,7 +126,9 @@
     "superLikeLimit": "Bugünkü süper beğenilerini kullandın. Yarın yenileri gelecek.",
     "verifyNeedsPhoto": "Önce bir profil fotoğrafı ekle.",
     "verifyExpired": "Çok uzun sürdü. Yeni bir poz için baştan başla.",
-    "locationNeeded": "Önce nerede olduğunu seç."
+    "locationNeeded": "Önce nerede olduğunu seç.",
+    "socialFailed": "Giriş yapılamadı. Tekrar dene veya e-postanı kullan.",
+    "signupExpired": "Çok uzun sürdü. Baştan başla."
   },
   "landing": {
     "subtitle": "Yakınındaki insanlarla kendi dilinde kaydır, eşleş ve sohbet et.",

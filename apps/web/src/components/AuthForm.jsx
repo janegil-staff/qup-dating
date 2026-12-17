@@ -7,17 +7,52 @@ import { useState } from "react";
 import { errorKey, withSlots } from "@qup-dating/shared/i18n";
 import { useI18n } from "@/lib/i18n-client";
 import { api } from "@/lib/api";
-import { AlertIcon, CalendarIcon, EyeIcon, EyeOffIcon, LockIcon, MailIcon, UserIcon } from "@/components/auth/AuthIcons";
+import {
+  AlertIcon,
+  CalendarIcon,
+  EyeIcon,
+  EyeOffIcon,
+  LockIcon,
+  MailIcon,
+  UserIcon,
+} from "@/components/auth/AuthIcons";
+import { GOOGLE_CLIENT_ID, GoogleButton } from "@/components/auth/GoogleButton";
 
 export function AuthForm({ mode }) {
   const { t, locale } = useI18n();
   const router = useRouter();
   const signUp = mode === "signUp";
-  const [form, setForm] = useState({ name: "", email: "", password: "", birthDate: "" });
+  const [form, setForm] = useState({
+    name: "",
+    email: "",
+    password: "",
+    birthDate: "",
+  });
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   const set = (k) => (e) => setForm((f) => ({ ...f, [k]: e.target.value }));
+  const [finishing, setFinishing] = useState(null); // { signupToken, name, email } after Google, for a new account
+
+  const withGoogle = async (idToken) => {
+    setError("");
+    try {
+      const res = await api.social({ provider: "google", idToken });
+      if (res.needsProfile) setFinishing(res);
+      else router.push("/discover");
+    } catch (err) {
+      setError(t(errorKey(err)));
+    }
+  };
+
+  if (finishing)
+    return (
+      <FinishSignup
+        start={finishing}
+        onDone={() => router.push("/discover")}
+        onBack={() => setFinishing(null)}
+      />
+    );
 
   const submit = async (e) => {
     e.preventDefault();
@@ -35,13 +70,38 @@ export function AuthForm({ mode }) {
 
   return (
     <form onSubmit={submit} className="space-y-4" noValidate={false}>
+      {GOOGLE_CLIENT_ID && (
+        <>
+          <GoogleButton locale={locale} onToken={withGoogle} />
+          <p
+            className="flex items-center gap-3 py-1 text-sm text-plum/45"
+            aria-hidden="true"
+          >
+            <span className="h-px flex-1 bg-plum/15" /> {t("auth.orEmail")}{" "}
+            <span className="h-px flex-1 bg-plum/15" />
+          </p>
+        </>
+      )}
       {signUp && (
         <Field icon={UserIcon} label={t("auth.name")}>
-          <input value={form.name} onChange={set("name")} autoComplete="given-name" required placeholder={t("auth.name")} />
+          <input
+            value={form.name}
+            onChange={set("name")}
+            autoComplete="given-name"
+            required
+            placeholder={t("auth.name")}
+          />
         </Field>
       )}
       <Field icon={MailIcon} label={t("auth.email")}>
-        <input type="email" value={form.email} onChange={set("email")} autoComplete="email" required placeholder={t("auth.email")} />
+        <input
+          type="email"
+          value={form.email}
+          onChange={set("email")}
+          autoComplete="email"
+          required
+          placeholder={t("auth.email")}
+        />
       </Field>
       <Field
         icon={LockIcon}
@@ -69,25 +129,112 @@ export function AuthForm({ mode }) {
       </Field>
       {!signUp && (
         <p className="-mt-1 text-end">
-          <Link href="/forgot-password" className="text-sm font-medium text-plum/60 underline-offset-4 hover:text-rose hover:underline">
+          <Link
+            href="/forgot-password"
+            className="text-sm font-medium text-plum/60 underline-offset-4 hover:text-rose hover:underline"
+          >
             {t("auth.forgot")}
           </Link>
         </p>
       )}
       {signUp && (
-        <Field icon={CalendarIcon} label={t("auth.birthDate")} hint={t("auth.birthDate")}>
-          <input type="date" value={form.birthDate} onChange={set("birthDate")} required />
+        <Field
+          icon={CalendarIcon}
+          label={t("auth.birthDate")}
+          hint={t("auth.birthDate")}
+        >
+          <input
+            type="date"
+            value={form.birthDate}
+            onChange={set("birthDate")}
+            required
+          />
         </Field>
       )}
 
       {error && <FormError>{error}</FormError>}
       {signUp && <Agreement t={t} />}
-      <SubmitButton disabled={busy}>{t(signUp ? "auth.signUp" : "auth.signIn")}</SubmitButton>
+      <SubmitButton disabled={busy}>
+        {t(signUp ? "auth.signUp" : "auth.signIn")}
+      </SubmitButton>
 
       <p className="pt-2 text-center">
-        <Link href={signUp ? "/sign-in" : "/sign-up"} className="font-semibold text-rose underline-offset-4 hover:underline">
+        <Link
+          href={signUp ? "/sign-in" : "/sign-up"}
+          className="font-semibold text-rose underline-offset-4 hover:underline"
+        >
           {t(signUp ? "auth.haveAccount" : "auth.noAccount")}
         </Link>
+      </p>
+    </form>
+  );
+}
+
+/** After "Continue with Google" for someone new: Google doesn't tell us the birth date, and 18+ is checked on it. */
+function FinishSignup({ start, onDone, onBack }) {
+  const { t, locale } = useI18n();
+  const [name, setName] = useState(start.name ?? "");
+  const [birthDate, setBirthDate] = useState("");
+  const [error, setError] = useState("");
+  const [busy, setBusy] = useState(false);
+
+  const submit = async (e) => {
+    e.preventDefault();
+    setBusy(true);
+    setError("");
+    try {
+      await api.socialComplete({
+        signupToken: start.signupToken,
+        name,
+        birthDate,
+        locale,
+      });
+      onDone();
+    } catch (err) {
+      setError(t(errorKey(err)));
+      setBusy(false);
+    }
+  };
+
+  return (
+    <form onSubmit={submit} className="space-y-4">
+      <div className="text-center">
+        <h2 className="text-2xl font-semibold">{t("auth.finishTitle")}</h2>
+        <p className="mt-1 text-plum/60">{t("auth.finishText")}</p>
+        <p className="mt-2 text-sm font-medium text-plum/50">{start.email}</p>
+      </div>
+      <Field icon={UserIcon} label={t("auth.name")}>
+        <input
+          value={name}
+          onChange={(e) => setName(e.target.value)}
+          autoComplete="given-name"
+          required
+          placeholder={t("auth.name")}
+        />
+      </Field>
+      <Field
+        icon={CalendarIcon}
+        label={t("auth.birthDate")}
+        hint={t("auth.birthDate")}
+      >
+        <input
+          type="date"
+          value={birthDate}
+          onChange={(e) => setBirthDate(e.target.value)}
+          required
+        />
+      </Field>
+      {error && <FormError>{error}</FormError>}
+      <Agreement t={t} />
+      <SubmitButton disabled={busy}>{t("auth.finish")}</SubmitButton>
+      <p className="pt-2 text-center">
+        <button
+          type="button"
+          onClick={onBack}
+          className="font-semibold text-rose underline-offset-4 hover:underline"
+        >
+          {t("auth.backToSignIn")}
+        </button>
       </p>
     </form>
   );
@@ -102,10 +249,15 @@ function Agreement({ t }) {
         typeof part === "string" ? (
           part
         ) : (
-          <Link key={i} href={links[part.slot]} target="_blank" className="font-medium text-plum underline underline-offset-2 hover:text-rose">
+          <Link
+            key={i}
+            href={links[part.slot]}
+            target="_blank"
+            className="font-medium text-plum underline underline-offset-2 hover:text-rose"
+          >
             {t(`legal.${part.slot}`)}
           </Link>
-        )
+        ),
       )}
     </p>
   );
@@ -113,7 +265,10 @@ function Agreement({ t }) {
 
 export function FormError({ children }) {
   return (
-    <p role="alert" className="flex items-center gap-2 rounded-2xl bg-red-50 px-4 py-3 text-sm font-medium text-red-700">
+    <p
+      role="alert"
+      className="flex items-center gap-2 rounded-2xl bg-red-50 px-4 py-3 text-sm font-medium text-red-700"
+    >
       <AlertIcon className="size-5 shrink-0" />
       {children}
     </p>
@@ -138,7 +293,15 @@ export function SubmitButton({ children, disabled }) {
 export function Field({ icon: Icon, label, hint, after, children }) {
   return (
     <label className="block">
-      <span className={hint ? "mb-1.5 block ps-1 text-sm font-medium text-plum/60" : "sr-only"}>{label}</span>
+      <span
+        className={
+          hint
+            ? "mb-1.5 block ps-1 text-sm font-medium text-plum/60"
+            : "sr-only"
+        }
+      >
+        {label}
+      </span>
       <span className="flex items-center gap-3 rounded-2xl border border-petal bg-white px-4 shadow-[0_1px_2px_rgba(45,10,36,0.04)] transition focus-within:border-rose focus-within:ring-4 focus-within:ring-rose/10">
         <Icon className="size-5 shrink-0 text-plum/45" />
         <span className="flex-1 [&>input]:w-full [&>input]:bg-transparent [&>input]:py-3.5 [&>input]:text-plum [&>input]:outline-none [&>input]:focus-visible:outline-none [&>input]:placeholder:text-plum/40">

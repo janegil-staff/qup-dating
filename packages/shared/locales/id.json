@@ -26,7 +26,12 @@
     "newPasswordTitle": "Pilih kata sandi baru",
     "newPassword": "Kata sandi baru",
     "savePassword": "Simpan kata sandi",
-    "backToSignIn": "Kembali ke masuk"
+    "backToSignIn": "Kembali ke masuk",
+    "continueGoogle": "Lanjutkan dengan Google",
+    "orEmail": "atau dengan email",
+    "finishTitle": "Hampir selesai",
+    "finishText": "Periksa namamu dan tambahkan tanggal lahir. Kamu harus berusia 18 tahun atau lebih untuk memakai Qup Dating.",
+    "finish": "Selesai"
   },
   "profile": {
     "bio": "Tentang saya",
@@ -121,7 +126,9 @@
     "superLikeLimit": "Super Like hari ini sudah habis. Besok kamu dapat yang baru.",
     "verifyNeedsPhoto": "Tambahkan foto profil dulu.",
     "verifyExpired": "Terlalu lama. Mulai lagi untuk mendapat pose baru.",
-    "locationNeeded": "Pilih dulu kamu di mana."
+    "locationNeeded": "Pilih dulu kamu di mana.",
+    "socialFailed": "Gagal masuk. Coba lagi, atau gunakan email.",
+    "signupExpired": "Terlalu lama. Mulai lagi."
   },
   "landing": {
     "subtitle": "Geser, temukan kecocokan, dan mengobrol dengan orang di dekatmu, dalam bahasamu sendiri.",

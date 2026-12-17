@@ -36,6 +36,10 @@ services:
         value: https://dating.qupda.com
       - key: MAIL_FROM
         value: Qup Dating <noreply@qupda.com>
+      - key: APPLE_CLIENT_IDS
+        value: com.qup.dating
+      - key: GOOGLE_CLIENT_IDS
+        value: "" # the Web, iOS and Android client IDs, comma-separated
       - key: MONGODB_URI
         type: SECRET
       - key: JWT_SECRET

@@ -26,7 +26,12 @@
     "newPasswordTitle": "Zvolte nové heslo",
     "newPassword": "Nové heslo",
     "savePassword": "Uložit heslo",
-    "backToSignIn": "Zpět na přihlášení"
+    "backToSignIn": "Zpět na přihlášení",
+    "continueGoogle": "Pokračovat přes Google",
+    "orEmail": "nebo e-mailem",
+    "finishTitle": "Skoro hotovo",
+    "finishText": "Zkontrolujte jméno a doplňte datum narození. Qup Dating mohou používat jen lidé od 18 let.",
+    "finish": "Dokončit"
   },
   "profile": {
     "bio": "O mně",
@@ -121,7 +126,9 @@
     "superLikeLimit": "Dnešní Super Like jste už vyčerpali. Nové budou zítra.",
     "verifyNeedsPhoto": "Nejdřív přidejte profilovou fotku.",
     "verifyExpired": "Trvalo to příliš dlouho. Začněte znovu a dostanete novou pózu.",
-    "locationNeeded": "Nejdřív vyberte, kde jste."
+    "locationNeeded": "Nejdřív vyberte, kde jste.",
+    "socialFailed": "Přihlášení se nepovedlo. Zkuste to znovu nebo použijte e-mail.",
+    "signupExpired": "Trvalo to příliš dlouho. Začněte znovu."
   },
   "landing": {
     "subtitle": "Swipuj, matchuj a chatuj s lidmi poblíž, ve svém jazyce.",

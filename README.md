@@ -64,6 +64,15 @@ Both commands refuse to run with `NODE_ENV=production`.
 To add a text: add the key to `en.json` and every other locale file. `npm test` fails if a language is
 missing a key or drops a `{{placeholder}}`.
 
+## Sign in with Google and Apple
+
+"Continue with Google" on the website and in the app, and "Sign in with Apple" on iPhone (App Store guideline 4.8 asks for
+Apple whenever Google is offered there). The client gets an ID token and sends it to `POST /api/auth/social`, which checks
+its signature against Google's or Apple's public keys and its audience against `GOOGLE_CLIENT_IDS` / `APPLE_CLIENT_IDS`.
+New people finish with their date of birth (`POST /api/auth/social/complete`), so the 18+ check stays. Accounts made this
+way have no password: they delete their account without one, and "Forgot password" lets them set one. The native
+buttons need a development or store build, not Expo Go. Setup: DEPLOY.md, step 4b.
+
 ## Password reset and deleting an account
 
 **Forgot password** (website and app) emails a link in the person's own language. The link opens

@@ -10,7 +10,7 @@ export function errorHandler(err, req, res, next) {
     const code = typeof issue?.message === "string" && issue.message.startsWith("errors.") ? issue.message : "errors.generic";
     return res.status(400).json({ error: code, field: issue?.path?.join(".") || undefined });
   }
-  if (err instanceof HttpError) return res.status(err.status).json({ error: err.code });
+  if (err instanceof HttpError) return res.status(err.status).json({ error: err.code, field: err.field });
   if (err?.type === "entity.parse.failed") return res.status(400).json({ error: "errors.generic" });
 
   console.error(err);

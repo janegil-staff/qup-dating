@@ -26,7 +26,12 @@
     "newPasswordTitle": "Alege o parolă nouă",
     "newPassword": "Parolă nouă",
     "savePassword": "Salvează parola",
-    "backToSignIn": "Înapoi la conectare"
+    "backToSignIn": "Înapoi la conectare",
+    "continueGoogle": "Continuă cu Google",
+    "orEmail": "sau cu e-mail",
+    "finishTitle": "Aproape gata",
+    "finishText": "Verifică-ți numele și adaugă data nașterii. Trebuie să ai cel puțin 18 ani ca să folosești Qup Dating.",
+    "finish": "Finalizează"
   },
   "profile": {
     "bio": "Despre mine",
@@ -121,7 +126,9 @@
     "superLikeLimit": "Ai folosit Super Like-urile de azi. Primești altele mâine.",
     "verifyNeedsPhoto": "Adaugă mai întâi o fotografie de profil.",
     "verifyExpired": "A durat prea mult. Începe din nou ca să primești o altă poză.",
-    "locationNeeded": "Alege mai întâi unde ești."
+    "locationNeeded": "Alege mai întâi unde ești.",
+    "socialFailed": "Conectarea nu a reușit. Încearcă din nou sau folosește e-mailul.",
+    "signupExpired": "A durat prea mult. Începe din nou."
   },
   "landing": {
     "subtitle": "Glisează, potrivește-te și conversează cu oameni din apropiere, în limba ta.",

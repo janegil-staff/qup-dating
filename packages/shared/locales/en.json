@@ -26,7 +26,12 @@
     "newPasswordTitle": "Choose a new password",
     "newPassword": "New password",
     "savePassword": "Save password",
-    "backToSignIn": "Back to sign in"
+    "backToSignIn": "Back to sign in",
+    "continueGoogle": "Continue with Google",
+    "orEmail": "or with email",
+    "finishTitle": "Almost there",
+    "finishText": "Check your name and add your date of birth. You must be 18 or older to use Qup Dating.",
+    "finish": "Finish"
   },
   "profile": {
     "bio": "About me",
@@ -121,7 +126,9 @@
     "superLikeLimit": "You've used today's Super Likes. You get new ones tomorrow.",
     "verifyNeedsPhoto": "Add a profile photo first.",
     "verifyExpired": "That took too long. Start again to get a new pose.",
-    "locationNeeded": "Choose where you are first."
+    "locationNeeded": "Choose where you are first.",
+    "socialFailed": "That sign-in didn't work. Try again, or use your email.",
+    "signupExpired": "That took too long. Start again."
   },
   "landing": {
     "subtitle": "Swipe, match and chat with people near you, in your own language.",

@@ -26,7 +26,12 @@
     "newPasswordTitle": "Välj ett nytt lösenord",
     "newPassword": "Nytt lösenord",
     "savePassword": "Spara lösenord",
-    "backToSignIn": "Tillbaka till inloggning"
+    "backToSignIn": "Tillbaka till inloggning",
+    "continueGoogle": "Fortsätt med Google",
+    "orEmail": "eller med e-post",
+    "finishTitle": "Nästan klart",
+    "finishText": "Kolla ditt namn och lägg till ditt födelsedatum. Du måste vara 18 år eller äldre för att använda Qup Dating.",
+    "finish": "Slutför"
   },
   "profile": {
     "bio": "Om mig",
@@ -121,7 +126,9 @@
     "superLikeLimit": "Du har använt dagens supergillningar. Du får nya i morgon.",
     "verifyNeedsPhoto": "Lägg till en profilbild först.",
     "verifyExpired": "Det tog för lång tid. Börja om för att få en ny pose.",
-    "locationNeeded": "Välj var du är först."
+    "locationNeeded": "Välj var du är först.",
+    "socialFailed": "Inloggningen fungerade inte. Försök igen, eller använd din e-post.",
+    "signupExpired": "Det tog för lång tid. Börja om."
   },
   "landing": {
     "subtitle": "Svep, matcha och chatta med folk i närheten, på ditt eget språk.",

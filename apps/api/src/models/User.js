@@ -37,7 +37,10 @@ const verificationSchema = new mongoose.Schema(
 const userSchema = new mongoose.Schema(
   {
     email: { type: String, required: true, unique: true, lowercase: true, trim: true },
-    passwordHash: { type: String, required: true, select: false },
+    passwordHash: { type: String, select: false }, // none for accounts made with Google or Apple
+    passwordSet: { type: Boolean, default: true }, // false until a Google/Apple account sets a password (forgot password)
+    googleId: { type: String, unique: true, sparse: true }, // "sub" from Google
+    appleId: { type: String, unique: true, sparse: true }, // "sub" from Apple
     name: { type: String, required: true, trim: true, maxlength: 50 },
     birthDate: { type: Date, required: true },
     bio: { type: String, default: "", maxlength: 500 },

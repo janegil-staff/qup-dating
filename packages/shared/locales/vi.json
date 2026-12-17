@@ -26,7 +26,12 @@
     "newPasswordTitle": "Chọn mật khẩu mới",
     "newPassword": "Mật khẩu mới",
     "savePassword": "Lưu mật khẩu",
-    "backToSignIn": "Quay lại đăng nhập"
+    "backToSignIn": "Quay lại đăng nhập",
+    "continueGoogle": "Tiếp tục với Google",
+    "orEmail": "hoặc bằng email",
+    "finishTitle": "Sắp xong rồi",
+    "finishText": "Kiểm tra tên và thêm ngày sinh của bạn. Bạn phải từ 18 tuổi trở lên để dùng Qup Dating.",
+    "finish": "Hoàn tất"
   },
   "profile": {
     "bio": "Giới thiệu về tôi",
@@ -121,7 +126,9 @@
     "superLikeLimit": "Bạn đã dùng hết lượt siêu thích hôm nay. Ngày mai sẽ có lượt mới.",
     "verifyNeedsPhoto": "Hãy thêm ảnh hồ sơ trước.",
     "verifyExpired": "Mất quá nhiều thời gian. Hãy bắt đầu lại để nhận tư thế mới.",
-    "locationNeeded": "Hãy chọn nơi bạn ở trước."
+    "locationNeeded": "Hãy chọn nơi bạn ở trước.",
+    "socialFailed": "Không đăng nhập được. Hãy thử lại hoặc dùng email.",
+    "signupExpired": "Mất quá nhiều thời gian. Hãy bắt đầu lại."
   },
   "landing": {
     "subtitle": "Vuốt, tương hợp và trò chuyện với những người ở gần, bằng ngôn ngữ của bạn.",

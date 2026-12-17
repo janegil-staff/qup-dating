@@ -26,7 +26,12 @@
     "newPasswordTitle": "Vali uus parool",
     "newPassword": "Uus parool",
     "savePassword": "Salvesta parool",
-    "backToSignIn": "Tagasi sisselogimisse"
+    "backToSignIn": "Tagasi sisselogimisse",
+    "continueGoogle": "Jätka Google'iga",
+    "orEmail": "või e-postiga",
+    "finishTitle": "Peaaegu valmis",
+    "finishText": "Kontrolli oma nime ja lisa sünnikuupäev. Qup Datingut saavad kasutada ainult vähemalt 18-aastased.",
+    "finish": "Lõpeta"
   },
   "profile": {
     "bio": "Minust",
@@ -121,7 +126,9 @@
     "superLikeLimit": "Tänased supermeeldimised on kasutatud. Homme saad uued.",
     "verifyNeedsPhoto": "Lisa kõigepealt profiilipilt.",
     "verifyExpired": "See võttis liiga kaua. Alusta uuesti, et saada uus poos.",
-    "locationNeeded": "Vali kõigepealt, kus sa oled."
+    "locationNeeded": "Vali kõigepealt, kus sa oled.",
+    "socialFailed": "Sisselogimine ei õnnestunud. Proovi uuesti või kasuta e-posti.",
+    "signupExpired": "See võttis liiga kaua. Alusta uuesti."
   },
   "landing": {
     "subtitle": "Libista, leia sobivusi ja vestle lähedal olevate inimestega oma keeles.",

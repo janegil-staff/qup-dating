@@ -58,6 +58,24 @@ _On a Droplet instead:_ Node 22 + PM2 + nginx with Certbot. Use `npm ci --worksp
 3. Domains → add `dating.qupda.com`, and in DNS a `CNAME` record `dating` → `cname.vercel-dns.com`.
 4. Check: open `https://dating.qupda.com`, sign up, upload a photo, open a chat in two browsers and see messages arrive live.
 
+## 4b. Sign in with Google and Apple
+
+**Google** (Google Cloud Console → APIs & Services):
+
+1. OAuth consent screen: External, app name Qup Dating, support email, links to `/privacy` and `/terms`.
+2. Credentials → Create OAuth client ID, three times:
+   - **Web application**: authorised JavaScript origins `https://dating.qupda.com` (and `http://localhost:3000` for testing).
+   - **iOS**: bundle ID `com.qup.dating`.
+   - **Android**: package `com.qup.dating` and the SHA-1 of the signing key (EAS → Credentials, and the Google Play app signing key once it's on Play).
+3. Settings:
+   - API `GOOGLE_CLIENT_IDS` = all three client IDs, comma-separated
+   - Website `NEXT_PUBLIC_GOOGLE_CLIENT_ID` = the Web client ID
+   - App (in `eas.json` → `env`, or `.env` locally) `EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID` = the Web client ID and `EXPO_PUBLIC_GOOGLE_IOS_CLIENT_ID` = the iOS client ID. Rebuild the app after changing them.
+
+**Apple**: in the Apple Developer account, Identifiers → `com.qup.dating` → turn on _Sign in with Apple_. EAS does this for you on the next build (`usesAppleSignIn` is in `app.json`). `APPLE_CLIENT_IDS` on the API is already `com.qup.dating`.
+
+New people who come through Google or Apple are asked for their date of birth before the account is made (18+). An existing account with the same email is linked, but only when Google or Apple has confirmed that email.
+
 ## 5. First admin
 
 From your computer, against the production database:
@@ -106,9 +124,14 @@ For App Review and Google Play:
 | `RESEND_API_KEY`      | ✓   |     |     | from resend.com                                              |
 | `MAIL_FROM`           | ✓   |     |     | `Qup Dating <noreply@qupda.com>`                             |
 | `KLIPY_API_KEY`       | ✓   |     |     | from partner.klipy.com                                       |
+| `GOOGLE_CLIENT_IDS`   | ✓   |     |     | Web, iOS and Android client IDs, comma-separated             |
+| `APPLE_CLIENT_IDS`    | ✓   |     |     | `com.qup.dating`                                             |
 | `API_URL`             |     | ✓   |     | `https://api.dating.qupda.com`                               |
 | `NEXT_PUBLIC_API_URL` |     | ✓   |     | `https://api.dating.qupda.com`                               |
+| `NEXT_PUBLIC_GOOGLE_CLIENT_ID` |   | ✓   |     | the Web client ID                                     |
 | `EXPO_PUBLIC_API_URL` |     |     | ✓   | set in `eas.json`                                            |
+| `EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID` | |   | ✓   | the Web client ID                                            |
+| `EXPO_PUBLIC_GOOGLE_IOS_CLIENT_ID` | |   | ✓   | the iOS client ID                                            |
 | `EXPO_PUBLIC_WEB_URL` |     |     | ✓   | set in `eas.json`                                            |
 
 ## Before the public launch

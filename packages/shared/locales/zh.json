@@ -26,7 +26,12 @@
     "newPasswordTitle": "设置新密码",
     "newPassword": "新密码",
     "savePassword": "保存密码",
-    "backToSignIn": "返回登录"
+    "backToSignIn": "返回登录",
+    "continueGoogle": "使用 Google 继续",
+    "orEmail": "或使用邮箱",
+    "finishTitle": "马上就好",
+    "finishText": "请确认你的名字并填写出生日期。年满 18 岁才能使用 Qup Dating。",
+    "finish": "完成"
   },
   "profile": {
     "bio": "关于我",
@@ -121,7 +126,9 @@
     "superLikeLimit": "今天的超级喜欢已用完，明天会有新的。",
     "verifyNeedsPhoto": "请先添加一张头像照片。",
     "verifyExpired": "时间太久了。请重新开始以获取新姿势。",
-    "locationNeeded": "请先选择你在哪里。"
+    "locationNeeded": "请先选择你在哪里。",
+    "socialFailed": "登录失败。请重试，或使用你的邮箱。",
+    "signupExpired": "时间太久了。请重新开始。"
   },
   "landing": {
     "subtitle": "用你自己的语言，与身边的人滑动、配对、聊天。",

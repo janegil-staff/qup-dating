@@ -26,7 +26,12 @@
     "newPasswordTitle": "Válassz új jelszót",
     "newPassword": "Új jelszó",
     "savePassword": "Jelszó mentése",
-    "backToSignIn": "Vissza a bejelentkezéshez"
+    "backToSignIn": "Vissza a bejelentkezéshez",
+    "continueGoogle": "Folytatás Google-fiókkal",
+    "orEmail": "vagy e-maillel",
+    "finishTitle": "Majdnem kész",
+    "finishText": "Ellenőrizd a neved, és add meg a születési dátumodat. A Qup Datinget csak 18 éves kortól lehet használni.",
+    "finish": "Befejezés"
   },
   "profile": {
     "bio": "Rólam",
@@ -121,7 +126,9 @@
     "superLikeLimit": "Elhasználtad a mai szuperlájkokat. Holnap újakat kapsz.",
     "verifyNeedsPhoto": "Először adj hozzá egy profilképet.",
     "verifyExpired": "Ez túl sokáig tartott. Kezdd újra egy új pózért.",
-    "locationNeeded": "Először válaszd ki, hol vagy."
+    "locationNeeded": "Először válaszd ki, hol vagy.",
+    "socialFailed": "A bejelentkezés nem sikerült. Próbáld újra, vagy használd az e-mail-címedet.",
+    "signupExpired": "Ez túl sokáig tartott. Kezdd újra."
   },
   "landing": {
     "subtitle": "Lapozz, találj párt és csevegj a közeledben lévőkkel, a saját nyelveden.",

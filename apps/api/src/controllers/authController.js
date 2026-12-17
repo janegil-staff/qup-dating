@@ -3,7 +3,8 @@ import bcrypt from "bcryptjs";
 import { User } from "../models/User.js";
 import { HttpError } from "../lib/HttpError.js";
 import { privateProfile } from "../lib/serialize.js";
-import { SESSION_COOKIE, sessionCookieOptions, signToken } from "../lib/token.js";
+import { SESSION_COOKIE, readSignupToken, sessionCookieOptions, signSignupToken, signToken } from "../lib/token.js";
+import { SOCIAL_PROVIDERS, verifyIdToken } from "../lib/socialAuth.js";
 import { env } from "../config/env.js";
 import { tFor } from "../lib/i18n.js";
 import { sendMail } from "../lib/mail.js";
@@ -35,7 +36,7 @@ export async function register(req, res) {
 export async function login(req, res) {
   const { email, password } = req.body;
   const user = await User.findOne({ email }).select("+passwordHash");
-  const ok = user && (await bcrypt.compare(password, user.passwordHash));
+  const ok = user?.passwordHash && (await bcrypt.compare(password, user.passwordHash)); // Google/Apple accounts have none
   if (!ok) throw new HttpError(401, "errors.wrongLogin");
   if (user.bannedAt) throw new HttpError(403, "errors.banned");
 
@@ -76,7 +77,7 @@ export async function resetPassword(req, res) {
   const user = await User.findOneAndUpdate(
     { resetTokenHash: hashToken(token), resetTokenExpires: { $gt: new Date() }, bannedAt: null },
     {
-      $set: { passwordHash: await bcrypt.hash(password, 12), lastActiveAt: new Date() },
+      $set: { passwordHash: await bcrypt.hash(password, 12), passwordSet: true, lastActiveAt: new Date() },
       $unset: { resetTokenHash: 1, resetTokenExpires: 1 },
       $inc: { sessionVersion: 1 },
     },
@@ -84,4 +85,68 @@ export async function resetPassword(req, res) {
   );
   if (!user) throw new HttpError(400, "errors.resetExpired");
   signIn(res, user);
+}
+
+/**
+ * Which account a Google/Apple identity belongs to: the one already linked to it, or else the account with the
+ * same email, but only when Google/Apple confirmed that email (otherwise anyone could take over an account).
+ */
+export async function findSocialUser(UserModel, provider, identity) {
+  const field = SOCIAL_PROVIDERS[provider].field;
+  const linked = await UserModel.findOne({ [field]: identity.sub });
+  if (linked) return linked;
+  if (!identity.email || !identity.emailVerified) return null;
+  const byEmail = await UserModel.findOne({ email: identity.email });
+  if (byEmail) byEmail[field] = identity.sub; // linked from now on
+  return byEmail;
+}
+
+// POST /api/auth/social — { provider, idToken, name? }
+// Signs in, or (new person) answers { needsProfile } so the client can ask for the birth date.
+export async function social(req, res) {
+  const { provider, idToken, name } = req.body;
+  const audience = provider === "google" ? env.googleClientIds : env.appleClientIds;
+  if (!audience.length) throw new HttpError(503, "errors.socialFailed");
+
+  let identity;
+  try {
+    identity = await verifyIdToken(provider, idToken, { audience });
+  } catch {
+    throw new HttpError(401, "errors.socialFailed");
+  }
+
+  const user = await findSocialUser(User, provider, identity);
+  if (user) {
+    if (user.bannedAt) throw new HttpError(403, "errors.banned");
+    user.lastActiveAt = new Date();
+    await user.save();
+    return signIn(res, user);
+  }
+  // Every account needs an email (password reset, and to link later sign-ins)
+  if (!identity.email) throw new HttpError(400, "errors.socialFailed");
+  res.json({ needsProfile: true, signupToken: signSignupToken({ provider, ...identity }), name: name || identity.name || "", email: identity.email });
+}
+
+// POST /api/auth/social/complete — { signupToken, name, birthDate, locale }
+export async function socialComplete(req, res) {
+  const claims = readSignupToken(req.body.signupToken);
+  if (!claims || !SOCIAL_PROVIDERS[claims.provider]) throw new HttpError(400, "errors.signupExpired");
+  const field = SOCIAL_PROVIDERS[claims.provider].field;
+
+  // Tapped twice, or finished on another device: just sign in
+  const existing = await User.findOne({ [field]: claims.sub });
+  if (existing) {
+    if (existing.bannedAt) throw new HttpError(403, "errors.banned");
+    return signIn(res, existing);
+  }
+  if (await User.exists({ email: claims.email })) throw new HttpError(409, "errors.emailTaken");
+
+  const { name, birthDate, locale } = req.body;
+  try {
+    const user = await User.create({ name, email: claims.email, birthDate: new Date(`${birthDate}T00:00:00Z`), locale, passwordSet: false, [field]: claims.sub });
+    signIn(res, user, 201);
+  } catch (err) {
+    if (err?.code === 11000) throw new HttpError(409, "errors.emailTaken");
+    throw err;
+  }
 }

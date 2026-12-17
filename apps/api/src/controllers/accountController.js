@@ -16,9 +16,14 @@ import { SESSION_COOKIE, sessionCookieOptions } from "../lib/token.js";
 import { SELFIE_TYPE, verifyFolder } from "../lib/verification.js";
 
 // DELETE /api/account — { password }. Required by the App Store and Google Play.
+// Accounts made with Google or Apple have no password; being signed in is enough for them.
 export async function deleteAccount(req, res) {
   const user = await User.findById(req.user._id).select("+passwordHash");
-  if (!user || !(await bcrypt.compare(req.body.password, user.passwordHash))) throw new HttpError(401, "errors.wrongPassword");
+  if (!user) throw new HttpError(401, "errors.wrongPassword");
+  if (user.passwordHash) {
+    if (!req.body.password) throw new HttpError(400, "errors.required", "password");
+    if (!(await bcrypt.compare(req.body.password, user.passwordHash))) throw new HttpError(401, "errors.wrongPassword");
+  }
 
   const uploaded = user.photos.map((p) => p.publicId).filter((id) => id && ownsPublicId(user._id, id));
   const { peers, matchIds } = await deleteUserData({ User, Like, Match, Message, Block }, user._id);

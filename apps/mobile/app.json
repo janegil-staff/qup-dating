@@ -11,7 +11,8 @@
       "bundleIdentifier": "com.qup.dating",
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false
-      }
+      },
+      "usesAppleSignIn": true
     },
     "android": {
       "package": "com.qup.dating"
@@ -118,7 +119,8 @@
         {
           "color": "#ec1c5c"
         }
-      ]
+      ],
+      "expo-apple-authentication"
     ],
     "experiments": {
       "typedRoutes": false

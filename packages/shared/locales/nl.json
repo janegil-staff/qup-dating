@@ -26,7 +26,12 @@
     "newPasswordTitle": "Kies een nieuw wachtwoord",
     "newPassword": "Nieuw wachtwoord",
     "savePassword": "Wachtwoord opslaan",
-    "backToSignIn": "Terug naar inloggen"
+    "backToSignIn": "Terug naar inloggen",
+    "continueGoogle": "Doorgaan met Google",
+    "orEmail": "of met e-mail",
+    "finishTitle": "Bijna klaar",
+    "finishText": "Controleer je naam en vul je geboortedatum in. Je moet 18 jaar of ouder zijn om Qup Dating te gebruiken.",
+    "finish": "Afronden"
   },
   "profile": {
     "bio": "Over mij",
@@ -121,7 +126,9 @@
     "superLikeLimit": "Je hebt je Super Likes van vandaag gebruikt. Morgen krijg je nieuwe.",
     "verifyNeedsPhoto": "Voeg eerst een profielfoto toe.",
     "verifyExpired": "Dat duurde te lang. Begin opnieuw voor een nieuwe pose.",
-    "locationNeeded": "Kies eerst waar je bent."
+    "locationNeeded": "Kies eerst waar je bent.",
+    "socialFailed": "Inloggen lukte niet. Probeer het opnieuw of gebruik je e-mail.",
+    "signupExpired": "Dat duurde te lang. Begin opnieuw."
   },
   "landing": {
     "subtitle": "Swipe, match en chat met mensen in de buurt, in je eigen taal.",

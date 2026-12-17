@@ -47,6 +47,21 @@ export const loginSchema = z.object({
   password: z.string().min(1, "errors.required"),
 });
 
+// "Continue with Google" / "Sign in with Apple": the ID token from them, and the first name Apple gives the app once
+export const SOCIAL_PROVIDERS = ["google", "apple"];
+export const socialSchema = z.object({
+  provider: z.enum(SOCIAL_PROVIDERS),
+  idToken: z.string().min(20).max(5000),
+  name: z.string().trim().max(50).optional(),
+});
+// New account through Google/Apple: what they don't tell us. The birth date is what checks 18+.
+export const socialCompleteSchema = z.object({
+  signupToken: z.string().min(20, "errors.signupExpired").max(2000, "errors.signupExpired"),
+  name,
+  birthDate: birthDateSchema,
+  locale: z.enum(LOCALE_CODES).default("en"),
+});
+
 // Forgot password → email with a link → /reset-password?token=…
 export const forgotPasswordSchema = z.object({ email });
 export const resetPasswordSchema = z.object({
@@ -54,8 +69,8 @@ export const resetPasswordSchema = z.object({
   password: newPassword,
 });
 
-// Deleting your account asks for your password again
-export const deleteAccountSchema = z.object({ password: z.string({ error: "errors.required" }).min(1, "errors.required") });
+// Deleting your account asks for your password again (accounts made with Google/Apple have none)
+export const deleteAccountSchema = z.object({ password: z.string().max(128).optional() });
 
 const unique = (list) => new Set(list).size === list.length;
 

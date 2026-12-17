@@ -40,6 +40,10 @@ export const env = {
   mailFrom: process.env.MAIL_FROM ?? "Qup Dating <onboarding@resend.dev>",
   // GIFs in chat (free key at partner.klipy.com). Without it, the GIF button doesn't show.
   klipyApiKey: process.env.KLIPY_API_KEY ?? "",
+  // Sign-in with Google: every OAuth client ID whose tokens we accept (web, iOS, Android), comma-separated
+  googleClientIds: (process.env.GOOGLE_CLIENT_IDS ?? "").split(",").map((s) => s.trim()).filter(Boolean),
+  // Sign in with Apple: the app's bundle ID (and a Services ID if the website gets it later)
+  appleClientIds: (process.env.APPLE_CLIENT_IDS ?? "com.qup.dating").split(",").map((s) => s.trim()).filter(Boolean),
   // Shared with the website (same value in both): lets it pass on the visitor's IP. See lib/clientIp.js.
   proxySecret: process.env.PROXY_SECRET ?? "",
   // A header the host sets to the visitor's IP. DigitalOcean App Platform: do-connecting-ip

@@ -39,6 +39,7 @@ export function privateProfile(user) {
     locationSource: user.locationSource ?? null,
     place: user.place ? { name: user.place.name, country: user.place.country } : null,
     isAdmin: user.role === "admin",
+    hasPassword: user.passwordSet !== false,
     verification: verificationView(user.verification),
   };
 }

@@ -26,7 +26,12 @@
     "newPasswordTitle": "Pasirinkite naują slaptažodį",
     "newPassword": "Naujas slaptažodis",
     "savePassword": "Išsaugoti slaptažodį",
-    "backToSignIn": "Grįžti į prisijungimą"
+    "backToSignIn": "Grįžti į prisijungimą",
+    "continueGoogle": "Tęsti su Google",
+    "orEmail": "arba el. paštu",
+    "finishTitle": "Beveik baigta",
+    "finishText": "Patikrinkite vardą ir įrašykite gimimo datą. Qup Dating gali naudotis tik 18 metų ir vyresni.",
+    "finish": "Baigti"
   },
   "profile": {
     "bio": "Apie mane",
@@ -121,7 +126,9 @@
     "superLikeLimit": "Šiandienos super patiktukus išnaudojote. Rytoj gausite naujų.",
     "verifyNeedsPhoto": "Pirmiausia pridėkite profilio nuotrauką.",
     "verifyExpired": "Užtruko per ilgai. Pradėkite iš naujo ir gausite naują pozą.",
-    "locationNeeded": "Pirmiausia pasirinkite, kur esate."
+    "locationNeeded": "Pirmiausia pasirinkite, kur esate.",
+    "socialFailed": "Prisijungti nepavyko. Bandykite dar kartą arba naudokite el. paštą.",
+    "signupExpired": "Užtruko per ilgai. Pradėkite iš naujo."
   },
   "landing": {
     "subtitle": "Brauk, rask porą ir kalbėkis su žmonėmis netoliese savo kalba.",

@@ -26,7 +26,12 @@
     "newPasswordTitle": "בחירת סיסמה חדשה",
     "newPassword": "סיסמה חדשה",
     "savePassword": "שמירת הסיסמה",
-    "backToSignIn": "חזרה להתחברות"
+    "backToSignIn": "חזרה להתחברות",
+    "continueGoogle": "המשך עם Google",
+    "orEmail": "או עם אימייל",
+    "finishTitle": "כמעט סיימנו",
+    "finishText": "בדקו את השם והוסיפו תאריך לידה. צריך להיות בני 18 ומעלה כדי להשתמש ב-Qup Dating.",
+    "finish": "סיום"
   },
   "profile": {
     "bio": "קצת עליי",
@@ -121,7 +126,9 @@
     "superLikeLimit": "השתמשת בסופר לייקים של היום. מחר יהיו חדשים.",
     "verifyNeedsPhoto": "הוסיפו קודם תמונת פרופיל.",
     "verifyExpired": "זה לקח יותר מדי זמן. התחילו מחדש כדי לקבל תנוחה חדשה.",
-    "locationNeeded": "בחרו קודם איפה אתם."
+    "locationNeeded": "בחרו קודם איפה אתם.",
+    "socialFailed": "ההתחברות לא הצליחה. נסו שוב או השתמשו באימייל.",
+    "signupExpired": "זה לקח יותר מדי זמן. התחילו מחדש."
   },
   "landing": {
     "subtitle": "החליקו, התאימו ושוחחו עם אנשים בסביבה, בשפה שלכם.",

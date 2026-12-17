@@ -26,7 +26,12 @@
     "newPasswordTitle": "Neues Passwort wählen",
     "newPassword": "Neues Passwort",
     "savePassword": "Passwort speichern",
-    "backToSignIn": "Zurück zur Anmeldung"
+    "backToSignIn": "Zurück zur Anmeldung",
+    "continueGoogle": "Weiter mit Google",
+    "orEmail": "oder mit E-Mail",
+    "finishTitle": "Fast geschafft",
+    "finishText": "Prüf deinen Namen und gib dein Geburtsdatum ein. Für Qup Dating musst du mindestens 18 Jahre alt sein.",
+    "finish": "Fertig"
   },
   "profile": {
     "bio": "Über mich",
@@ -121,7 +126,9 @@
     "superLikeLimit": "Du hast deine Super Likes für heute verbraucht. Morgen gibt es neue.",
     "verifyNeedsPhoto": "Füge zuerst ein Profilfoto hinzu.",
     "verifyExpired": "Das hat zu lange gedauert. Fang neu an, um eine neue Pose zu bekommen.",
-    "locationNeeded": "Wähle zuerst, wo du bist."
+    "locationNeeded": "Wähle zuerst, wo du bist.",
+    "socialFailed": "Die Anmeldung hat nicht geklappt. Versuch es noch mal oder nutze deine E-Mail.",
+    "signupExpired": "Das hat zu lange gedauert. Fang neu an."
   },
   "landing": {
     "subtitle": "Swipe, matche und chatte mit Menschen in deiner Nähe, in deiner eigenen Sprache.",

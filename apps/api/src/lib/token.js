@@ -14,6 +14,17 @@ export const signToken = (userId, version = 0) => jwt.sign({ sub: String(userId)
  */
 export const signRealtimeToken = (userId) => jwt.sign({ sub: String(userId), typ: "rt" }, env.jwtSecret, { expiresIn: "10m" });
 
+/** Short-lived proof that Google/Apple vouched for someone who still has to finish signing up (birth date). */
+export const signSignupToken = ({ provider, sub, email }) => jwt.sign({ typ: "signup", provider, sub, email }, env.jwtSecret, { expiresIn: "30m" });
+export function readSignupToken(token) {
+  try {
+    const c = jwt.verify(token, env.jwtSecret);
+    return c.typ === "signup" ? { provider: c.provider, sub: c.sub, email: c.email } : null;
+  } catch {
+    return null;
+  }
+}
+
 /** { userId, version } from a valid token, or null. Real-time tokens only count where `realtime` is true. */
 export function readToken(token, { realtime = false } = {}) {
   try {

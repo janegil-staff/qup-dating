@@ -26,7 +26,12 @@
     "newPasswordTitle": "Valitse uusi salasana",
     "newPassword": "Uusi salasana",
     "savePassword": "Tallenna salasana",
-    "backToSignIn": "Takaisin kirjautumiseen"
+    "backToSignIn": "Takaisin kirjautumiseen",
+    "continueGoogle": "Jatka Googlella",
+    "orEmail": "tai sähköpostilla",
+    "finishTitle": "Melkein valmista",
+    "finishText": "Tarkista nimesi ja lisää syntymäaikasi. Qup Datingin käyttäjien on oltava vähintään 18-vuotiaita.",
+    "finish": "Valmis"
   },
   "profile": {
     "bio": "Tietoa minusta",
@@ -121,7 +126,9 @@
     "superLikeLimit": "Olet käyttänyt tämän päivän supertykkäykset. Saat uusia huomenna.",
     "verifyNeedsPhoto": "Lisää ensin profiilikuva.",
     "verifyExpired": "Se kesti liian kauan. Aloita alusta saadaksesi uuden asennon.",
-    "locationNeeded": "Valitse ensin, missä olet."
+    "locationNeeded": "Valitse ensin, missä olet.",
+    "socialFailed": "Kirjautuminen ei onnistunut. Yritä uudelleen tai käytä sähköpostia.",
+    "signupExpired": "Se kesti liian kauan. Aloita alusta."
   },
   "landing": {
     "subtitle": "Pyyhkäise, mätsää ja juttele lähelläsi olevien kanssa omalla kielelläsi.",

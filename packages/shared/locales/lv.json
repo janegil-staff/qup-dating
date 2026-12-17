@@ -26,7 +26,12 @@
     "newPasswordTitle": "Izvēlieties jaunu paroli",
     "newPassword": "Jaunā parole",
     "savePassword": "Saglabāt paroli",
-    "backToSignIn": "Atpakaļ uz pieteikšanos"
+    "backToSignIn": "Atpakaļ uz pieteikšanos",
+    "continueGoogle": "Turpināt ar Google",
+    "orEmail": "vai ar e-pastu",
+    "finishTitle": "Gandrīz gatavs",
+    "finishText": "Pārbaudi vārdu un ievadi dzimšanas datumu. Qup Dating var lietot tikai no 18 gadu vecuma.",
+    "finish": "Pabeigt"
   },
   "profile": {
     "bio": "Par mani",
@@ -121,7 +126,9 @@
     "superLikeLimit": "Šodienas super patīk ir izlietoti. Rīt saņemsiet jaunus.",
     "verifyNeedsPhoto": "Vispirms pievieno profila attēlu.",
     "verifyExpired": "Tas aizņēma pārāk ilgu laiku. Sāc no jauna, lai saņemtu jaunu pozu.",
-    "locationNeeded": "Vispirms izvēlies, kur tu esi."
+    "locationNeeded": "Vispirms izvēlies, kur tu esi.",
+    "socialFailed": "Pieteikšanās neizdevās. Mēģini vēlreiz vai izmanto e-pastu.",
+    "signupExpired": "Tas aizņēma pārāk ilgu laiku. Sāc no jauna."
   },
   "landing": {
     "subtitle": "Velc, atrodi sakritības un tērzē ar cilvēkiem tuvumā savā valodā.",

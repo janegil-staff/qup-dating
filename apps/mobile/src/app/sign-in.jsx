@@ -1,7 +1,16 @@
 // apps/mobile/src/app/sign-in.jsx
 // Sign in, or create an account with ?mode=signUp
 import { useState } from "react";
-import { I18nManager, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import {
+  I18nManager,
+  KeyboardAvoidingView,
+  Platform,
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  Text,
+  View,
+} from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { StatusBar } from "expo-status-bar";
 import Ionicons from "@expo/vector-icons/Ionicons";
@@ -12,22 +21,53 @@ import { useAuth } from "../lib/auth";
 import { colors, fonts } from "../lib/theme";
 import { Field, Logo, PrimaryButton } from "../components/ui";
 import { Agreement } from "../components/LegalLinks";
+import { SocialButtons } from "../components/SocialButtons";
 
 export default function SignIn() {
   const { t, locale } = useI18n();
   const { api, signIn } = useAuth();
   const params = useLocalSearchParams();
   const [signUp, setSignUp] = useState(params.mode === "signUp");
-  const [form, setForm] = useState({ name: "", email: "", password: "", birthDate: "" });
+  const [form, setForm] = useState({
+    name: "",
+    email: "",
+    password: "",
+    birthDate: "",
+  });
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   const set = (k) => (v) => setForm((f) => ({ ...f, [k]: v }));
+  const [finishing, setFinishing] = useState(null); // { signupToken, email } after Google/Apple, for a new account
 
-  const submit = async () => {
+  const social = async (input) => {
     setBusy(true);
     setError("");
     try {
-      const res = signUp ? await api.register({ ...form, locale }) : await api.login({ email: form.email, password: form.password });
+      const res = await api.social(input);
+      if (res.needsProfile) {
+        setFinishing(res);
+        setForm((f) => ({ ...f, name: res.name || f.name }));
+      } else {
+        await signIn(res);
+        router.replace("/discover");
+      }
+    } catch (err) {
+      setError(t(errorKey(err)));
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const finish = async () => {
+    setBusy(true);
+    setError("");
+    try {
+      const res = await api.socialComplete({
+        signupToken: finishing.signupToken,
+        name: form.name,
+        birthDate: form.birthDate,
+        locale,
+      });
       await signIn(res);
       router.replace("/discover");
     } catch (err) {
@@ -37,47 +77,69 @@ export default function SignIn() {
     }
   };
 
-  const back = () => (router.canGoBack() ? router.back() : router.replace("/welcome"));
+  const submit = async () => {
+    setBusy(true);
+    setError("");
+    try {
+      const res = signUp
+        ? await api.register({ ...form, locale })
+        : await api.login({ email: form.email, password: form.password });
+      await signIn(res);
+      router.replace("/discover");
+    } catch (err) {
+      setError(t(errorKey(err)));
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const back = () =>
+    router.canGoBack() ? router.back() : router.replace("/welcome");
 
   return (
     <SafeAreaView style={styles.screen}>
       <StatusBar style="dark" />
       <View pointerEvents="none" style={styles.blob} />
-      <KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : undefined} style={{ flex: 1 }}>
-        <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
+      <KeyboardAvoidingView
+        behavior={Platform.OS === "ios" ? "padding" : undefined}
+        style={{ flex: 1 }}
+      >
+        <ScrollView
+          contentContainerStyle={styles.content}
+          keyboardShouldPersistTaps="handled"
+        >
           <Pressable onPress={back} hitSlop={12} style={styles.back}>
-            <Ionicons name={I18nManager.isRTL ? "arrow-forward" : "arrow-back"} size={26} color={colors.plum} />
+            <Ionicons
+              name={I18nManager.isRTL ? "arrow-forward" : "arrow-back"}
+              size={26}
+              color={colors.plum}
+            />
           </Pressable>
 
           <Logo size={26} style={{ alignSelf: "center", marginTop: 4 }} />
-          <Text style={styles.title}>{t(signUp ? "auth.signUp" : "auth.signIn")}</Text>
-          <Text style={styles.subtitle}>{t("app.tagline")}</Text>
-
-          <View style={styles.form}>
-            {signUp && <Field icon="person-outline" placeholder={t("auth.name")} value={form.name} onChangeText={set("name")} autoComplete="given-name" />}
-            <Field
-              icon="mail-outline"
-              placeholder={t("auth.email")}
-              value={form.email}
-              onChangeText={set("email")}
-              keyboardType="email-address"
-              autoCapitalize="none"
-              autoComplete="email"
-            />
-            <Field
-              icon="lock-closed-outline"
-              secure
-              placeholder={t("auth.password")}
-              value={form.password}
-              onChangeText={set("password")}
-              autoComplete={signUp ? "new-password" : "current-password"}
-            />
-            {!signUp && (
-              <Pressable onPress={() => router.push({ pathname: "/forgot-password", params: { email: form.email } })} hitSlop={8} style={styles.forgot}>
-                <Text style={styles.forgotText}>{t("auth.forgot")}</Text>
-              </Pressable>
+          <Text style={styles.title}>
+            {t(
+              finishing
+                ? "auth.finishTitle"
+                : signUp
+                  ? "auth.signUp"
+                  : "auth.signIn",
             )}
-            {signUp && (
+          </Text>
+          <Text style={styles.subtitle}>
+            {finishing ? t("auth.finishText") : t("app.tagline")}
+          </Text>
+
+          {finishing ? (
+            <View style={styles.form}>
+              <Text style={styles.email}>{finishing.email}</Text>
+              <Field
+                icon="person-outline"
+                placeholder={t("auth.name")}
+                value={form.name}
+                onChangeText={set("name")}
+                autoComplete="given-name"
+              />
               <Field
                 icon="calendar-outline"
                 placeholder={t("auth.birthDate")}
@@ -85,26 +147,120 @@ export default function SignIn() {
                 onChangeText={set("birthDate")}
                 keyboardType="numbers-and-punctuation"
               />
-            )}
-            {!!error && (
-              <View style={styles.error}>
-                <Ionicons name="alert-circle" size={18} color={colors.danger} />
-                <Text style={styles.errorText}>{error}</Text>
+              {!!error && (
+                <View style={styles.error}>
+                  <Ionicons
+                    name="alert-circle"
+                    size={18}
+                    color={colors.danger}
+                  />
+                  <Text style={styles.errorText}>{error}</Text>
+                </View>
+              )}
+              <Agreement />
+              <PrimaryButton
+                label={t("auth.finish")}
+                onPress={finish}
+                disabled={busy}
+                style={{ marginTop: 8 }}
+              />
+              <Pressable
+                onPress={() => (setFinishing(null), setError(""))}
+                hitSlop={8}
+              >
+                <Text style={styles.switch}>{t("auth.backToSignIn")}</Text>
+              </Pressable>
+            </View>
+          ) : (
+            <>
+              <View style={styles.form}>
+                <SocialButtons
+                  signUp={signUp}
+                  onToken={social}
+                  onError={setError}
+                  disabled={busy}
+                />
+                {signUp && (
+                  <Field
+                    icon="person-outline"
+                    placeholder={t("auth.name")}
+                    value={form.name}
+                    onChangeText={set("name")}
+                    autoComplete="given-name"
+                  />
+                )}
+                <Field
+                  icon="mail-outline"
+                  placeholder={t("auth.email")}
+                  value={form.email}
+                  onChangeText={set("email")}
+                  keyboardType="email-address"
+                  autoCapitalize="none"
+                  autoComplete="email"
+                />
+                <Field
+                  icon="lock-closed-outline"
+                  secure
+                  placeholder={t("auth.password")}
+                  value={form.password}
+                  onChangeText={set("password")}
+                  autoComplete={signUp ? "new-password" : "current-password"}
+                />
+                {!signUp && (
+                  <Pressable
+                    onPress={() =>
+                      router.push({
+                        pathname: "/forgot-password",
+                        params: { email: form.email },
+                      })
+                    }
+                    hitSlop={8}
+                    style={styles.forgot}
+                  >
+                    <Text style={styles.forgotText}>{t("auth.forgot")}</Text>
+                  </Pressable>
+                )}
+                {signUp && (
+                  <Field
+                    icon="calendar-outline"
+                    placeholder={t("auth.birthDate")}
+                    value={form.birthDate}
+                    onChangeText={set("birthDate")}
+                    keyboardType="numbers-and-punctuation"
+                  />
+                )}
+                {!!error && (
+                  <View style={styles.error}>
+                    <Ionicons
+                      name="alert-circle"
+                      size={18}
+                      color={colors.danger}
+                    />
+                    <Text style={styles.errorText}>{error}</Text>
+                  </View>
+                )}
+                {signUp && <Agreement />}
+                <PrimaryButton
+                  label={t(signUp ? "auth.signUp" : "auth.signIn")}
+                  onPress={submit}
+                  disabled={busy}
+                  style={{ marginTop: 8 }}
+                />
               </View>
-            )}
-            {signUp && <Agreement />}
-            <PrimaryButton label={t(signUp ? "auth.signUp" : "auth.signIn")} onPress={submit} disabled={busy} style={{ marginTop: 8 }} />
-          </View>
 
-          <Pressable
-            onPress={() => {
-              setSignUp(!signUp);
-              setError("");
-            }}
-            hitSlop={8}
-          >
-            <Text style={styles.switch}>{t(signUp ? "auth.haveAccount" : "auth.noAccount")}</Text>
-          </Pressable>
+              <Pressable
+                onPress={() => {
+                  setSignUp(!signUp);
+                  setError("");
+                }}
+                hitSlop={8}
+              >
+                <Text style={styles.switch}>
+                  {t(signUp ? "auth.haveAccount" : "auth.noAccount")}
+                </Text>
+              </Pressable>
+            </>
+          )}
         </ScrollView>
       </KeyboardAvoidingView>
     </SafeAreaView>
@@ -113,15 +269,61 @@ export default function SignIn() {
 
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.blush },
-  blob: { position: "absolute", bottom: -160, left: -80, right: -80, height: 300, borderRadius: 300, backgroundColor: colors.petal, opacity: 0.7 },
+  blob: {
+    position: "absolute",
+    bottom: -160,
+    left: -80,
+    right: -80,
+    height: 300,
+    borderRadius: 300,
+    backgroundColor: colors.petal,
+    opacity: 0.7,
+  },
   content: { padding: 24, paddingBottom: 40, gap: 6 },
   back: { alignSelf: "flex-start", padding: 4, marginBottom: 8 },
-  title: { fontFamily: fonts.bold, fontSize: 30, color: colors.plum, textAlign: "center", marginTop: 22 },
-  subtitle: { fontFamily: fonts.regular, fontSize: 16, color: colors.muted, textAlign: "center", marginTop: 4 },
+  title: {
+    fontFamily: fonts.bold,
+    fontSize: 30,
+    color: colors.plum,
+    textAlign: "center",
+    marginTop: 22,
+  },
+  subtitle: {
+    fontFamily: fonts.regular,
+    fontSize: 16,
+    color: colors.muted,
+    textAlign: "center",
+    marginTop: 4,
+  },
   form: { gap: 14, marginTop: 28 },
-  error: { flexDirection: "row", gap: 8, alignItems: "center", backgroundColor: "#fdecec", borderRadius: 12, padding: 12 },
-  errorText: { flex: 1, color: colors.danger, fontFamily: fonts.medium, fontSize: 14 },
+  error: {
+    flexDirection: "row",
+    gap: 8,
+    alignItems: "center",
+    backgroundColor: "#fdecec",
+    borderRadius: 12,
+    padding: 12,
+  },
+  errorText: {
+    flex: 1,
+    color: colors.danger,
+    fontFamily: fonts.medium,
+    fontSize: 14,
+  },
   forgot: { alignSelf: "flex-end", marginTop: -4 },
+  email: {
+    fontFamily: fonts.medium,
+    fontSize: 14,
+    color: colors.muted,
+    textAlign: "center",
+    marginTop: -14,
+  },
   forgotText: { color: colors.muted, fontFamily: fonts.medium, fontSize: 14 },
-  switch: { color: colors.rose, fontFamily: fonts.semibold, fontSize: 15, textAlign: "center", marginTop: 22 },
+  switch: {
+    color: colors.rose,
+    fontFamily: fonts.semibold,
+    fontSize: 15,
+    textAlign: "center",
+    marginTop: 22,
+  },
 });

@@ -16,7 +16,8 @@ export default function DeleteAccount() {
   const c = useColors();
   const styles = useStyles(makeStyles);
   const t = useT();
-  const { api, signOut } = useAuth();
+  const { api, me, signOut } = useAuth();
+  const hasPassword = me?.hasPassword !== false; // accounts made with Google/Apple have none
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
@@ -25,7 +26,7 @@ export default function DeleteAccount() {
     setBusy(true);
     setError("");
     try {
-      await api.deleteAccount(password);
+      await api.deleteAccount(hasPassword ? password : undefined);
       await signOut();
       router.replace("/welcome");
     } catch (err) {
@@ -51,7 +52,9 @@ export default function DeleteAccount() {
           <Text style={styles.text}>{t("account.deleteText")}</Text>
 
           <View style={styles.form}>
-            <Field icon="lock-closed-outline" secure placeholder={t("account.confirmPassword")} value={password} onChangeText={setPassword} autoComplete="current-password" />
+            {hasPassword && (
+              <Field icon="lock-closed-outline" secure placeholder={t("account.confirmPassword")} value={password} onChangeText={setPassword} autoComplete="current-password" />
+            )}
             {!!error && (
               <View style={styles.error}>
                 <Ionicons name="alert-circle" size={18} color={colors.danger} />
@@ -60,9 +63,9 @@ export default function DeleteAccount() {
             )}
             <Pressable
               onPress={submit}
-              disabled={busy || !password}
+              disabled={busy || (hasPassword && !password)}
               accessibilityRole="button"
-              style={({ pressed }) => [styles.danger, (busy || !password) && { opacity: 0.5 }, pressed && { opacity: 0.85 }]}
+              style={({ pressed }) => [styles.danger, (busy || (hasPassword && !password)) && { opacity: 0.5 }, pressed && { opacity: 0.85 }]}
             >
               <Text style={styles.dangerText}>{t("account.deleteForever")}</Text>
             </Pressable>
