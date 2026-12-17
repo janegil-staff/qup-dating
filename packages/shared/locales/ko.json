@@ -132,7 +132,16 @@
     "downloadText": "나에 관한 모든 데이터의 사본을 파일로 받아요.",
     "emailData": "내 데이터 이메일로 받기",
     "dataSent": "{{email}}(으)로 보내는 중이에요.",
-    "sendCode": "코드 보내기"
+    "sendCode": "코드 보내기",
+    "title": "설정",
+    "summary": "만나고 싶은 사람, 알림, 개인정보, 계정",
+    "notifications": "알림",
+    "notifyHint": "앱을 사용하지 않을 때 휴대폰으로 보내요.",
+    "notifyMessages": "새 메시지",
+    "notifyMatches": "새 매치",
+    "privacy": "개인정보",
+    "showActive": "활동 상태 표시",
+    "showActiveText": "다른 사람에게 내 프로필의 ‘지금 활동 중’ 또는 ‘오늘 활동함’과 초록 점이 보여요."
   },
   "errors": {
     "generic": "문제가 발생했어요. 다시 시도해 주세요.",

@@ -1,7 +1,8 @@
 // apps/mobile/src/app/(tabs)/profile.jsx
-// Profile editor: completeness meter and preview, photos, prompts, interests, goal, basics and preferences.
+// Profile editor: what other people see. Completeness meter and preview, photos, prompts, interests, goal and
+// basics. Settings (who you want to meet, notifications, privacy, account …) are behind the gear.
 import { useState } from "react";
-import { I18nManager, Modal, Pressable, ScrollView, StyleSheet, Switch, Text, TextInput, View } from "react-native";
+import { I18nManager, Modal, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { LinearGradient } from "expo-linear-gradient";
 import Ionicons from "@expo/vector-icons/Ionicons";
@@ -20,35 +21,24 @@ import {
   MAX_PROMPTS,
   PROMPTS,
   PROMPT_MAX_LENGTH,
-  placeLabel,
   profileCompleteness,
 } from "@qup-dating/shared/profile-options";
 import { errorKey } from "@qup-dating/shared/i18n";
-import { useI18n, useT } from "../../lib/i18n";
+import { useT } from "../../lib/i18n";
 import { useAuth } from "../../lib/auth";
 import { colors, fonts, gradients } from "../../lib/theme";
 import { PrimaryButton } from "../../components/ui";
 import { PhotoGrid } from "../../components/PhotoGrid";
 import { Verify } from "../../components/Verify";
-import { LocationPicker } from "../../components/LocationPicker";
-import { unregisterPush } from "../../lib/push";
-import { signOutOfGoogle } from "../../lib/socialSignIn";
-import { LanguagePicker } from "../../components/LanguagePicker";
-import { AccountCard } from "../../components/AccountCard";
-import { LegalLinks } from "../../components/LegalLinks";
 import { ProfileCard, ProfileDetails } from "../../components/ProfileCard";
-import { useColors, useStyles, useTheme } from "../../lib/themeMode";
+import { useColors, useStyles } from "../../lib/themeMode";
 
-const DISTANCES = [5, 10, 25, 50, 100, 250, 500];
 const align = { textAlign: I18nManager.isRTL ? "right" : "left" };
 
 const fromMe = (me) => ({
   name: me?.name ?? "",
   bio: me?.bio ?? "",
   gender: me?.gender ?? null,
-  interestedIn: me?.interestedIn ?? [],
-  maxDistanceKm: me?.maxDistanceKm ?? 50,
-  worldwide: Boolean(me?.worldwide),
   prompts: me?.prompts ?? [],
   interests: me?.interests ?? [],
   heightCm: me?.heightCm ?? null,
@@ -61,7 +51,7 @@ export default function Profile() {
   const c = useColors();
   const styles = useStyles(makeStyles);
   const t = useT();
-  const { api, me, setMe, signOut } = useAuth();
+  const { api, me, setMe } = useAuth();
   const [form, setForm] = useState(() => fromMe(me));
   const [heightText, setHeightText] = useState(me?.heightCm ? String(me.heightCm) : "");
   const [status, setStatus] = useState({ text: "", error: false });
@@ -83,7 +73,6 @@ export default function Profile() {
         job: form.job.trim(),
         prompts: form.prompts.map((p) => ({ ...p, answer: p.answer.trim() })).filter((p) => p.answer),
       };
-      if (!patch.interestedIn.length) delete patch.interestedIn;
       const { user } = await api.updateProfile(patch);
       setMe(user);
       setForm(fromMe(user));
@@ -91,14 +80,6 @@ export default function Profile() {
     } catch (err) {
       setStatus({ text: t(errorKey(err)), error: true });
     }
-  };
-
-  const logout = async () => {
-    await unregisterPush(api);
-    await api.logout().catch(() => {});
-    await signOutOfGoogle();
-    await signOut();
-    router.replace("/welcome");
   };
 
   const onHeight = (text) => {
@@ -130,6 +111,9 @@ export default function Profile() {
             </View>
             <Pressable onPress={() => setPreview(true)} style={styles.previewButton} accessibilityLabel={t("swipe.viewProfile")}>
               <Ionicons name="eye-outline" size={20} color={colors.white} />
+            </Pressable>
+            <Pressable onPress={() => router.push("/settings")} style={styles.previewButton} accessibilityRole="button" accessibilityLabel={t("settings.title")}>
+              <Ionicons name="settings-outline" size={20} color={colors.white} />
             </Pressable>
           </View>
           <View style={styles.track} accessibilityRole="progressbar" accessibilityValue={{ min: 0, max: 100, now: percent }}>
@@ -236,57 +220,26 @@ export default function Profile() {
           </View>
         </Card>
 
-        <Card title={t("profile.preferences")}>
-          <Text style={[styles.label, align]}>{t("profile.gender")}</Text>
+        <Card title={t("profile.gender")}>
           <View style={styles.chips}>
             {GENDERS.map((g) => (
               <Chip key={g} active={form.gender === g} onPress={() => set({ gender: g })} label={t(`gender.${g}`)} />
             ))}
           </View>
-          <Text style={[styles.label, align, { marginTop: 6 }]}>{t("profile.interestedIn")}</Text>
-          <View style={styles.chips}>
-            {GENDERS.map((g) => (
-              <Chip key={g} active={form.interestedIn.includes(g)} onPress={() => set({ interestedIn: toggle(form.interestedIn, g, GENDERS.length) })} label={t(`gender.${g}`)} />
-            ))}
-          </View>
-          <YourLocation />
-          <Text style={[styles.label, align, { marginTop: 6 }, form.worldwide && { opacity: 0.4 }]}>{t("profile.maxDistance", { km: form.maxDistanceKm })}</Text>
-          <View style={[styles.chips, form.worldwide && { opacity: 0.4 }]} pointerEvents={form.worldwide ? "none" : "auto"}>
-            {DISTANCES.map((km) => (
-              <Chip key={km} active={form.maxDistanceKm === km} onPress={() => set({ maxDistanceKm: km })} label={`${km}`} />
-            ))}
-          </View>
-          <View style={styles.switchRow}>
-            <Text style={[styles.switchText, align]}>{t("profile.worldwide")}</Text>
-            <Switch
-              value={form.worldwide}
-              onValueChange={(worldwide) => set({ worldwide })}
-              trackColor={{ true: colors.rose, false: c.line }}
-              thumbColor={colors.white}
-              activeThumbColor={colors.white}
-              ios_backgroundColor={c.line}
-              accessibilityLabel={t("profile.worldwide")}
-            />
-          </View>
         </Card>
-
-        <Card title={t("settings.language")}>
-          <LanguagePicker />
-        </Card>
-
-        <Appearance />
-
-        <AccountCard />
 
         <PrimaryButton label={t("profile.save")} onPress={save} arrow={false} />
         {!!status.text && <Text style={[styles.status, status.error && { color: colors.danger }]}>{status.text}</Text>}
-        <Pressable onPress={logout}>
-          <Text style={styles.signOut}>{t("auth.signOut")}</Text>
+        <Pressable onPress={() => router.push("/settings")} style={styles.settingsRow} accessibilityRole="button">
+          <Ionicons name="settings-outline" size={22} color={colors.rose} />
+          <View style={{ flex: 1 }}>
+            <Text style={[styles.settingsTitle, align]}>{t("settings.title")}</Text>
+            <Text style={[styles.hint, align]} numberOfLines={1}>
+              {t("settings.summary")}
+            </Text>
+          </View>
+          <Ionicons name={I18nManager.isRTL ? "chevron-back" : "chevron-forward"} size={18} color={c.muted} />
         </Pressable>
-        <Pressable onPress={() => router.push("/delete-account")} accessibilityRole="button">
-          <Text style={styles.delete}>{t("account.delete")}</Text>
-        </Pressable>
-        <LegalLinks />
       </ScrollView>
 
       {/* Pick a prompt question or a language */}
@@ -334,63 +287,6 @@ export default function Profile() {
         </View>
       </Modal>
     </SafeAreaView>
-  );
-}
-
-function Appearance() {
-  const t = useT();
-  const styles = useStyles(makeStyles);
-  const { mode, setMode } = useTheme();
-  const options = [
-    ["system", t("settings.themeSystem")],
-    ["light", t("settings.themeLight")],
-    ["dark", t("settings.themeDark")],
-  ];
-  return (
-    <Card title={t("settings.theme")}>
-      <View style={styles.segment} accessibilityRole="radiogroup">
-        {options.map(([value, label]) => (
-          <Pressable key={value} onPress={() => setMode(value)} style={[styles.segmentItem, mode === value && styles.segmentOn]} accessibilityRole="radio" accessibilityState={{ checked: mode === value }}>
-            <Text style={[styles.segmentText, mode === value && styles.segmentTextOn]}>{label}</Text>
-          </Pressable>
-        ))}
-      </View>
-    </Card>
-  );
-}
-
-/** Where you are, as a city name, with a way to change it. Distances to other people start from here. */
-function YourLocation() {
-  const { t, locale } = useI18n();
-  const c = useColors();
-  const styles = useStyles(makeStyles);
-  const { me, setMe } = useAuth();
-  const [open, setOpen] = useState(!me?.hasLocation);
-  return (
-    <View style={styles.locationBox}>
-      <View style={{ flexDirection: "row", alignItems: "center", gap: 10 }}>
-        <Ionicons name="location" size={20} color={colors.rose} />
-        <View style={{ flex: 1 }}>
-          <Text style={[styles.locationLabel, align]}>{t("location.yours")}</Text>
-          <Text style={[styles.locationPlace, align]} numberOfLines={1}>
-            {me?.hasLocation ? placeLabel(me.place, locale) || "✓" : "–"}
-          </Text>
-        </View>
-        {me?.hasLocation && (
-          <Pressable onPress={() => setOpen(!open)} hitSlop={8} accessibilityRole="button" accessibilityState={{ expanded: open }}>
-            <Text style={styles.locationChange}>{t("location.change")}</Text>
-          </Pressable>
-        )}
-      </View>
-      {open && (
-        <LocationPicker
-          onSaved={(user) => {
-            setMe(user);
-            setOpen(false);
-          }}
-        />
-      )}
-    </View>
   );
 }
 
@@ -464,6 +360,8 @@ const makeStyles = (c) => ({
   status: { textAlign: "center", color: c.muted, fontFamily: fonts.medium },
   signOut: { textAlign: "center", color: c.muted, paddingVertical: 8, fontFamily: fonts.medium },
   delete: { textAlign: "center", color: colors.danger, paddingVertical: 8, fontFamily: fonts.medium },
+  settingsRow: { flexDirection: "row", alignItems: "center", gap: 12, backgroundColor: c.surface, borderRadius: 20, padding: 16, borderWidth: 1, borderColor: c.line },
+  settingsTitle: { fontFamily: fonts.semibold, fontSize: 16, color: c.ink },
   backdrop: { flex: 1, backgroundColor: "rgba(45,10,36,0.4)", justifyContent: "flex-end" },
   sheet: { backgroundColor: c.surface, borderTopLeftRadius: 24, borderTopRightRadius: 24, padding: 18, paddingBottom: 36 },
   sheetTitle: { fontFamily: fonts.semibold, fontSize: 17, color: c.ink, marginBottom: 8 },

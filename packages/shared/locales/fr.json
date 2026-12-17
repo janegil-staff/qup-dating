@@ -132,7 +132,16 @@
     "downloadText": "Une copie de tout ce que nous avons sur vous, sous forme de fichier.",
     "emailData": "M'envoyer mes données par e-mail",
     "dataSent": "En route vers {{email}}.",
-    "sendCode": "Envoyer le code"
+    "sendCode": "Envoyer le code",
+    "title": "Réglages",
+    "summary": "Qui vous voulez rencontrer, notifications, confidentialité et compte",
+    "notifications": "Notifications",
+    "notifyHint": "Envoyées sur votre téléphone quand vous n'êtes pas dans l'app.",
+    "notifyMessages": "Nouveaux messages",
+    "notifyMatches": "Nouveaux matchs",
+    "privacy": "Confidentialité",
+    "showActive": "Montrer quand je suis actif",
+    "showActiveText": "Les autres voient « Actif maintenant » ou « Actif aujourd'hui » et un point vert sur votre profil."
   },
   "errors": {
     "generic": "Une erreur s'est produite. Veuillez réessayer.",

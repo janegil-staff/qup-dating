@@ -17,23 +17,16 @@ import {
   MAX_PROMPTS,
   PROMPTS,
   PROMPT_MAX_LENGTH,
-  placeLabel,
   profileCompleteness,
 } from "@qup-dating/shared/profile-options";
 import { errorKey } from "@qup-dating/shared/i18n";
-import { useI18n, useT } from "@/lib/i18n-client";
+import { useT } from "@/lib/i18n-client";
 import { api } from "@/lib/api";
-import { LanguageSelect } from "@/components/LanguageSelect";
 import { PhotoGrid } from "@/components/PhotoGrid";
-import { DeleteAccount } from "@/components/DeleteAccount";
-import { AccountSettings } from "@/components/AccountSettings";
 import { ProfileCard } from "@/components/profile/ProfileCard";
 import { Verify } from "@/components/profile/Verify";
-import { LocationPicker } from "@/components/LocationPicker";
-import { PinIcon } from "@/components/profile/icons";
 import { XIcon } from "@/components/profile/icons";
 import { useMe } from "@/lib/me";
-import { useTheme } from "@/lib/theme";
 
 const input = "w-full rounded-xl border border-line bg-surface px-3 py-2.5 outline-none focus:border-brand-500 focus:ring-2 focus:ring-line";
 const HEIGHTS = Array.from({ length: HEIGHT_MAX - HEIGHT_MIN + 1 }, (_, i) => HEIGHT_MIN + i).filter((h) => h >= 140 && h <= 215);
@@ -42,9 +35,6 @@ const fromMe = (me) => ({
   name: me.name,
   bio: me.bio ?? "",
   gender: me.gender ?? "",
-  interestedIn: me.interestedIn ?? [],
-  maxDistanceKm: me.maxDistanceKm,
-  worldwide: Boolean(me.worldwide),
   prompts: me.prompts ?? [],
   interests: me.interests ?? [],
   heightCm: me.heightCm ?? null,
@@ -80,7 +70,6 @@ export default function ProfilePage() {
         job: form.job.trim(),
         prompts: form.prompts.map((p) => ({ ...p, answer: p.answer.trim() })).filter((p) => p.answer),
       };
-      if (!patch.interestedIn.length) delete patch.interestedIn;
       const { user } = await api.updateProfile(patch);
       setMe(user);
       setForm(fromMe(user));
@@ -172,68 +161,32 @@ export default function ProfilePage() {
           </div>
         </Card>
 
-        <Card title={t("profile.preferences")}>
-          <div className="space-y-5">
-            <fieldset className="space-y-2">
-              <legend className="text-sm font-medium text-ink-soft">{t("profile.gender")}</legend>
-              <div className="flex flex-wrap gap-2">
-                {GENDERS.map((g) => (
-                  <Chip key={g} active={form.gender === g} onClick={() => set({ gender: g })}>
-                    {t(`gender.${g}`)}
-                  </Chip>
-                ))}
-              </div>
-            </fieldset>
-            <fieldset className="space-y-2">
-              <legend className="text-sm font-medium text-ink-soft">{t("profile.interestedIn")}</legend>
-              <div className="flex flex-wrap gap-2">
-                {GENDERS.map((g) => (
-                  <Chip key={g} active={form.interestedIn.includes(g)} onClick={() => set({ interestedIn: toggle(form.interestedIn, g, GENDERS.length) })}>
-                    {t(`gender.${g}`)}
-                  </Chip>
-                ))}
-              </div>
-            </fieldset>
-            <YourLocation me={me} setMe={setMe} />
-            <div className="space-y-2">
-              <label className={`block space-y-1 transition-opacity ${form.worldwide ? "opacity-40" : ""}`}>
-                <span className="text-sm font-medium text-ink-soft">{t("profile.maxDistance", { km: form.maxDistanceKm })}</span>
-                <input
-                  type="range"
-                  min={1}
-                  max={500}
-                  value={form.maxDistanceKm}
-                  disabled={form.worldwide}
-                  onChange={(e) => set({ maxDistanceKm: Number(e.target.value) })}
-                  className="w-full accent-brand-600"
-                />
-              </label>
-              <label className="flex w-fit cursor-pointer items-center gap-2.5 text-sm font-medium text-ink-soft">
-                <input type="checkbox" checked={form.worldwide} onChange={(e) => set({ worldwide: e.target.checked })} className="size-4.5 accent-brand-600" />
-                {t("profile.worldwide")}
-              </label>
-            </div>
+        <Card title={t("profile.gender")}>
+          <div className="flex flex-wrap gap-2">
+            {GENDERS.map((g) => (
+              <Chip key={g} active={form.gender === g} onClick={() => set({ gender: g })}>
+                {t(`gender.${g}`)}
+              </Chip>
+            ))}
           </div>
         </Card>
       </form>
 
-      <Card title={t("settings.language")}>
-        <LanguageSelect signedIn />
-      </Card>
-
-      <Appearance />
-
-      <AccountSettings />
-
-      <DeleteAccount />
-      <p className="flex justify-center gap-5 text-sm text-muted">
-        <Link href="/terms" className="hover:text-ink">
-          {t("legal.terms")}
-        </Link>
-        <Link href="/privacy" className="hover:text-ink">
-          {t("legal.privacy")}
-        </Link>
-      </p>
+      <Link
+        href="/settings"
+        className="flex items-center gap-4 rounded-3xl bg-surface p-5 shadow-sm ring-1 ring-line transition hover:ring-rose/40"
+      >
+        <span aria-hidden="true" className="flex size-11 shrink-0 items-center justify-center rounded-full bg-tint text-xl text-rose">
+          ⚙︎
+        </span>
+        <span className="min-w-0 flex-1">
+          <span className="block font-semibold text-ink">{t("settings.title")}</span>
+          <span className="block truncate text-sm text-muted">{t("settings.summary")}</span>
+        </span>
+        <span aria-hidden="true" className="text-muted rtl:-scale-x-100">
+          ›
+        </span>
+      </Link>
 
       {/* Save bar */}
       <div className="fixed inset-x-0 bottom-0 z-10 border-t border-line bg-surface/90 backdrop-blur">
@@ -253,64 +206,6 @@ export default function ProfilePage() {
 
       {preview && <Preview person={{ ...me, ...draft, distanceKm: null }} onClose={() => setPreview(false)} />}
     </div>
-  );
-}
-
-/** Where you are, as a city name, with a way to change it. Distances to other people start from here. */
-function YourLocation({ me, setMe }) {
-  const { t, locale } = useI18n();
-  const [open, setOpen] = useState(!me.hasLocation);
-  return (
-    <div className="space-y-3 rounded-2xl bg-surface-2 p-4">
-      <div className="flex items-center gap-3">
-        <PinIcon className="size-5 shrink-0 text-rose" />
-        <p className="min-w-0 flex-1">
-          <span className="block text-sm font-medium text-ink-soft">{t("location.yours")}</span>
-          <span className="block truncate font-semibold text-ink">{me.hasLocation ? placeLabel(me.place, locale) || "✓" : "–"}</span>
-        </p>
-        {me.hasLocation && (
-          <button type="button" onClick={() => setOpen(!open)} aria-expanded={open} className="rounded-full px-3 py-1.5 text-sm font-semibold text-rose hover:bg-surface">
-            {t("location.change")}
-          </button>
-        )}
-      </div>
-      {open && (
-        <LocationPicker
-          onSaved={(user) => {
-            setMe(user);
-            setOpen(false);
-          }}
-        />
-      )}
-    </div>
-  );
-}
-
-function Appearance() {
-  const t = useT();
-  const { mode, setMode } = useTheme();
-  const options = [
-    ["system", t("settings.themeSystem")],
-    ["light", t("settings.themeLight")],
-    ["dark", t("settings.themeDark")],
-  ];
-  return (
-    <Card title={t("settings.theme")}>
-      <div role="radiogroup" aria-label={t("settings.theme")} className="grid grid-cols-3 gap-1 rounded-2xl bg-surface-2 p-1">
-        {options.map(([value, label]) => (
-          <button
-            key={value}
-            type="button"
-            role="radio"
-            aria-checked={mode === value}
-            onClick={() => setMode(value)}
-            className={`rounded-xl px-3 py-2.5 text-sm font-medium transition ${mode === value ? "bg-surface text-ink shadow-sm ring-1 ring-line" : "text-muted hover:text-ink"}`}
-          >
-            {label}
-          </button>
-        ))}
-      </div>
-    </Card>
   );
 }
 

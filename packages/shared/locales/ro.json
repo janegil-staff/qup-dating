@@ -132,7 +132,16 @@
     "downloadText": "O copie a tot ce avem despre tine, ca fișier.",
     "emailData": "Trimite-mi datele pe e-mail",
     "dataSent": "În drum spre {{email}}.",
-    "sendCode": "Trimite codul"
+    "sendCode": "Trimite codul",
+    "title": "Setări",
+    "summary": "Pe cine vrei să întâlnești, notificări, confidențialitate și cont",
+    "notifications": "Notificări",
+    "notifyHint": "Trimise pe telefon când nu ești în aplicație.",
+    "notifyMessages": "Mesaje noi",
+    "notifyMatches": "Potriviri noi",
+    "privacy": "Confidențialitate",
+    "showActive": "Arată când sunt activ",
+    "showActiveText": "Ceilalți văd „Activ acum” sau „Activ azi” și un punct verde pe profilul tău."
   },
   "errors": {
     "generic": "Ceva n-a mers bine. Încearcă din nou.",

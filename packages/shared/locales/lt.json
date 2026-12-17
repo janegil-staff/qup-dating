@@ -132,7 +132,16 @@
     "downloadText": "Visko, ką apie tave turime, kopija faile.",
     "emailData": "Atsiųsti duomenis el. paštu",
     "dataSent": "Keliauja į {{email}}.",
-    "sendCode": "Siųsti kodą"
+    "sendCode": "Siųsti kodą",
+    "title": "Nustatymai",
+    "summary": "Ką nori sutikti, pranešimai, privatumas ir paskyra",
+    "notifications": "Pranešimai",
+    "notifyHint": "Siunčiami į telefoną, kai nesi programėlėje.",
+    "notifyMessages": "Naujos žinutės",
+    "notifyMatches": "Naujos poros",
+    "privacy": "Privatumas",
+    "showActive": "Rodyti, kada esu aktyvus",
+    "showActiveText": "Kiti tavo profilyje mato „Aktyvus dabar“ arba „Aktyvus šiandien“ ir žalią tašką."
   },
   "errors": {
     "generic": "Kažkas nepavyko. Bandyk dar kartą.",

@@ -64,6 +64,8 @@ export function createApi({ baseUrl = "", getToken, timeoutMs = 20000 } = {}) {
     changeEmail: (email, password) => request("POST", "/account/email", { email, password }), // emails a code to the new address
     confirmEmailChange: (code) => request("POST", "/account/email/confirm", { code }), // → { user }
     setPaused: (paused) => request("PUT", "/account/pause", { paused }), // → { user }
+    // { showActive?, notify?: { messages?, matches?, likes? } } → { user }
+    updateSettings: (settings) => request("PUT", "/account/settings", settings),
     emailMyData: () => request("POST", "/account/export-email"),
     exportUrl: `${baseUrl}/api/account/export`, // the website links here to download the file
 

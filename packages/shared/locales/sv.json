@@ -132,7 +132,16 @@
     "downloadText": "Få en kopia av allt vi har om dig, som en fil.",
     "emailData": "Mejla min data",
     "dataSent": "På väg till {{email}}.",
-    "sendCode": "Skicka kod"
+    "sendCode": "Skicka kod",
+    "title": "Inställningar",
+    "summary": "Vem du vill träffa, aviseringar, integritet och konto",
+    "notifications": "Aviseringar",
+    "notifyHint": "Skickas till din telefon när du inte är i appen.",
+    "notifyMessages": "Nya meddelanden",
+    "notifyMatches": "Nya matchningar",
+    "privacy": "Integritet",
+    "showActive": "Visa när jag är aktiv",
+    "showActiveText": "Andra ser ”Aktiv nu” eller ”Aktiv i dag” och en grön prick på din profil."
   },
   "errors": {
     "generic": "Något gick fel. Försök igen.",

@@ -132,7 +132,16 @@
     "downloadText": "Kopija svega što imamo o tebi, kao datoteka.",
     "emailData": "Pošalji mi podatke e-poštom",
     "dataSent": "Na putu prema {{email}}.",
-    "sendCode": "Pošalji kod"
+    "sendCode": "Pošalji kod",
+    "title": "Postavke",
+    "summary": "Koga želiš upoznati, obavijesti, privatnost i račun",
+    "notifications": "Obavijesti",
+    "notifyHint": "Šalju se na mobitel kad nisi u aplikaciji.",
+    "notifyMessages": "Nove poruke",
+    "notifyMatches": "Nova podudaranja",
+    "privacy": "Privatnost",
+    "showActive": "Prikaži kad sam aktivan",
+    "showActiveText": "Drugi na tvom profilu vide „Aktivan sada” ili „Aktivan danas” i zelenu točku."
   },
   "errors": {
     "generic": "Nešto je pošlo po zlu. Pokušaj ponovno.",

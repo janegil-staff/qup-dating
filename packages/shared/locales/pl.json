@@ -132,7 +132,16 @@
     "downloadText": "Kopia wszystkiego, co o tobie mamy, w pliku.",
     "emailData": "Wyślij mi dane e-mailem",
     "dataSent": "W drodze na {{email}}.",
-    "sendCode": "Wyślij kod"
+    "sendCode": "Wyślij kod",
+    "title": "Ustawienia",
+    "summary": "Kogo chcesz poznać, powiadomienia, prywatność i konto",
+    "notifications": "Powiadomienia",
+    "notifyHint": "Wysyłane na telefon, gdy nie korzystasz z aplikacji.",
+    "notifyMessages": "Nowe wiadomości",
+    "notifyMatches": "Nowe dopasowania",
+    "privacy": "Prywatność",
+    "showActive": "Pokazuj, kiedy jestem aktywny",
+    "showActiveText": "Inni widzą „Aktywny teraz” lub „Aktywny dziś” i zieloną kropkę na twoim profilu."
   },
   "errors": {
     "generic": "Coś poszło nie tak. Spróbuj ponownie.",

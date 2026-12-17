@@ -77,6 +77,11 @@ export const deleteAccountSchema = z.object({ password: z.string().max(128).opti
 export const changePasswordSchema = z.object({ currentPassword: z.string().max(128).optional(), newPassword });
 export const changeEmailSchema = z.object({ email, password: z.string().max(128).optional() });
 export const pauseSchema = z.object({ paused: z.boolean() });
+// Notifications and privacy: send only what changes
+export const settingsSchema = z.object({
+  showActive: z.boolean().optional(),
+  notify: z.object({ messages: z.boolean().optional(), matches: z.boolean().optional(), likes: z.boolean().optional() }).optional(),
+});
 
 const unique = (list) => new Set(list).size === list.length;
 

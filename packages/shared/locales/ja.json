@@ -132,7 +132,16 @@
     "downloadText": "あなたに関するすべてのデータのコピーをファイルで受け取れます。",
     "emailData": "データをメールで受け取る",
     "dataSent": "{{email}} に送信中です。",
-    "sendCode": "コードを送る"
+    "sendCode": "コードを送る",
+    "title": "設定",
+    "summary": "会いたい人、通知、プライバシー、アカウント",
+    "notifications": "通知",
+    "notifyHint": "アプリを開いていないときにスマホに届きます。",
+    "notifyMessages": "新しいメッセージ",
+    "notifyMatches": "新しいマッチ",
+    "privacy": "プライバシー",
+    "showActive": "オンライン状態を表示",
+    "showActiveText": "ほかの人のプロフィール表示に「オンライン中」「今日オンライン」と緑の点が出ます。"
   },
   "errors": {
     "generic": "問題が発生しました。もう一度お試しください。",

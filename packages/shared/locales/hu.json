@@ -132,7 +132,16 @@
     "downloadText": "Másolat mindenről, amit rólad tárolunk, fájlként.",
     "emailData": "Adataim küldése e-mailben",
     "dataSent": "Úton ide: {{email}}.",
-    "sendCode": "Kód küldése"
+    "sendCode": "Kód küldése",
+    "title": "Beállítások",
+    "summary": "Kivel szeretnél találkozni, értesítések, adatvédelem és fiók",
+    "notifications": "Értesítések",
+    "notifyHint": "A telefonodra küldjük, amikor nem vagy az appban.",
+    "notifyMessages": "Új üzenetek",
+    "notifyMatches": "Új párok",
+    "privacy": "Adatvédelem",
+    "showActive": "Mutassa, mikor vagyok aktív",
+    "showActiveText": "Mások „Most aktív” vagy „Ma aktív” jelzést és zöld pöttyöt látnak a profilodon."
   },
   "errors": {
     "generic": "Hiba történt. Próbáld újra.",

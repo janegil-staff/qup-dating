@@ -25,6 +25,12 @@ import { SocialButtons } from "../components/SocialButtons";
 import { BirthDateField } from "../components/BirthDateField";
 import { withDetail } from "../lib/pickPhoto";
 
+/** Into the app, with welcome and sign-in cleared away so back (or a swipe) can't return to them. */
+function goToApp() {
+  if (router.canDismiss()) router.dismissAll();
+  router.replace("/discover");
+}
+
 export default function SignIn() {
   const c = useColors();
   const styles = useStyles(makeStyles);
@@ -53,7 +59,7 @@ export default function SignIn() {
         setForm((f) => ({ ...f, name: res.name || f.name }));
       } else {
         await signIn(res);
-        router.replace("/discover");
+        goToApp();
       }
     } catch (err) {
       // Our API said no. Development builds show the status: 503 = client IDs not set on the API, 401 = token refused.
@@ -74,7 +80,7 @@ export default function SignIn() {
         locale,
       });
       await signIn(res);
-      router.replace("/discover");
+      goToApp();
     } catch (err) {
       setError(withDetail(t(errorKey(err)), err)); // development builds also show where it tried
     } finally {
@@ -90,7 +96,7 @@ export default function SignIn() {
         ? await api.register({ ...form, locale })
         : await api.login({ email: form.email, password: form.password });
       await signIn(res);
-      router.replace("/discover");
+      goToApp();
     } catch (err) {
       setError(withDetail(t(errorKey(err)), err)); // development builds also show where it tried
     } finally {

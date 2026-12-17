@@ -41,7 +41,7 @@ export default function AppLayout({ children }) {
     { href: "/discover", label: t("nav.discover"), also: "/picks" },
     { href: "/likes", label: t("nav.likes"), badge: true },
     { href: "/matches", label: t("nav.matches") },
-    { href: "/profile", label: t("nav.profile") },
+    { href: "/profile", label: t("nav.profile"), also: "/settings" },
     ...(me.isAdmin ? [{ href: "/admin", label: "Admin" }] : []), // the admin page is English only
   ];
 

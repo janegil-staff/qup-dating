@@ -132,7 +132,16 @@
     "downloadText": "Kopie všeho, co o vás máme, jako soubor.",
     "emailData": "Poslat data e-mailem",
     "dataSent": "Na cestě na {{email}}.",
-    "sendCode": "Poslat kód"
+    "sendCode": "Poslat kód",
+    "title": "Nastavení",
+    "summary": "Koho chcete potkat, oznámení, soukromí a účet",
+    "notifications": "Oznámení",
+    "notifyHint": "Posílají se do telefonu, když nejste v aplikaci.",
+    "notifyMessages": "Nové zprávy",
+    "notifyMatches": "Nové shody",
+    "privacy": "Soukromí",
+    "showActive": "Zobrazovat, kdy jsem aktivní",
+    "showActiveText": "Ostatní vidí u vašeho profilu „Aktivní teď“ nebo „Aktivní dnes“ a zelenou tečku."
   },
   "errors": {
     "generic": "Něco se pokazilo. Zkus to znovu.",

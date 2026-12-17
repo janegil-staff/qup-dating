@@ -160,3 +160,12 @@ export async function emailData(req, res) {
     console.error("Data export email failed:", err);
   }
 }
+
+// PUT /api/account/settings — { showActive?, notify?: { messages?, matches?, likes? } }
+export async function updateSettings(req, res) {
+  const set = {};
+  if (req.body.showActive !== undefined) set.showActive = req.body.showActive;
+  for (const [kind, on] of Object.entries(req.body.notify ?? {})) if (on !== undefined) set[`notify.${kind}`] = on;
+  const updated = await User.findByIdAndUpdate(req.user._id, { $set: set }, { returnDocument: "after" });
+  res.json({ user: privateProfile(updated) });
+}

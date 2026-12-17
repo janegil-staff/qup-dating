@@ -132,7 +132,16 @@
     "downloadText": "以文件形式获取我们拥有的关于你的所有数据。",
     "emailData": "通过邮件发送我的数据",
     "dataSent": "正在发送至 {{email}}。",
-    "sendCode": "发送验证码"
+    "sendCode": "发送验证码",
+    "title": "设置",
+    "summary": "想认识的人、通知、隐私和账号",
+    "notifications": "通知",
+    "notifyHint": "你不在应用中时发送到手机。",
+    "notifyMessages": "新消息",
+    "notifyMatches": "新配对",
+    "privacy": "隐私",
+    "showActive": "显示我的在线状态",
+    "showActiveText": "其他人会在你的资料上看到“当前在线”或“今天在线”和一个绿点。"
   },
   "errors": {
     "generic": "出了点问题，请重试。",

@@ -18,6 +18,9 @@ export async function otherInMatch(matchId, userId) {
 
 /** Everyone userId has an active match with. */
 export async function peersOf(userId) {
+  // Those who turned off "Show when I'm active" aren't announced as online to anyone
+  const me = await User.findById(userId, { showActive: 1 }).lean();
+  if (me?.showActive === false) return [];
   const matches = await Match.find({ users: userId, endedAt: null }, { users: 1 }).lean();
   return matches.map((m) => otherOf(m.users, userId));
 }
@@ -39,12 +42,17 @@ export const touch = (userId) => User.updateOne({ _id: userId }, { $set: { lastA
 
 /**
  * Push notification to someone who isn't in the app right now, in their own language.
- * build(t) returns { title, body, data }.
+ * build(t) returns { title, body, data }. kind ("messages" | "matches" | "likes") follows their settings;
+ * without a kind (e.g. about their verification) it always goes.
  */
-export async function pushTo(userId, build) {
+export async function pushTo(userId, build, kind) {
   if (isOnline(userId)) return; // they see it live in the app
-  const user = await User.findById(userId).select("+pushTokens locale");
+  const user = await User.findById(userId).select("+pushTokens locale notify");
   if (!user?.pushTokens?.length) return;
+  if (!wantsPush(user, kind)) return;
   const dead = await sendPush(user.pushTokens, build(tFor(user.locale)));
   if (dead.length) await User.updateOne({ _id: userId }, { $pull: { pushTokens: { $in: dead } } });
 }
+
+/** Whether someone wants a push of this kind (all kinds are on until they turn one off). */
+export const wantsPush = (user, kind) => !kind || user?.notify?.[kind] !== false;

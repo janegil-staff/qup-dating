@@ -132,7 +132,16 @@
     "downloadText": "Een kopie van alles wat we over je hebben, als bestand.",
     "emailData": "Mijn gegevens mailen",
     "dataSent": "Onderweg naar {{email}}.",
-    "sendCode": "Code sturen"
+    "sendCode": "Code sturen",
+    "title": "Instellingen",
+    "summary": "Wie je wilt ontmoeten, meldingen, privacy en account",
+    "notifications": "Meldingen",
+    "notifyHint": "Naar je telefoon gestuurd als je niet in de app bent.",
+    "notifyMessages": "Nieuwe berichten",
+    "notifyMatches": "Nieuwe matches",
+    "privacy": "Privacy",
+    "showActive": "Laten zien wanneer ik actief ben",
+    "showActiveText": "Anderen zien ‘Nu actief’ of ‘Vandaag actief’ en een groene stip op je profiel."
   },
   "errors": {
     "generic": "Er ging iets mis. Probeer het opnieuw.",

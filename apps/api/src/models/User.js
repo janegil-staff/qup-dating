@@ -71,7 +71,13 @@ const userSchema = new mongoose.Schema(
     // Email/password accounts can confirm their email with a code, for a badge (false until then). Older accounts and Google/Apple ones count as confirmed.
     emailVerified: { type: Boolean, default: true },
     pendingEmail: { type: String, select: false }, // a new address waiting for its code (account settings)
-    paused: { type: Boolean, default: false }, // hidden from Discover, picks and Likes You; matches and chats go on
+    paused: { type: Boolean, default: false },
+    showActive: { type: Boolean, default: true }, // false: others don't see "Active now/today" or the green dot
+    // Push notifications, by kind (settings). The phone's own settings can still turn all of them off.
+    notify: {
+      type: new mongoose.Schema({ messages: { type: Boolean, default: true }, matches: { type: Boolean, default: true }, likes: { type: Boolean, default: true } }, { _id: false }),
+      default: () => ({}),
+    }, // hidden from Discover, picks and Likes You; matches and chats go on
     appleRefreshToken: { type: String, select: false }, // encrypted; revoked at Apple when the account is deleted (lib/appleTokens.js)
     emailCodeHash: { type: String, select: false }, // SHA-256 of the emailed code, never the code itself
     emailCodeExpires: { type: Date, select: false },

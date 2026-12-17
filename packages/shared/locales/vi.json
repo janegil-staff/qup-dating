@@ -132,7 +132,16 @@
     "downloadText": "Bản sao mọi thứ chúng tôi có về bạn, dưới dạng tệp.",
     "emailData": "Gửi dữ liệu qua email",
     "dataSent": "Đang gửi tới {{email}}.",
-    "sendCode": "Gửi mã"
+    "sendCode": "Gửi mã",
+    "title": "Cài đặt",
+    "summary": "Người bạn muốn gặp, thông báo, quyền riêng tư và tài khoản",
+    "notifications": "Thông báo",
+    "notifyHint": "Gửi tới điện thoại khi bạn không ở trong ứng dụng.",
+    "notifyMessages": "Tin nhắn mới",
+    "notifyMatches": "Lượt ghép đôi mới",
+    "privacy": "Quyền riêng tư",
+    "showActive": "Hiển thị khi tôi hoạt động",
+    "showActiveText": "Người khác thấy “Đang hoạt động” hoặc “Hoạt động hôm nay” và chấm xanh trên hồ sơ của bạn."
   },
   "errors": {
     "generic": "Đã xảy ra lỗi. Vui lòng thử lại.",

@@ -132,7 +132,16 @@
     "downloadText": "Koopia kõigest, mis meil sinu kohta on, failina.",
     "emailData": "Saada mu andmed e-postiga",
     "dataSent": "Teel aadressile {{email}}.",
-    "sendCode": "Saada kood"
+    "sendCode": "Saada kood",
+    "title": "Seaded",
+    "summary": "Keda soovid kohata, teavitused, privaatsus ja konto",
+    "notifications": "Teavitused",
+    "notifyHint": "Saadetakse telefoni, kui sa pole rakenduses.",
+    "notifyMessages": "Uued sõnumid",
+    "notifyMatches": "Uued sobivused",
+    "privacy": "Privaatsus",
+    "showActive": "Näita, kui olen aktiivne",
+    "showActiveText": "Teised näevad su profiilil „Aktiivne praegu” või „Aktiivne täna” ja rohelist täppi."
   },
   "errors": {
     "generic": "Midagi läks valesti. Proovi uuesti.",

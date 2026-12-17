@@ -132,7 +132,16 @@
     "downloadText": "Salinan semua yang kami miliki tentangmu, dalam file.",
     "emailData": "Kirim dataku lewat email",
     "dataSent": "Sedang dikirim ke {{email}}.",
-    "sendCode": "Kirim kode"
+    "sendCode": "Kirim kode",
+    "title": "Pengaturan",
+    "summary": "Siapa yang ingin kamu temui, notifikasi, privasi, dan akun",
+    "notifications": "Notifikasi",
+    "notifyHint": "Dikirim ke ponselmu saat kamu tidak di aplikasi.",
+    "notifyMessages": "Pesan baru",
+    "notifyMatches": "Match baru",
+    "privacy": "Privasi",
+    "showActive": "Tampilkan saat aku aktif",
+    "showActiveText": "Orang lain melihat “Aktif sekarang” atau “Aktif hari ini” dan titik hijau di profilmu."
   },
   "errors": {
     "generic": "Terjadi kesalahan. Silakan coba lagi.",

@@ -1,8 +1,8 @@
 // apps/mobile/src/components/AccountCard.jsx
 // "Account" on the profile: the email and its optional "Email confirmed" badge, change email, change or set a
-// password, pause the profile, and email me my data.
+// password, and email me my data. Pausing is under Privacy in settings.
 import { useState } from "react";
-import { I18nManager, Pressable, Switch, Text, View } from "react-native";
+import { I18nManager, Pressable, Text, View } from "react-native";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { router } from "expo-router";
 import { useT } from "../lib/i18n";
@@ -16,18 +16,9 @@ export function AccountCard() {
   const c = useColors();
   const styles = useStyles(makeStyles);
   const t = useT();
-  const { api, me, setMe } = useAuth();
+  const { api, me } = useAuth();
   const [note, setNote] = useState("");
-  const [pausing, setPausing] = useState(false);
   if (!me) return null;
-
-  const pause = async (paused) => {
-    setPausing(true);
-    try {
-      setMe((await api.setPaused(paused)).user);
-    } catch {}
-    setPausing(false);
-  };
 
   const emailData = async () => {
     await api.emailMyData().catch(() => {});
@@ -62,22 +53,6 @@ export function AccountCard() {
 
       <Row label={t("settings.changeEmail")} onPress={() => router.push("/account-email")} />
       <Row label={t(me.hasPassword ? "settings.changePassword" : "settings.setPassword")} onPress={() => router.push("/account-password")} />
-
-      <View style={styles.row}>
-        <View style={{ flex: 1 }}>
-          <Text style={[styles.rowText, align]}>{t("settings.pause")}</Text>
-          <Text style={[styles.hint, align]}>{t("settings.pauseText")}</Text>
-        </View>
-        <Switch
-          value={Boolean(me.paused)}
-          onValueChange={pause}
-          disabled={pausing}
-          trackColor={{ true: colors.rose, false: c.line }}
-          thumbColor={colors.white}
-          ios_backgroundColor={c.line}
-          accessibilityLabel={t("settings.pause")}
-        />
-      </View>
 
       <Row label={t("settings.emailData")} hint={t("settings.downloadText")} icon="mail-outline" onPress={emailData} />
     </View>

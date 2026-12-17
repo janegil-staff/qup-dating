@@ -132,7 +132,16 @@
     "downloadText": "Una copia di tutto ciò che abbiamo su di te, in un file.",
     "emailData": "Inviami i dati via email",
     "dataSent": "In arrivo a {{email}}.",
-    "sendCode": "Invia codice"
+    "sendCode": "Invia codice",
+    "title": "Impostazioni",
+    "summary": "Chi vuoi conoscere, notifiche, privacy e account",
+    "notifications": "Notifiche",
+    "notifyHint": "Inviate al telefono quando non sei nell'app.",
+    "notifyMessages": "Nuovi messaggi",
+    "notifyMatches": "Nuovi match",
+    "privacy": "Privacy",
+    "showActive": "Mostra quando sono attivo",
+    "showActiveText": "Gli altri vedono «Attivo ora» o «Attivo oggi» e un pallino verde sul tuo profilo."
   },
   "errors": {
     "generic": "Qualcosa è andato storto. Riprova.",

@@ -132,7 +132,16 @@
     "downloadText": "Hakkında sahip olduğumuz her şeyin bir kopyası, dosya olarak.",
     "emailData": "Verilerimi e-postayla gönder",
     "dataSent": "{{email}} adresine gönderiliyor.",
-    "sendCode": "Kod gönder"
+    "sendCode": "Kod gönder",
+    "title": "Ayarlar",
+    "summary": "Kiminle tanışmak istediğin, bildirimler, gizlilik ve hesap",
+    "notifications": "Bildirimler",
+    "notifyHint": "Uygulamada değilken telefonuna gönderilir.",
+    "notifyMessages": "Yeni mesajlar",
+    "notifyMatches": "Yeni eşleşmeler",
+    "privacy": "Gizlilik",
+    "showActive": "Aktif olduğumu göster",
+    "showActiveText": "Diğerleri profilinde “Şu an aktif” ya da “Bugün aktif” ve yeşil bir nokta görür."
   },
   "errors": {
     "generic": "Bir şeyler ters gitti. Lütfen tekrar dene.",

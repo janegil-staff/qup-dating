@@ -132,7 +132,16 @@
     "downloadText": "Kópia všetkého, čo o vás máme, ako súbor.",
     "emailData": "Poslať údaje e-mailom",
     "dataSent": "Na ceste na {{email}}.",
-    "sendCode": "Poslať kód"
+    "sendCode": "Poslať kód",
+    "title": "Nastavenia",
+    "summary": "Koho chcete stretnúť, upozornenia, súkromie a účet",
+    "notifications": "Upozornenia",
+    "notifyHint": "Posielajú sa do telefónu, keď nie ste v aplikácii.",
+    "notifyMessages": "Nové správy",
+    "notifyMatches": "Nové zhody",
+    "privacy": "Súkromie",
+    "showActive": "Zobrazovať, kedy som aktívny",
+    "showActiveText": "Ostatní vidia pri vašom profile „Aktívny teraz“ alebo „Aktívny dnes“ a zelenú bodku."
   },
   "errors": {
     "generic": "Niečo sa pokazilo. Skús to znova.",

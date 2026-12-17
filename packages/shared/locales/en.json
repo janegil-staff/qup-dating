@@ -132,7 +132,16 @@
     "downloadText": "Get a copy of everything we have about you, as a file.",
     "emailData": "Email me my data",
     "dataSent": "On its way to {{email}}.",
-    "sendCode": "Send code"
+    "sendCode": "Send code",
+    "title": "Settings",
+    "summary": "Who you want to meet, notifications, privacy and account",
+    "notifications": "Notifications",
+    "notifyHint": "Sent to your phone when you're not in the app.",
+    "notifyMessages": "New messages",
+    "notifyMatches": "New matches",
+    "privacy": "Privacy",
+    "showActive": "Show when I'm active",
+    "showActiveText": "Others see “Active now” or “Active today” and a green dot on your profile."
   },
   "errors": {
     "generic": "Something went wrong. Please try again.",

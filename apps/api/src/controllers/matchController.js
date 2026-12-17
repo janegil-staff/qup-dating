@@ -35,7 +35,7 @@ const toMessage = (m, myId) => ({
 /** What a chat list or notification shows for a message: the text, or "📷 Photo" / "GIF". */
 const summary = (kind, text, t) => (kind === "photo" ? `📷 ${t("chat.photo")}` : kind === "gif" ? "GIF" : kind === "reply" && !text ? "❤️" : preview(text));
 
-const personWithPresence = (user) => ({ ...publicProfile(user), online: isOnline(user._id) });
+const personWithPresence = (user) => ({ ...publicProfile(user), online: user.showActive !== false && isOnline(user._id) });
 
 // GET /api/matches — new matches and conversations, newest activity first
 export async function listMatches(req, res) {
@@ -116,7 +116,7 @@ export async function sendMessage(req, res) {
   const matchId = String(match._id);
   emitToUser(otherId, "message:new", { matchId, message: toMessage(message, otherId) });
   emitToUser(String(me._id), "message:new", { matchId, message: toMessage(message, me._id) }); // your other devices
-  pushTo(otherId, (t) => ({ title: me.name, body: summary(message.kind, message.text, t), data: { url: `/chat/${matchId}`, matchId } })).catch(() => {});
+  pushTo(otherId, (t) => ({ title: me.name, body: summary(message.kind, message.text, t), data: { url: `/chat/${matchId}`, matchId } }), "messages").catch(() => {});
 
   res.status(201).json({ message: toMessage(message, me._id) });
 }

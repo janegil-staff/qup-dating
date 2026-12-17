@@ -55,7 +55,7 @@ export async function decide(req, res) {
         title: `⭐ ${t("swipe.superLike")}`,
         body: t("swipe.superLikedYou", { name: me.name }),
         data: { url: "/likes" },
-      })).catch(() => {});
+      }), "likes").catch(() => {});
     }
     return res.json({ matched: false, superLikesLeft: left });
   }
@@ -85,7 +85,7 @@ export async function decide(req, res) {
       title: `${t("swipe.itsAMatch")} 💕`,
       body: t("swipe.matchWith", { name: me.name }),
       data: { url: `/chat/${matchId}`, matchId },
-    })).catch(() => {});
+    }), "matches").catch(() => {});
   }
 
   res.json({ matched: true, matchId: String(match._id), person: publicProfile(other), me: publicProfile(me), superLikesLeft: left });

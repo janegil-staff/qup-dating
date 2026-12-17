@@ -62,3 +62,25 @@ test("the data export has the account, profile, likes, matches with messages, bl
   assert.ok(!JSON.stringify(data).includes("never-exported"));
   assert.equal(exportFilename(new Date("2026-12-17T23:00:00Z")), "qup-dating-data-2026-12-17.json");
 });
+
+test("notification switches: every kind is on until turned off; verification pushes always go", async () => {
+  const { wantsPush } = await import("../src/lib/chat.js");
+  assert.equal(wantsPush({}, "messages"), true);
+  assert.equal(wantsPush({ notify: { messages: false } }, "messages"), false);
+  assert.equal(wantsPush({ notify: { messages: false } }, "matches"), true);
+  assert.equal(wantsPush({ notify: { messages: false, matches: false, likes: false } }, undefined), true);
+});
+
+test("hiding activity: others get no lastActiveAt, the person still sees their own switches", async () => {
+  const { publicProfile } = await import("../src/lib/serialize.js");
+  const { settingsSchema } = await import("@qup-dating/shared/schemas");
+  const base = { _id: "a".repeat(24), name: "Jan", email: "jan@example.com", birthDate: new Date("1983-03-14"), photos: [], lastActiveAt: new Date("2026-12-17T20:00:00Z") };
+  assert.equal(publicProfile(base).lastActiveAt.toISOString(), "2026-12-17T20:00:00.000Z");
+  assert.equal(publicProfile({ ...base, showActive: false }).lastActiveAt, null);
+  const mine = privateProfile({ ...base, showActive: false, notify: { likes: false } });
+  assert.equal(mine.showActive, false);
+  assert.deepEqual(mine.notify, { messages: true, matches: true, likes: false });
+  assert.ok(settingsSchema.safeParse({ notify: { likes: false } }).success);
+  assert.ok(settingsSchema.safeParse({ showActive: true }).success);
+  assert.ok(!settingsSchema.safeParse({ notify: { likes: "no" } }).success);
+});

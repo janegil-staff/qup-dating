@@ -18,7 +18,7 @@ export function publicProfile(user, distanceMeters) {
     job: user.job ?? "",
     goal: user.goal ?? null,
     languages: [...(user.languages ?? [])],
-    lastActiveAt: user.lastActiveAt ?? null,
+    lastActiveAt: user.showActive === false ? null : (user.lastActiveAt ?? null), // hidden when they turned it off
     verified: user.verification?.status === "approved",
     emailConfirmed: user.emailVerified !== false, // optional: shown as a badge in the full profile
   };
@@ -43,6 +43,8 @@ export function privateProfile(user) {
     hasPassword: user.passwordSet !== false,
     emailVerified: user.emailVerified !== false,
     paused: Boolean(user.paused),
+    showActive: user.showActive !== false,
+    notify: { messages: user.notify?.messages !== false, matches: user.notify?.matches !== false, likes: user.notify?.likes !== false },
     verification: verificationView(user.verification),
   };
 }

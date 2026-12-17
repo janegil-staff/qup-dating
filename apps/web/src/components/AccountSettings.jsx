@@ -1,6 +1,6 @@
 // apps/web/src/components/AccountSettings.jsx
 // "Account" on the profile page: email (and its optional confirmation badge), change email (code to the new
-// address), change or set a password, pause the profile, and download my data.
+// address), change or set a password, and download my data. Pausing is under Privacy on the settings page.
 "use client";
 
 import Link from "next/link";
@@ -62,7 +62,6 @@ export function AccountSettings() {
         <Row label={t(me.hasPassword ? "settings.changePassword" : "settings.setPassword")} open={open === "password"} onToggle={() => toggle("password")}>
           <ChangePassword me={me} onDone={(user) => (setMe(user), done(t("settings.passwordChanged")))} />
         </Row>
-        <Pause me={me} setMe={setMe} />
         <div className="flex flex-wrap items-center gap-3 py-4">
           <div className="min-w-0 flex-1">
             <p className="font-medium text-ink">{t("settings.downloadData")}</p>
@@ -213,39 +212,5 @@ function ChangeEmail({ me, onDone }) {
       <Error>{error}</Error>
       <SaveButton busy={busy}>{t("settings.sendCode")}</SaveButton>
     </form>
-  );
-}
-
-function Pause({ me, setMe }) {
-  const t = useT();
-  const [busy, setBusy] = useState(false);
-  const flip = async () => {
-    setBusy(true);
-    try {
-      setMe((await api.setPaused(!me.paused)).user);
-    } finally {
-      setBusy(false);
-    }
-  };
-  return (
-    <div className="flex items-center gap-4 py-4">
-      <div className="min-w-0 flex-1">
-        <p id="pause-label" className="font-medium text-ink">
-          {t("settings.pause")}
-        </p>
-        <p className="text-sm text-muted">{t("settings.pauseText")}</p>
-      </div>
-      <button
-        type="button"
-        role="switch"
-        aria-checked={Boolean(me.paused)}
-        aria-labelledby="pause-label"
-        disabled={busy}
-        onClick={flip}
-        className={`relative h-7 w-12 shrink-0 rounded-full transition ${me.paused ? "bg-rose" : "bg-line"} disabled:opacity-60`}
-      >
-        <span className={`absolute top-1 size-5 rounded-full bg-white shadow transition-all ${me.paused ? "start-6" : "start-1"}`} />
-      </button>
-    </div>
   );
 }

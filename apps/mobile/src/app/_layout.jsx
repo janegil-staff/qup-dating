@@ -44,7 +44,9 @@ function Screens() {
         <Stack.Screen name="account-password" />
         <Stack.Screen name="account-email" />
         <Stack.Screen name="picks" />
-        <Stack.Screen name="(tabs)" />
+        <Stack.Screen name="settings" />
+        {/* No swipe back from the signed-in tabs to the welcome or sign-in screen underneath (Discover swipes right) */}
+        <Stack.Screen name="(tabs)" options={{ gestureEnabled: false }} />
         <Stack.Screen name="chat/[id]" />
       </Stack>
     </>

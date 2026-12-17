@@ -132,7 +132,16 @@
     "downloadText": "Kopija visam, kas mums par tevi ir, kā fails.",
     "emailData": "Sūtīt datus uz e-pastu",
     "dataSent": "Ceļā uz {{email}}.",
-    "sendCode": "Sūtīt kodu"
+    "sendCode": "Sūtīt kodu",
+    "title": "Iestatījumi",
+    "summary": "Ar ko vēlies iepazīties, paziņojumi, privātums un konts",
+    "notifications": "Paziņojumi",
+    "notifyHint": "Tiek sūtīti uz tālruni, kad neesi lietotnē.",
+    "notifyMessages": "Jaunas ziņas",
+    "notifyMatches": "Jauni pāri",
+    "privacy": "Privātums",
+    "showActive": "Rādīt, kad esmu aktīvs",
+    "showActiveText": "Citi tavā profilā redz “Aktīvs tagad” vai “Aktīvs šodien” un zaļu punktu."
   },
   "errors": {
     "generic": "Kaut kas nogāja greizi. Mēģini vēlreiz.",

@@ -132,7 +132,16 @@
     "downloadText": "Saat kopion kaikista tiedoistasi tiedostona.",
     "emailData": "Lähetä tietoni sähköpostiin",
     "dataSent": "Matkalla osoitteeseen {{email}}.",
-    "sendCode": "Lähetä koodi"
+    "sendCode": "Lähetä koodi",
+    "title": "Asetukset",
+    "summary": "Keitä haluat tavata, ilmoitukset, yksityisyys ja tili",
+    "notifications": "Ilmoitukset",
+    "notifyHint": "Lähetetään puhelimeesi, kun et ole sovelluksessa.",
+    "notifyMessages": "Uudet viestit",
+    "notifyMatches": "Uudet matchit",
+    "privacy": "Yksityisyys",
+    "showActive": "Näytä, kun olen aktiivinen",
+    "showActiveText": "Muut näkevät profiilissasi ”Aktiivinen nyt” tai ”Aktiivinen tänään” ja vihreän pisteen."
   },
   "errors": {
     "generic": "Jokin meni pieleen. Yritä uudelleen.",

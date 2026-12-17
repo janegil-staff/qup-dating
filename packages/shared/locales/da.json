@@ -132,7 +132,16 @@
     "downloadText": "Få en kopi af alt, vi har om dig, som en fil.",
     "emailData": "Send mine data på e-mail",
     "dataSent": "På vej til {{email}}.",
-    "sendCode": "Send kode"
+    "sendCode": "Send kode",
+    "title": "Indstillinger",
+    "summary": "Hvem du vil møde, notifikationer, privatliv og konto",
+    "notifications": "Notifikationer",
+    "notifyHint": "Sendes til din telefon, når du ikke er i appen.",
+    "notifyMessages": "Nye beskeder",
+    "notifyMatches": "Nye matches",
+    "privacy": "Privatliv",
+    "showActive": "Vis, når jeg er aktiv",
+    "showActiveText": "Andre ser “Aktiv nu” eller “Aktiv i dag” og en grøn prik på din profil."
   },
   "errors": {
     "generic": "Noget gik galt. Prøv igen.",
