@@ -24,6 +24,7 @@ export default function AdminLayout({ children }) {
   }, [me?.isAdmin, pathname, refreshCounts]);
   const tabs = [
     { href: "/admin", label: "Reports", count: counts?.open },
+    { href: "/admin/users", label: "Users", count: null },
     { href: "/admin/verifications", label: "Verifications", count: counts?.verifications },
     { href: "/admin/photos", label: "Photos", count: counts?.photos },
     { href: "/admin/test-data", label: "Test data", count: null },
@@ -40,10 +41,10 @@ export default function AdminLayout({ children }) {
     <div lang="en" dir="ltr" className="min-h-dvh bg-slate-100 text-slate-900">
       <header className="border-b border-slate-200 bg-white">
         <div className="mx-auto flex max-w-7xl items-center gap-4 px-4 py-3">
-          <Link href="/discover" className="font-extrabold text-brand-600">
+          <Link href="/discover" className="shrink-0 whitespace-nowrap font-extrabold text-brand-600">
             ♥ Qup
           </Link>
-          <nav className="flex gap-1" aria-label="Moderation">
+          <nav className="-mx-1 flex min-w-0 gap-1 overflow-x-auto px-1" aria-label="Moderation">
             {tabs.map((tab) => {
               const active = tab.href === "/admin" ? pathname === "/admin" : pathname.startsWith(tab.href);
               return (
@@ -51,7 +52,7 @@ export default function AdminLayout({ children }) {
                   key={tab.href}
                   href={tab.href}
                   aria-current={active ? "page" : undefined}
-                  className={`flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium ${active ? "bg-slate-900 text-white" : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"}`}
+                  className={`flex shrink-0 items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium ${active ? "bg-slate-900 text-white" : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"}`}
                 >
                   {tab.label}
                   {tab.count > 0 && (
@@ -62,7 +63,7 @@ export default function AdminLayout({ children }) {
             })}
           </nav>
           <span className="ms-auto hidden text-sm text-slate-500 sm:inline">{me?.name}</span>
-          <Link href="/discover" className="rounded-lg px-3 py-1.5 text-sm font-medium text-slate-600 hover:bg-slate-100 hover:text-slate-900">
+          <Link href="/discover" className="shrink-0 whitespace-nowrap rounded-lg px-3 py-1.5 text-sm font-medium text-slate-600 hover:bg-slate-100 hover:text-slate-900">
             Back to the app
           </Link>
         </div>

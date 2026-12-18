@@ -116,7 +116,7 @@ const call = (method, path, as, body) =>
   });
 
 test("every admin route needs a session", async () => {
-  for (const [method, path] of [["GET", "/admin/summary"], ["GET", "/admin/reports"], ["GET", `/admin/reports/${REPORT}`], ["POST", `/admin/reports/${REPORT}/resolve`], ["POST", `/admin/users/${MEMBER}/unban`], ["GET", "/admin/photos"], ["POST", "/admin/photos"], ["GET", "/admin/test-error"], ["GET", "/admin/seed"], ["POST", "/admin/seed"]]) {
+  for (const [method, path] of [["GET", "/admin/summary"], ["GET", "/admin/reports"], ["GET", `/admin/reports/${REPORT}`], ["POST", `/admin/reports/${REPORT}/resolve`], ["POST", `/admin/users/${MEMBER}/unban`], ["GET", "/admin/photos"], ["POST", "/admin/photos"], ["GET", "/admin/test-error"], ["GET", "/admin/seed"], ["POST", "/admin/seed"], ["GET", "/admin/users"], ["GET", `/admin/users/${MEMBER}`], ["POST", `/admin/users/${MEMBER}/ban`], ["POST", `/admin/users/${MEMBER}/role`], ["DELETE", `/admin/users/${MEMBER}`]]) {
     const res = await call(method, path);
     assert.equal(res.status, 401, path);
   }
@@ -131,6 +131,10 @@ test("signed-in people who aren't admins get 403", async () => {
   assert.equal((await call("GET", "/admin/test-error", MEMBER)).status, 403, "only admins can make the test error");
   signedInAs();
   assert.equal((await call("POST", "/admin/seed", MEMBER, { action: "clear" })).status, 403, "only admins can add or remove test profiles");
+  for (const [method, path, body] of [["GET", "/admin/users"], ["POST", `/admin/users/${ADMIN}/role`, { role: "user" }], ["DELETE", `/admin/users/${ADMIN}`]]) {
+    signedInAs();
+    assert.equal((await call(method, path, MEMBER, body)).status, 403, `${method} ${path}`);
+  }
 });
 
 test("a banned account is shut out of everything, with its own message", async () => {
@@ -171,4 +175,29 @@ test("the admin flag reaches the website through /auth/me", async () => {
   signedInAs();
   assert.equal((await (await call("GET", "/auth/me", ADMIN)).json()).user.isAdmin, true);
   assert.equal((await (await call("GET", "/auth/me", MEMBER)).json()).user.isAdmin, false);
+});
+
+// ---- Admin → Users
+
+test("admins can't ban, demote or delete themselves, nor ban or delete another admin", async () => {
+  const OTHER_ADMIN = "e".repeat(24);
+  const all = { ...users, [OTHER_ADMIN]: person(OTHER_ADMIN, { role: "admin" }) };
+  const saved = User.findById;
+  // findById as the API uses it: awaited directly (sign-in check) or with .select()
+  User.findById = (id) => {
+    const u = all[String(id)] ?? null;
+    return Object.assign(Promise.resolve(u), { select: async () => u, lean: async () => u });
+  };
+  try {
+    assert.equal((await call("POST", `/admin/users/${ADMIN}/ban`, ADMIN, { reason: "spam" })).status, 400, "ban yourself");
+    assert.equal((await call("POST", `/admin/users/${ADMIN}/role`, ADMIN, { role: "user" })).status, 400, "demote yourself");
+    assert.equal((await call("DELETE", `/admin/users/${ADMIN}`, ADMIN)).status, 400, "delete yourself");
+    assert.equal((await call("POST", `/admin/users/${OTHER_ADMIN}/ban`, ADMIN, { reason: "spam" })).status, 409, "ban an admin");
+    assert.equal((await call("DELETE", `/admin/users/${OTHER_ADMIN}`, ADMIN)).status, 409, "delete an admin");
+    assert.equal((await call("POST", `/admin/users/${MEMBER}/ban`, ADMIN, { reason: "rude" })).status, 400, "only report reasons");
+    assert.equal((await call("POST", `/admin/users/${MEMBER}/role`, ADMIN, { role: "owner" })).status, 400, "only admin or user");
+    assert.equal((await call("GET", "/admin/users/not-an-id", ADMIN)).status, 404);
+  } finally {
+    User.findById = saved;
+  }
 });

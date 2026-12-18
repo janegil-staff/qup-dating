@@ -193,6 +193,11 @@ export const photoDecisionSchema = z
   .object({ userId: objectId, url: z.string().url().max(500), action: z.enum(["allow", "remove"]) })
   .strict();
 
+/** Admin → Users: ban someone, for one of the report reasons. */
+export const adminBanSchema = z.object({ reason: z.enum(REPORT_REASONS) }).strict();
+/** Admin → Users: make someone an admin, or a normal user again. */
+export const adminRoleSchema = z.object({ role: z.enum(["admin", "user"]) }).strict();
+
 /** Admin → Test data: add the test profiles (removing old ones first), or remove them. */
 export const seedActionSchema = z.object({ action: z.enum(["seed", "clear"]) }).strict();
 

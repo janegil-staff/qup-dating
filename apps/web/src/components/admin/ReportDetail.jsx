@@ -2,6 +2,7 @@
 "use client";
 /* eslint-disable @next/next/no-img-element */
 
+import Link from "next/link";
 import { useState } from "react";
 import { Card, Face, PersonName, ReasonChip } from "./bits";
 import { GENDERS, OUTCOMES, REASONS, ago, day, plural, when } from "./labels";
@@ -136,6 +137,9 @@ function PersonCard({ person, report, openAboutThem, busy, onUnban }) {
           <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
             <h1 className="text-2xl font-bold tracking-tight text-slate-900">{person.name}</h1>
             <span className="text-sm text-slate-500">{person.email}</span>
+            <Link href={`/admin/users/${person.id}`} className="text-sm font-medium text-slate-700 underline hover:text-slate-900">
+              Open in Users
+            </Link>
           </div>
           <p className="mt-1 text-sm text-slate-600">{facts.join(", ")}</p>
           {person.bio && <p className="mt-3 text-[15px] leading-relaxed text-slate-800">{person.bio}</p>}

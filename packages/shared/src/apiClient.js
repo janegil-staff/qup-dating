@@ -134,6 +134,12 @@ export function createApi({ baseUrl = "", getToken, timeoutMs = 20000 } = {}) {
     adminVerify: (userId, action, reason) => request("POST", `/admin/verifications/${userId}`, { action, reason }),
     adminPhotos: () => request("GET", "/admin/photos"),
     adminPhotoDecision: (userId, url, action) => request("POST", "/admin/photos", { userId, url, action }),
+    adminUsers: ({ q = "", filter = "all", page = 1 } = {}) =>
+      request("GET", `/admin/users?${new URLSearchParams({ q, filter, page: String(page) })}`),
+    adminUser: (id) => request("GET", `/admin/users/${id}`),
+    adminBan: (id, reason) => request("POST", `/admin/users/${id}/ban`, { reason }),
+    adminSetRole: (id, role) => request("POST", `/admin/users/${id}/role`, { role }),
+    adminDeleteUser: (id) => request("DELETE", `/admin/users/${id}`),
     adminSeed: () => request("GET", "/admin/seed"),
     adminSeedRun: (action) => request("POST", "/admin/seed", { action }),
   };
