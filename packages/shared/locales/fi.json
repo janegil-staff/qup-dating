@@ -178,7 +178,8 @@
     "callsOff": "Videopuhelut on poistettu käytöstä tässä keskustelussa.",
     "callLocked": "Voitte soittaa videopuhelun, kun olette molemmat kirjoittaneet jotain.",
     "callBusy": "Hän on toisessa puhelussa. Yritä hetken päästä uudelleen.",
-    "callOver": "Tämä puhelu on jo päättynyt."
+    "callOver": "Tämä puhelu on jo päättynyt.",
+    "tooMany": "Hidasta vähän ja yritä hetken päästä uudelleen."
   },
   "landing": {
     "subtitle": "Pyyhkäise, mätsää ja juttele lähelläsi olevien kanssa omalla kielelläsi.",

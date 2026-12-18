@@ -7,7 +7,7 @@ import { requireAuth } from "../middleware/auth.js";
 import { addPhoto, deletePhoto, orderPhotos, sign } from "../controllers/photoController.js";
 
 const router = Router();
-const uploads = rateLimit({ windowMs: 60 * 60 * 1000, limit: 60, message: { error: "errors.generic" } });
+const uploads = rateLimit({ windowMs: 60 * 60 * 1000, limit: 60, message: { error: "errors.tooMany" } });
 
 router.use(requireAuth);
 router.post("/sign", uploads, sign);

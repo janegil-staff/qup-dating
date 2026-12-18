@@ -178,7 +178,8 @@
     "callsOff": "Videopozivi su isključeni za ovaj chat.",
     "callLocked": "Videopoziv možete obaviti kad oboje nešto napišete.",
     "callBusy": "U drugom je pozivu. Pokušaj ponovno malo kasnije.",
-    "callOver": "Ovaj poziv je već završio."
+    "callOver": "Ovaj poziv je već završio.",
+    "tooMany": "Malo uspori i pokušaj ponovno za trenutak."
   },
   "landing": {
     "subtitle": "Listaj, spajaj se i dopisuj s ljudima u blizini, na svom jeziku.",

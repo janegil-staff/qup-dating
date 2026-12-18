@@ -178,7 +178,8 @@
     "callsOff": "Videohovory jsou v tomto chatu vypnuté.",
     "callLocked": "Videohovor půjde, až oba něco napíšete.",
     "callBusy": "Má jiný hovor. Zkuste to za chvíli.",
-    "callOver": "Tento hovor už skončil."
+    "callOver": "Tento hovor už skončil.",
+    "tooMany": "Trochu zpomalte a zkuste to za chvíli znovu."
   },
   "landing": {
     "subtitle": "Swipuj, matchuj a chatuj s lidmi poblíž, ve svém jazyce.",

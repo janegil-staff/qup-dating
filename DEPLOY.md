@@ -21,6 +21,7 @@ openssl rand -hex 32   # PROXY_SECRET (the same value on the API and the website
 ```
 
 Use **new** Cloudinary keys and a **new** MongoDB password for production, not the ones from your development `.env`.
+Any secret that has been in a screenshot, a chat or a commit counts as used: replace it, in development too.
 
 ## 1. Database: MongoDB Atlas
 
@@ -39,7 +40,10 @@ Use **new** Cloudinary keys and a **new** MongoDB password for production, not t
 4. DNS for qupda.com: a `CNAME` record `api.dating` → the app's `…ondigitalocean.app` address. App Platform then issues the certificate.
 5. Check: `https://api.dating.qupda.com/api/health` answers `{"ok":true}`. If the app won't start, the log lists the settings that are missing or unsafe.
 
-Keep `instance_count: 1`. Real-time chat and the rate limits live in the server's memory, so a second instance would split them.
+Keep `instance_count: 1`. Real-time chat, the rate limits and ringing video calls live in the server's memory, so a second instance would
+split them. When it needs more power, pick a bigger `instance_size_slug` instead.
+
+If the log says `WARNING: … seed (test) profiles are in the production database`, remove them at once (step 5).
 
 _On a Droplet instead:_ Node 22 + PM2 + nginx with Certbot. Use `npm ci --workspace=@qup-dating/api --omit=dev` and `npm start -w @qup-dating/api`. Have nginx forward websockets (`Upgrade`/`Connection` headers) and set the visitor's address in a header (`proxy_set_header X-Real-IP $remote_addr;`). Then use `CLIENT_IP_HEADER=x-real-ip`.
 
@@ -84,6 +88,17 @@ Without the key, Apple sign-in still works, but tokens aren't revoked when someo
 
 New people who come through Google or Apple are asked for their date of birth before the account is made (18+). An existing account with the same email is linked, but only when Google or Apple has confirmed that email.
 
+## 4c. Video calls: LiveKit
+
+1. cloud.livekit.io → create a project (a free one is enough to start) → Settings → Keys → **Create key**.
+2. Copy the three lines it shows (`LIVEKIT_URL`, `LIVEKIT_API_KEY`, `LIVEKIT_API_SECRET`) into the API's environment variables on
+   DigitalOcean straight away: the secret is shown only once. They go on the API only, never on Vercel or in `eas.json`.
+3. Without them the call button doesn't show; everything else works.
+4. Check: two people who have both written in a chat can call each other from the website and the app, the other side rings, and the
+   call ends up as a line in the chat ("Video call · 0:42").
+
+The app needs a build made after video calls were added (it contains LiveKit's native code). Expo Go and older builds hide the button.
+
 ## 5. First admin
 
 From your computer, against the production database:
@@ -92,7 +107,15 @@ From your computer, against the production database:
 MONGODB_URI="<production URI>" npm run admin -w apps/api -- you@qupda.com
 ```
 
-Sign up on the website with that email first. `npm run seed` refuses to run in production on purpose: the test accounts share one known password.
+Sign up on the website with that email first.
+
+**Never put seed data in production.** Seed profiles are invented people with one shared password. `npm run seed` refuses when
+`NODE_ENV=production`, and also when the database already has more than 25 real accounts. If some ever got there, remove them and
+their photos with:
+
+```bash
+MONGODB_URI="<production URI>" npm run seed:clear -w apps/api
+```
 
 ## 6. App: EAS
 
@@ -111,11 +134,16 @@ eas submit --platform android                    # Google Play (internal testing
 
 For App Review and Google Play:
 
-- Age rating 18+, and say in the review notes that it's a dating app.
+- Age rating 18+ (Apple: 17+, the highest), and say in the review notes that it's a dating app with video calls between matches.
 - Privacy policy URL: `https://dating.qupda.com/privacy`. Terms: `https://dating.qupda.com/terms`.
-- Account deletion is under Profile → Delete account. Report and block are on every profile and in every chat (guideline 1.2 for user content).
+- Account deletion is under Settings → Delete account (and at `https://dating.qupda.com/delete-account`). Report and block are on every
+  profile, in every chat and in video calls (guideline 1.2 for user content).
+- App Store privacy labels: name, email, birth date, photos, coarse location, messages, and audio/video for calls (not stored), all linked
+  to the account and used only for the app's own features. Camera and microphone are asked for when a call starts.
 - Give the reviewers a test account in the production database, with a photo and a match to chat with.
-- Google Play's Data safety form should match the privacy policy: name, email, birth date, photos, approximate location, messages; nothing sold, nothing used for ads.
+- Google Play's Data safety form should match the privacy policy: name, email, birth date, photos, approximate location, messages,
+  audio and video in calls (passed through, not stored); nothing sold, nothing used for ads.
+- Build `production` for the stores after `apply-video-calls.sh`, and test a call on a real phone before submitting.
 
 ## Settings at a glance
 
@@ -149,6 +177,12 @@ For App Review and Google Play:
 | `EXPO_PUBLIC_WEB_URL` |     |     | ✓   | set in `eas.json`                                            |
 
 ## Before the public launch
+
+- [ ] Production secrets are new (not the development ones) and none has been in a screenshot or a commit
+- [ ] No seed profiles in the production database (the API's start log warns if there are)
+- [ ] `https://api.dating.qupda.com/api/health` answers, and the website signs up, chats and calls against it
+- [ ] Google sign-in: production origin on the Web client, and an Android client with the Play signing SHA-1
+- [ ] Sign in with Apple key on the API (`APPLE_KEY_ID`, `APPLE_PRIVATE_KEY`), so deleted accounts are revoked
 
 - [ ] Company details and contact email in `apps/web/src/lib/legal.js`
 - [ ] Data processing agreements with MongoDB, DigitalOcean, Vercel, Cloudinary, Resend, KLIPY and LiveKit

@@ -18,6 +18,8 @@ services:
     run_command: npm start -w @qup-dating/api
     http_port: 8080
     # Keep this at 1: real-time chat rooms and rate limits live in the server's memory
+    # Keep this at 1: live chat (socket.io), the rate limits and ringing calls are kept in the API's memory.
+    # More instances would need a shared store (Redis) first; scale up with a bigger instance_size_slug instead.
     instance_count: 1
     instance_size_slug: apps-s-1vcpu-1gb
     health_check:

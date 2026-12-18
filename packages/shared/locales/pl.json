@@ -178,7 +178,8 @@
     "callsOff": "Rozmowy wideo są wyłączone w tym czacie.",
     "callLocked": "Możecie zadzwonić przez wideo, gdy oboje coś napiszecie.",
     "callBusy": "Ta osoba ma inną rozmowę. Spróbuj za chwilę.",
-    "callOver": "Ta rozmowa już się zakończyła."
+    "callOver": "Ta rozmowa już się zakończyła.",
+    "tooMany": "Zwolnij trochę i spróbuj ponownie za chwilę."
   },
   "landing": {
     "subtitle": "Przesuwaj, dopasowuj się i rozmawiaj z ludźmi w pobliżu, w swoim języku.",

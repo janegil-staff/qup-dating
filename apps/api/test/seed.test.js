@@ -258,3 +258,11 @@ test("seed profiles are filled in: prompts, interests, goal and basics that pass
   assert.ok(new Set(data.users.slice(1).map((u) => u.goal)).size >= 4, "a mix of goals");
   assert.deepEqual(data.users[0].prompts ?? [], [], "the test account starts empty, so the editor has something to show");
 });
+
+test("seeding refuses a database with real accounts (it looks like production)", async () => {
+  const { refuseWithRealUsers } = await import("../scripts/seedGuard.js");
+  const users = (n) => ({ countDocuments: async (q) => (assert.deepEqual(q, { seed: { $ne: true } }), n) });
+  await refuseWithRealUsers(users(3), { force: false });
+  await assert.rejects(refuseWithRealUsers(users(26), { force: false }), /looks like production/);
+  await refuseWithRealUsers(users(500), { force: true });
+});

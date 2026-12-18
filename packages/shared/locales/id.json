@@ -178,7 +178,8 @@
     "callsOff": "Panggilan video dimatikan untuk chat ini.",
     "callLocked": "Kalian bisa panggilan video setelah sama-sama menulis sesuatu.",
     "callBusy": "Dia sedang di panggilan lain. Coba lagi sebentar lagi.",
-    "callOver": "Panggilan ini sudah berakhir."
+    "callOver": "Panggilan ini sudah berakhir.",
+    "tooMany": "Pelan-pelan dulu, lalu coba lagi sebentar lagi."
   },
   "landing": {
     "subtitle": "Geser, temukan kecocokan, dan mengobrol dengan orang di dekatmu, dalam bahasamu sendiri.",

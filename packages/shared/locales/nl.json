@@ -178,7 +178,8 @@
     "callsOff": "Videobellen staat uit voor deze chat.",
     "callLocked": "Jullie kunnen videobellen zodra jullie allebei iets hebben geschreven.",
     "callBusy": "Diegene zit in een ander gesprek. Probeer het zo nog eens.",
-    "callOver": "Dit gesprek is al beëindigd."
+    "callOver": "Dit gesprek is al beëindigd.",
+    "tooMany": "Rustig aan, en probeer het zo opnieuw."
   },
   "landing": {
     "subtitle": "Swipe, match en chat met mensen in de buurt, in je eigen taal.",

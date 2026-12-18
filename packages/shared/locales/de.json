@@ -178,7 +178,8 @@
     "callsOff": "Videoanrufe sind für diesen Chat ausgeschaltet.",
     "callLocked": "Ihr könnt per Video telefonieren, sobald ihr beide etwas geschrieben habt.",
     "callBusy": "Die Person ist gerade in einem anderen Anruf. Versuch es gleich noch mal.",
-    "callOver": "Dieser Anruf ist bereits beendet."
+    "callOver": "Dieser Anruf ist bereits beendet.",
+    "tooMany": "Mach mal kurz langsamer und versuch es gleich noch einmal."
   },
   "landing": {
     "subtitle": "Swipe, matche und chatte mit Menschen in deiner Nähe, in deiner eigenen Sprache.",

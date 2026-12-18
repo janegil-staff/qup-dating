@@ -60,6 +60,11 @@ const sections = [
             matches, your messages (text, photos and GIFs) and reactions, when you read them, and when you were last active.
           </li>
           <li>
+            <strong>Video calls:</strong> who called whom, when, how long the call lasted, and whether it was answered, missed or declined (this also
+            shows as a line in your chat). The picture and sound go through LiveKit while you talk and are never recorded or stored, by us or by LiveKit.
+            You can turn video calls off in Settings.
+          </li>
+          <li>
             <strong>Verification:</strong> if you ask to have your profile verified, the selfie you send, the pose we asked for, and the outcome:
             approved, or the reason it wasn&apos;t, with the time and the moderator who decided. We delete the selfie as soon as it has been reviewed.
           </li>
@@ -172,6 +177,10 @@ const sections = [
             back to your account (not your name, email or account ID) go to KLIPY through our server. The GIFs themselves load from KLIPY, so KLIPY sees your device&apos;s IP address when one is shown.
           </li>
           <li>Resend: sends emails, such as password reset links.</li>
+          <li>
+            LiveKit: carries the picture and sound of video calls between the two of you, without recording them. LiveKit sees the IP addresses of the
+            devices in the call.
+          </li>
           <li>Expo, Apple and Google: deliver push notifications to your phone.</li>
           <li>Google and Apple: sign you in, if you choose &quot;Continue with Google&quot; or &quot;Sign in with Apple&quot;.</li>
         </ul>

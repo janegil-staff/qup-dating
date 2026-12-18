@@ -178,7 +178,8 @@
     "callsOff": "A videohívás ki van kapcsolva ebben a csevegésben.",
     "callLocked": "Akkor hívhatjátok egymást videón, ha már mindketten írtatok valamit.",
     "callBusy": "Épp másik hívásban van. Próbáld újra kicsit később.",
-    "callOver": "Ez a hívás már véget ért."
+    "callOver": "Ez a hívás már véget ért.",
+    "tooMany": "Lassíts egy kicsit, és próbáld újra kicsit később."
   },
   "landing": {
     "subtitle": "Lapozz, találj párt és csevegj a közeledben lévőkkel, a saját nyelveden.",

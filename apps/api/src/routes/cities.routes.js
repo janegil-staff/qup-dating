@@ -5,7 +5,7 @@ import { requireAuth } from "../middleware/auth.js";
 import { search } from "../controllers/cityController.js";
 
 const router = Router();
-const typing = rateLimit({ windowMs: 60 * 1000, limit: 120, message: { error: "errors.generic" } });
+const typing = rateLimit({ windowMs: 60 * 1000, limit: 120, message: { error: "errors.tooMany" } });
 
 router.get("/", requireAuth, typing, search);
 

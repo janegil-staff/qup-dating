@@ -178,7 +178,8 @@
     "callsOff": "Videoopkald er slået fra for denne chat.",
     "callLocked": "I kan videoringe, når I begge har skrevet noget.",
     "callBusy": "De er i et andet opkald. Prøv igen om lidt.",
-    "callOver": "Dette opkald er allerede afsluttet."
+    "callOver": "Dette opkald er allerede afsluttet.",
+    "tooMany": "Tag den lidt med ro, og prøv igen om lidt."
   },
   "landing": {
     "subtitle": "Swipe, match og chat med folk i nærheden, på dit eget sprog.",

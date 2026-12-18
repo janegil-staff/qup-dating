@@ -178,7 +178,8 @@
     "callsOff": "Šiame pokalbyje vaizdo skambučiai išjungti.",
     "callLocked": "Vaizdo skambutis bus galimas, kai abu ką nors parašysite.",
     "callBusy": "Jis kalba kitu skambučiu. Pabandyk šiek tiek vėliau.",
-    "callOver": "Šis skambutis jau baigėsi."
+    "callOver": "Šis skambutis jau baigėsi.",
+    "tooMany": "Šiek tiek sulėtink ir po akimirkos bandyk dar kartą."
   },
   "landing": {
     "subtitle": "Brauk, rask porą ir kalbėkis su žmonėmis netoliese savo kalba.",

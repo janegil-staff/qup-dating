@@ -178,7 +178,8 @@
     "callsOff": "Bu sohbette görüntülü arama kapalı.",
     "callLocked": "İkiniz de bir şey yazdıktan sonra görüntülü arama yapabilirsiniz.",
     "callBusy": "Başka bir aramada. Biraz sonra tekrar dene.",
-    "callOver": "Bu arama zaten bitti."
+    "callOver": "Bu arama zaten bitti.",
+    "tooMany": "Biraz yavaşla ve birazdan tekrar dene."
   },
   "landing": {
     "subtitle": "Yakınındaki insanlarla kendi dilinde kaydır, eşleş ve sohbet et.",

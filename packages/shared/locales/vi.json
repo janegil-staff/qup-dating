@@ -178,7 +178,8 @@
     "callsOff": "Gọi video đã tắt trong cuộc trò chuyện này.",
     "callLocked": "Hai bạn có thể gọi video sau khi cả hai đã nhắn gì đó.",
     "callBusy": "Người đó đang trong cuộc gọi khác. Thử lại sau chút nữa.",
-    "callOver": "Cuộc gọi này đã kết thúc."
+    "callOver": "Cuộc gọi này đã kết thúc.",
+    "tooMany": "Chậm lại một chút rồi thử lại sau giây lát."
   },
   "landing": {
     "subtitle": "Vuốt, tương hợp và trò chuyện với những người ở gần, bằng ngôn ngữ của bạn.",

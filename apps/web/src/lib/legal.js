@@ -6,5 +6,5 @@ export const LEGAL = {
   city: "Oslo",
   country: "Norway",
   email: "privacy@qupda.com", // for privacy requests, appeals and questions
-  updated: "17 December 2026",
+  updated: "18 December 2026",
 };

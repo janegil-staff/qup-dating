@@ -7,8 +7,8 @@ import { requireAuth, requireSession } from "../middleware/auth.js";
 import { changeEmail, changePassword, confirmEmailChange, deleteAccount, downloadData, emailData, setPaused, updateSettings } from "../controllers/accountController.js";
 
 const router = Router();
-const limiter = rateLimit({ windowMs: 15 * 60 * 1000, limit: 10, message: { error: "errors.generic" } }); // password guessing
-const emailLimiter = rateLimit({ windowMs: 60 * 60 * 1000, limit: 5, message: { error: "errors.generic" } }); // no inbox flooding
+const limiter = rateLimit({ windowMs: 15 * 60 * 1000, limit: 10, message: { error: "errors.tooMany" } }); // password guessing
+const emailLimiter = rateLimit({ windowMs: 60 * 60 * 1000, limit: 5, message: { error: "errors.tooMany" } }); // no inbox flooding
 
 router.delete("/", limiter, requireSession, validate(deleteAccountSchema), deleteAccount);
 router.post("/password", limiter, requireAuth, validate(changePasswordSchema), changePassword);

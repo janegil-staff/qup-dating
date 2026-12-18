@@ -178,7 +178,8 @@
     "callsOff": "Videosamtal är avstängda för den här chatten.",
     "callLocked": "Ni kan videoringa när ni båda har skrivit något.",
     "callBusy": "De är i ett annat samtal. Försök igen om en stund.",
-    "callOver": "Det här samtalet har redan avslutats."
+    "callOver": "Det här samtalet har redan avslutats.",
+    "tooMany": "Ta det lite lugnt och försök igen om en stund."
   },
   "landing": {
     "subtitle": "Svep, matcha och chatta med folk i närheten, på ditt eget språk.",

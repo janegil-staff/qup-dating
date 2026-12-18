@@ -7,7 +7,7 @@ import { requireAuth } from "../middleware/auth.js";
 import { start, submit } from "../controllers/verificationController.js";
 
 const router = Router();
-const attempts = rateLimit({ windowMs: 60 * 60 * 1000, limit: 10, message: { error: "errors.generic" } });
+const attempts = rateLimit({ windowMs: 60 * 60 * 1000, limit: 10, message: { error: "errors.tooMany" } });
 
 router.use(requireAuth);
 router.post("/start", attempts, start);

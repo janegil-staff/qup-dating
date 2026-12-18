@@ -178,7 +178,8 @@
     "callsOff": "Apelurile video sunt dezactivate pentru acest chat.",
     "callLocked": "Vă puteți suna video după ce ați scris amândoi ceva.",
     "callBusy": "Este în alt apel. Încearcă din nou puțin mai târziu.",
-    "callOver": "Acest apel s-a încheiat deja."
+    "callOver": "Acest apel s-a încheiat deja.",
+    "tooMany": "Mai încet puțin și încearcă din nou peste câteva momente."
   },
   "landing": {
     "subtitle": "Glisează, potrivește-te și conversează cu oameni din apropiere, în limba ta.",

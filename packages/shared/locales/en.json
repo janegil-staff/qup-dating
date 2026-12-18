@@ -178,7 +178,8 @@
     "callsOff": "Video calls are turned off for this chat.",
     "callLocked": "You can video call once you've both written something.",
     "callBusy": "They're in another call. Try again in a bit.",
-    "callOver": "This call has already ended."
+    "callOver": "This call has already ended.",
+    "tooMany": "Slow down a little, and try again in a moment."
   },
   "landing": {
     "subtitle": "Swipe, match and chat with people near you, in your own language.",

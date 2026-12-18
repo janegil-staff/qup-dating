@@ -7,8 +7,8 @@ import { requireSession } from "../middleware/auth.js";
 import { forgotPassword, login, logout, me, register, resendCode, resetPassword, social, socialComplete, verifyEmail } from "../controllers/authController.js";
 
 const router = Router();
-const limiter = rateLimit({ windowMs: 15 * 60 * 1000, limit: 20, message: { error: "errors.generic" } });
-const emailLimiter = rateLimit({ windowMs: 60 * 60 * 1000, limit: 5, message: { error: "errors.generic" } }); // no inbox flooding
+const limiter = rateLimit({ windowMs: 15 * 60 * 1000, limit: 20, message: { error: "errors.tooMany" } });
+const emailLimiter = rateLimit({ windowMs: 60 * 60 * 1000, limit: 5, message: { error: "errors.tooMany" } }); // no inbox flooding
 
 router.post("/register", limiter, validate(registerSchema), register);
 router.post("/login", limiter, validate(loginSchema), login);

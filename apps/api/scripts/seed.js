@@ -2,7 +2,7 @@
 // npm run seed — removes old seed data, then adds test profiles around Oslo and a test account.
 // Every person gets their own photo from scripts/seed-photos/{women,men,nonbinary}, uploaded to
 // Cloudinary (folder qup-dating/seed). The number of profiles follows the number of photos.
-import { refuseInProduction } from "./seedGuard.js";
+import { refuseInProduction, refuseWithRealUsers } from "./seedGuard.js";
 refuseInProduction();
 
 const bcrypt = (await import("bcryptjs")).default;
@@ -37,6 +37,8 @@ if (counts.woman + counts.man + counts.nonbinary === 0) {
 
 await connectDb();
 try {
+  await refuseWithRealUsers(User); // never invented people in the live database
+
   // A real (non-seed) account with the test email would clash
   if (await User.exists({ email: TEST_EMAIL, seed: { $ne: true } })) {
     throw new Error(`${TEST_EMAIL} already exists as a real account. Delete it or change TEST_EMAIL in src/lib/seedData.js.`);

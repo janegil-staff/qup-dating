@@ -5,7 +5,7 @@ import { requireAuth } from "../middleware/auth.js";
 import { searchGifs } from "../controllers/gifController.js";
 
 const router = Router();
-const limiter = rateLimit({ windowMs: 60 * 1000, limit: 60, message: { error: "errors.generic" } });
+const limiter = rateLimit({ windowMs: 60 * 1000, limit: 60, message: { error: "errors.tooMany" } });
 
 router.get("/", limiter, requireAuth, searchGifs);
 

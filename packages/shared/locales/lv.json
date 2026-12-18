@@ -178,7 +178,8 @@
     "callsOff": "Videozvani šajā tērzēšanā ir izslēgti.",
     "callLocked": "Videozvanu varēsiet veikt, kad abi būsiet kaut ko uzrakstījuši.",
     "callBusy": "Viņš ir citā zvanā. Mēģini vēlreiz pēc brīža.",
-    "callOver": "Šis zvans jau ir beidzies."
+    "callOver": "Šis zvans jau ir beidzies.",
+    "tooMany": "Mazliet lēnāk, un mēģini vēlreiz pēc brīža."
   },
   "landing": {
     "subtitle": "Velc, atrodi sakritības un tērzē ar cilvēkiem tuvumā savā valodā.",

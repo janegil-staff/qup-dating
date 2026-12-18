@@ -178,7 +178,8 @@
     "callsOff": "Las videollamadas están desactivadas en este chat.",
     "callLocked": "Podréis haceros una videollamada cuando los dos hayáis escrito algo.",
     "callBusy": "Está en otra llamada. Inténtalo de nuevo en un rato.",
-    "callOver": "Esta llamada ya ha terminado."
+    "callOver": "Esta llamada ya ha terminado.",
+    "tooMany": "Ve un poco más despacio e inténtalo de nuevo en un momento."
   },
   "landing": {
     "subtitle": "Desliza, haz match y chatea con gente cerca de ti, en tu propio idioma.",

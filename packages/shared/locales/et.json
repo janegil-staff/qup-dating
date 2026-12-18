@@ -178,7 +178,8 @@
     "callsOff": "Videokõned on selles vestluses välja lülitatud.",
     "callLocked": "Videokõne saab teha, kui olete mõlemad midagi kirjutanud.",
     "callBusy": "Ta on teises kõnes. Proovi veidi hiljem uuesti.",
-    "callOver": "See kõne on juba lõppenud."
+    "callOver": "See kõne on juba lõppenud.",
+    "tooMany": "Võta veidi rahulikumalt ja proovi hetke pärast uuesti."
   },
   "landing": {
     "subtitle": "Libista, leia sobivusi ja vestle lähedal olevate inimestega oma keeles.",
