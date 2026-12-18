@@ -165,7 +165,8 @@
     "offline": "Can't reach Qup Dating. Check your connection and try again.",
     "codeWrong": "That code isn't right. Check the email and try again.",
     "codeExpired": "That code has expired. Send a new one.",
-    "sameEmail": "That's already your email address."
+    "sameEmail": "That's already your email address.",
+    "chooseGender": "Choose your gender."
   },
   "landing": {
     "subtitle": "Swipe, match and chat with people near you, in your own language.",

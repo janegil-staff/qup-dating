@@ -77,12 +77,14 @@ test("the sign-up token carries who Google/Apple vouched for, and only that", ()
   assert.equal(readSignupToken(withApple).appleToken, "sealed.token.value");
 });
 
-test("finishing sign-up needs a name and an 18+ birth date", () => {
-  const base = { signupToken: "x".repeat(40), name: "Kari" };
+test("finishing sign-up needs a name, a gender and an 18+ birth date", () => {
+  const base = { signupToken: "x".repeat(40), name: "Kari", gender: "woman" };
   assert.equal(socialCompleteSchema.safeParse({ ...base, birthDate: "1990-05-01" }).success, true);
   const young = socialCompleteSchema.safeParse({ ...base, birthDate: "2015-05-01" });
   assert.equal(young.success, false);
   assert.equal(young.error.issues[0].message, "errors.mustBe18");
+  const { gender, ...noGender } = base;
+  assert.equal(socialCompleteSchema.safeParse({ ...noGender, birthDate: "1990-05-01" }).error.issues[0].message, "errors.chooseGender");
   assert.equal(socialSchema.safeParse({ provider: "facebook", idToken: "x".repeat(40) }).success, false);
 });
 

@@ -5,7 +5,8 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { errorKey, withSlots } from "@qup-dating/shared/i18n";
-import { useI18n } from "@/lib/i18n-client";
+import { GENDERS } from "@qup-dating/shared/schemas";
+import { useI18n, useT } from "@/lib/i18n-client";
 import { api } from "@/lib/api";
 import {
   AlertIcon,
@@ -27,6 +28,7 @@ export function AuthForm({ mode }) {
     email: "",
     password: "",
     birthDate: "",
+    gender: "",
   });
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState("");
@@ -59,7 +61,7 @@ export function AuthForm({ mode }) {
     setBusy(true);
     setError("");
     try {
-      if (signUp) await api.register({ ...form, locale });
+      if (signUp) await api.register({ ...form, gender: form.gender || undefined, locale });
       else await api.login({ email: form.email, password: form.password });
       router.push("/discover");
     } catch (err) {
@@ -138,11 +140,14 @@ export function AuthForm({ mode }) {
         </p>
       )}
       {signUp && (
-        <BirthDatePicker
-          label={t("auth.birthDate")}
-          value={form.birthDate}
-          onChange={(birthDate) => setForm((f) => ({ ...f, birthDate }))}
-        />
+        <>
+          <BirthDatePicker
+            label={t("auth.birthDate")}
+            value={form.birthDate}
+            onChange={(birthDate) => setForm((f) => ({ ...f, birthDate }))}
+          />
+          <GenderPicker value={form.gender} onChange={(gender) => setForm((f) => ({ ...f, gender }))} />
+        </>
       )}
 
       {error && <FormError>{error}</FormError>}
@@ -168,6 +173,7 @@ function FinishSignup({ start, onDone, onBack }) {
   const { t, locale } = useI18n();
   const [name, setName] = useState(start.name ?? "");
   const [birthDate, setBirthDate] = useState("");
+  const [gender, setGender] = useState("");
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
 
@@ -180,6 +186,7 @@ function FinishSignup({ start, onDone, onBack }) {
         signupToken: start.signupToken,
         name,
         birthDate,
+        gender: gender || undefined,
         locale,
       });
       onDone();
@@ -206,6 +213,7 @@ function FinishSignup({ start, onDone, onBack }) {
         />
       </Field>
       <BirthDatePicker label={t("auth.birthDate")} value={birthDate} onChange={setBirthDate} />
+      <GenderPicker value={gender} onChange={setGender} />
       {error && <FormError>{error}</FormError>}
       <Agreement t={t} />
       <SubmitButton disabled={busy}>{t("auth.finish")}</SubmitButton>
@@ -292,5 +300,31 @@ export function Field({ icon: Icon, label, hint, after, children }) {
         {after}
       </span>
     </label>
+  );
+}
+
+/** "I am": woman, man or non-binary. "Show me" starts from the answer (changeable in settings). */
+function GenderPicker({ value, onChange }) {
+  const t = useT();
+  return (
+    <fieldset>
+      <legend className="mb-1.5 ms-1 text-sm font-medium text-muted">{t("profile.gender")}</legend>
+      <div role="radiogroup" className="grid grid-cols-3 gap-2">
+        {GENDERS.map((g) => (
+          <button
+            key={g}
+            type="button"
+            role="radio"
+            aria-checked={value === g}
+            onClick={() => onChange(g)}
+            className={`rounded-2xl border px-2 py-3.5 font-semibold transition focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-rose/20 ${
+              value === g ? "border-rose bg-rose text-white" : "border-line bg-surface text-ink hover:border-rose/50"
+            }`}
+          >
+            {t(`gender.${g}`)}
+          </button>
+        ))}
+      </div>
+    </fieldset>
   );
 }

@@ -165,7 +165,8 @@
     "offline": "Nu se poate accesa Qup Dating. Verifică conexiunea și încearcă din nou.",
     "codeWrong": "Codul nu este corect. Verifică e-mailul și încearcă din nou.",
     "codeExpired": "Codul a expirat. Cere unul nou.",
-    "sameEmail": "Aceasta este deja adresa ta de e-mail."
+    "sameEmail": "Aceasta este deja adresa ta de e-mail.",
+    "chooseGender": "Alege-ți genul."
   },
   "landing": {
     "subtitle": "Glisează, potrivește-te și conversează cu oameni din apropiere, în limba ta.",

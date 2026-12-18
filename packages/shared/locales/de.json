@@ -165,7 +165,8 @@
     "offline": "Qup Dating ist nicht erreichbar. Prüfe deine Verbindung und versuche es erneut.",
     "codeWrong": "Der Code stimmt nicht. Prüfe die E-Mail und versuch es noch einmal.",
     "codeExpired": "Der Code ist abgelaufen. Fordere einen neuen an.",
-    "sameEmail": "Das ist schon deine E-Mail-Adresse."
+    "sameEmail": "Das ist schon deine E-Mail-Adresse.",
+    "chooseGender": "Wähle dein Geschlecht."
   },
   "landing": {
     "subtitle": "Swipe, matche und chatte mit Menschen in deiner Nähe, in deiner eigenen Sprache.",

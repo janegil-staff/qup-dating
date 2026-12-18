@@ -165,7 +165,8 @@
     "offline": "Nije moguće spojiti se na Qup Dating. Provjeri vezu i pokušaj ponovno.",
     "codeWrong": "Kod nije točan. Provjeri e-poštu i pokušaj ponovno.",
     "codeExpired": "Kod je istekao. Zatraži novi.",
-    "sameEmail": "To je već tvoja adresa e-pošte."
+    "sameEmail": "To je već tvoja adresa e-pošte.",
+    "chooseGender": "Odaberi svoj spol."
   },
   "landing": {
     "subtitle": "Listaj, spajaj se i dopisuj s ljudima u blizini, na svom jeziku.",

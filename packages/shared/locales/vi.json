@@ -165,7 +165,8 @@
     "offline": "Không thể kết nối với Qup Dating. Hãy kiểm tra kết nối và thử lại.",
     "codeWrong": "Mã không đúng. Hãy kiểm tra email và thử lại.",
     "codeExpired": "Mã đã hết hạn. Hãy yêu cầu mã mới.",
-    "sameEmail": "Đó đã là email của bạn."
+    "sameEmail": "Đó đã là email của bạn.",
+    "chooseGender": "Chọn giới tính của bạn."
   },
   "landing": {
     "subtitle": "Vuốt, tương hợp và trò chuyện với những người ở gần, bằng ngôn ngữ của bạn.",

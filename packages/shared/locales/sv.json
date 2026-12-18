@@ -165,7 +165,8 @@
     "offline": "Når inte Qup Dating. Kontrollera anslutningen och försök igen.",
     "codeWrong": "Koden stämmer inte. Kolla e-posten och försök igen.",
     "codeExpired": "Koden har gått ut. Skicka en ny.",
-    "sameEmail": "Det är redan din e-postadress."
+    "sameEmail": "Det är redan din e-postadress.",
+    "chooseGender": "Välj ditt kön."
   },
   "landing": {
     "subtitle": "Svep, matcha och chatta med folk i närheten, på ditt eget språk.",

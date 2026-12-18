@@ -165,7 +165,8 @@
     "offline": "Qup Dating'e ulaşılamıyor. Bağlantını kontrol edip tekrar dene.",
     "codeWrong": "Kod doğru değil. E-postayı kontrol edip tekrar dene.",
     "codeExpired": "Kodun süresi doldu. Yeni bir kod iste.",
-    "sameEmail": "Bu zaten senin e-posta adresin."
+    "sameEmail": "Bu zaten senin e-posta adresin.",
+    "chooseGender": "Cinsiyetini seç."
   },
   "landing": {
     "subtitle": "Yakınındaki insanlarla kendi dilinde kaydır, eşleş ve sohbet et.",

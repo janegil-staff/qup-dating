@@ -7,6 +7,11 @@ import { GOAL_KEYS, HEIGHT_MAX, HEIGHT_MIN, INTEREST_KEYS, MAX_INTERESTS, MAX_LA
 
 export const MIN_AGE = 18;
 export const GENDERS = ["woman", "man", "nonbinary"];
+
+/** "Show me" for a new account, from "I am": women see men, men see women, non-binary people see everyone.
+ *  Only a starting point: it can be changed in settings any time. */
+export const defaultInterestedIn = (gender) => (gender === "woman" ? ["man"] : gender === "man" ? ["woman"] : [...GENDERS]);
+const gender = z.enum(GENDERS, { error: "errors.chooseGender" });
 export const REPORT_REASONS = ["spam", "fake", "harassment", "underage", "other"];
 export const REPORT_STATUSES = ["open", "dismissed", "actioned"];
 /** What an admin does with a report: no rule broken, remove all their photos, or ban the account. */
@@ -39,6 +44,7 @@ export const registerSchema = z.object({
   email,
   password: newPassword,
   birthDate: birthDateSchema,
+  gender,
   locale: z.enum(LOCALE_CODES).default("en"),
 });
 
@@ -60,6 +66,7 @@ export const socialCompleteSchema = z.object({
   signupToken: z.string().min(20, "errors.signupExpired").max(2000, "errors.signupExpired"),
   name,
   birthDate: birthDateSchema,
+  gender,
   locale: z.enum(LOCALE_CODES).default("en"),
 });
 

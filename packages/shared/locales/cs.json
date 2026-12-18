@@ -165,7 +165,8 @@
     "offline": "Nelze se spojit s Qup Dating. Zkontrolujte připojení a zkuste to znovu.",
     "codeWrong": "Kód není správný. Zkontrolujte e-mail a zkuste to znovu.",
     "codeExpired": "Platnost kódu vypršela. Pošlete si nový.",
-    "sameEmail": "To už je váš e-mail."
+    "sameEmail": "To už je váš e-mail.",
+    "chooseGender": "Vyberte své pohlaví."
   },
   "landing": {
     "subtitle": "Swipuj, matchuj a chatuj s lidmi poblíž, ve svém jazyce.",

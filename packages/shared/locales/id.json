@@ -165,7 +165,8 @@
     "offline": "Tidak dapat terhubung ke Qup Dating. Periksa koneksimu dan coba lagi.",
     "codeWrong": "Kode itu salah. Cek email lalu coba lagi.",
     "codeExpired": "Kode sudah kedaluwarsa. Minta kode baru.",
-    "sameEmail": "Itu sudah alamat emailmu."
+    "sameEmail": "Itu sudah alamat emailmu.",
+    "chooseGender": "Pilih gendermu."
   },
   "landing": {
     "subtitle": "Geser, temukan kecocokan, dan mengobrol dengan orang di dekatmu, dalam bahasamu sendiri.",

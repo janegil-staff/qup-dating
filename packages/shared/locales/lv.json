@@ -165,7 +165,8 @@
     "offline": "Nevar sazināties ar Qup Dating. Pārbaudi savienojumu un mēģini vēlreiz.",
     "codeWrong": "Kods nav pareizs. Pārbaudi e-pastu un mēģini vēlreiz.",
     "codeExpired": "Koda derīgums ir beidzies. Pieprasi jaunu.",
-    "sameEmail": "Tā jau ir tava e-pasta adrese."
+    "sameEmail": "Tā jau ir tava e-pasta adrese.",
+    "chooseGender": "Izvēlies savu dzimumu."
   },
   "landing": {
     "subtitle": "Velc, atrodi sakritības un tērzē ar cilvēkiem tuvumā savā valodā.",

@@ -2,6 +2,7 @@
 import bcrypt from "bcryptjs";
 import { User } from "../models/User.js";
 import { HttpError } from "../lib/HttpError.js";
+import { defaultInterestedIn } from "@qup-dating/shared/schemas";
 import { privateProfile } from "../lib/serialize.js";
 import { SESSION_COOKIE, readSignupToken, sessionCookieOptions, signSignupToken, signToken } from "../lib/token.js";
 import { SOCIAL_PROVIDERS, verifyIdToken } from "../lib/socialAuth.js";
@@ -21,14 +22,23 @@ function signIn(res, user, status = 200) {
 
 // POST /api/auth/register
 export async function register(req, res) {
-  const { name, email, password, birthDate, locale } = req.body;
+  const { name, email, password, birthDate, gender, locale } = req.body;
   if (await User.exists({ email })) throw new HttpError(409, "errors.emailTaken");
 
   const passwordHash = await bcrypt.hash(password, 12);
   let user;
   try {
     // The email isn't confirmed until they type the code we email (optional, earns a badge; see verifyEmail)
-    user = await User.create({ name, email, passwordHash, birthDate: new Date(`${birthDate}T00:00:00Z`), locale, emailVerified: false });
+    user = await User.create({
+      name,
+      email,
+      passwordHash,
+      birthDate: new Date(`${birthDate}T00:00:00Z`),
+      gender,
+      interestedIn: defaultInterestedIn(gender), // changeable in settings
+      locale,
+      emailVerified: false,
+    });
   } catch (err) {
     if (err?.code === 11000) throw new HttpError(409, "errors.emailTaken");
     throw err;
@@ -184,12 +194,14 @@ export async function socialComplete(req, res) {
   }
   if (await User.exists({ email: claims.email })) throw new HttpError(409, "errors.emailTaken");
 
-  const { name, birthDate, locale } = req.body;
+  const { name, birthDate, gender, locale } = req.body;
   try {
     const user = await User.create({
       name,
       email: claims.email,
       birthDate: new Date(`${birthDate}T00:00:00Z`),
+      gender,
+      interestedIn: defaultInterestedIn(gender), // changeable in settings
       locale,
       passwordSet: false,
       [field]: claims.sub,

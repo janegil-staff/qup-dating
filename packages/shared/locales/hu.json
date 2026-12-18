@@ -165,7 +165,8 @@
     "offline": "Nem érhető el a Qup Dating. Ellenőrizd a kapcsolatot, és próbáld újra.",
     "codeWrong": "A kód nem jó. Nézd meg az e-mailt, és próbáld újra.",
     "codeExpired": "A kód lejárt. Kérj újat.",
-    "sameEmail": "Ez már a te e-mail-címed."
+    "sameEmail": "Ez már a te e-mail-címed.",
+    "chooseGender": "Válaszd ki a nemed."
   },
   "landing": {
     "subtitle": "Lapozz, találj párt és csevegj a közeledben lévőkkel, a saját nyelveden.",

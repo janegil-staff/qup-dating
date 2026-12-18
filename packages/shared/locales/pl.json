@@ -165,7 +165,8 @@
     "offline": "Nie można połączyć się z Qup Dating. Sprawdź połączenie i spróbuj ponownie.",
     "codeWrong": "Ten kod jest nieprawidłowy. Sprawdź e-mail i spróbuj ponownie.",
     "codeExpired": "Ten kod wygasł. Wyślij nowy.",
-    "sameEmail": "To już jest twój adres e-mail."
+    "sameEmail": "To już jest twój adres e-mail.",
+    "chooseGender": "Wybierz swoją płeć."
   },
   "landing": {
     "subtitle": "Przesuwaj, dopasowuj się i rozmawiaj z ludźmi w pobliżu, w swoim języku.",

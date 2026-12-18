@@ -165,7 +165,8 @@
     "offline": "Qup Datingiin ei saada yhteyttä. Tarkista yhteys ja yritä uudelleen.",
     "codeWrong": "Koodi on väärä. Tarkista sähköposti ja yritä uudelleen.",
     "codeExpired": "Koodi on vanhentunut. Lähetä uusi.",
-    "sameEmail": "Tämä on jo sähköpostiosoitteesi."
+    "sameEmail": "Tämä on jo sähköpostiosoitteesi.",
+    "chooseGender": "Valitse sukupuolesi."
   },
   "landing": {
     "subtitle": "Pyyhkäise, mätsää ja juttele lähelläsi olevien kanssa omalla kielelläsi.",

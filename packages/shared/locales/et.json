@@ -165,7 +165,8 @@
     "offline": "Qup Datingiga ei saa ühendust. Kontrolli ühendust ja proovi uuesti.",
     "codeWrong": "Kood ei ole õige. Kontrolli e-kirja ja proovi uuesti.",
     "codeExpired": "Kood on aegunud. Telli uus.",
-    "sameEmail": "See on juba sinu e-posti aadress."
+    "sameEmail": "See on juba sinu e-posti aadress.",
+    "chooseGender": "Vali oma sugu."
   },
   "landing": {
     "subtitle": "Libista, leia sobivusi ja vestle lähedal olevate inimestega oma keeles.",

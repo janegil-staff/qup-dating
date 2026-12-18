@@ -23,6 +23,7 @@ import { Field, Logo, PrimaryButton } from "../components/ui";
 import { Agreement } from "../components/LegalLinks";
 import { SocialButtons } from "../components/SocialButtons";
 import { BirthDateField } from "../components/BirthDateField";
+import { GenderPicker } from "../components/GenderPicker";
 import { withDetail } from "../lib/pickPhoto";
 
 /** Into the app, with welcome and sign-in cleared away so back (or a swipe) can't return to them. */
@@ -43,6 +44,7 @@ export default function SignIn() {
     email: "",
     password: "",
     birthDate: "",
+    gender: "",
   });
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
@@ -77,6 +79,7 @@ export default function SignIn() {
         signupToken: finishing.signupToken,
         name: form.name,
         birthDate: form.birthDate,
+        gender: form.gender || undefined,
         locale,
       });
       await signIn(res);
@@ -93,7 +96,7 @@ export default function SignIn() {
     setError("");
     try {
       const res = signUp
-        ? await api.register({ ...form, locale })
+        ? await api.register({ ...form, gender: form.gender || undefined, locale })
         : await api.login({ email: form.email, password: form.password });
       await signIn(res);
       goToApp();
@@ -156,6 +159,7 @@ export default function SignIn() {
                 value={form.birthDate}
                 onChange={set("birthDate")}
               />
+              <GenderPicker value={form.gender} onChange={set("gender")} />
               {!!error && (
                 <View style={styles.error}>
                   <Ionicons
@@ -236,6 +240,7 @@ export default function SignIn() {
                     onChange={set("birthDate")}
                   />
                 )}
+                {signUp && <GenderPicker value={form.gender} onChange={set("gender")} />}
                 {!!error && (
                   <View style={styles.error}>
                     <Ionicons

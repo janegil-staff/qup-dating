@@ -165,7 +165,8 @@
     "offline": "Impossibile raggiungere Qup Dating. Controlla la connessione e riprova.",
     "codeWrong": "Il codice non è corretto. Controlla l'email e riprova.",
     "codeExpired": "Il codice è scaduto. Richiedine uno nuovo.",
-    "sameEmail": "È già il tuo indirizzo email."
+    "sameEmail": "È già il tuo indirizzo email.",
+    "chooseGender": "Scegli il tuo genere."
   },
   "landing": {
     "subtitle": "Scorri, fai match e chatta con persone vicine a te, nella tua lingua.",

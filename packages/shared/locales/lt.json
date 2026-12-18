@@ -165,7 +165,8 @@
     "offline": "Nepavyksta pasiekti Qup Dating. Patikrink ryšį ir bandyk dar kartą.",
     "codeWrong": "Kodas neteisingas. Patikrink laišką ir bandyk dar kartą.",
     "codeExpired": "Kodo galiojimas baigėsi. Paprašyk naujo.",
-    "sameEmail": "Tai jau tavo el. pašto adresas."
+    "sameEmail": "Tai jau tavo el. pašto adresas.",
+    "chooseGender": "Pasirink savo lytį."
   },
   "landing": {
     "subtitle": "Brauk, rask porą ir kalbėkis su žmonėmis netoliese savo kalba.",
