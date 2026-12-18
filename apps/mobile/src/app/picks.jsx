@@ -4,7 +4,7 @@ import { activeRecently, presenceKey } from "@qup-dating/shared/realtime";
 import { pickReason } from "@qup-dating/shared/profile-options";
 import { useCallback, useState } from "react";
 import { ActivityIndicator, FlatList, I18nManager, Image, Modal, Pressable, RefreshControl, StyleSheet, Text, View } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
+import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 import { StatusBar } from "expo-status-bar";
 import { LinearGradient } from "expo-linear-gradient";
 import Ionicons from "@expo/vector-icons/Ionicons";
@@ -21,6 +21,7 @@ const align = { textAlign: I18nManager.isRTL ? "right" : "left" };
 const HOUR = 3600e3;
 
 export default function Picks() {
+  const insets = useSafeAreaInsets();
   const c = useColors();
   const styles = useStyles(makeStyles);
   const t = useT();
@@ -80,7 +81,7 @@ export default function Picks() {
           keyExtractor={(p) => p.id}
           numColumns={2}
           columnWrapperStyle={{ gap: 10 }}
-          contentContainerStyle={[styles.grid, data.picks.length === 0 && { flex: 1 }]}
+          contentContainerStyle={[styles.grid, { paddingBottom: 24 + insets.bottom }, data.picks.length === 0 && { flex: 1 }]}
           refreshControl={
             <RefreshControl
               refreshing={refreshing}

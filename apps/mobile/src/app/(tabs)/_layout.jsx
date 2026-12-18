@@ -1,5 +1,6 @@
 // apps/mobile/src/app/(tabs)/_layout.jsx
 import { Redirect, Tabs } from "expo-router";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { useT } from "../../lib/i18n";
 import { useAuth } from "../../lib/auth";
@@ -18,6 +19,8 @@ export default function TabsLayout() {
   const count = (n) => (n ? (n > 99 ? "99+" : n) : undefined);
   const badgeStyle = { backgroundColor: colors.rose, fontFamily: fonts.semibold, fontSize: 11 };
   const c = useColors();
+  // Room for the phone's own bottom area: the home indicator on iPhone, the system buttons or gesture bar on Android
+  const insets = useSafeAreaInsets();
   if (ready && !me) return <Redirect href="/welcome" />;
   if (me?.onboarded === false) return <Redirect href="/onboarding" />;
 
@@ -28,7 +31,7 @@ export default function TabsLayout() {
         tabBarActiveTintColor: colors.rose,
         tabBarInactiveTintColor: c.muted,
         tabBarLabelStyle: { fontFamily: fonts.medium, fontSize: 12 },
-        tabBarStyle: { backgroundColor: c.surface, borderTopColor: c.line, height: 88, paddingTop: 8 },
+        tabBarStyle: { backgroundColor: c.surface, borderTopColor: c.line, height: 54 + insets.bottom, paddingTop: 8, paddingBottom: Math.max(insets.bottom, 6) },
         sceneStyle: { backgroundColor: c.canvas },
       }}
     >

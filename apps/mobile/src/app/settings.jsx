@@ -3,7 +3,7 @@
 // appearance, and at the bottom sign out, delete account and the legal pages. Everything saves as it changes.
 import { useEffect, useRef, useState } from "react";
 import { I18nManager, Pressable, ScrollView, Switch, Text, View } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
+import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 import { StatusBar } from "expo-status-bar";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { router } from "expo-router";
@@ -25,6 +25,7 @@ const DISTANCES = [5, 10, 25, 50, 100, 250, 500];
 const align = { textAlign: I18nManager.isRTL ? "right" : "left" };
 
 export default function Settings() {
+  const insets = useSafeAreaInsets();
   const c = useColors();
   const styles = useStyles(makeStyles);
   const t = useT();
@@ -62,7 +63,7 @@ export default function Settings() {
         <Text style={styles.title}>{t("settings.title")}</Text>
       </View>
 
-      <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
+      <ScrollView contentContainerStyle={[styles.content, { paddingBottom: 48 + insets.bottom }]} keyboardShouldPersistTaps="handled">
         <Preferences />
 
         <Card title={t("settings.notifications")} hint={t("settings.notifyHint")}>
