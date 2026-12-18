@@ -16,7 +16,7 @@
     "seed:clear": "npm run seed:clear -w @qup-dating/api",
     "build": "turbo run build",
     "test": "turbo run test",
-    "postinstall": "patch-package"
+    "postinstall": "node scripts/postinstall.js"
   },
   "devDependencies": {
     "patch-package": "^8.0.1",
