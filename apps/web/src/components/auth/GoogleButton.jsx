@@ -33,16 +33,27 @@ export function GoogleButton({ locale, onToken }) {
   const [width, setWidth] = useState(0);
   const { resolved } = useTheme();
 
-  // The button has a fixed width in pixels, so follow the form's width (max 400, Google's limit)
+  // The button has a fixed width in pixels, so follow the form's width (200–400 px, Google's limits). The layout
+  // width (not getBoundingClientRect, which a transform or zoom can shrink), and only once it has settled: Google's
+  // button drawn again and again while the page resizes (a phone turning, DevTools' device view) can end up cut off.
   useEffect(() => {
     const el = box.current;
     if (!el) return;
-    const measure = () =>
-      setWidth(Math.min(400, Math.round(el.getBoundingClientRect().width)));
+    let timer;
+    const measure = () => {
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        const next = Math.max(200, Math.min(400, Math.floor(el.clientWidth)));
+        setWidth((w) => (Math.abs(w - next) < 4 ? w : next));
+      }, 150);
+    };
     measure();
     const observer = new ResizeObserver(measure);
     observer.observe(el);
-    return () => observer.disconnect();
+    return () => {
+      clearTimeout(timer);
+      observer.disconnect();
+    };
   }, []);
 
   useEffect(() => {
