@@ -204,7 +204,7 @@ export default function DiscoverPage() {
       : { transform: "none", transition: "transform 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.2)" };
 
   return (
-    <div className="discover-stage flex min-h-[calc(100dvh-57px)] flex-col items-center overflow-hidden px-4 pb-8 pt-6">
+    <div className="discover-stage flex min-h-[calc(100dvh-57px-5.5rem-env(safe-area-inset-bottom))] md:min-h-[calc(100dvh-57px)] flex-col items-center overflow-hidden px-4 pb-8 pt-6">
       {me.paused && (
         <div role="status" className="mb-4 flex w-full max-w-[420px] items-center gap-3 rounded-2xl bg-white/10 p-3 text-white ring-1 ring-white/20 backdrop-blur">
           <span aria-hidden="true" className="flex size-9 shrink-0 items-center justify-center rounded-full bg-white/15 text-lg">

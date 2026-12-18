@@ -6,7 +6,8 @@
     "discover": "見つける",
     "matches": "マッチ",
     "profile": "プロフィール",
-    "likes": "いいね"
+    "likes": "いいね",
+    "messages": "メッセージ"
   },
   "auth": {
     "signIn": "ログイン",
@@ -98,7 +99,11 @@
     "gif": "GIF",
     "searchGifs": "GIFを検索",
     "noGifs": "GIFが見つかりません。",
-    "react": "リアクション"
+    "react": "リアクション",
+    "noMessages": "まだ会話はありません。マッチした相手にあいさつしてみましょう！",
+    "noNewMatches": "新しいマッチは今ありません。会話はメッセージにあります。",
+    "toMessages": "メッセージへ",
+    "toMatches": "マッチを見る"
   },
   "safety": {
     "report": "通報",

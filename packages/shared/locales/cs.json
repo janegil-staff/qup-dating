@@ -6,7 +6,8 @@
     "discover": "Objevuj",
     "matches": "Shody",
     "profile": "Profil",
-    "likes": "Lajky"
+    "likes": "Lajky",
+    "messages": "Zprávy"
   },
   "auth": {
     "signIn": "Přihlásit se",
@@ -98,7 +99,11 @@
     "gif": "GIF",
     "searchGifs": "Hledat GIFy",
     "noGifs": "Žádné GIFy nenalezeny.",
-    "react": "Reagovat"
+    "react": "Reagovat",
+    "noMessages": "Zatím žádné konverzace. Pozdravte někoho ze svých matchů!",
+    "noNewMatches": "Teď žádné nové matche. Vaše konverzace najdete ve Zprávách.",
+    "toMessages": "Přejít do zpráv",
+    "toMatches": "Zobrazit matche"
   },
   "safety": {
     "report": "Nahlásit",

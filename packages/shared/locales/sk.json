@@ -6,7 +6,8 @@
     "discover": "Objavuj",
     "matches": "Zhody",
     "profile": "Profil",
-    "likes": "Lajky"
+    "likes": "Lajky",
+    "messages": "Správy"
   },
   "auth": {
     "signIn": "Prihlásiť sa",
@@ -98,7 +99,11 @@
     "gif": "GIF",
     "searchGifs": "Hľadať GIFy",
     "noGifs": "Nenašli sa žiadne GIFy.",
-    "react": "Reagovať"
+    "react": "Reagovať",
+    "noMessages": "Zatiaľ žiadne konverzácie. Pozdravte niekoho zo svojich matchov!",
+    "noNewMatches": "Teraz žiadne nové matche. Vaše konverzácie nájdete v Správach.",
+    "toMessages": "Prejsť do správ",
+    "toMatches": "Zobraziť matche"
   },
   "safety": {
     "report": "Nahlásiť",

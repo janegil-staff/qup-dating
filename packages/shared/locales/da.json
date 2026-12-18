@@ -6,7 +6,8 @@
     "discover": "Udforsk",
     "matches": "Matches",
     "profile": "Profil",
-    "likes": "Likes"
+    "likes": "Likes",
+    "messages": "Beskeder"
   },
   "auth": {
     "signIn": "Log ind",
@@ -98,7 +99,11 @@
     "gif": "GIF",
     "searchGifs": "Søg efter GIF'er",
     "noGifs": "Ingen GIF'er fundet.",
-    "react": "Reager"
+    "react": "Reager",
+    "noMessages": "Ingen samtaler endnu. Sig hej til et af dine matches!",
+    "noNewMatches": "Ingen nye matches lige nu. Dine samtaler ligger under Beskeder.",
+    "toMessages": "Gå til Beskeder",
+    "toMatches": "Se dine matches"
   },
   "safety": {
     "report": "Anmeld",

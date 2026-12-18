@@ -6,7 +6,8 @@
     "discover": "Otkrij",
     "matches": "Podudaranja",
     "profile": "Profil",
-    "likes": "Lajkovi"
+    "likes": "Lajkovi",
+    "messages": "Poruke"
   },
   "auth": {
     "signIn": "Prijava",
@@ -98,7 +99,11 @@
     "gif": "GIF",
     "searchGifs": "Traži GIF-ove",
     "noGifs": "Nema pronađenih GIF-ova.",
-    "react": "Reagiraj"
+    "react": "Reagiraj",
+    "noMessages": "Još nema razgovora. Pozdravi nekoga od svojih matcheva!",
+    "noNewMatches": "Trenutno nema novih matcheva. Razgovori su ti u Porukama.",
+    "toMessages": "Idi na Poruke",
+    "toMatches": "Pogledaj matcheve"
   },
   "safety": {
     "report": "Prijavi korisnika",

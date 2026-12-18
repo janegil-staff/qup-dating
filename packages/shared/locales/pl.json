@@ -6,7 +6,8 @@
     "discover": "Odkrywaj",
     "matches": "Dopasowania",
     "profile": "Profil",
-    "likes": "Polubienia"
+    "likes": "Polubienia",
+    "messages": "Wiadomości"
   },
   "auth": {
     "signIn": "Zaloguj się",
@@ -98,7 +99,11 @@
     "gif": "GIF",
     "searchGifs": "Szukaj GIF-ów",
     "noGifs": "Nie znaleziono GIF-ów.",
-    "react": "Zareaguj"
+    "react": "Zareaguj",
+    "noMessages": "Nie masz jeszcze rozmów. Przywitaj się z kimś z dopasowań!",
+    "noNewMatches": "Brak nowych dopasowań. Twoje rozmowy są w Wiadomościach.",
+    "toMessages": "Przejdź do wiadomości",
+    "toMatches": "Zobacz dopasowania"
   },
   "safety": {
     "report": "Zgłoś",

@@ -6,7 +6,8 @@
     "discover": "Descoperă",
     "matches": "Potriviri",
     "profile": "Profil",
-    "likes": "Aprecieri"
+    "likes": "Aprecieri",
+    "messages": "Mesaje"
   },
   "auth": {
     "signIn": "Conectează-te",
@@ -98,7 +99,11 @@
     "gif": "GIF",
     "searchGifs": "Caută GIF-uri",
     "noGifs": "Nu s-au găsit GIF-uri.",
-    "react": "Reacționează"
+    "react": "Reacționează",
+    "noMessages": "Încă nu ai conversații. Salută unul dintre match-urile tale!",
+    "noNewMatches": "Niciun match nou acum. Conversațiile tale sunt la Mesaje.",
+    "toMessages": "Mergi la Mesaje",
+    "toMatches": "Vezi match-urile"
   },
   "safety": {
     "report": "Raportează",

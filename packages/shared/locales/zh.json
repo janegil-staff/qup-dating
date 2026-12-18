@@ -6,7 +6,8 @@
     "discover": "发现",
     "matches": "配对",
     "profile": "个人资料",
-    "likes": "喜欢"
+    "likes": "喜欢",
+    "messages": "消息"
   },
   "auth": {
     "signIn": "登录",
@@ -98,7 +99,11 @@
     "gif": "GIF",
     "searchGifs": "搜索 GIF",
     "noGifs": "没有找到 GIF。",
-    "react": "回应"
+    "react": "回应",
+    "noMessages": "还没有对话。去和你的配对打个招呼吧！",
+    "noNewMatches": "暂时没有新配对。你的对话都在消息里。",
+    "toMessages": "前往消息",
+    "toMatches": "查看配对"
   },
   "safety": {
     "report": "举报",

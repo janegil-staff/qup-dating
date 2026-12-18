@@ -6,7 +6,8 @@
     "discover": "Felfedezés",
     "matches": "Párok",
     "profile": "Profil",
-    "likes": "Kedvelések"
+    "likes": "Kedvelések",
+    "messages": "Üzenetek"
   },
   "auth": {
     "signIn": "Bejelentkezés",
@@ -98,7 +99,11 @@
     "gif": "GIF",
     "searchGifs": "GIF-ek keresése",
     "noGifs": "Nincs találat.",
-    "react": "Reagálás"
+    "react": "Reagálás",
+    "noMessages": "Még nincs beszélgetésed. Köszönj valamelyik matchednek!",
+    "noNewMatches": "Most nincs új match. A beszélgetéseid az Üzenetekben vannak.",
+    "toMessages": "Ugrás az üzenetekhez",
+    "toMatches": "Matchek megtekintése"
   },
   "safety": {
     "report": "Jelentés",

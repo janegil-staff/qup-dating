@@ -6,7 +6,8 @@
     "discover": "Atklāj",
     "matches": "Sakritības",
     "profile": "Profils",
-    "likes": "Patīk"
+    "likes": "Patīk",
+    "messages": "Ziņas"
   },
   "auth": {
     "signIn": "Pieslēgties",
@@ -98,7 +99,11 @@
     "gif": "GIF",
     "searchGifs": "Meklēt GIF",
     "noGifs": "Nav atrasts neviens GIF.",
-    "react": "Reaģēt"
+    "react": "Reaģēt",
+    "noMessages": "Vēl nav sarunu. Pasveicini kādu no saviem matchiem!",
+    "noNewMatches": "Pašlaik nav jaunu matchu. Tavas sarunas ir sadaļā Ziņas.",
+    "toMessages": "Uz Ziņām",
+    "toMatches": "Skatīt matchus"
   },
   "safety": {
     "report": "Ziņot",

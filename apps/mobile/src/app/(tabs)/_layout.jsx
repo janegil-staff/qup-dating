@@ -42,7 +42,8 @@ export default function TabsLayout() {
           tabBarBadgeStyle: badgeStyle,
         }}
       />
-      <Tabs.Screen name="matches" options={{ title: t("nav.matches"), tabBarIcon: icon("chatbubbles"), tabBarBadge: count(unread), tabBarBadgeStyle: badgeStyle }} />
+      <Tabs.Screen name="matches" options={{ title: t("nav.matches"), tabBarIcon: icon("people") }} />
+      <Tabs.Screen name="messages" options={{ title: t("nav.messages"), tabBarIcon: icon("chatbubbles"), tabBarBadge: count(unread), tabBarBadgeStyle: badgeStyle }} />
       <Tabs.Screen name="profile" options={{ title: t("nav.profile"), tabBarIcon: icon("person") }} />
     </Tabs>
   );

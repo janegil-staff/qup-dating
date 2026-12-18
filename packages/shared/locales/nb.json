@@ -6,7 +6,8 @@
     "discover": "Oppdag",
     "matches": "Matcher",
     "profile": "Profil",
-    "likes": "Likes"
+    "likes": "Likes",
+    "messages": "Meldinger"
   },
   "auth": {
     "signIn": "Logg inn",
@@ -98,7 +99,11 @@
     "gif": "GIF",
     "searchGifs": "Søk etter GIF-er",
     "noGifs": "Fant ingen GIF-er.",
-    "react": "Reager"
+    "react": "Reager",
+    "noMessages": "Ingen samtaler ennå. Si hei til en av matchene dine!",
+    "noNewMatches": "Ingen nye matcher akkurat nå. Samtalene dine ligger i Meldinger.",
+    "toMessages": "Gå til Meldinger",
+    "toMatches": "Se matchene dine"
   },
   "safety": {
     "report": "Rapporter",

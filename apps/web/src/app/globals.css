@@ -107,6 +107,10 @@ article a[href^="mailto:"] {
   height: min(640px, calc(100dvh - 230px));
   min-height: 460px;
 }
+/* Phones: the tab bar at the bottom takes room too */
+@media (max-width: 767px) {
+  .card-size { height: min(640px, calc(100dvh - 230px - 5.5rem - env(safe-area-inset-bottom))); min-height: 400px; }
+}
 .card-enter {
   animation: card-in 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
 }

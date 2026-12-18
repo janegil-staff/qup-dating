@@ -6,7 +6,8 @@
     "discover": "Entdecken",
     "matches": "Matches",
     "profile": "Profil",
-    "likes": "Likes"
+    "likes": "Likes",
+    "messages": "Nachrichten"
   },
   "auth": {
     "signIn": "Anmelden",
@@ -98,7 +99,11 @@
     "gif": "GIF",
     "searchGifs": "GIFs suchen",
     "noGifs": "Keine GIFs gefunden.",
-    "react": "Reagieren"
+    "react": "Reagieren",
+    "noMessages": "Noch keine Unterhaltungen. Sag Hallo zu einem deiner Matches!",
+    "noNewMatches": "Gerade keine neuen Matches. Deine Unterhaltungen findest du unter Nachrichten.",
+    "toMessages": "Zu den Nachrichten",
+    "toMatches": "Deine Matches ansehen"
   },
   "safety": {
     "report": "Melden",

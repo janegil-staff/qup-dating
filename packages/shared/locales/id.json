@@ -6,7 +6,8 @@
     "discover": "Jelajahi",
     "matches": "Kecocokan",
     "profile": "Profil",
-    "likes": "Suka"
+    "likes": "Suka",
+    "messages": "Pesan"
   },
   "auth": {
     "signIn": "Masuk",
@@ -98,7 +99,11 @@
     "gif": "GIF",
     "searchGifs": "Cari GIF",
     "noGifs": "GIF tidak ditemukan.",
-    "react": "Beri reaksi"
+    "react": "Beri reaksi",
+    "noMessages": "Belum ada obrolan. Sapa salah satu match kamu!",
+    "noNewMatches": "Belum ada match baru. Obrolanmu ada di Pesan.",
+    "toMessages": "Buka Pesan",
+    "toMatches": "Lihat match kamu"
   },
   "safety": {
     "report": "Laporkan",

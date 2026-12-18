@@ -6,7 +6,8 @@
     "discover": "Ανακάλυψε",
     "matches": "Ταιριάσματα",
     "profile": "Προφίλ",
-    "likes": "Likes"
+    "likes": "Likes",
+    "messages": "Μηνύματα"
   },
   "auth": {
     "signIn": "Σύνδεση",
@@ -98,7 +99,11 @@
     "gif": "GIF",
     "searchGifs": "Αναζήτηση GIF",
     "noGifs": "Δεν βρέθηκαν GIF.",
-    "react": "Αντίδραση"
+    "react": "Αντίδραση",
+    "noMessages": "Δεν υπάρχουν ακόμα συνομιλίες. Πες ένα γεια σε κάποιο match σου!",
+    "noNewMatches": "Κανένα νέο match αυτή τη στιγμή. Οι συνομιλίες σου είναι στα Μηνύματα.",
+    "toMessages": "Μετάβαση στα Μηνύματα",
+    "toMatches": "Δες τα match σου"
   },
   "safety": {
     "report": "Αναφορά",

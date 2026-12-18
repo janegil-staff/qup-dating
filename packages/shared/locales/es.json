@@ -6,7 +6,8 @@
     "discover": "Descubrir",
     "matches": "Matches",
     "profile": "Perfil",
-    "likes": "Likes"
+    "likes": "Likes",
+    "messages": "Mensajes"
   },
   "auth": {
     "signIn": "Iniciar sesión",
@@ -98,7 +99,11 @@
     "gif": "GIF",
     "searchGifs": "Buscar GIF",
     "noGifs": "No se encontraron GIF.",
-    "react": "Reaccionar"
+    "react": "Reaccionar",
+    "noMessages": "Aún no tienes conversaciones. ¡Saluda a uno de tus matches!",
+    "noNewMatches": "No hay matches nuevos ahora mismo. Tus conversaciones están en Mensajes.",
+    "toMessages": "Ir a Mensajes",
+    "toMatches": "Ver tus matches"
   },
   "safety": {
     "report": "Denunciar",

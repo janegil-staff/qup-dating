@@ -6,7 +6,8 @@
     "discover": "Löydä",
     "matches": "Osumat",
     "profile": "Profiili",
-    "likes": "Tykkäykset"
+    "likes": "Tykkäykset",
+    "messages": "Viestit"
   },
   "auth": {
     "signIn": "Kirjaudu sisään",
@@ -98,7 +99,11 @@
     "gif": "GIF",
     "searchGifs": "Hae GIFejä",
     "noGifs": "GIFejä ei löytynyt.",
-    "react": "Reagoi"
+    "react": "Reagoi",
+    "noMessages": "Ei vielä keskusteluja. Sano hei jollekin matchillesi!",
+    "noNewMatches": "Ei uusia matcheja juuri nyt. Keskustelusi ovat Viesteissä.",
+    "toMessages": "Siirry viesteihin",
+    "toMatches": "Näytä matchit"
   },
   "safety": {
     "report": "Ilmoita",

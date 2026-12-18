@@ -6,7 +6,8 @@
     "discover": "Khám phá",
     "matches": "Tương hợp",
     "profile": "Hồ sơ",
-    "likes": "Lượt thích"
+    "likes": "Lượt thích",
+    "messages": "Tin nhắn"
   },
   "auth": {
     "signIn": "Đăng nhập",
@@ -98,7 +99,11 @@
     "gif": "GIF",
     "searchGifs": "Tìm GIF",
     "noGifs": "Không tìm thấy GIF.",
-    "react": "Bày tỏ cảm xúc"
+    "react": "Bày tỏ cảm xúc",
+    "noMessages": "Chưa có cuộc trò chuyện nào. Hãy chào một match của bạn!",
+    "noNewMatches": "Hiện chưa có match mới. Các cuộc trò chuyện của bạn nằm trong Tin nhắn.",
+    "toMessages": "Đến Tin nhắn",
+    "toMatches": "Xem các match"
   },
   "safety": {
     "report": "Báo cáo",

@@ -51,49 +51,100 @@ export default function AppLayout({ children }) {
       </ThemeProvider>
     );
 
+  // The five places, in the top bar on wider screens and in a bottom tab bar on phones (like the app)
+  const inChat = /^\/matches\/[^/]+/.test(pathname);
   const tabs = [
-    { href: "/discover", label: t("nav.discover"), also: "/picks" },
-    { href: "/likes", label: t("nav.likes"), badge: "likes" },
-    { href: "/matches", label: t("nav.matches"), badge: "unread" },
-    { href: "/profile", label: t("nav.profile") },
-    { href: "/settings", label: t("settings.title"), icon: <GearIcon className="size-4.5" />, compact: true }, // just the gear on phones
-    ...(me.isAdmin ? [{ href: "/admin", label: "Admin" }] : []), // the admin page is English only
+    { href: "/discover", label: t("nav.discover"), icon: "discover", active: pathname.startsWith("/discover") || pathname.startsWith("/picks") },
+    { href: "/likes", label: t("nav.likes"), icon: "likes", badge: "likes", active: pathname.startsWith("/likes") },
+    { href: "/matches", label: t("nav.matches"), icon: "matches", active: pathname === "/matches" },
+    { href: "/messages", label: t("nav.messages"), icon: "messages", badge: "unread", active: pathname.startsWith("/messages") || inChat },
+    { href: "/profile", label: t("nav.profile"), icon: "profile", active: pathname.startsWith("/profile") },
   ];
+  const settingsActive = pathname.startsWith("/settings");
 
   return (
     <ThemeProvider>
     <MeContext.Provider value={{ me, setMe }}>
       <RealtimeProvider me={me}>
       <CallProvider>
-      <header className="sticky top-0 z-10 border-b border-line bg-surface/90 backdrop-blur">
-        <div className="mx-auto flex max-w-4xl items-center gap-2 px-3 py-3 sm:gap-4 sm:px-4">
-          <Link href="/discover" className="shrink-0 whitespace-nowrap font-extrabold text-brand-600" aria-label="Qup Dating">
-            ♥<span className="hidden sm:inline"> Qup</span>
+      <header className="sticky top-0 z-20 border-b border-line bg-surface/90 backdrop-blur">
+        <div className="mx-auto flex max-w-5xl items-center gap-2 px-4 py-3 lg:gap-4">
+          <Link href="/discover" className="shrink-0 whitespace-nowrap text-lg font-extrabold text-brand-600" aria-label="Qup Dating">
+            ♥ Qup
           </Link>
-          <nav className="flex min-w-0 flex-1 gap-0.5 overflow-x-auto sm:gap-1">
+          <nav aria-label="Qup Dating" className="hidden min-w-0 flex-1 justify-center gap-1 md:flex">
             {tabs.map((tab) => (
               <Link
                 key={tab.href}
                 href={tab.href}
-                aria-label={tab.compact ? tab.label : undefined}
-                className={`flex shrink-0 items-center gap-1.5 rounded-full px-2 py-1.5 text-sm font-medium min-[380px]:px-2.5 sm:px-3 ${
-                  pathname.startsWith(tab.href) || (tab.also && pathname.startsWith(tab.also)) ? "bg-brand-600 text-white" : "text-ink-soft hover:bg-tint"
-                }`}
+                aria-current={tab.active ? "page" : undefined}
+                className={`flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-medium ${tab.active ? "bg-brand-600 text-white" : "text-ink-soft hover:bg-tint"}`}
               >
-                {tab.icon}
-                <span className={tab.compact ? "hidden sm:inline" : undefined}>{tab.label}</span>
-                {tab.badge && <CountBadge kind={tab.badge} active={pathname.startsWith(tab.href)} />}
+                <NavIcon name={tab.icon} filled={tab.active} className="size-4.5" />
+                {tab.label}
+                {tab.badge && <CountBadge kind={tab.badge} active={tab.active} />}
               </Link>
             ))}
           </nav>
-          {/* On phones, signing out is at the bottom of the settings page */}
-          <button onClick={signOut} className="hidden shrink-0 whitespace-nowrap text-sm text-muted hover:text-ink sm:block">
-            {t("auth.signOut")}
-          </button>
+          <span className="ms-auto flex shrink-0 items-center gap-1 md:ms-0">
+            {me.isAdmin && (
+              <Link href="/admin" className="rounded-full px-3 py-1.5 text-sm font-medium text-ink-soft hover:bg-tint">
+                Admin
+              </Link>
+            )}
+            <Link
+              href="/settings"
+              aria-label={t("settings.title")}
+              aria-current={settingsActive ? "page" : undefined}
+              className={`flex items-center gap-1.5 rounded-full p-2 text-sm font-medium lg:px-3 lg:py-1.5 ${settingsActive ? "bg-brand-600 text-white" : "text-ink-soft hover:bg-tint"}`}
+            >
+              <GearIcon className="size-5 lg:size-4.5" />
+              <span className="hidden lg:inline">{t("settings.title")}</span>
+            </Link>
+            {/* On phones, signing out is at the bottom of the settings page */}
+            <button onClick={signOut} className="hidden whitespace-nowrap rounded-full px-3 py-1.5 text-sm text-muted hover:text-ink lg:block">
+              {t("auth.signOut")}
+            </button>
+          </span>
         </div>
       </header>
-        {/* Discover gets the whole width for its dark stage; other pages a readable column */}
-        <main className={pathname.startsWith("/discover") ? "" : "mx-auto max-w-3xl px-4 py-6"}>{children}</main>
+        {/* Discover gets the whole width for its dark stage; other pages a readable column. On phones, room for the tab bar. */}
+        <main
+          className={`${pathname.startsWith("/discover") ? "" : "mx-auto max-w-3xl px-4 py-6"} ${
+            inChat ? "" : "pb-[calc(5.5rem+env(safe-area-inset-bottom))] md:pb-6"
+          } ${pathname.startsWith("/discover") ? "md:pb-0" : ""}`}
+        >
+          {children}
+        </main>
+        {/* Phones: tab bar at the bottom, out of the way inside a chat */}
+        {!inChat && (
+          <nav
+            aria-label="Qup Dating"
+            className="fixed inset-x-0 bottom-0 z-20 border-t border-line bg-surface/95 pb-[env(safe-area-inset-bottom)] backdrop-blur md:hidden"
+          >
+            <ul className="mx-auto grid max-w-md grid-cols-5">
+              {tabs.map((tab) => (
+                <li key={tab.href}>
+                  <Link
+                    href={tab.href}
+                    aria-current={tab.active ? "page" : undefined}
+                    className={`relative flex flex-col items-center gap-0.5 pb-2 pt-2.5 text-[11px] font-medium ${tab.active ? "text-brand-600" : "text-muted"}`}
+                  >
+                    <span className="relative">
+                      <NavIcon name={tab.icon} filled={tab.active} className="size-6.5" />
+                      {tab.badge && (
+                        <span className="absolute -end-3 -top-1.5">
+                          <CountBadge kind={tab.badge} />
+                        </span>
+                      )}
+                    </span>
+                    <span className="max-w-full truncate px-0.5">{tab.label}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        )}
       </CallProvider>
       </RealtimeProvider>
     </MeContext.Provider>
@@ -106,9 +157,26 @@ function CountBadge({ kind, active }) {
   const count = useRealtimeContext()?.[kind] ?? 0;
   if (!count) return null;
   return (
-    <span className={`min-w-5 rounded-full px-1.5 text-center text-xs font-bold tabular-nums ${active ? "bg-surface text-brand-600" : "bg-brand-600 text-white"}`}>
+    <span className={`block min-w-5 rounded-full px-1.5 text-center text-xs leading-5 font-bold tabular-nums ring-2 ring-surface ${active ? "bg-white text-brand-600 ring-0" : "bg-brand-600 text-white"}`}>
       {count > 99 ? "99+" : count}
     </span>
+  );
+}
+
+// Line icons for the tabs (filled when the tab is open), like the app's
+const NAV_ICONS = {
+  discover: "M12 20.5s-7.5-4.4-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.8-7.5 10.2-7.5 10.2Z",
+  likes: "m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9L12 3.5Z",
+  matches: "M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Zm-6 9a6 6 0 0 1 12 0Zm13.5-9a3 3 0 1 0 0-6M17 14.2a5.5 5.5 0 0 1 4 5.8h-3.5",
+  messages: "M4 5.5h16a1 1 0 0 1 1 1V16a1 1 0 0 1-1 1h-9l-4.5 3.5V17H4a1 1 0 0 1-1-1V6.5a1 1 0 0 1 1-1Z",
+  profile: "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7.5 8.5a7.5 7.5 0 0 1 15 0Z",
+};
+
+function NavIcon({ name, filled, className }) {
+  return (
+    <svg viewBox="0 0 24 24" fill={filled ? "currentColor" : "none"} stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className={className}>
+      <path d={NAV_ICONS[name]} />
+    </svg>
   );
 }
 

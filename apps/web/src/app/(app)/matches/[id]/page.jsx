@@ -59,7 +59,7 @@ export default function ChatPage() {
       setMessages(r.messages);
       markRead();
     } catch {
-      router.replace("/matches");
+      router.replace("/messages");
     }
   }, [id, router, markRead]);
 
@@ -171,16 +171,16 @@ export default function ChatPage() {
 
   const block = async () => {
     await api.block(person.id).catch(() => {});
-    router.replace("/matches");
+    router.replace("/messages");
   };
 
   // Unmatch: ends the match for both without blocking, after asking once
   const [confirmUnmatch, setConfirmUnmatch] = useState(false);
   const unmatch = async () => {
     await api.unmatch(id).catch(() => {});
-    router.replace("/matches");
+    router.replace("/messages");
   };
-  useRealtime("match:ended", ({ matchId }) => matchId === id && router.replace("/matches")); // they unmatched
+  useRealtime("match:ended", ({ matchId }) => matchId === id && router.replace("/messages")); // they unmatched
 
   if (!person) return <p className="py-20 text-center text-muted">…</p>;
 
@@ -198,9 +198,9 @@ export default function ChatPage() {
   const seen = lastMine && otherReadAt && new Date(otherReadAt) >= new Date(lastMine.createdAt);
 
   return (
-    <div className="flex h-[calc(100dvh-7rem)] flex-col overflow-hidden rounded-3xl bg-surface shadow">
+    <div className="-mx-4 -my-6 flex h-[calc(100dvh-57px)] flex-col overflow-hidden bg-surface sm:mx-0 sm:my-0 sm:h-[calc(100dvh-7rem)] sm:rounded-3xl sm:shadow">
       <header className="relative flex items-center gap-3 border-b border-line px-4 py-3">
-        <Link href="/matches" className="rounded-full p-1 text-xl text-muted hover:bg-tint rtl:-scale-x-100" aria-label={t("nav.matches")}>
+        <Link href="/messages" className="rounded-full p-1 text-xl text-muted hover:bg-tint rtl:-scale-x-100" aria-label={t("nav.messages")}>
           ←
         </Link>
         <span className="relative">

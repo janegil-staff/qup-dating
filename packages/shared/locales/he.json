@@ -6,7 +6,8 @@
     "discover": "גילוי",
     "matches": "התאמות",
     "profile": "פרופיל",
-    "likes": "לייקים"
+    "likes": "לייקים",
+    "messages": "הודעות"
   },
   "auth": {
     "signIn": "התחברות",
@@ -98,7 +99,11 @@
     "gif": "GIF",
     "searchGifs": "חיפוש GIF",
     "noGifs": "לא נמצאו GIF.",
-    "react": "תגובה"
+    "react": "תגובה",
+    "noMessages": "עדיין אין שיחות. אפשר להגיד היי לאחת ההתאמות שלך!",
+    "noNewMatches": "אין התאמות חדשות כרגע. השיחות שלך נמצאות בהודעות.",
+    "toMessages": "מעבר להודעות",
+    "toMatches": "להתאמות שלך"
   },
   "safety": {
     "report": "דיווח",

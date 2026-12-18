@@ -216,7 +216,7 @@ export default function Chat() {
     router.back();
   };
 
-  const leave = () => (router.canGoBack() ? router.back() : router.replace("/matches"));
+  const leave = () => (router.canGoBack() ? router.back() : router.replace("/messages"));
 
   // Unmatch: ends the match for both without blocking, after asking once
   const [confirmUnmatch, setConfirmUnmatch] = useState(false);

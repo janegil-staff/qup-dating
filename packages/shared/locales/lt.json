@@ -6,7 +6,8 @@
     "discover": "Atrask",
     "matches": "Poros",
     "profile": "Profilis",
-    "likes": "Patiktukai"
+    "likes": "Patiktukai",
+    "messages": "Žinutės"
   },
   "auth": {
     "signIn": "Prisijungti",
@@ -98,7 +99,11 @@
     "gif": "GIF",
     "searchGifs": "Ieškoti GIF",
     "noGifs": "GIF nerasta.",
-    "react": "Reaguoti"
+    "react": "Reaguoti",
+    "noMessages": "Pokalbių dar nėra. Pasisveikink su kuriuo nors porininku!",
+    "noNewMatches": "Naujų porininkų dabar nėra. Tavo pokalbiai – skiltyje Žinutės.",
+    "toMessages": "Eiti į žinutes",
+    "toMatches": "Peržiūrėti porininkus"
   },
   "safety": {
     "report": "Pranešti",

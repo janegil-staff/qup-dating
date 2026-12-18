@@ -6,7 +6,8 @@
     "discover": "Ontdekken",
     "matches": "Matches",
     "profile": "Profiel",
-    "likes": "Likes"
+    "likes": "Likes",
+    "messages": "Berichten"
   },
   "auth": {
     "signIn": "Inloggen",
@@ -98,7 +99,11 @@
     "gif": "GIF",
     "searchGifs": "GIF's zoeken",
     "noGifs": "Geen GIF's gevonden.",
-    "react": "Reageren"
+    "react": "Reageren",
+    "noMessages": "Nog geen gesprekken. Zeg hoi tegen een van je matches!",
+    "noNewMatches": "Nu geen nieuwe matches. Je gesprekken staan bij Berichten.",
+    "toMessages": "Naar Berichten",
+    "toMatches": "Bekijk je matches"
   },
   "safety": {
     "report": "Melden",

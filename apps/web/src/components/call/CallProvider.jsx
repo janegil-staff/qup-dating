@@ -118,9 +118,15 @@ export function CallProvider({ children }) {
       try {
         await r.localParticipant.enableCameraAndMicrophone();
       } catch {
-        if (callRef.current?.id) api.endCall(callRef.current.id).catch(() => {});
-        finish(t("call.permission"));
-        return;
+        // No camera (or not allowed, e.g. the iPhone simulator): talk with sound only, camera off
+        try {
+          await r.localParticipant.setMicrophoneEnabled(true);
+          setCameraOff(true);
+        } catch {
+          if (callRef.current?.id) api.endCall(callRef.current.id).catch(() => {});
+          finish(t("call.permission"));
+          return;
+        }
       }
       setLocalTrack(r.localParticipant.getTrackPublication(Track.Source.Camera)?.videoTrack ?? null);
     },
@@ -168,7 +174,7 @@ export function CallProvider({ children }) {
     await hangUp();
     await api.report(person.id, "other", "During a video call").catch(() => {});
     await api.block(person.id).catch(() => {});
-    window.location.assign("/matches");
+    window.location.assign("/messages");
   };
 
   const ring = useCallback((incoming) => {
@@ -211,7 +217,11 @@ export function CallProvider({ children }) {
     setMuted(!muted);
   };
   const toggleCamera = async () => {
-    await room.current?.localParticipant.setCameraEnabled(cameraOff);
+    try {
+      await room.current?.localParticipant.setCameraEnabled(cameraOff);
+    } catch {
+      return; // no camera to turn on
+    }
     setCameraOff(!cameraOff);
     setLocalTrack(room.current?.localParticipant.getTrackPublication(Track.Source.Camera)?.videoTrack ?? null);
   };

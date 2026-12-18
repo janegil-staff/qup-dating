@@ -6,7 +6,8 @@
     "discover": "Avasta",
     "matches": "Sobivused",
     "profile": "Profiil",
-    "likes": "Meeldimised"
+    "likes": "Meeldimised",
+    "messages": "Sõnumid"
   },
   "auth": {
     "signIn": "Logi sisse",
@@ -98,7 +99,11 @@
     "gif": "GIF",
     "searchGifs": "Otsi GIF-e",
     "noGifs": "GIF-e ei leitud.",
-    "react": "Reageeri"
+    "react": "Reageeri",
+    "noMessages": "Vestlusi veel pole. Ütle mõnele oma matchile tere!",
+    "noNewMatches": "Praegu uusi matche pole. Sinu vestlused on Sõnumite all.",
+    "toMessages": "Mine sõnumitesse",
+    "toMatches": "Vaata matche"
   },
   "safety": {
     "report": "Teata",

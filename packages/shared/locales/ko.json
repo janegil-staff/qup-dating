@@ -6,7 +6,8 @@
     "discover": "둘러보기",
     "matches": "매치",
     "profile": "프로필",
-    "likes": "좋아요"
+    "likes": "좋아요",
+    "messages": "메시지"
   },
   "auth": {
     "signIn": "로그인",
@@ -98,7 +99,11 @@
     "gif": "GIF",
     "searchGifs": "GIF 검색",
     "noGifs": "GIF를 찾을 수 없어요.",
-    "react": "반응하기"
+    "react": "반응하기",
+    "noMessages": "아직 대화가 없어요. 매치에게 인사해 보세요!",
+    "noNewMatches": "지금은 새 매치가 없어요. 대화는 메시지에 있어요.",
+    "toMessages": "메시지로 가기",
+    "toMatches": "매치 보기"
   },
   "safety": {
     "report": "신고",

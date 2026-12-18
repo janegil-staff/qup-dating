@@ -6,7 +6,8 @@
     "discover": "Upptäck",
     "matches": "Matchningar",
     "profile": "Profil",
-    "likes": "Gillar"
+    "likes": "Gillar",
+    "messages": "Meddelanden"
   },
   "auth": {
     "signIn": "Logga in",
@@ -98,7 +99,11 @@
     "gif": "GIF",
     "searchGifs": "Sök GIF:ar",
     "noGifs": "Inga GIF:ar hittades.",
-    "react": "Reagera"
+    "react": "Reagera",
+    "noMessages": "Inga konversationer än. Säg hej till någon av dina matchningar!",
+    "noNewMatches": "Inga nya matchningar just nu. Dina konversationer finns under Meddelanden.",
+    "toMessages": "Gå till Meddelanden",
+    "toMatches": "Se dina matchningar"
   },
   "safety": {
     "report": "Rapportera",

@@ -6,7 +6,8 @@
     "discover": "Keşfet",
     "matches": "Eşleşmeler",
     "profile": "Profil",
-    "likes": "Beğeniler"
+    "likes": "Beğeniler",
+    "messages": "Mesajlar"
   },
   "auth": {
     "signIn": "Giriş yap",
@@ -98,7 +99,11 @@
     "gif": "GIF",
     "searchGifs": "GIF ara",
     "noGifs": "GIF bulunamadı.",
-    "react": "Tepki ver"
+    "react": "Tepki ver",
+    "noMessages": "Henüz sohbet yok. Eşleşmelerinden birine merhaba de!",
+    "noNewMatches": "Şu an yeni eşleşme yok. Sohbetlerin Mesajlar'da.",
+    "toMessages": "Mesajlara git",
+    "toMatches": "Eşleşmelerini gör"
   },
   "safety": {
     "report": "Bildir",
