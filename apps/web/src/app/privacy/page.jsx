@@ -86,7 +86,12 @@ const sections = [
             type of device, and your account ID. It never includes your messages, photos or what you typed.
           </li>
         </ul>
-        <p>We don&apos;t use advertising, tracking pixels or analytics tools.</p>
+        <p>
+          We don&apos;t use advertising or tracking pixels. On the website we count visits with our own tool, without cookies: which pages are
+          viewed (without the IDs of chats or profiles), which site a visitor came from, the country, and the type of device and browser. Your IP
+          address isn&apos;t stored, and a visitor is counted with a code that changes every day, so nobody can be followed from one day to the next.
+          The app doesn&apos;t count visits.
+        </p>
       </>
     ),
   },
