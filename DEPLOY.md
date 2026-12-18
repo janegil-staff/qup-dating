@@ -4,7 +4,7 @@ How Qup Dating goes live:
 
 | Part    | Where                                | Address                        |
 | ------- | ------------------------------------ | ------------------------------ |
-| API     | DigitalOcean App Platform, Amsterdam | `https://api.dating.qupda.com` |
+| API     | DigitalOcean App Platform, Amsterdam | `https://qup-dating-o7fmd.ondigitalocean.app` |
 | Website | Vercel                               | `https://dating.qupda.com`     |
 | App     | EAS Build → TestFlight / Google Play | `com.qup.dating`               |
 | Data    | MongoDB Atlas (EU), Cloudinary       |                                |
@@ -38,7 +38,7 @@ Any secret that has been in a screenshot, a chat or a commit counts as used: rep
 2. Create the app: `doctl apps create --spec .do/app.yaml`, or in the control panel: Apps → Create App → GitHub → this repo, then _Edit spec_ and paste `.do/app.yaml`.
 3. Settings → api → Environment variables, fill in the secrets: `MONGODB_URI`, `JWT_SECRET`, `PROXY_SECRET`, `CLOUDINARY_URL`, `RESEND_API_KEY`, `KLIPY_API_KEY`, `LIVEKIT_API_KEY`, `LIVEKIT_API_SECRET`, `APPLE_PRIVATE_KEY` (and `LIVEKIT_URL`).
 4. DNS for qupda.com: a `CNAME` record `api.dating` → the app's `…ondigitalocean.app` address. App Platform then issues the certificate.
-5. Check: `https://api.dating.qupda.com/api/health` answers `{"ok":true}`. If the app won't start, the log lists the settings that are missing or unsafe.
+5. Check: `https://qup-dating-o7fmd.ondigitalocean.app/api/health` answers `{"ok":true}`. If the app won't start, the log lists the settings that are missing or unsafe.
 
 Keep `instance_count: 1`. Real-time chat, the rate limits and ringing video calls live in the server's memory, so a second instance would
 split them. When it needs more power, pick a bigger `instance_size_slug` instead.
@@ -56,8 +56,8 @@ _On a Droplet instead:_ Node 22 + PM2 + nginx with Certbot. Use `npm ci --worksp
 
 1. Add New → Project → this GitHub repo. **Root Directory: `apps/web`**. Vercel finds Next.js and the npm workspace.
 2. Environment variables (Production):
-   - `API_URL` = `https://api.dating.qupda.com`
-   - `NEXT_PUBLIC_API_URL` = `https://api.dating.qupda.com`
+   - `API_URL` = `https://qup-dating-o7fmd.ondigitalocean.app`
+   - `NEXT_PUBLIC_API_URL` = `https://qup-dating-o7fmd.ondigitalocean.app`
    - `PROXY_SECRET` = the same value as on the API
 3. Domains → add `dating.qupda.com`, and in DNS a `CNAME` record `dating` → `cname.vercel-dns.com`.
 4. Check: open `https://dating.qupda.com`, sign up, upload a photo, open a chat in two browsers and see messages arrive live.
@@ -203,8 +203,8 @@ For App Review and Google Play:
 | `APPLE_TEAM_ID`       | ✓   |     |     | `Z4P9762QN5`                                                 |
 | `APPLE_KEY_ID`        | ✓   |     |     | the Sign in with Apple key's ID                              |
 | `APPLE_PRIVATE_KEY`   | ✓   |     |     | the `.p8` file's text (secret)                               |
-| `API_URL`             |     | ✓   |     | `https://api.dating.qupda.com`                               |
-| `NEXT_PUBLIC_API_URL` |     | ✓   |     | `https://api.dating.qupda.com`                               |
+| `API_URL`             |     | ✓   |     | `https://qup-dating-o7fmd.ondigitalocean.app`                               |
+| `NEXT_PUBLIC_API_URL` |     | ✓   |     | `https://qup-dating-o7fmd.ondigitalocean.app`                               |
 | `NEXT_PUBLIC_GOOGLE_CLIENT_ID` |   | ✓   |     | the Web client ID                                     |
 | `EXPO_PUBLIC_API_URL` |     |     | ✓   | set in `eas.json`                                            |
 | `EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID` | |   | ✓   | the Web client ID                                            |
@@ -217,7 +217,7 @@ For App Review and Google Play:
 
 - [ ] Production secrets are new (not the development ones) and none has been in a screenshot or a commit
 - [ ] No seed profiles in the production database (the API's start log warns if there are)
-- [ ] `https://api.dating.qupda.com/api/health` answers, and the website signs up, chats and calls against it
+- [ ] `https://qup-dating-o7fmd.ondigitalocean.app/api/health` answers, and the website signs up, chats and calls against it
 - [ ] Google sign-in: production origin on the Web client, and an Android client with the Play signing SHA-1
 - [ ] Sign in with Apple key on the API (`APPLE_KEY_ID`, `APPLE_PRIVATE_KEY`), so deleted accounts are revoked
 

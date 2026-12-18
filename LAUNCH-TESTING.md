@@ -13,7 +13,7 @@ Tick each box. If something fails, note what you did, the device and the time: S
 
 ## 0. Before you start
 
-- [ ] `https://api.dating.qupda.com/api/health` answers `{"ok":true}`
+- [ ] `https://qup-dating-o7fmd.ondigitalocean.app/api/health` answers `{"ok":true}`
 - [ ] The API's start log on DigitalOcean has **no** warnings about missing settings, and none about seed profiles
 - [ ] Signed in as admin on the website, open `https://dating.qupda.com/api/admin/test-error`: it shows an error, and a new issue
       "Test error from the admin area" appears in Sentry (API project) within a minute

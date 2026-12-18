@@ -72,6 +72,8 @@ services:
         type: SECRET
       - key: APPLE_PRIVATE_KEY
         type: SECRET
-domains:
-  - domain: api.dating.qupda.com
-    type: PRIMARY
+# Own address for the API, if wanted later: add api.dating.qupda.com here, a CNAME to the ondigitalocean.app address,
+# and the new address in apps/mobile/eas.json (EXPO_PUBLIC_API_URL) and on Vercel.
+# domains:
+#   - domain: api.dating.qupda.com
+#     type: PRIMARY

@@ -15,7 +15,7 @@
     "preview": {
       "distribution": "internal",
       "env": {
-        "EXPO_PUBLIC_API_URL": "https://api.dating.qupda.com",
+        "EXPO_PUBLIC_API_URL": "https://qup-dating-o7fmd.ondigitalocean.app",
         "EXPO_PUBLIC_WEB_URL": "https://dating.qupda.com",
         "EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID": "170048399186-ucv8r41pfb7h27t1fch0d98pbi0dsef5.apps.googleusercontent.com",
         "EXPO_PUBLIC_GOOGLE_IOS_CLIENT_ID": "170048399186-b2nu7i6qmvlqc9mq794uc8pbaf2rgq91.apps.googleusercontent.com",
@@ -25,7 +25,7 @@
     "production": {
       "autoIncrement": true,
       "env": {
-        "EXPO_PUBLIC_API_URL": "https://api.dating.qupda.com",
+        "EXPO_PUBLIC_API_URL": "https://qup-dating-o7fmd.ondigitalocean.app",
         "EXPO_PUBLIC_WEB_URL": "https://dating.qupda.com",
         "EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID": "170048399186-ucv8r41pfb7h27t1fch0d98pbi0dsef5.apps.googleusercontent.com",
         "EXPO_PUBLIC_GOOGLE_IOS_CLIENT_ID": "170048399186-b2nu7i6qmvlqc9mq794uc8pbaf2rgq91.apps.googleusercontent.com",
