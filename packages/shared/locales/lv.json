@@ -141,7 +141,9 @@
     "notifyMatches": "Jauni pāri",
     "privacy": "Privātums",
     "showActive": "Rādīt, kad esmu aktīvs",
-    "showActiveText": "Citi tavā profilā redz “Aktīvs tagad” vai “Aktīvs šodien” un zaļu punktu."
+    "showActiveText": "Citi tavā profilā redz “Aktīvs tagad” vai “Aktīvs šodien” un zaļu punktu.",
+    "allowCalls": "Videozvani",
+    "allowCallsText": "Ļauj saviem matchiem tev zvanīt videozvanā. Kad izslēgts, arī tu nevari viņiem zvanīt."
   },
   "errors": {
     "generic": "Kaut kas nogāja greizi. Mēģini vēlreiz.",
@@ -166,7 +168,12 @@
     "codeWrong": "Kods nav pareizs. Pārbaudi e-pastu un mēģini vēlreiz.",
     "codeExpired": "Koda derīgums ir beidzies. Pieprasi jaunu.",
     "sameEmail": "Tā jau ir tava e-pasta adrese.",
-    "chooseGender": "Izvēlies savu dzimumu."
+    "chooseGender": "Izvēlies savu dzimumu.",
+    "callsUnavailable": "Videozvani šobrīd nav pieejami.",
+    "callsOff": "Videozvani šajā tērzēšanā ir izslēgti.",
+    "callLocked": "Videozvanu varēsiet veikt, kad abi būsiet kaut ko uzrakstījuši.",
+    "callBusy": "Viņš ir citā zvanā. Mēģini vēlreiz pēc brīža.",
+    "callOver": "Šis zvans jau ir beidzies."
   },
   "landing": {
     "subtitle": "Velc, atrodi sakritības un tērzē ar cilvēkiem tuvumā savā valodā.",
@@ -359,5 +366,39 @@
     "doneTitle": "Viss gatavs, {{name}}!",
     "doneText": "Tavs profils ir gatavs. Laiks iepazīties.",
     "start": "Sākt atklāt"
+  },
+  "call": {
+    "title": "Videozvans",
+    "start": "Videozvans: {{name}}",
+    "locked": "Videozvanu varēsiet veikt, kad abi būsiet kaut ko uzrakstījuši.",
+    "off": "{{name}} nepieņem videozvanus.",
+    "calling": "Zvana…",
+    "incoming": "{{name}} tev zvana videozvanā",
+    "accept": "Atbildēt",
+    "decline": "Noraidīt",
+    "connecting": "Savienojas…",
+    "reconnecting": "Atkārtoti savienojas…",
+    "mute": "Izslēgt skaņu",
+    "unmute": "Ieslēgt skaņu",
+    "cameraOff": "Izslēgt kameru",
+    "cameraOn": "Ieslēgt kameru",
+    "flip": "Mainīt kameru",
+    "end": "Beigt",
+    "report": "Ziņot",
+    "reportTitle": "Ziņot par {{name}}?",
+    "reportText": "Zvans beidzas, {{name}} tiek bloķēts, un mūsu komanda pārbauda notikušo.",
+    "reportConfirm": "Ziņot un bloķēt",
+    "theirCameraOff": "{{name}} kamera ir izslēgta",
+    "noAnswer": "Nav atbildes",
+    "declinedBy": "{{name}} šobrīd nevar runāt",
+    "ended": "Zvans beidzies",
+    "permission": "Atļauj kameru un mikrofonu videozvaniem.",
+    "logAnswered": "Videozvans · {{time}}",
+    "logMissed": "Neatbildēts videozvans",
+    "logDeclined": "Noraidīts videozvans",
+    "push": "{{name}} tev zvana videozvanā",
+    "pushText": "Pieskaries, lai atbildētu",
+    "missedPush": "Neatbildēts videozvans no {{name}}",
+    "missedPushText": "Atzvani, kad būs laiks."
   }
 }

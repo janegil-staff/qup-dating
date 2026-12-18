@@ -7,6 +7,7 @@ import { useFonts, Outfit_400Regular, Outfit_500Medium, Outfit_600SemiBold, Outf
 import { I18nProvider } from "../lib/i18n";
 import { AuthProvider } from "../lib/auth";
 import { RealtimeProvider } from "../lib/realtime";
+import { CallProvider } from "../components/call/CallProvider";
 import { ThemeProvider, useColors } from "../lib/themeMode";
 import { colors } from "../lib/theme";
 
@@ -20,7 +21,9 @@ export default function RootLayout() {
         <I18nProvider>
           <AuthProvider>
             <RealtimeProvider>
-              <Screens />
+              <CallProvider>
+                <Screens />
+              </CallProvider>
             </RealtimeProvider>
           </AuthProvider>
         </I18nProvider>

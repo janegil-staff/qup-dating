@@ -141,7 +141,9 @@
     "notifyMatches": "新配对",
     "privacy": "隐私",
     "showActive": "显示我的在线状态",
-    "showActiveText": "其他人会在你的资料上看到“当前在线”或“今天在线”和一个绿点。"
+    "showActiveText": "其他人会在你的资料上看到“当前在线”或“今天在线”和一个绿点。",
+    "allowCalls": "视频通话",
+    "allowCallsText": "允许你的配对对象与你视频通话。关闭后，你也无法呼叫他们。"
   },
   "errors": {
     "generic": "出了点问题，请重试。",
@@ -166,7 +168,12 @@
     "codeWrong": "验证码不正确。请检查邮件后重试。",
     "codeExpired": "验证码已过期，请重新获取。",
     "sameEmail": "这已经是你的邮箱地址。",
-    "chooseGender": "请选择你的性别。"
+    "chooseGender": "请选择你的性别。",
+    "callsUnavailable": "视频通话暂时不可用。",
+    "callsOff": "此聊天已关闭视频通话。",
+    "callLocked": "你们都发过消息后，就可以视频通话了。",
+    "callBusy": "对方正在另一通话中，请稍后再试。",
+    "callOver": "此通话已经结束。"
   },
   "landing": {
     "subtitle": "用你自己的语言，与身边的人滑动、配对、聊天。",
@@ -359,5 +366,39 @@
     "doneTitle": "准备好了，{{name}}！",
     "doneText": "你的资料已设置好，开始认识新朋友吧。",
     "start": "开始探索"
+  },
+  "call": {
+    "title": "视频通话",
+    "start": "与 {{name}} 视频通话",
+    "locked": "你们都发过消息后，就可以视频通话了。",
+    "off": "{{name}} 不接受视频通话。",
+    "calling": "正在呼叫…",
+    "incoming": "{{name}} 邀请你视频通话",
+    "accept": "接听",
+    "decline": "拒绝",
+    "connecting": "正在连接…",
+    "reconnecting": "正在重新连接…",
+    "mute": "静音",
+    "unmute": "取消静音",
+    "cameraOff": "关闭摄像头",
+    "cameraOn": "打开摄像头",
+    "flip": "切换摄像头",
+    "end": "挂断",
+    "report": "举报",
+    "reportTitle": "举报 {{name}}？",
+    "reportText": "通话将结束，{{name}} 会被屏蔽，我们的团队会查看发生了什么。",
+    "reportConfirm": "举报并屏蔽",
+    "theirCameraOff": "{{name}} 的摄像头已关闭",
+    "noAnswer": "无人接听",
+    "declinedBy": "{{name}} 现在不方便通话",
+    "ended": "通话已结束",
+    "permission": "请允许使用摄像头和麦克风以进行视频通话。",
+    "logAnswered": "视频通话 · {{time}}",
+    "logMissed": "未接视频通话",
+    "logDeclined": "已拒绝的视频通话",
+    "push": "{{name}} 邀请你视频通话",
+    "pushText": "点按接听",
+    "missedPush": "来自 {{name}} 的未接视频通话",
+    "missedPushText": "有空时回拨吧。"
   }
 }

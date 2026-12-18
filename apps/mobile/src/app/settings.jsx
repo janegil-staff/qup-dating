@@ -78,6 +78,12 @@ export default function Settings() {
             value={me.showActive !== false}
             onChange={(on) => save({ showActive: on }, () => api.updateSettings({ showActive: on }))}
           />
+          <SwitchRow
+            label={t("settings.allowCalls")}
+            hint={t("settings.allowCallsText")}
+            value={me.allowCalls !== false}
+            onChange={(on) => save({ allowCalls: on }, () => api.updateSettings({ allowCalls: on }))}
+          />
           <SwitchRow label={t("settings.pause")} hint={t("settings.pauseText")} value={Boolean(me.paused)} onChange={(on) => save({ paused: on }, () => api.setPaused(on))} />
         </Card>
 

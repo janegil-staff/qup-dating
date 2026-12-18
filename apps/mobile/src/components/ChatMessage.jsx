@@ -6,6 +6,8 @@ import { Image, Pressable, StyleSheet, Text, View } from "react-native";
 import { LinearGradient } from "expo-linear-gradient";
 import * as Haptics from "expo-haptics";
 import { REACTIONS } from "@qup-dating/shared/schemas";
+import { callLogText } from "@qup-dating/shared/realtime";
+import Ionicons from "@expo/vector-icons/Ionicons";
 import { useT } from "../lib/i18n";
 import { colors, fonts, gradients } from "../lib/theme";
 import { useColors, useStyles } from "../lib/themeMode";
@@ -13,7 +15,12 @@ import { Quote } from "./Quote";
 
 const MAX_MEDIA = 240;
 
-export function ChatMessage({ m, picking, onPick, onReact, onOpenPhoto }) {
+export function ChatMessage({ m, time, picking, onPick, onReact, onOpenPhoto }) {
+  if (m.kind === "call") return <CallLine m={m} time={time} />;
+  return <Bubble m={m} picking={picking} onPick={onPick} onReact={onReact} onOpenPhoto={onOpenPhoto} />;
+}
+
+function Bubble({ m, picking, onPick, onReact, onOpenPhoto }) {
   const t = useT();
   const styles = useStyles(makeStyles);
   const lastTap = useRef(0);
@@ -112,3 +119,21 @@ const makeStyles = (c) => ({
   pickerOn: { backgroundColor: c.tint },
   pickerEmoji: { fontSize: 22 },
 });
+
+/** A video call in the chat: "Video call · 3:25", or missed / declined. Missed calls to you are in rose. */
+function CallLine({ m, time }) {
+  const t = useT();
+  const c = useColors();
+  const [key, values] = callLogText(m.call);
+  const missed = m.call?.status !== "answered";
+  const alert = missed && !m.mine;
+  return (
+    <View style={{ flexDirection: "row", alignItems: "center", gap: 8, backgroundColor: c.surface, borderRadius: 999, borderWidth: 1, borderColor: c.line, paddingVertical: 7, paddingStart: 7, paddingEnd: 14 }}>
+      <View style={{ width: 28, height: 28, borderRadius: 14, alignItems: "center", justifyContent: "center", backgroundColor: alert ? "rgba(236,28,92,0.14)" : c.tint }}>
+        <Ionicons name={missed ? "videocam-off-outline" : "videocam-outline"} size={16} color={alert ? colors.rose : c.muted} />
+      </View>
+      <Text style={{ fontFamily: fonts.medium, fontSize: 14, color: alert ? colors.rose : c.ink }}>{t(key, values)}</Text>
+      {!!time && <Text style={{ fontFamily: fonts.regular, fontSize: 12, color: c.muted }}>{time}</Text>}
+    </View>
+  );
+}

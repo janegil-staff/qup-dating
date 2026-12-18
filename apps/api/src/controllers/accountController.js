@@ -6,6 +6,7 @@ import { Like } from "../models/Like.js";
 import { Match } from "../models/Match.js";
 import { Message } from "../models/Message.js";
 import { Block } from "../models/Block.js";
+import { Call } from "../models/Call.js";
 import { HttpError } from "../lib/HttpError.js";
 import { env } from "../config/env.js";
 import { deleteUserData } from "../lib/account.js";
@@ -37,7 +38,7 @@ export async function deleteAccount(req, res) {
   if (user.appleRefreshToken) await revokeAppleToken(openToken(user.appleRefreshToken, env.jwtSecret), { ...env.appleKey, clientId: env.appleClientIds[0] });
 
   const uploaded = user.photos.map((p) => p.publicId).filter((id) => id && ownsPublicId(user._id, id));
-  const { peers, matchIds } = await deleteUserData({ User, Like, Match, Message, Block }, user._id);
+  const { peers, matchIds } = await deleteUserData({ User, Like, Match, Message, Block, Call }, user._id);
 
   if (cloudinaryConfigured()) {
     await Promise.all(uploaded.map((id) => cloudinary.uploader.destroy(id, { invalidate: true }).catch(() => {})));
@@ -161,10 +162,11 @@ export async function emailData(req, res) {
   }
 }
 
-// PUT /api/account/settings — { showActive?, onboarded?: true, notify?: { messages?, matches?, likes? } }
+// PUT /api/account/settings — { showActive?, allowCalls?, onboarded?: true, notify?: { messages?, matches?, likes? } }
 export async function updateSettings(req, res) {
   const set = {};
   if (req.body.showActive !== undefined) set.showActive = req.body.showActive;
+  if (req.body.allowCalls !== undefined) set.allowCalls = req.body.allowCalls;
   if (req.body.onboarded) set.onboarded = true;
   for (const [kind, on] of Object.entries(req.body.notify ?? {})) if (on !== undefined) set[`notify.${kind}`] = on;
   const updated = await User.findByIdAndUpdate(req.user._id, { $set: set }, { returnDocument: "after" });

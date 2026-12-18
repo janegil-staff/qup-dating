@@ -147,6 +147,13 @@ Removing photos and banning close every open report about that person. The admin
 - **GIFs** come from [KLIPY](https://partner.klipy.com) (free; Tenor's API closed in June 2026 and GIPHY's costs
   money). The search goes through the API, so the key stays on the server: set `KLIPY_API_KEY` in
   `apps/api/.env`. Without it the GIF button doesn't show. Only GIFs served by KLIPY are accepted.
+- **Video calls** go through [LiveKit](https://livekit.io) and work between the website, iPhone and Android in any
+  combination. Only matches who have both written in the chat can call, the other person must accept, and either
+  can turn calls off in Settings. The API rings the other person over the socket (or a push), checks who may call,
+  and gives each of the two a token for that call's room only; the video goes through LiveKit, never our server, and
+  nothing is recorded. Unanswered calls stop after 30 seconds. Each call ends up as a line in the chat. Set
+  `LIVEKIT_URL`, `LIVEKIT_API_KEY` and `LIVEKIT_API_SECRET` in `apps/api/.env` (free LiveKit Cloud project);
+  without them the call button doesn't show. The app needs a new build (camera and microphone permissions).
 - **Reactions**: ❤️ 😂 😮 😢 👍 🔥, one per person per message. Double-tap (app) or double-click (website) for ❤️,
   long-press or hover for the rest. Both people see them live.
 

@@ -9,6 +9,7 @@ import { api } from "@/lib/api";
 import { MeContext } from "@/lib/me";
 import { ThemeProvider } from "@/lib/theme";
 import { RealtimeProvider, useRealtimeContext } from "@/lib/realtime";
+import { CallProvider } from "@/components/call/CallProvider";
 
 // Signed-in area: loads the user once, sends visitors without a session to /sign-in
 export default function AppLayout({ children }) {
@@ -63,6 +64,7 @@ export default function AppLayout({ children }) {
     <ThemeProvider>
     <MeContext.Provider value={{ me, setMe }}>
       <RealtimeProvider me={me}>
+      <CallProvider>
       <header className="sticky top-0 z-10 border-b border-line bg-surface/90 backdrop-blur">
         <div className="mx-auto flex max-w-4xl items-center gap-2 px-3 py-3 sm:gap-4 sm:px-4">
           <Link href="/discover" className="shrink-0 whitespace-nowrap font-extrabold text-brand-600" aria-label="Qup Dating">
@@ -92,6 +94,7 @@ export default function AppLayout({ children }) {
       </header>
         {/* Discover gets the whole width for its dark stage; other pages a readable column */}
         <main className={pathname.startsWith("/discover") ? "" : "mx-auto max-w-3xl px-4 py-6"}>{children}</main>
+      </CallProvider>
       </RealtimeProvider>
     </MeContext.Provider>
     </ThemeProvider>

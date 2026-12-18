@@ -5,10 +5,11 @@ const messageSchema = new mongoose.Schema(
   {
     match: { type: mongoose.Schema.Types.ObjectId, ref: "Match", required: true },
     from: { type: mongoose.Schema.Types.ObjectId, ref: "User", required: true },
-    kind: { type: String, enum: ["text", "photo", "gif", "reply"], default: "text" }, // reply: a like on a prompt/photo
+    kind: { type: String, enum: ["text", "photo", "gif", "reply", "call"], default: "text" }, // reply: a like on a prompt/photo; call: a video call
     quote: { prompt: String, answer: String, photo: String }, // what a "reply" message liked
     text: { type: String, default: "", maxlength: 2000 },
     media: { url: String, width: Number, height: Number, publicId: String }, // photo or GIF
+    call: { status: { type: String, enum: ["answered", "missed", "declined"] }, seconds: Number }, // how a video call went
     reactions: { type: [{ _id: false, user: { type: mongoose.Schema.Types.ObjectId, ref: "User" }, emoji: String }], default: [] }, // one per person
   },
   { timestamps: true }

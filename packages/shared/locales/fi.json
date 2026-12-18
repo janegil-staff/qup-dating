@@ -141,7 +141,9 @@
     "notifyMatches": "Uudet matchit",
     "privacy": "Yksityisyys",
     "showActive": "Näytä, kun olen aktiivinen",
-    "showActiveText": "Muut näkevät profiilissasi ”Aktiivinen nyt” tai ”Aktiivinen tänään” ja vihreän pisteen."
+    "showActiveText": "Muut näkevät profiilissasi ”Aktiivinen nyt” tai ”Aktiivinen tänään” ja vihreän pisteen.",
+    "allowCalls": "Videopuhelut",
+    "allowCallsText": "Anna matchiesi soittaa sinulle videopuheluita. Kun tämä on pois päältä, et voi itsekään soittaa heille."
   },
   "errors": {
     "generic": "Jokin meni pieleen. Yritä uudelleen.",
@@ -166,7 +168,12 @@
     "codeWrong": "Koodi on väärä. Tarkista sähköposti ja yritä uudelleen.",
     "codeExpired": "Koodi on vanhentunut. Lähetä uusi.",
     "sameEmail": "Tämä on jo sähköpostiosoitteesi.",
-    "chooseGender": "Valitse sukupuolesi."
+    "chooseGender": "Valitse sukupuolesi.",
+    "callsUnavailable": "Videopuhelut eivät ole juuri nyt käytettävissä.",
+    "callsOff": "Videopuhelut on poistettu käytöstä tässä keskustelussa.",
+    "callLocked": "Voitte soittaa videopuhelun, kun olette molemmat kirjoittaneet jotain.",
+    "callBusy": "Hän on toisessa puhelussa. Yritä hetken päästä uudelleen.",
+    "callOver": "Tämä puhelu on jo päättynyt."
   },
   "landing": {
     "subtitle": "Pyyhkäise, mätsää ja juttele lähelläsi olevien kanssa omalla kielelläsi.",
@@ -359,5 +366,39 @@
     "doneTitle": "Olet valmis, {{name}}!",
     "doneText": "Profiilisi on valmis. Nyt voit tavata ihmisiä.",
     "start": "Aloita löytäminen"
+  },
+  "call": {
+    "title": "Videopuhelu",
+    "start": "Soita videopuhelu: {{name}}",
+    "locked": "Voitte soittaa videopuhelun, kun olette molemmat kirjoittaneet jotain.",
+    "off": "{{name}} ei ota vastaan videopuheluita.",
+    "calling": "Soitetaan…",
+    "incoming": "{{name}} soittaa sinulle videopuhelun",
+    "accept": "Vastaa",
+    "decline": "Hylkää",
+    "connecting": "Yhdistetään…",
+    "reconnecting": "Yhdistetään uudelleen…",
+    "mute": "Mykistä",
+    "unmute": "Poista mykistys",
+    "cameraOff": "Sammuta kamera",
+    "cameraOn": "Käynnistä kamera",
+    "flip": "Vaihda kameraa",
+    "end": "Lopeta",
+    "report": "Ilmoita",
+    "reportTitle": "Ilmoitetaanko {{name}}?",
+    "reportText": "Puhelu päättyy, {{name}} estetään ja tiimimme selvittää, mitä tapahtui.",
+    "reportConfirm": "Ilmoita ja estä",
+    "theirCameraOff": "Käyttäjän {{name}} kamera on pois päältä",
+    "noAnswer": "Ei vastausta",
+    "declinedBy": "{{name}} ei voi puhua juuri nyt",
+    "ended": "Puhelu päättyi",
+    "permission": "Salli kamera ja mikrofoni videopuhelua varten.",
+    "logAnswered": "Videopuhelu · {{time}}",
+    "logMissed": "Vastaamaton videopuhelu",
+    "logDeclined": "Hylätty videopuhelu",
+    "push": "{{name}} soittaa sinulle videopuhelun",
+    "pushText": "Vastaa napauttamalla",
+    "missedPush": "Vastaamaton videopuhelu: {{name}}",
+    "missedPushText": "Soita takaisin, kun ehdit."
   }
 }

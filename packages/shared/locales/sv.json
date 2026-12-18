@@ -141,7 +141,9 @@
     "notifyMatches": "Nya matchningar",
     "privacy": "Integritet",
     "showActive": "Visa när jag är aktiv",
-    "showActiveText": "Andra ser ”Aktiv nu” eller ”Aktiv i dag” och en grön prick på din profil."
+    "showActiveText": "Andra ser ”Aktiv nu” eller ”Aktiv i dag” och en grön prick på din profil.",
+    "allowCalls": "Videosamtal",
+    "allowCallsText": "Låt dina matchningar videoringa dig. När det är av kan du inte heller ringa dem."
   },
   "errors": {
     "generic": "Något gick fel. Försök igen.",
@@ -166,7 +168,12 @@
     "codeWrong": "Koden stämmer inte. Kolla e-posten och försök igen.",
     "codeExpired": "Koden har gått ut. Skicka en ny.",
     "sameEmail": "Det är redan din e-postadress.",
-    "chooseGender": "Välj ditt kön."
+    "chooseGender": "Välj ditt kön.",
+    "callsUnavailable": "Videosamtal är inte tillgängliga just nu.",
+    "callsOff": "Videosamtal är avstängda för den här chatten.",
+    "callLocked": "Ni kan videoringa när ni båda har skrivit något.",
+    "callBusy": "De är i ett annat samtal. Försök igen om en stund.",
+    "callOver": "Det här samtalet har redan avslutats."
   },
   "landing": {
     "subtitle": "Svep, matcha och chatta med folk i närheten, på ditt eget språk.",
@@ -359,5 +366,39 @@
     "doneTitle": "Du är redo, {{name}}!",
     "doneText": "Din profil är klar. Dags att träffa folk.",
     "start": "Börja upptäcka"
+  },
+  "call": {
+    "title": "Videosamtal",
+    "start": "Videoring {{name}}",
+    "locked": "Ni kan videoringa när ni båda har skrivit något.",
+    "off": "{{name}} tar inte emot videosamtal.",
+    "calling": "Ringer …",
+    "incoming": "{{name}} videoringer dig",
+    "accept": "Svara",
+    "decline": "Avvisa",
+    "connecting": "Ansluter …",
+    "reconnecting": "Ansluter igen …",
+    "mute": "Stäng av ljud",
+    "unmute": "Slå på ljud",
+    "cameraOff": "Stäng av kameran",
+    "cameraOn": "Slå på kameran",
+    "flip": "Byt kamera",
+    "end": "Avsluta",
+    "report": "Anmäl",
+    "reportTitle": "Anmäl {{name}}?",
+    "reportText": "Samtalet avslutas, {{name}} blockeras och vårt team tittar på vad som hände.",
+    "reportConfirm": "Anmäl och blockera",
+    "theirCameraOff": "{{name}}s kamera är avstängd",
+    "noAnswer": "Inget svar",
+    "declinedBy": "{{name}} kan inte prata just nu",
+    "ended": "Samtalet avslutat",
+    "permission": "Tillåt kamera och mikrofon för att videoringa.",
+    "logAnswered": "Videosamtal · {{time}}",
+    "logMissed": "Missat videosamtal",
+    "logDeclined": "Avvisat videosamtal",
+    "push": "{{name}} videoringer dig",
+    "pushText": "Tryck för att svara",
+    "missedPush": "Missat videosamtal från {{name}}",
+    "missedPushText": "Ring tillbaka när det passar."
   }
 }

@@ -14,6 +14,8 @@ import { Avatar } from "@/components/Avatar";
 import { Message } from "@/components/chat/Message";
 import { GifPicker } from "@/components/chat/GifPicker";
 import { sendChatPhoto } from "@qup-dating/shared/api";
+import { useCall } from "@/components/call/CallProvider";
+import { CallIcon } from "@/components/call/CallIcons";
 
 const TYPING_IDLE_MS = 3000;
 
@@ -33,6 +35,9 @@ export default function ChatPage() {
   const [gifOpen, setGifOpen] = useState(false);
   const [uploading, setUploading] = useState(false);
   const [photo, setPhoto] = useState(null); // full-size photo being viewed
+  const [calls, setCalls] = useState(null); // { available, allowed, unlocked } for video calls
+  const [callHint, setCallHint] = useState("");
+  const call = useCall();
   const fileInput = useRef(null);
   const bottom = useRef(null);
   const typingTimer = useRef(null);
@@ -50,6 +55,7 @@ export default function ChatPage() {
       const r = await api.messages(id);
       setPerson(r.person);
       setOtherReadAt(r.otherReadAt);
+      setCalls(r.calls ?? null);
       setMessages(r.messages);
       markRead();
     } catch {
@@ -178,6 +184,16 @@ export default function ChatPage() {
 
   if (!person) return <p className="py-20 text-center text-muted">…</p>;
 
+  // Calls unlock once you've both written; checked here too, so the button works right after their first reply
+  const written = (mine) => messages.some((m) => m.mine === mine && m.kind !== "call");
+  const unlocked = calls?.unlocked || (written(true) && written(false));
+  const videoCall = () => {
+    setCallHint("");
+    if (!calls.allowed) return setCallHint(t("call.off", { name: person.name }));
+    if (!unlocked) return setCallHint(t("call.locked"));
+    call?.start(id, person);
+  };
+
   const lastMine = [...messages].reverse().find((m) => m.mine);
   const seen = lastMine && otherReadAt && new Date(otherReadAt) >= new Date(lastMine.createdAt);
 
@@ -202,6 +218,17 @@ export default function ChatPage() {
             {otherTyping ? <span className="text-brand-600">{t("chat.typing")}</span> : presenceKey(person) ? t(presenceKey(person)) : ""}
           </span>
         </span>
+        {calls?.available && (
+          <button
+            onClick={videoCall}
+            disabled={call?.busy}
+            aria-label={t("call.start", { name: person.name })}
+            title={t("call.start", { name: person.name })}
+            className={`grid size-10 place-items-center rounded-full transition ${calls.allowed && unlocked ? "text-brand-600 hover:bg-tint" : "text-muted/60 hover:bg-tint"}`}
+          >
+            <CallIcon name="video" className="size-6" />
+          </button>
+        )}
         <button onClick={() => setMenu(!menu)} className="rounded-full px-2 py-1 text-xl text-muted hover:bg-tint" aria-label="…">
           ⋯
         </button>
@@ -246,6 +273,13 @@ export default function ChatPage() {
           </div>
         )}
       </header>
+      {callHint && (
+        <button onClick={() => setCallHint("")} className="flex items-center gap-2 border-b border-line bg-tint px-4 py-2.5 text-start text-sm text-ink-soft">
+          <CallIcon name="video" className="size-4 shrink-0 text-brand-600" />
+          <span className="flex-1">{callHint}</span>
+          <span aria-hidden="true" className="text-muted">×</span>
+        </button>
+      )}
 
       <div className="flex-1 space-y-1.5 overflow-y-auto bg-tint/40 px-4 py-5">
         {messages.length === 0 && (

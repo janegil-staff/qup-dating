@@ -6,6 +6,8 @@
 
 import { useState } from "react";
 import { REACTIONS } from "@qup-dating/shared/schemas";
+import { callLogText } from "@qup-dating/shared/realtime";
+import { CallIcon } from "@/components/call/CallIcons";
 import { useT } from "@/lib/i18n-client";
 import { Quote } from "@/components/profile/Quote";
 
@@ -17,6 +19,8 @@ export function Message({ m, time, onReact, onOpenPhoto }) {
     setPicking(false);
     onReact(m, mineReaction === emoji ? null : emoji);
   };
+
+  if (m.kind === "call") return <CallLine m={m} time={time} />;
 
   const media = m.kind === "photo" || m.kind === "gif";
   const ratio = media && m.media ? `${m.media.width} / ${m.media.height}` : undefined;
@@ -98,5 +102,21 @@ export function Message({ m, time, onReact, onOpenPhoto }) {
         </div>
       )}
     </div>
+  );
+}
+
+/** A video call in the chat: "Video call · 3:25", or missed / declined. Missed calls to you are in rose. */
+function CallLine({ m, time }) {
+  const t = useT();
+  const [key, values] = callLogText(m.call);
+  const missed = m.call?.status !== "answered";
+  return (
+    <p className="flex items-center gap-2 self-center rounded-full bg-surface px-4 py-2 text-sm font-medium shadow-sm ring-1 ring-line">
+      <span className={`grid size-7 place-items-center rounded-full ${missed && !m.mine ? "bg-rose/15 text-rose" : "bg-tint text-ink-soft"}`}>
+        <CallIcon name={missed ? "cameraOff" : "video"} className="size-4" />
+      </span>
+      <span className={missed && !m.mine ? "text-rose" : "text-ink"}>{t(key, values)}</span>
+      <span className="text-xs font-normal text-muted">{time}</span>
+    </p>
   );
 }

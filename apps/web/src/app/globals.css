@@ -214,3 +214,11 @@ article a[href^="mailto:"] {
 }
 .sheet-up { animation: sheet-up 0.26s cubic-bezier(0.2, 0.9, 0.3, 1) both; }
 @media (prefers-reduced-motion: reduce) { .sheet-up { animation: none; } }
+
+/* Rings around the photo while a video call rings */
+@keyframes call-pulse {
+  from { box-shadow: 0 0 0 0 rgb(255 79 134 / 0.55); }
+  to { box-shadow: 0 0 0 34px rgb(255 79 134 / 0); }
+}
+.call-pulse { animation: call-pulse 1.6s ease-out infinite; }
+@media (prefers-reduced-motion: reduce) { .call-pulse { animation: none; } }

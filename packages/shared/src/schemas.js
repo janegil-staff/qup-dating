@@ -87,6 +87,7 @@ export const pauseSchema = z.object({ paused: z.boolean() });
 // Notifications and privacy: send only what changes
 export const settingsSchema = z.object({
   showActive: z.boolean().optional(),
+  allowCalls: z.boolean().optional(),
   onboarded: z.literal(true).optional(), // the guided setup was finished or skipped
   notify: z.object({ messages: z.boolean().optional(), matches: z.boolean().optional(), likes: z.boolean().optional() }).optional(),
 });

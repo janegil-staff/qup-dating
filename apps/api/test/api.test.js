@@ -38,7 +38,7 @@ test("login rejects a bad email before touching the database", async () => {
 });
 
 test("protected routes need a session", async () => {
-  for (const path of ["/auth/me", "/discover", "/discover/picks", "/matches", "/matches/unread"]) {
+  for (const path of ["/auth/me", "/discover", "/discover/picks", "/matches", "/matches/unread", "/calls/incoming"]) {
     const res = await fetch(`${base}${path}`);
     assert.equal(res.status, 401, path);
   }
@@ -50,7 +50,7 @@ test("confirming the email needs a session, and the code is checked before anyth
 });
 
 test("account settings and unmatch need a session", async () => {
-  for (const path of ["/account/password", "/account/email", "/account/email/confirm", "/account/export-email", "/matches/abc/unmatch"]) {
+  for (const path of ["/account/password", "/account/email", "/account/email/confirm", "/account/export-email", "/matches/abc/unmatch", "/matches/abc/call", "/calls/abc/accept", "/calls/abc/end"]) {
     assert.equal((await post(path, {})).status, 401, path);
   }
   assert.equal((await fetch(`${base}/account/export`)).status, 401);

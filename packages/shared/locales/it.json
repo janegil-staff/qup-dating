@@ -141,7 +141,9 @@
     "notifyMatches": "Nuovi match",
     "privacy": "Privacy",
     "showActive": "Mostra quando sono attivo",
-    "showActiveText": "Gli altri vedono «Attivo ora» o «Attivo oggi» e un pallino verde sul tuo profilo."
+    "showActiveText": "Gli altri vedono «Attivo ora» o «Attivo oggi» e un pallino verde sul tuo profilo.",
+    "allowCalls": "Videochiamate",
+    "allowCallsText": "Lascia che i tuoi match ti videochiamino. Se è disattivato, non puoi chiamarli nemmeno tu."
   },
   "errors": {
     "generic": "Qualcosa è andato storto. Riprova.",
@@ -166,7 +168,12 @@
     "codeWrong": "Il codice non è corretto. Controlla l'email e riprova.",
     "codeExpired": "Il codice è scaduto. Richiedine uno nuovo.",
     "sameEmail": "È già il tuo indirizzo email.",
-    "chooseGender": "Scegli il tuo genere."
+    "chooseGender": "Scegli il tuo genere.",
+    "callsUnavailable": "Le videochiamate non sono disponibili al momento.",
+    "callsOff": "Le videochiamate sono disattivate per questa chat.",
+    "callLocked": "Potete videochiamarvi quando avete scritto qualcosa entrambi.",
+    "callBusy": "È già in un'altra chiamata. Riprova tra poco.",
+    "callOver": "Questa chiamata è già terminata."
   },
   "landing": {
     "subtitle": "Scorri, fai match e chatta con persone vicine a te, nella tua lingua.",
@@ -359,5 +366,39 @@
     "doneTitle": "Sei pronto, {{name}}!",
     "doneText": "Il tuo profilo è pronto. È ora di conoscere persone.",
     "start": "Inizia a scoprire"
+  },
+  "call": {
+    "title": "Videochiamata",
+    "start": "Videochiama {{name}}",
+    "locked": "Potete videochiamarvi quando avete scritto qualcosa entrambi.",
+    "off": "{{name}} non accetta videochiamate.",
+    "calling": "Chiamata in corso…",
+    "incoming": "{{name}} ti sta videochiamando",
+    "accept": "Rispondi",
+    "decline": "Rifiuta",
+    "connecting": "Connessione…",
+    "reconnecting": "Riconnessione…",
+    "mute": "Disattiva audio",
+    "unmute": "Attiva audio",
+    "cameraOff": "Spegni fotocamera",
+    "cameraOn": "Accendi fotocamera",
+    "flip": "Cambia fotocamera",
+    "end": "Chiudi",
+    "report": "Segnala",
+    "reportTitle": "Segnalare {{name}}?",
+    "reportText": "La chiamata termina, {{name}} viene bloccato e il nostro team verifica cosa è successo.",
+    "reportConfirm": "Segnala e blocca",
+    "theirCameraOff": "La fotocamera di {{name}} è spenta",
+    "noAnswer": "Nessuna risposta",
+    "declinedBy": "{{name}} non può parlare ora",
+    "ended": "Chiamata terminata",
+    "permission": "Consenti fotocamera e microfono per videochiamare.",
+    "logAnswered": "Videochiamata · {{time}}",
+    "logMissed": "Videochiamata persa",
+    "logDeclined": "Videochiamata rifiutata",
+    "push": "{{name}} ti sta videochiamando",
+    "pushText": "Tocca per rispondere",
+    "missedPush": "Videochiamata persa da {{name}}",
+    "missedPushText": "Richiama quando sei libero."
   }
 }

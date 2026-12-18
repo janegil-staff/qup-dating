@@ -141,7 +141,9 @@
     "notifyMatches": "Nieuwe matches",
     "privacy": "Privacy",
     "showActive": "Laten zien wanneer ik actief ben",
-    "showActiveText": "Anderen zien ‘Nu actief’ of ‘Vandaag actief’ en een groene stip op je profiel."
+    "showActiveText": "Anderen zien ‘Nu actief’ of ‘Vandaag actief’ en een groene stip op je profiel.",
+    "allowCalls": "Videobellen",
+    "allowCallsText": "Laat je matches je videobellen. Staat het uit, dan kun jij hen ook niet bellen."
   },
   "errors": {
     "generic": "Er ging iets mis. Probeer het opnieuw.",
@@ -166,7 +168,12 @@
     "codeWrong": "Die code klopt niet. Check de e-mail en probeer het opnieuw.",
     "codeExpired": "De code is verlopen. Vraag een nieuwe aan.",
     "sameEmail": "Dat is al je e-mailadres.",
-    "chooseGender": "Kies je gender."
+    "chooseGender": "Kies je gender.",
+    "callsUnavailable": "Videobellen is nu niet beschikbaar.",
+    "callsOff": "Videobellen staat uit voor deze chat.",
+    "callLocked": "Jullie kunnen videobellen zodra jullie allebei iets hebben geschreven.",
+    "callBusy": "Diegene zit in een ander gesprek. Probeer het zo nog eens.",
+    "callOver": "Dit gesprek is al beëindigd."
   },
   "landing": {
     "subtitle": "Swipe, match en chat met mensen in de buurt, in je eigen taal.",
@@ -359,5 +366,39 @@
     "doneTitle": "Je bent klaar, {{name}}!",
     "doneText": "Je profiel staat klaar. Tijd om mensen te ontmoeten.",
     "start": "Begin met ontdekken"
+  },
+  "call": {
+    "title": "Videogesprek",
+    "start": "{{name}} videobellen",
+    "locked": "Jullie kunnen videobellen zodra jullie allebei iets hebben geschreven.",
+    "off": "{{name}} neemt geen videogesprekken aan.",
+    "calling": "Bellen…",
+    "incoming": "{{name}} videobelt je",
+    "accept": "Opnemen",
+    "decline": "Weigeren",
+    "connecting": "Verbinden…",
+    "reconnecting": "Opnieuw verbinden…",
+    "mute": "Dempen",
+    "unmute": "Geluid aan",
+    "cameraOff": "Camera uit",
+    "cameraOn": "Camera aan",
+    "flip": "Camera wisselen",
+    "end": "Ophangen",
+    "report": "Melden",
+    "reportTitle": "{{name}} melden?",
+    "reportText": "Het gesprek stopt, {{name}} wordt geblokkeerd en ons team bekijkt wat er gebeurde.",
+    "reportConfirm": "Melden en blokkeren",
+    "theirCameraOff": "De camera van {{name}} staat uit",
+    "noAnswer": "Geen antwoord",
+    "declinedBy": "{{name}} kan nu niet praten",
+    "ended": "Gesprek beëindigd",
+    "permission": "Geef toegang tot camera en microfoon om te videobellen.",
+    "logAnswered": "Videogesprek · {{time}}",
+    "logMissed": "Gemist videogesprek",
+    "logDeclined": "Geweigerd videogesprek",
+    "push": "{{name}} videobelt je",
+    "pushText": "Tik om op te nemen",
+    "missedPush": "Gemist videogesprek van {{name}}",
+    "missedPushText": "Bel terug als je tijd hebt."
   }
 }

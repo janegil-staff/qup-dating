@@ -141,7 +141,9 @@
     "notifyMatches": "Match baru",
     "privacy": "Privasi",
     "showActive": "Tampilkan saat aku aktif",
-    "showActiveText": "Orang lain melihat “Aktif sekarang” atau “Aktif hari ini” dan titik hijau di profilmu."
+    "showActiveText": "Orang lain melihat “Aktif sekarang” atau “Aktif hari ini” dan titik hijau di profilmu.",
+    "allowCalls": "Panggilan video",
+    "allowCallsText": "Biarkan match kamu melakukan panggilan video. Jika dimatikan, kamu juga tidak bisa memanggil mereka."
   },
   "errors": {
     "generic": "Terjadi kesalahan. Silakan coba lagi.",
@@ -166,7 +168,12 @@
     "codeWrong": "Kode itu salah. Cek email lalu coba lagi.",
     "codeExpired": "Kode sudah kedaluwarsa. Minta kode baru.",
     "sameEmail": "Itu sudah alamat emailmu.",
-    "chooseGender": "Pilih gendermu."
+    "chooseGender": "Pilih gendermu.",
+    "callsUnavailable": "Panggilan video sedang tidak tersedia.",
+    "callsOff": "Panggilan video dimatikan untuk chat ini.",
+    "callLocked": "Kalian bisa panggilan video setelah sama-sama menulis sesuatu.",
+    "callBusy": "Dia sedang di panggilan lain. Coba lagi sebentar lagi.",
+    "callOver": "Panggilan ini sudah berakhir."
   },
   "landing": {
     "subtitle": "Geser, temukan kecocokan, dan mengobrol dengan orang di dekatmu, dalam bahasamu sendiri.",
@@ -359,5 +366,39 @@
     "doneTitle": "Sudah siap, {{name}}!",
     "doneText": "Profilmu sudah siap. Saatnya bertemu orang baru.",
     "start": "Mulai menjelajah"
+  },
+  "call": {
+    "title": "Panggilan video",
+    "start": "Panggil video {{name}}",
+    "locked": "Kalian bisa panggilan video setelah sama-sama menulis sesuatu.",
+    "off": "{{name}} tidak menerima panggilan video.",
+    "calling": "Memanggil…",
+    "incoming": "{{name}} sedang memanggil video kamu",
+    "accept": "Terima",
+    "decline": "Tolak",
+    "connecting": "Menghubungkan…",
+    "reconnecting": "Menghubungkan ulang…",
+    "mute": "Bisukan",
+    "unmute": "Bunyikan",
+    "cameraOff": "Matikan kamera",
+    "cameraOn": "Nyalakan kamera",
+    "flip": "Ganti kamera",
+    "end": "Akhiri",
+    "report": "Laporkan",
+    "reportTitle": "Laporkan {{name}}?",
+    "reportText": "Panggilan berakhir, {{name}} diblokir, dan tim kami memeriksa apa yang terjadi.",
+    "reportConfirm": "Laporkan dan blokir",
+    "theirCameraOff": "Kamera {{name}} mati",
+    "noAnswer": "Tidak dijawab",
+    "declinedBy": "{{name}} tidak bisa bicara sekarang",
+    "ended": "Panggilan berakhir",
+    "permission": "Izinkan kamera dan mikrofon untuk panggilan video.",
+    "logAnswered": "Panggilan video · {{time}}",
+    "logMissed": "Panggilan video tak terjawab",
+    "logDeclined": "Panggilan video ditolak",
+    "push": "{{name}} sedang memanggil video kamu",
+    "pushText": "Ketuk untuk menjawab",
+    "missedPush": "Panggilan video tak terjawab dari {{name}}",
+    "missedPushText": "Telepon balik saat kamu senggang."
   }
 }

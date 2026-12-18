@@ -44,3 +44,14 @@ test("timeAgo without Intl.RelativeTimeFormat: a clock time today, a short date 
     Intl.RelativeTimeFormat = saved;
   }
 });
+
+test("call length reads like a clock, and the chat line fits the outcome", async () => {
+  const { callDuration, callLogText } = await import("../src/realtime.js");
+  assert.equal(callDuration(7), "0:07");
+  assert.equal(callDuration(205), "3:25");
+  assert.equal(callDuration(3729), "1:02:09");
+  assert.equal(callDuration(-3), "0:00");
+  assert.deepEqual(callLogText({ status: "answered", seconds: 65 }), ["call.logAnswered", { time: "1:05" }]);
+  assert.deepEqual(callLogText({ status: "missed" }), ["call.logMissed", {}]);
+  assert.deepEqual(callLogText({ status: "declined" }), ["call.logDeclined", {}]);
+});

@@ -141,7 +141,9 @@
     "notifyMatches": "Matches nuevos",
     "privacy": "Privacidad",
     "showActive": "Mostrar cuándo estoy activo",
-    "showActiveText": "Los demás ven «Activo ahora» o «Activo hoy» y un punto verde en tu perfil."
+    "showActiveText": "Los demás ven «Activo ahora» o «Activo hoy» y un punto verde en tu perfil.",
+    "allowCalls": "Videollamadas",
+    "allowCallsText": "Deja que tus matches te videollamen. Si está desactivado, tú tampoco puedes llamarles."
   },
   "errors": {
     "generic": "Algo salió mal. Inténtalo de nuevo.",
@@ -166,7 +168,12 @@
     "codeWrong": "Ese código no es correcto. Revisa el correo e inténtalo de nuevo.",
     "codeExpired": "Ese código ha caducado. Pide uno nuevo.",
     "sameEmail": "Ese ya es tu correo electrónico.",
-    "chooseGender": "Elige tu género."
+    "chooseGender": "Elige tu género.",
+    "callsUnavailable": "Las videollamadas no están disponibles ahora mismo.",
+    "callsOff": "Las videollamadas están desactivadas en este chat.",
+    "callLocked": "Podréis haceros una videollamada cuando los dos hayáis escrito algo.",
+    "callBusy": "Está en otra llamada. Inténtalo de nuevo en un rato.",
+    "callOver": "Esta llamada ya ha terminado."
   },
   "landing": {
     "subtitle": "Desliza, haz match y chatea con gente cerca de ti, en tu propio idioma.",
@@ -359,5 +366,39 @@
     "doneTitle": "¡Ya estás, {{name}}!",
     "doneText": "Tu perfil está listo. Hora de conocer gente.",
     "start": "Empezar a descubrir"
+  },
+  "call": {
+    "title": "Videollamada",
+    "start": "Videollamar a {{name}}",
+    "locked": "Podréis haceros una videollamada cuando los dos hayáis escrito algo.",
+    "off": "{{name}} no acepta videollamadas.",
+    "calling": "Llamando…",
+    "incoming": "{{name}} te está videollamando",
+    "accept": "Aceptar",
+    "decline": "Rechazar",
+    "connecting": "Conectando…",
+    "reconnecting": "Reconectando…",
+    "mute": "Silenciar",
+    "unmute": "Activar sonido",
+    "cameraOff": "Apagar cámara",
+    "cameraOn": "Encender cámara",
+    "flip": "Cambiar cámara",
+    "end": "Colgar",
+    "report": "Denunciar",
+    "reportTitle": "¿Denunciar a {{name}}?",
+    "reportText": "La llamada termina, {{name}} queda bloqueado y nuestro equipo revisa lo ocurrido.",
+    "reportConfirm": "Denunciar y bloquear",
+    "theirCameraOff": "La cámara de {{name}} está apagada",
+    "noAnswer": "Sin respuesta",
+    "declinedBy": "{{name}} no puede hablar ahora",
+    "ended": "Llamada finalizada",
+    "permission": "Permite la cámara y el micrófono para hacer videollamadas.",
+    "logAnswered": "Videollamada · {{time}}",
+    "logMissed": "Videollamada perdida",
+    "logDeclined": "Videollamada rechazada",
+    "push": "{{name}} te está videollamando",
+    "pushText": "Toca para responder",
+    "missedPush": "Videollamada perdida de {{name}}",
+    "missedPushText": "Devuelve la llamada cuando puedas."
   }
 }

@@ -141,7 +141,9 @@
     "notifyMatches": "Nova podudaranja",
     "privacy": "Privatnost",
     "showActive": "Prikaži kad sam aktivan",
-    "showActiveText": "Drugi na tvom profilu vide „Aktivan sada” ili „Aktivan danas” i zelenu točku."
+    "showActiveText": "Drugi na tvom profilu vide „Aktivan sada” ili „Aktivan danas” i zelenu točku.",
+    "allowCalls": "Videopozivi",
+    "allowCallsText": "Dopusti svojim matchevima da te zovu videopozivom. Kad je isključeno, ni ti ne možeš zvati njih."
   },
   "errors": {
     "generic": "Nešto je pošlo po zlu. Pokušaj ponovno.",
@@ -166,7 +168,12 @@
     "codeWrong": "Kod nije točan. Provjeri e-poštu i pokušaj ponovno.",
     "codeExpired": "Kod je istekao. Zatraži novi.",
     "sameEmail": "To je već tvoja adresa e-pošte.",
-    "chooseGender": "Odaberi svoj spol."
+    "chooseGender": "Odaberi svoj spol.",
+    "callsUnavailable": "Videopozivi trenutno nisu dostupni.",
+    "callsOff": "Videopozivi su isključeni za ovaj chat.",
+    "callLocked": "Videopoziv možete obaviti kad oboje nešto napišete.",
+    "callBusy": "U drugom je pozivu. Pokušaj ponovno malo kasnije.",
+    "callOver": "Ovaj poziv je već završio."
   },
   "landing": {
     "subtitle": "Listaj, spajaj se i dopisuj s ljudima u blizini, na svom jeziku.",
@@ -359,5 +366,39 @@
     "doneTitle": "Spreman si, {{name}}!",
     "doneText": "Tvoj profil je spreman. Vrijeme je za upoznavanje.",
     "start": "Počni otkrivati"
+  },
+  "call": {
+    "title": "Videopoziv",
+    "start": "Videopoziv za {{name}}",
+    "locked": "Videopoziv možete obaviti kad oboje nešto napišete.",
+    "off": "{{name}} ne prima videopozive.",
+    "calling": "Zove se…",
+    "incoming": "{{name}} te zove videopozivom",
+    "accept": "Prihvati",
+    "decline": "Odbij",
+    "connecting": "Povezivanje…",
+    "reconnecting": "Ponovno povezivanje…",
+    "mute": "Isključi mikrofon",
+    "unmute": "Uključi mikrofon",
+    "cameraOff": "Isključi kameru",
+    "cameraOn": "Uključi kameru",
+    "flip": "Promijeni kameru",
+    "end": "Prekini",
+    "report": "Prijavi",
+    "reportTitle": "Prijaviti {{name}}?",
+    "reportText": "Poziv završava, {{name}} je blokiran(a), a naš tim provjerava što se dogodilo.",
+    "reportConfirm": "Prijavi i blokiraj",
+    "theirCameraOff": "Kamera od {{name}} je isključena",
+    "noAnswer": "Nema odgovora",
+    "declinedBy": "{{name}} trenutno ne može razgovarati",
+    "ended": "Poziv je završen",
+    "permission": "Dopusti kameru i mikrofon za videopozive.",
+    "logAnswered": "Videopoziv · {{time}}",
+    "logMissed": "Propušteni videopoziv",
+    "logDeclined": "Odbijeni videopoziv",
+    "push": "{{name}} te zove videopozivom",
+    "pushText": "Dodirni za javljanje",
+    "missedPush": "Propušteni videopoziv od {{name}}",
+    "missedPushText": "Nazovi kad budeš slobodan."
   }
 }

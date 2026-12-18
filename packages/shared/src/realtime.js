@@ -85,3 +85,19 @@ export function presenceKey(person, now = Date.now()) {
 
 /** Active now or today: worth a green dot on a card. */
 export const activeRecently = (person, now) => ["presence.now", "presence.today"].includes(presenceKey(person, now));
+
+/** A call's length as the clock shows it: 0:07, 3:25, 1:02:09. */
+export function callDuration(seconds) {
+  const s = Math.max(0, Math.floor(seconds));
+  const h = Math.floor(s / 3600);
+  const mm = Math.floor((s % 3600) / 60);
+  const ss = String(s % 60).padStart(2, "0");
+  return h ? `${h}:${String(mm).padStart(2, "0")}:${ss}` : `${mm}:${ss}`;
+}
+
+/** The text key and values for a call line in the chat or the chat list. */
+export function callLogText(call) {
+  if (call?.status === "answered") return ["call.logAnswered", { time: callDuration(call.seconds ?? 0) }];
+  if (call?.status === "declined") return ["call.logDeclined", {}];
+  return ["call.logMissed", {}];
+}

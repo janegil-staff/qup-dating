@@ -141,7 +141,9 @@
     "notifyMatches": "Yeni eşleşmeler",
     "privacy": "Gizlilik",
     "showActive": "Aktif olduğumu göster",
-    "showActiveText": "Diğerleri profilinde “Şu an aktif” ya da “Bugün aktif” ve yeşil bir nokta görür."
+    "showActiveText": "Diğerleri profilinde “Şu an aktif” ya da “Bugün aktif” ve yeşil bir nokta görür.",
+    "allowCalls": "Görüntülü arama",
+    "allowCallsText": "Eşleşmelerinin seni görüntülü aramasına izin ver. Kapalıyken sen de onları arayamazsın."
   },
   "errors": {
     "generic": "Bir şeyler ters gitti. Lütfen tekrar dene.",
@@ -166,7 +168,12 @@
     "codeWrong": "Kod doğru değil. E-postayı kontrol edip tekrar dene.",
     "codeExpired": "Kodun süresi doldu. Yeni bir kod iste.",
     "sameEmail": "Bu zaten senin e-posta adresin.",
-    "chooseGender": "Cinsiyetini seç."
+    "chooseGender": "Cinsiyetini seç.",
+    "callsUnavailable": "Görüntülü arama şu anda kullanılamıyor.",
+    "callsOff": "Bu sohbette görüntülü arama kapalı.",
+    "callLocked": "İkiniz de bir şey yazdıktan sonra görüntülü arama yapabilirsiniz.",
+    "callBusy": "Başka bir aramada. Biraz sonra tekrar dene.",
+    "callOver": "Bu arama zaten bitti."
   },
   "landing": {
     "subtitle": "Yakınındaki insanlarla kendi dilinde kaydır, eşleş ve sohbet et.",
@@ -359,5 +366,39 @@
     "doneTitle": "Hazırsın, {{name}}!",
     "doneText": "Profilin hazır. İnsanlarla tanışma zamanı.",
     "start": "Keşfetmeye başla"
+  },
+  "call": {
+    "title": "Görüntülü arama",
+    "start": "{{name}} ile görüntülü ara",
+    "locked": "İkiniz de bir şey yazdıktan sonra görüntülü arama yapabilirsiniz.",
+    "off": "{{name}} görüntülü arama kabul etmiyor.",
+    "calling": "Aranıyor…",
+    "incoming": "{{name}} seni görüntülü arıyor",
+    "accept": "Kabul et",
+    "decline": "Reddet",
+    "connecting": "Bağlanıyor…",
+    "reconnecting": "Yeniden bağlanıyor…",
+    "mute": "Sesi kapat",
+    "unmute": "Sesi aç",
+    "cameraOff": "Kamerayı kapat",
+    "cameraOn": "Kamerayı aç",
+    "flip": "Kamerayı değiştir",
+    "end": "Bitir",
+    "report": "Şikâyet et",
+    "reportTitle": "{{name}} şikâyet edilsin mi?",
+    "reportText": "Arama biter, {{name}} engellenir ve ekibimiz ne olduğunu inceler.",
+    "reportConfirm": "Şikâyet et ve engelle",
+    "theirCameraOff": "{{name}} kamerasını kapattı",
+    "noAnswer": "Yanıt yok",
+    "declinedBy": "{{name}} şu an konuşamıyor",
+    "ended": "Arama bitti",
+    "permission": "Görüntülü arama için kameraya ve mikrofona izin ver.",
+    "logAnswered": "Görüntülü arama · {{time}}",
+    "logMissed": "Cevapsız görüntülü arama",
+    "logDeclined": "Reddedilen görüntülü arama",
+    "push": "{{name}} seni görüntülü arıyor",
+    "pushText": "Cevaplamak için dokun",
+    "missedPush": "{{name}} adlı kişiden cevapsız görüntülü arama",
+    "missedPushText": "Müsait olunca geri ara."
   }
 }

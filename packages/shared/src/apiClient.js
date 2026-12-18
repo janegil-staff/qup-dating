@@ -88,6 +88,11 @@ export function createApi({ baseUrl = "", getToken, timeoutMs = 20000 } = {}) {
     // Matches + chat
     matches: () => request("GET", "/matches"),
     unread: () => request("GET", "/matches/unread"),
+    startCall: (matchId) => request("POST", `/matches/${matchId}/call`),
+    incomingCall: () => request("GET", "/calls/incoming"),
+    acceptCall: (callId) => request("POST", `/calls/${callId}/accept`),
+    declineCall: (callId) => request("POST", `/calls/${callId}/decline`),
+    endCall: (callId) => request("POST", `/calls/${callId}/end`),
     unmatch: (matchId) => request("POST", `/matches/${matchId}/unmatch`),
     messages: (matchId, after) =>
       request("GET", `/matches/${matchId}/messages${after ? `?after=${encodeURIComponent(after)}` : ""}`),

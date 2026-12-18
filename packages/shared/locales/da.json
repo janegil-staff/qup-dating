@@ -141,7 +141,9 @@
     "notifyMatches": "Nye matches",
     "privacy": "Privatliv",
     "showActive": "Vis, når jeg er aktiv",
-    "showActiveText": "Andre ser “Aktiv nu” eller “Aktiv i dag” og en grøn prik på din profil."
+    "showActiveText": "Andre ser “Aktiv nu” eller “Aktiv i dag” og en grøn prik på din profil.",
+    "allowCalls": "Videoopkald",
+    "allowCallsText": "Lad dine matches videoringe til dig. Når det er slået fra, kan du heller ikke ringe til dem."
   },
   "errors": {
     "generic": "Noget gik galt. Prøv igen.",
@@ -166,7 +168,12 @@
     "codeWrong": "Koden er forkert. Tjek e-mailen, og prøv igen.",
     "codeExpired": "Koden er udløbet. Send en ny.",
     "sameEmail": "Det er allerede din e-mailadresse.",
-    "chooseGender": "Vælg dit køn."
+    "chooseGender": "Vælg dit køn.",
+    "callsUnavailable": "Videoopkald er ikke tilgængelige lige nu.",
+    "callsOff": "Videoopkald er slået fra for denne chat.",
+    "callLocked": "I kan videoringe, når I begge har skrevet noget.",
+    "callBusy": "De er i et andet opkald. Prøv igen om lidt.",
+    "callOver": "Dette opkald er allerede afsluttet."
   },
   "landing": {
     "subtitle": "Swipe, match og chat med folk i nærheden, på dit eget sprog.",
@@ -359,5 +366,39 @@
     "doneTitle": "Du er klar, {{name}}!",
     "doneText": "Din profil er klar. Tid til at møde folk.",
     "start": "Begynd at opdage"
+  },
+  "call": {
+    "title": "Videoopkald",
+    "start": "Videoopkald til {{name}}",
+    "locked": "I kan videoringe, når I begge har skrevet noget.",
+    "off": "{{name}} tager ikke imod videoopkald.",
+    "calling": "Ringer …",
+    "incoming": "{{name}} videoringer til dig",
+    "accept": "Besvar",
+    "decline": "Afvis",
+    "connecting": "Forbinder …",
+    "reconnecting": "Forbinder igen …",
+    "mute": "Slå lyd fra",
+    "unmute": "Slå lyd til",
+    "cameraOff": "Slå kamera fra",
+    "cameraOn": "Slå kamera til",
+    "flip": "Skift kamera",
+    "end": "Afslut",
+    "report": "Anmeld",
+    "reportTitle": "Anmeld {{name}}?",
+    "reportText": "Opkaldet afsluttes, {{name}} blokeres, og vores team ser på, hvad der skete.",
+    "reportConfirm": "Anmeld og bloker",
+    "theirCameraOff": "{{name}}s kamera er slukket",
+    "noAnswer": "Intet svar",
+    "declinedBy": "{{name}} kan ikke tale lige nu",
+    "ended": "Opkaldet er afsluttet",
+    "permission": "Giv adgang til kamera og mikrofon for at videoringe.",
+    "logAnswered": "Videoopkald · {{time}}",
+    "logMissed": "Mistet videoopkald",
+    "logDeclined": "Afvist videoopkald",
+    "push": "{{name}} videoringer til dig",
+    "pushText": "Tryk for at besvare",
+    "missedPush": "Mistet videoopkald fra {{name}}",
+    "missedPushText": "Ring tilbage, når det passer."
   }
 }

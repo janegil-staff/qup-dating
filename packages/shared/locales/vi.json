@@ -141,7 +141,9 @@
     "notifyMatches": "Lượt ghép đôi mới",
     "privacy": "Quyền riêng tư",
     "showActive": "Hiển thị khi tôi hoạt động",
-    "showActiveText": "Người khác thấy “Đang hoạt động” hoặc “Hoạt động hôm nay” và chấm xanh trên hồ sơ của bạn."
+    "showActiveText": "Người khác thấy “Đang hoạt động” hoặc “Hoạt động hôm nay” và chấm xanh trên hồ sơ của bạn.",
+    "allowCalls": "Gọi video",
+    "allowCallsText": "Cho phép các match gọi video cho bạn. Khi tắt, bạn cũng không thể gọi cho họ."
   },
   "errors": {
     "generic": "Đã xảy ra lỗi. Vui lòng thử lại.",
@@ -166,7 +168,12 @@
     "codeWrong": "Mã không đúng. Hãy kiểm tra email và thử lại.",
     "codeExpired": "Mã đã hết hạn. Hãy yêu cầu mã mới.",
     "sameEmail": "Đó đã là email của bạn.",
-    "chooseGender": "Chọn giới tính của bạn."
+    "chooseGender": "Chọn giới tính của bạn.",
+    "callsUnavailable": "Hiện không thể gọi video.",
+    "callsOff": "Gọi video đã tắt trong cuộc trò chuyện này.",
+    "callLocked": "Hai bạn có thể gọi video sau khi cả hai đã nhắn gì đó.",
+    "callBusy": "Người đó đang trong cuộc gọi khác. Thử lại sau chút nữa.",
+    "callOver": "Cuộc gọi này đã kết thúc."
   },
   "landing": {
     "subtitle": "Vuốt, tương hợp và trò chuyện với những người ở gần, bằng ngôn ngữ của bạn.",
@@ -359,5 +366,39 @@
     "doneTitle": "Sẵn sàng rồi, {{name}}!",
     "doneText": "Hồ sơ của bạn đã xong. Đến lúc gặp gỡ mọi người.",
     "start": "Bắt đầu khám phá"
+  },
+  "call": {
+    "title": "Gọi video",
+    "start": "Gọi video cho {{name}}",
+    "locked": "Hai bạn có thể gọi video sau khi cả hai đã nhắn gì đó.",
+    "off": "{{name}} không nhận cuộc gọi video.",
+    "calling": "Đang gọi…",
+    "incoming": "{{name}} đang gọi video cho bạn",
+    "accept": "Trả lời",
+    "decline": "Từ chối",
+    "connecting": "Đang kết nối…",
+    "reconnecting": "Đang kết nối lại…",
+    "mute": "Tắt tiếng",
+    "unmute": "Bật tiếng",
+    "cameraOff": "Tắt camera",
+    "cameraOn": "Bật camera",
+    "flip": "Đổi camera",
+    "end": "Kết thúc",
+    "report": "Báo cáo",
+    "reportTitle": "Báo cáo {{name}}?",
+    "reportText": "Cuộc gọi kết thúc, {{name}} bị chặn và đội ngũ của chúng tôi sẽ xem xét chuyện đã xảy ra.",
+    "reportConfirm": "Báo cáo và chặn",
+    "theirCameraOff": "Camera của {{name}} đang tắt",
+    "noAnswer": "Không trả lời",
+    "declinedBy": "{{name}} không thể nói chuyện lúc này",
+    "ended": "Cuộc gọi đã kết thúc",
+    "permission": "Cho phép camera và micro để gọi video.",
+    "logAnswered": "Cuộc gọi video · {{time}}",
+    "logMissed": "Cuộc gọi video nhỡ",
+    "logDeclined": "Cuộc gọi video bị từ chối",
+    "push": "{{name}} đang gọi video cho bạn",
+    "pushText": "Nhấn để trả lời",
+    "missedPush": "Cuộc gọi video nhỡ từ {{name}}",
+    "missedPushText": "Hãy gọi lại khi bạn rảnh."
   }
 }

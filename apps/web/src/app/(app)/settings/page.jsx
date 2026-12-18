@@ -65,6 +65,12 @@ export default function SettingsPage() {
             onChange={(on) => save({ showActive: on }, () => api.updateSettings({ showActive: on }))}
           />
           <SwitchRow
+            label={t("settings.allowCalls")}
+            hint={t("settings.allowCallsText")}
+            checked={me.allowCalls !== false}
+            onChange={(on) => save({ allowCalls: on }, () => api.updateSettings({ allowCalls: on }))}
+          />
+          <SwitchRow
             label={t("settings.pause")}
             hint={t("settings.pauseText")}
             checked={Boolean(me.paused)}

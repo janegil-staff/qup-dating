@@ -10,7 +10,12 @@
       "supportsTablet": false,
       "bundleIdentifier": "com.qup.dating",
       "infoPlist": {
-        "ITSAppUsesNonExemptEncryption": false
+        "ITSAppUsesNonExemptEncryption": false,
+        "NSCameraUsageDescription": "Qup Dating uses the camera for video calls with your matches and for the selfie that verifies your profile.",
+        "NSMicrophoneUsageDescription": "Qup Dating uses the microphone for video calls with your matches.",
+        "UIBackgroundModes": [
+          "audio"
+        ]
       },
       "usesAppleSignIn": true
     },
@@ -116,7 +121,7 @@
         "expo-image-picker",
         {
           "photosPermission": "Qup Dating needs access to your photos so you can add them to your profile.",
-          "cameraPermission": "Qup Dating uses the camera for the selfie that verifies your profile."
+          "cameraPermission": "Qup Dating uses the camera for video calls with your matches and for the selfie that verifies your profile."
         }
       ],
       [
@@ -136,6 +141,14 @@
             "image": "./assets/splash-icon.png",
             "backgroundColor": "#160b12"
           }
+        }
+      ],
+      "@livekit/react-native-expo-plugin",
+      [
+        "@config-plugins/react-native-webrtc",
+        {
+          "cameraPermission": "Qup Dating uses the camera for video calls with your matches and for the selfie that verifies your profile.",
+          "microphonePermission": "Qup Dating uses the microphone for video calls with your matches."
         }
       ]
     ],

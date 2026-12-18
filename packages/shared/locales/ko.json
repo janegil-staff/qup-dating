@@ -141,7 +141,9 @@
     "notifyMatches": "새 매치",
     "privacy": "개인정보",
     "showActive": "활동 상태 표시",
-    "showActiveText": "다른 사람에게 내 프로필의 ‘지금 활동 중’ 또는 ‘오늘 활동함’과 초록 점이 보여요."
+    "showActiveText": "다른 사람에게 내 프로필의 ‘지금 활동 중’ 또는 ‘오늘 활동함’과 초록 점이 보여요.",
+    "allowCalls": "영상 통화",
+    "allowCallsText": "매치가 나에게 영상 통화를 걸 수 있게 해요. 끄면 나도 상대에게 걸 수 없어요."
   },
   "errors": {
     "generic": "문제가 발생했어요. 다시 시도해 주세요.",
@@ -166,7 +168,12 @@
     "codeWrong": "코드가 맞지 않아요. 이메일을 확인하고 다시 시도하세요.",
     "codeExpired": "코드가 만료되었어요. 새 코드를 받으세요.",
     "sameEmail": "이미 사용 중인 이메일 주소예요.",
-    "chooseGender": "성별을 선택하세요."
+    "chooseGender": "성별을 선택하세요.",
+    "callsUnavailable": "지금은 영상 통화를 사용할 수 없어요.",
+    "callsOff": "이 채팅에서는 영상 통화가 꺼져 있어요.",
+    "callLocked": "두 분 모두 메시지를 보내면 영상 통화를 할 수 있어요.",
+    "callBusy": "상대가 다른 통화 중이에요. 잠시 후 다시 시도하세요.",
+    "callOver": "이미 끝난 통화예요."
   },
   "landing": {
     "subtitle": "가까이 있는 사람들과 내 언어로 스와이프하고, 매치하고, 채팅하세요.",
@@ -359,5 +366,39 @@
     "doneTitle": "준비 완료, {{name}}님!",
     "doneText": "프로필이 준비됐어요. 이제 사람들을 만나 보세요.",
     "start": "탐색 시작하기"
+  },
+  "call": {
+    "title": "영상 통화",
+    "start": "{{name}}님에게 영상 통화",
+    "locked": "두 분 모두 메시지를 보내면 영상 통화를 할 수 있어요.",
+    "off": "{{name}}님은 영상 통화를 받지 않아요.",
+    "calling": "거는 중…",
+    "incoming": "{{name}}님이 영상 통화를 걸었어요",
+    "accept": "받기",
+    "decline": "거절",
+    "connecting": "연결 중…",
+    "reconnecting": "다시 연결 중…",
+    "mute": "음소거",
+    "unmute": "음소거 해제",
+    "cameraOff": "카메라 끄기",
+    "cameraOn": "카메라 켜기",
+    "flip": "카메라 전환",
+    "end": "종료",
+    "report": "신고",
+    "reportTitle": "{{name}}님을 신고할까요?",
+    "reportText": "통화가 끝나고 {{name}}님은 차단되며, 무슨 일이 있었는지 팀에서 확인해요.",
+    "reportConfirm": "신고하고 차단",
+    "theirCameraOff": "{{name}}님의 카메라가 꺼져 있어요",
+    "noAnswer": "응답 없음",
+    "declinedBy": "{{name}}님이 지금 통화할 수 없어요",
+    "ended": "통화 종료",
+    "permission": "영상 통화를 하려면 카메라와 마이크를 허용하세요.",
+    "logAnswered": "영상 통화 · {{time}}",
+    "logMissed": "부재중 영상 통화",
+    "logDeclined": "거절한 영상 통화",
+    "push": "{{name}}님이 영상 통화를 걸었어요",
+    "pushText": "탭해서 받기",
+    "missedPush": "{{name}}님의 부재중 영상 통화",
+    "missedPushText": "여유 있을 때 다시 걸어 보세요."
   }
 }

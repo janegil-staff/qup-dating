@@ -141,7 +141,9 @@
     "notifyMatches": "Potriviri noi",
     "privacy": "Confidențialitate",
     "showActive": "Arată când sunt activ",
-    "showActiveText": "Ceilalți văd „Activ acum” sau „Activ azi” și un punct verde pe profilul tău."
+    "showActiveText": "Ceilalți văd „Activ acum” sau „Activ azi” și un punct verde pe profilul tău.",
+    "allowCalls": "Apeluri video",
+    "allowCallsText": "Lasă-ți match-urile să te sune video. Dacă e oprit, nici tu nu-i poți suna."
   },
   "errors": {
     "generic": "Ceva n-a mers bine. Încearcă din nou.",
@@ -166,7 +168,12 @@
     "codeWrong": "Codul nu este corect. Verifică e-mailul și încearcă din nou.",
     "codeExpired": "Codul a expirat. Cere unul nou.",
     "sameEmail": "Aceasta este deja adresa ta de e-mail.",
-    "chooseGender": "Alege-ți genul."
+    "chooseGender": "Alege-ți genul.",
+    "callsUnavailable": "Apelurile video nu sunt disponibile acum.",
+    "callsOff": "Apelurile video sunt dezactivate pentru acest chat.",
+    "callLocked": "Vă puteți suna video după ce ați scris amândoi ceva.",
+    "callBusy": "Este în alt apel. Încearcă din nou puțin mai târziu.",
+    "callOver": "Acest apel s-a încheiat deja."
   },
   "landing": {
     "subtitle": "Glisează, potrivește-te și conversează cu oameni din apropiere, în limba ta.",
@@ -359,5 +366,39 @@
     "doneTitle": "Ești gata, {{name}}!",
     "doneText": "Profilul tău e gata. E timpul să cunoști oameni.",
     "start": "Începe să descoperi"
+  },
+  "call": {
+    "title": "Apel video",
+    "start": "Apel video către {{name}}",
+    "locked": "Vă puteți suna video după ce ați scris amândoi ceva.",
+    "off": "{{name}} nu acceptă apeluri video.",
+    "calling": "Se apelează…",
+    "incoming": "{{name}} te sună video",
+    "accept": "Răspunde",
+    "decline": "Respinge",
+    "connecting": "Se conectează…",
+    "reconnecting": "Se reconectează…",
+    "mute": "Fără sunet",
+    "unmute": "Pornește sunetul",
+    "cameraOff": "Oprește camera",
+    "cameraOn": "Pornește camera",
+    "flip": "Schimbă camera",
+    "end": "Închide",
+    "report": "Raportează",
+    "reportTitle": "Raportezi pe {{name}}?",
+    "reportText": "Apelul se încheie, {{name}} este blocat(ă), iar echipa noastră verifică ce s-a întâmplat.",
+    "reportConfirm": "Raportează și blochează",
+    "theirCameraOff": "Camera lui {{name}} este oprită",
+    "noAnswer": "Niciun răspuns",
+    "declinedBy": "{{name}} nu poate vorbi acum",
+    "ended": "Apel încheiat",
+    "permission": "Permite camera și microfonul pentru apeluri video.",
+    "logAnswered": "Apel video · {{time}}",
+    "logMissed": "Apel video ratat",
+    "logDeclined": "Apel video respins",
+    "push": "{{name}} te sună video",
+    "pushText": "Atinge pentru a răspunde",
+    "missedPush": "Apel video ratat de la {{name}}",
+    "missedPushText": "Sună înapoi când ai timp."
   }
 }

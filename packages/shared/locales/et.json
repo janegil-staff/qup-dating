@@ -141,7 +141,9 @@
     "notifyMatches": "Uued sobivused",
     "privacy": "Privaatsus",
     "showActive": "Näita, kui olen aktiivne",
-    "showActiveText": "Teised näevad su profiilil „Aktiivne praegu” või „Aktiivne täna” ja rohelist täppi."
+    "showActiveText": "Teised näevad su profiilil „Aktiivne praegu” või „Aktiivne täna” ja rohelist täppi.",
+    "allowCalls": "Videokõned",
+    "allowCallsText": "Luba oma matchidel sulle videos helistada. Kui see on väljas, ei saa ka sina neile helistada."
   },
   "errors": {
     "generic": "Midagi läks valesti. Proovi uuesti.",
@@ -166,7 +168,12 @@
     "codeWrong": "Kood ei ole õige. Kontrolli e-kirja ja proovi uuesti.",
     "codeExpired": "Kood on aegunud. Telli uus.",
     "sameEmail": "See on juba sinu e-posti aadress.",
-    "chooseGender": "Vali oma sugu."
+    "chooseGender": "Vali oma sugu.",
+    "callsUnavailable": "Videokõned ei ole praegu saadaval.",
+    "callsOff": "Videokõned on selles vestluses välja lülitatud.",
+    "callLocked": "Videokõne saab teha, kui olete mõlemad midagi kirjutanud.",
+    "callBusy": "Ta on teises kõnes. Proovi veidi hiljem uuesti.",
+    "callOver": "See kõne on juba lõppenud."
   },
   "landing": {
     "subtitle": "Libista, leia sobivusi ja vestle lähedal olevate inimestega oma keeles.",
@@ -359,5 +366,39 @@
     "doneTitle": "Valmis, {{name}}!",
     "doneText": "Su profiil on valmis. Aeg inimestega kohtuda.",
     "start": "Alusta avastamist"
+  },
+  "call": {
+    "title": "Videokõne",
+    "start": "Helista videos: {{name}}",
+    "locked": "Videokõne saab teha, kui olete mõlemad midagi kirjutanud.",
+    "off": "{{name}} ei võta videokõnesid vastu.",
+    "calling": "Helistan…",
+    "incoming": "{{name}} helistab sulle videos",
+    "accept": "Vasta",
+    "decline": "Keeldu",
+    "connecting": "Ühendan…",
+    "reconnecting": "Ühendan uuesti…",
+    "mute": "Vaigista",
+    "unmute": "Heli sisse",
+    "cameraOff": "Kaamera välja",
+    "cameraOn": "Kaamera sisse",
+    "flip": "Vaheta kaamerat",
+    "end": "Lõpeta",
+    "report": "Teata",
+    "reportTitle": "Teatada kasutajast {{name}}?",
+    "reportText": "Kõne lõpeb, {{name}} blokeeritakse ja meie tiim vaatab, mis juhtus.",
+    "reportConfirm": "Teata ja blokeeri",
+    "theirCameraOff": "Kasutaja {{name}} kaamera on väljas",
+    "noAnswer": "Ei vastatud",
+    "declinedBy": "{{name}} ei saa praegu rääkida",
+    "ended": "Kõne lõppes",
+    "permission": "Luba kaamera ja mikrofon videokõnede jaoks.",
+    "logAnswered": "Videokõne · {{time}}",
+    "logMissed": "Vastamata videokõne",
+    "logDeclined": "Tagasi lükatud videokõne",
+    "push": "{{name}} helistab sulle videos",
+    "pushText": "Puuduta vastamiseks",
+    "missedPush": "Vastamata videokõne: {{name}}",
+    "missedPushText": "Helista tagasi, kui sul aega on."
   }
 }

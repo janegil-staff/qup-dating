@@ -141,7 +141,9 @@
     "notifyMatches": "Új párok",
     "privacy": "Adatvédelem",
     "showActive": "Mutassa, mikor vagyok aktív",
-    "showActiveText": "Mások „Most aktív” vagy „Ma aktív” jelzést és zöld pöttyöt látnak a profilodon."
+    "showActiveText": "Mások „Most aktív” vagy „Ma aktív” jelzést és zöld pöttyöt látnak a profilodon.",
+    "allowCalls": "Videohívások",
+    "allowCallsText": "A matcheid videón hívhatnak. Ha ki van kapcsolva, te sem hívhatod őket."
   },
   "errors": {
     "generic": "Hiba történt. Próbáld újra.",
@@ -166,7 +168,12 @@
     "codeWrong": "A kód nem jó. Nézd meg az e-mailt, és próbáld újra.",
     "codeExpired": "A kód lejárt. Kérj újat.",
     "sameEmail": "Ez már a te e-mail-címed.",
-    "chooseGender": "Válaszd ki a nemed."
+    "chooseGender": "Válaszd ki a nemed.",
+    "callsUnavailable": "A videohívás most nem érhető el.",
+    "callsOff": "A videohívás ki van kapcsolva ebben a csevegésben.",
+    "callLocked": "Akkor hívhatjátok egymást videón, ha már mindketten írtatok valamit.",
+    "callBusy": "Épp másik hívásban van. Próbáld újra kicsit később.",
+    "callOver": "Ez a hívás már véget ért."
   },
   "landing": {
     "subtitle": "Lapozz, találj párt és csevegj a közeledben lévőkkel, a saját nyelveden.",
@@ -359,5 +366,39 @@
     "doneTitle": "Kész vagy, {{name}}!",
     "doneText": "A profilod elkészült. Ideje ismerkedni.",
     "start": "Felfedezés indítása"
+  },
+  "call": {
+    "title": "Videohívás",
+    "start": "{{name}} videohívása",
+    "locked": "Akkor hívhatjátok egymást videón, ha már mindketten írtatok valamit.",
+    "off": "{{name}} nem fogad videohívásokat.",
+    "calling": "Hívás…",
+    "incoming": "{{name}} videóhívást kezdeményez",
+    "accept": "Fogadás",
+    "decline": "Elutasítás",
+    "connecting": "Csatlakozás…",
+    "reconnecting": "Újracsatlakozás…",
+    "mute": "Némítás",
+    "unmute": "Hang be",
+    "cameraOff": "Kamera ki",
+    "cameraOn": "Kamera be",
+    "flip": "Kameraváltás",
+    "end": "Bontás",
+    "report": "Jelentés",
+    "reportTitle": "Jelented: {{name}}?",
+    "reportText": "A hívás véget ér, {{name}} le lesz tiltva, és csapatunk megnézi, mi történt.",
+    "reportConfirm": "Jelentés és letiltás",
+    "theirCameraOff": "{{name}} kamerája ki van kapcsolva",
+    "noAnswer": "Nincs válasz",
+    "declinedBy": "{{name}} most nem tud beszélni",
+    "ended": "A hívás véget ért",
+    "permission": "Engedélyezd a kamerát és a mikrofont a videohíváshoz.",
+    "logAnswered": "Videohívás · {{time}}",
+    "logMissed": "Nem fogadott videohívás",
+    "logDeclined": "Elutasított videohívás",
+    "push": "{{name}} videóhívást kezdeményez",
+    "pushText": "Koppints a fogadáshoz",
+    "missedPush": "Nem fogadott videohívás tőle: {{name}}",
+    "missedPushText": "Hívd vissza, ha ráérsz."
   }
 }

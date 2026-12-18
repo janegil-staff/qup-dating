@@ -19,6 +19,7 @@ if (isProd) {
     ["RESEND_API_KEY", "emails (sign-up codes and password reset)"],
     ["APPLE_PRIVATE_KEY", "revoking Sign in with Apple when an account is deleted (App Store rule)"],
     ["KLIPY_API_KEY", "GIFs in chat"],
+    ["LIVEKIT_API_SECRET", "video calls"],
     ["PROXY_SECRET", "per-visitor rate limits for the website"],
   ]) {
     if (!process.env[name] && !(name === "CLOUDINARY_URL" && process.env.CLOUDINARY_CLOUD_NAME)) console.warn(`${name} is not set: ${what} won't work.`);
@@ -51,6 +52,12 @@ export const env = {
     teamId: process.env.APPLE_TEAM_ID ?? "",
     keyId: process.env.APPLE_KEY_ID ?? "",
     privateKey: process.env.APPLE_PRIVATE_KEY ?? "",
+  },
+  // Video calls through LiveKit (cloud.livekit.io → project → Settings → Keys). Without them, there's no call button.
+  livekit: {
+    url: process.env.LIVEKIT_URL ?? "", // wss://<project>.livekit.cloud
+    apiKey: process.env.LIVEKIT_API_KEY ?? "",
+    apiSecret: process.env.LIVEKIT_API_SECRET ?? "",
   },
   // Shared with the website (same value in both): lets it pass on the visitor's IP. See lib/clientIp.js.
   proxySecret: process.env.PROXY_SECRET ?? "",

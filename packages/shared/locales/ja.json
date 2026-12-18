@@ -141,7 +141,9 @@
     "notifyMatches": "新しいマッチ",
     "privacy": "プライバシー",
     "showActive": "オンライン状態を表示",
-    "showActiveText": "ほかの人のプロフィール表示に「オンライン中」「今日オンライン」と緑の点が出ます。"
+    "showActiveText": "ほかの人のプロフィール表示に「オンライン中」「今日オンライン」と緑の点が出ます。",
+    "allowCalls": "ビデオ通話",
+    "allowCallsText": "マッチした相手からのビデオ通話を受け付けます。オフにすると、あなたからも発信できません。"
   },
   "errors": {
     "generic": "問題が発生しました。もう一度お試しください。",
@@ -166,7 +168,12 @@
     "codeWrong": "コードが正しくありません。メールを確認して、もう一度お試しください。",
     "codeExpired": "コードの有効期限が切れました。新しいコードを送ってください。",
     "sameEmail": "すでにお使いのメールアドレスです。",
-    "chooseGender": "性別を選んでください。"
+    "chooseGender": "性別を選んでください。",
+    "callsUnavailable": "現在ビデオ通話は利用できません。",
+    "callsOff": "このチャットではビデオ通話がオフになっています。",
+    "callLocked": "お互いにメッセージを送ると、ビデオ通話ができるようになります。",
+    "callBusy": "相手は別の通話中です。少しあとでもう一度お試しください。",
+    "callOver": "この通話はすでに終了しています。"
   },
   "landing": {
     "subtitle": "近くにいる人と、自分の言語でスワイプ、マッチ、チャット。",
@@ -359,5 +366,39 @@
     "doneTitle": "準備完了、{{name}}さん！",
     "doneText": "プロフィールの準備ができました。出会いを始めましょう。",
     "start": "さがし始める"
+  },
+  "call": {
+    "title": "ビデオ通話",
+    "start": "{{name}}さんにビデオ通話",
+    "locked": "お互いにメッセージを送ると、ビデオ通話ができるようになります。",
+    "off": "{{name}}さんはビデオ通話を受け付けていません。",
+    "calling": "発信中…",
+    "incoming": "{{name}}さんからビデオ通話",
+    "accept": "応答",
+    "decline": "拒否",
+    "connecting": "接続中…",
+    "reconnecting": "再接続中…",
+    "mute": "ミュート",
+    "unmute": "ミュート解除",
+    "cameraOff": "カメラをオフ",
+    "cameraOn": "カメラをオン",
+    "flip": "カメラを切り替え",
+    "end": "終了",
+    "report": "通報",
+    "reportTitle": "{{name}}さんを通報しますか？",
+    "reportText": "通話は終了し、{{name}}さんはブロックされます。何があったかはチームが確認します。",
+    "reportConfirm": "通報してブロック",
+    "theirCameraOff": "{{name}}さんのカメラはオフです",
+    "noAnswer": "応答なし",
+    "declinedBy": "{{name}}さんは今話せません",
+    "ended": "通話終了",
+    "permission": "ビデオ通話にはカメラとマイクを許可してください。",
+    "logAnswered": "ビデオ通話 · {{time}}",
+    "logMissed": "不在着信（ビデオ通話）",
+    "logDeclined": "拒否したビデオ通話",
+    "push": "{{name}}さんからビデオ通話",
+    "pushText": "タップして応答",
+    "missedPush": "{{name}}さんからの不在着信（ビデオ通話）",
+    "missedPushText": "都合のいいときにかけ直しましょう。"
   }
 }

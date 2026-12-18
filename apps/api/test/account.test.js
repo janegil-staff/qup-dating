@@ -93,6 +93,7 @@ test("deleteUserData removes likes, blocks, every match with all its messages, a
     Like: deleter("Like"),
     Block: deleter("Block"),
     Message: deleter("Message"),
+    Call: deleter("Call"),
     Match: { find: (q) => ({ lean: async () => (calls.push(["Match.find", q]), matches) }), ...deleter("Match") },
   };
   const r = await deleteUserData(models, ME);
@@ -102,6 +103,7 @@ test("deleteUserData removes likes, blocks, every match with all its messages, a
   assert.deepEqual(q.Match, { _id: { $in: ["m1", "m2"] } });
   assert.deepEqual(q.Like, { $or: [{ from: ME }, { to: ME }] });
   assert.deepEqual(q.Block, { $or: [{ from: ME }, { to: ME }] });
+  assert.deepEqual(q.Call, { $or: [{ from: ME }, { to: ME }] });
   assert.deepEqual(q["User.one"], { _id: ME });
   assert.equal(calls.at(-1)[0], "User.one", "the user goes last, after everything that points at them");
   assert.deepEqual(r, { peers: ["p1"], matches: 2, matchIds: ["m1", "m2"] });

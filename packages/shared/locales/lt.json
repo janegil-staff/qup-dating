@@ -141,7 +141,9 @@
     "notifyMatches": "Naujos poros",
     "privacy": "Privatumas",
     "showActive": "Rodyti, kada esu aktyvus",
-    "showActiveText": "Kiti tavo profilyje mato „Aktyvus dabar“ arba „Aktyvus šiandien“ ir žalią tašką."
+    "showActiveText": "Kiti tavo profilyje mato „Aktyvus dabar“ arba „Aktyvus šiandien“ ir žalią tašką.",
+    "allowCalls": "Vaizdo skambučiai",
+    "allowCallsText": "Leisk savo porininkams skambinti tau vaizdu. Kai išjungta, ir tu negali jiems skambinti."
   },
   "errors": {
     "generic": "Kažkas nepavyko. Bandyk dar kartą.",
@@ -166,7 +168,12 @@
     "codeWrong": "Kodas neteisingas. Patikrink laišką ir bandyk dar kartą.",
     "codeExpired": "Kodo galiojimas baigėsi. Paprašyk naujo.",
     "sameEmail": "Tai jau tavo el. pašto adresas.",
-    "chooseGender": "Pasirink savo lytį."
+    "chooseGender": "Pasirink savo lytį.",
+    "callsUnavailable": "Vaizdo skambučiai šiuo metu nepasiekiami.",
+    "callsOff": "Šiame pokalbyje vaizdo skambučiai išjungti.",
+    "callLocked": "Vaizdo skambutis bus galimas, kai abu ką nors parašysite.",
+    "callBusy": "Jis kalba kitu skambučiu. Pabandyk šiek tiek vėliau.",
+    "callOver": "Šis skambutis jau baigėsi."
   },
   "landing": {
     "subtitle": "Brauk, rask porą ir kalbėkis su žmonėmis netoliese savo kalba.",
@@ -359,5 +366,39 @@
     "doneTitle": "Viskas paruošta, {{name}}!",
     "doneText": "Tavo profilis paruoštas. Laikas susipažinti.",
     "start": "Pradėti atrasti"
+  },
+  "call": {
+    "title": "Vaizdo skambutis",
+    "start": "Skambinti vaizdu: {{name}}",
+    "locked": "Vaizdo skambutis bus galimas, kai abu ką nors parašysite.",
+    "off": "{{name}} nepriima vaizdo skambučių.",
+    "calling": "Skambinama…",
+    "incoming": "{{name}} skambina tau vaizdo skambučiu",
+    "accept": "Atsiliepti",
+    "decline": "Atmesti",
+    "connecting": "Jungiamasi…",
+    "reconnecting": "Jungiamasi iš naujo…",
+    "mute": "Išjungti garsą",
+    "unmute": "Įjungti garsą",
+    "cameraOff": "Išjungti kamerą",
+    "cameraOn": "Įjungti kamerą",
+    "flip": "Keisti kamerą",
+    "end": "Baigti",
+    "report": "Pranešti",
+    "reportTitle": "Pranešti apie {{name}}?",
+    "reportText": "Skambutis baigiasi, {{name}} užblokuojamas, o mūsų komanda patikrins, kas nutiko.",
+    "reportConfirm": "Pranešti ir užblokuoti",
+    "theirCameraOff": "{{name}} kamera išjungta",
+    "noAnswer": "Neatsiliepė",
+    "declinedBy": "{{name}} dabar negali kalbėti",
+    "ended": "Skambutis baigtas",
+    "permission": "Leisk naudoti kamerą ir mikrofoną vaizdo skambučiams.",
+    "logAnswered": "Vaizdo skambutis · {{time}}",
+    "logMissed": "Praleistas vaizdo skambutis",
+    "logDeclined": "Atmestas vaizdo skambutis",
+    "push": "{{name}} skambina tau vaizdo skambučiu",
+    "pushText": "Bakstelėk, kad atsilieptum",
+    "missedPush": "Praleistas vaizdo skambutis nuo {{name}}",
+    "missedPushText": "Paskambink, kai turėsi laiko."
   }
 }

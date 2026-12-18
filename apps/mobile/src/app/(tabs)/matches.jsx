@@ -35,7 +35,8 @@ export default function Matches() {
       if (!list) return list;
       const m = list.find((x) => x.id === matchId);
       if (!m) return list;
-      const updated = { ...m, lastMessage: message, lastMessageAt: message.createdAt, unread: message.mine ? m.unread : m.unread + 1 };
+      const counts = !message.mine && !(message.kind === "call" && message.call?.status !== "missed"); // an answered call isn't unread
+      const updated = { ...m, lastMessage: message, lastMessageAt: message.createdAt, unread: counts ? m.unread + 1 : m.unread };
       return [updated, ...list.filter((x) => x.id !== matchId)];
     })
   );
@@ -109,7 +110,7 @@ export default function Matches() {
               <View style={styles.rowTop}>
                 <Text numberOfLines={1} style={[styles.preview, m.unread > 0 && { color: c.ink, fontFamily: fonts.medium }]}>
                   {m.lastMessage.mine ? "✓ " : ""}
-                  {m.lastMessage.kind === "photo" ? `📷 ${t("chat.photo")}` : m.lastMessage.kind === "gif" ? "GIF" : m.lastMessage.text || "❤️"}
+                  {m.lastMessage.kind === "call" ? `📹 ${t("call.title")}` : m.lastMessage.kind === "photo" ? `📷 ${t("chat.photo")}` : m.lastMessage.kind === "gif" ? "GIF" : m.lastMessage.text || "❤️"}
                 </Text>
                 {m.unread > 0 && (
                   <View style={styles.badge}>

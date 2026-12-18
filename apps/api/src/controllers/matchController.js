@@ -10,6 +10,7 @@ import { markRead, pushTo, unreadFor } from "../lib/chat.js";
 import { preview } from "../lib/push.js";
 import { chatPhotoUrl, isKlipyUrl, ownsChatPhoto, reactionsFor, signChatUpload } from "../lib/chatMedia.js";
 import { cloudinaryConfigured } from "../lib/seedPhotos.js";
+import { callsConfigured, callsUnlocked } from "../lib/calls.js";
 
 async function findMyMatch(req, populate = false) {
   let q = Match.findOne({ _id: req.params.id, users: req.user._id, endedAt: null });
@@ -26,6 +27,7 @@ const toMessage = (m, myId) => ({
   kind: m.kind ?? "text",
   text: m.text ?? "",
   media: m.media?.url ? { url: m.media.url, width: m.media.width, height: m.media.height } : null,
+  call: m.kind === "call" && m.call ? { status: m.call.status, seconds: m.call.seconds ?? 0 } : null,
   quote: m.kind === "reply" && m.quote ? { prompt: m.quote.prompt ?? null, answer: m.quote.answer ?? null, photo: m.quote.photo ?? null } : null,
   reactions: reactionsFor(m.reactions, myId),
   mine: String(m.from) === String(myId),
@@ -33,7 +35,7 @@ const toMessage = (m, myId) => ({
 });
 
 /** What a chat list or notification shows for a message: the text, or "📷 Photo" / "GIF". */
-const summary = (kind, text, t) => (kind === "photo" ? `📷 ${t("chat.photo")}` : kind === "gif" ? "GIF" : kind === "reply" && !text ? "❤️" : preview(text));
+const summary = (kind, text, t) => (kind === "call" ? `📹 ${t("call.title")}` : kind === "photo" ? `📷 ${t("chat.photo")}` : kind === "gif" ? "GIF" : kind === "reply" && !text ? "❤️" : preview(text));
 
 const personWithPresence = (user) => ({ ...publicProfile(user), online: user.showActive !== false && isOnline(user._id) });
 
@@ -63,7 +65,7 @@ export async function listMatches(req, res) {
   res.json({ matches: items.filter(Boolean) });
 }
 
-// GET /api/matches/:id/messages?after=ISO — also who you're talking to, and when they last read the chat
+// GET /api/matches/:id/messages?after=ISO — also who you're talking to, when they last read the chat, and whether you can video call
 export async function listMessages(req, res) {
   const match = await findMyMatch(req, true);
   const other = otherUser(match, req.user._id);
@@ -71,9 +73,11 @@ export async function listMessages(req, res) {
   const after = req.query.after ? new Date(String(req.query.after)) : null;
   if (after && !Number.isNaN(after.getTime())) query.createdAt = { $gt: after };
 
-  const messages = await Message.find(query).sort({ createdAt: 1 }).limit(300).lean();
+  const [messages, unlocked] = await Promise.all([Message.find(query).sort({ createdAt: 1 }).limit(300).lean(), callsUnlocked(Message, match._id, req.user._id, other._id)]);
   res.json({
     person: personWithPresence(other),
+    // Video calls: whether the server has them, whether both allow them, and whether both have written yet
+    calls: { available: callsConfigured(), allowed: req.user.allowCalls !== false && other.allowCalls !== false, unlocked },
     otherReadAt: match.lastReadAt?.get(String(other._id)) ?? null,
     messages: messages.map((m) => toMessage(m, req.user._id)),
   });

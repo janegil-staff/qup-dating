@@ -18,6 +18,7 @@ import { pickPhoto, withDetail } from "../../lib/pickPhoto";
 import { sendChatPhoto } from "@qup-dating/shared/api";
 import { ChatMessage } from "../../components/ChatMessage";
 import { VerifiedBadge } from "../../components/VerifiedBadge";
+import { useCall } from "../../components/call/CallProvider";
 import { GifPicker } from "../../components/GifPicker";
 
 const TYPING_IDLE_MS = 3000;
@@ -79,6 +80,9 @@ export default function Chat() {
   const [gifOpen, setGifOpen] = useState(false);
   const [uploading, setUploading] = useState(false);
   const [photo, setPhoto] = useState(null);
+  const [calls, setCalls] = useState(null); // { available, allowed, unlocked } for video calls
+  const [callHint, setCallHint] = useState("");
+  const call = useCall();
   const list = useRef(null);
   const typingTimer = useRef(null);
   const typingSent = useRef(false);
@@ -95,6 +99,7 @@ export default function Chat() {
       r.messages.forEach((m) => seenIds.current.add(m.id));
       setPerson(r.person);
       setOtherReadAt(r.otherReadAt);
+      setCalls(r.calls ?? null);
       setMessages(r.messages);
       markRead();
       // Rows are measured one by one, so scroll again once they have all been laid out
@@ -221,6 +226,17 @@ export default function Chat() {
     leave();
   };
 
+  // Calls unlock once you've both written; checked here too, so the button works right after their first reply
+  const written = (mine) => messages.some((m) => m.mine === mine && m.kind !== "call");
+  const unlocked = calls?.unlocked || (written(true) && written(false));
+  const canShowCall = call?.supported && calls?.available && person;
+  const videoCall = () => {
+    setCallHint("");
+    if (!calls.allowed) return setCallHint(t("call.off", { name: person.name }));
+    if (!unlocked) return setCallHint(t("call.locked"));
+    call.start(id, person);
+  };
+
   const lastMine = [...messages].reverse().find((m) => m.mine);
   const seen = lastMine && otherReadAt && new Date(otherReadAt) >= new Date(lastMine.createdAt);
   const status = otherTyping ? t("chat.typing") : presenceKey(person) ? t(presenceKey(person)) : "";
@@ -234,9 +250,9 @@ export default function Chat() {
     return (
       <View>
         {newDay && <Text style={styles.day}>{dayLabel(m.createdAt, locale)}</Text>}
-        <Wrap style={{ marginTop: grouped ? 3 : 10, alignItems: m.mine ? "flex-end" : "flex-start" }}>
-          <ChatMessage m={m} picking={picking === m.id} onPick={setPicking} onReact={react} onOpenPhoto={setPhoto} />
-          {!grouped || index === messages.length - 1 ? <Text style={styles.time}>{clock(m.createdAt, locale)}</Text> : null}
+        <Wrap style={{ marginTop: grouped ? 3 : 10, alignItems: m.kind === "call" ? "center" : m.mine ? "flex-end" : "flex-start" }}>
+          <ChatMessage m={m} time={clock(m.createdAt, locale)} picking={picking === m.id} onPick={setPicking} onReact={react} onOpenPhoto={setPhoto} />
+          {m.kind !== "call" && (!grouped || index === messages.length - 1) ? <Text style={styles.time}>{clock(m.createdAt, locale)}</Text> : null}
         </Wrap>
         {m === lastMine && seen && (
           <View style={styles.seen}>
@@ -266,10 +282,22 @@ export default function Chat() {
           </Text>
           {!!status && <Text style={[styles.status, (otherTyping || presenceKey(person) === "presence.now") && { color: otherTyping ? colors.rose : "#059669" }]}>{status}</Text>}
         </View>
+        {canShowCall && (
+          <Pressable onPress={videoCall} disabled={call.busy} hitSlop={10} accessibilityRole="button" accessibilityLabel={t("call.start", { name: person.name })}>
+            <Ionicons name="videocam-outline" size={27} color={calls.allowed && unlocked ? colors.rose : c.muted} />
+          </Pressable>
+        )}
         <Pressable onPress={() => setMenu(!menu)} hitSlop={12} disabled={!person}>
           <Ionicons name="ellipsis-horizontal" size={24} color={c.ink} />
         </Pressable>
       </View>
+      {!!callHint && (
+        <Pressable onPress={() => setCallHint("")} style={styles.callHint} accessibilityRole="button">
+          <Ionicons name="videocam" size={16} color={colors.rose} />
+          <Text style={styles.callHintText}>{callHint}</Text>
+          <Ionicons name="close" size={16} color={c.muted} />
+        </Pressable>
+      )}
       {menu && (
         <View style={styles.menu}>
           <Pressable onPress={() => (setMenu(false), setConfirmUnmatch(true))} style={styles.menuItem} accessibilityRole="menuitem">
@@ -372,6 +400,8 @@ const makeStyles = (c) => ({
   status: { fontFamily: fonts.regular, fontSize: 12, color: c.muted },
   menu: { position: "absolute", top: 100, end: 16, zIndex: 10, backgroundColor: c.surface, borderRadius: 14, paddingVertical: 4, minWidth: 190, borderWidth: 1, borderColor: c.line, elevation: 6, shadowColor: "#000", shadowOpacity: 0.15, shadowRadius: 12 },
   menuItem: { flexDirection: "row", gap: 10, alignItems: "center", paddingHorizontal: 16, paddingVertical: 12 },
+  callHint: { flexDirection: "row", alignItems: "center", gap: 8, paddingHorizontal: 16, paddingVertical: 10, backgroundColor: c.tint, borderBottomWidth: 1, borderColor: c.line },
+  callHintText: { flex: 1, fontFamily: fonts.regular, fontSize: 14, color: c.ink },
   menuLine: { height: 1, backgroundColor: c.line, marginHorizontal: 12 },
   dialogBackdrop: { flex: 1, backgroundColor: "rgba(10,2,8,0.6)", alignItems: "center", justifyContent: "center", padding: 24 },
   dialog: { width: "100%", maxWidth: 360, backgroundColor: c.surface, borderRadius: 28, padding: 24, alignItems: "center", borderWidth: 1, borderColor: c.line },

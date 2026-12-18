@@ -35,7 +35,7 @@ Use **new** Cloudinary keys and a **new** MongoDB password for production, not t
 
 1. Push the repo to GitHub. If it isn't `janegil-staff/qup-dating`, change `repo:` in `.do/app.yaml`.
 2. Create the app: `doctl apps create --spec .do/app.yaml`, or in the control panel: Apps → Create App → GitHub → this repo, then _Edit spec_ and paste `.do/app.yaml`.
-3. Settings → api → Environment variables, fill in the secrets: `MONGODB_URI`, `JWT_SECRET`, `PROXY_SECRET`, `CLOUDINARY_URL`, `RESEND_API_KEY`, `KLIPY_API_KEY`, `APPLE_PRIVATE_KEY`.
+3. Settings → api → Environment variables, fill in the secrets: `MONGODB_URI`, `JWT_SECRET`, `PROXY_SECRET`, `CLOUDINARY_URL`, `RESEND_API_KEY`, `KLIPY_API_KEY`, `LIVEKIT_API_KEY`, `LIVEKIT_API_SECRET`, `APPLE_PRIVATE_KEY` (and `LIVEKIT_URL`).
 4. DNS for qupda.com: a `CNAME` record `api.dating` → the app's `…ondigitalocean.app` address. App Platform then issues the certificate.
 5. Check: `https://api.dating.qupda.com/api/health` answers `{"ok":true}`. If the app won't start, the log lists the settings that are missing or unsafe.
 
@@ -132,6 +132,9 @@ For App Review and Google Play:
 | `RESEND_API_KEY`      | ✓   |     |     | from resend.com                                              |
 | `MAIL_FROM`           | ✓   |     |     | `Qup Dating <noreply@qupda.com>`                             |
 | `KLIPY_API_KEY`       | ✓   |     |     | from partner.klipy.com                                       |
+| `LIVEKIT_URL`         | ✓   |     |     | `wss://<project>.livekit.cloud` (video calls)                |
+| `LIVEKIT_API_KEY`     | ✓   |     |     | cloud.livekit.io → Settings → Keys                           |
+| `LIVEKIT_API_SECRET`  | ✓   |     |     | same place; never in the website or the app                  |
 | `GOOGLE_CLIENT_IDS`   | ✓   |     |     | Web, iOS and Android client IDs, comma-separated             |
 | `APPLE_CLIENT_IDS`    | ✓   |     |     | `com.qup.dating`                                             |
 | `APPLE_TEAM_ID`       | ✓   |     |     | `Z4P9762QN5`                                                 |
@@ -148,7 +151,7 @@ For App Review and Google Play:
 ## Before the public launch
 
 - [ ] Company details and contact email in `apps/web/src/lib/legal.js`
-- [ ] Data processing agreements with MongoDB, DigitalOcean, Vercel, Cloudinary, Resend and KLIPY
+- [ ] Data processing agreements with MongoDB, DigitalOcean, Vercel, Cloudinary, Resend, KLIPY and LiveKit
 - [ ] How long handled reports are kept
 - [ ] A lawyer has read the privacy policy and terms
 - [ ] At least one admin who checks reports and verification selfies every day

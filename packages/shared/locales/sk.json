@@ -141,7 +141,9 @@
     "notifyMatches": "Nové zhody",
     "privacy": "Súkromie",
     "showActive": "Zobrazovať, kedy som aktívny",
-    "showActiveText": "Ostatní vidia pri vašom profile „Aktívny teraz“ alebo „Aktívny dnes“ a zelenú bodku."
+    "showActiveText": "Ostatní vidia pri vašom profile „Aktívny teraz“ alebo „Aktívny dnes“ a zelenú bodku.",
+    "allowCalls": "Videohovory",
+    "allowCallsText": "Dovoľte svojim matchom volať vám cez video. Keď je to vypnuté, nemôžete volať ani vy im."
   },
   "errors": {
     "generic": "Niečo sa pokazilo. Skús to znova.",
@@ -166,7 +168,12 @@
     "codeWrong": "Kód nie je správny. Skontrolujte e-mail a skúste to znova.",
     "codeExpired": "Platnosť kódu vypršala. Pošlite si nový.",
     "sameEmail": "To už je váš e-mail.",
-    "chooseGender": "Vyberte svoje pohlavie."
+    "chooseGender": "Vyberte svoje pohlavie.",
+    "callsUnavailable": "Videohovory teraz nie sú dostupné.",
+    "callsOff": "Videohovory sú v tomto chate vypnuté.",
+    "callLocked": "Videohovor pôjde, keď obaja niečo napíšete.",
+    "callBusy": "Má iný hovor. Skúste to o chvíľu.",
+    "callOver": "Tento hovor sa už skončil."
   },
   "landing": {
     "subtitle": "Swipuj, matchuj a chatuj s ľuďmi v okolí, vo svojom jazyku.",
@@ -359,5 +366,39 @@
     "doneTitle": "Hotovo, {{name}}!",
     "doneText": "Váš profil je pripravený. Čas spoznávať ľudí.",
     "start": "Začať objavovať"
+  },
+  "call": {
+    "title": "Videohovor",
+    "start": "Zavolať {{name}} cez video",
+    "locked": "Videohovor pôjde, keď obaja niečo napíšete.",
+    "off": "{{name}} neprijíma videohovory.",
+    "calling": "Volám…",
+    "incoming": "{{name}} vám volá cez video",
+    "accept": "Prijať",
+    "decline": "Odmietnuť",
+    "connecting": "Pripájanie…",
+    "reconnecting": "Znova sa pripájam…",
+    "mute": "Stlmiť",
+    "unmute": "Zapnúť zvuk",
+    "cameraOff": "Vypnúť kameru",
+    "cameraOn": "Zapnúť kameru",
+    "flip": "Prepnúť kameru",
+    "end": "Zavesiť",
+    "report": "Nahlásiť",
+    "reportTitle": "Nahlásiť {{name}}?",
+    "reportText": "Hovor sa skončí, {{name}} bude zablokovaný a náš tím preverí, čo sa stalo.",
+    "reportConfirm": "Nahlásiť a zablokovať",
+    "theirCameraOff": "Kamera {{name}} je vypnutá",
+    "noAnswer": "Bez odpovede",
+    "declinedBy": "{{name}} teraz nemôže hovoriť",
+    "ended": "Hovor sa skončil",
+    "permission": "Povoľte kameru a mikrofón pre videohovory.",
+    "logAnswered": "Videohovor · {{time}}",
+    "logMissed": "Zmeškaný videohovor",
+    "logDeclined": "Odmietnutý videohovor",
+    "push": "{{name}} vám volá cez video",
+    "pushText": "Ťuknutím prijmete",
+    "missedPush": "Zmeškaný videohovor od {{name}}",
+    "missedPushText": "Zavolajte späť, keď budete mať čas."
   }
 }

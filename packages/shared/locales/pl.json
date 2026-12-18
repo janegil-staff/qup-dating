@@ -141,7 +141,9 @@
     "notifyMatches": "Nowe dopasowania",
     "privacy": "Prywatność",
     "showActive": "Pokazuj, kiedy jestem aktywny",
-    "showActiveText": "Inni widzą „Aktywny teraz” lub „Aktywny dziś” i zieloną kropkę na twoim profilu."
+    "showActiveText": "Inni widzą „Aktywny teraz” lub „Aktywny dziś” i zieloną kropkę na twoim profilu.",
+    "allowCalls": "Rozmowy wideo",
+    "allowCallsText": "Pozwól swoim dopasowaniom dzwonić do ciebie przez wideo. Gdy to wyłączone, ty też nie możesz do nich dzwonić."
   },
   "errors": {
     "generic": "Coś poszło nie tak. Spróbuj ponownie.",
@@ -166,7 +168,12 @@
     "codeWrong": "Ten kod jest nieprawidłowy. Sprawdź e-mail i spróbuj ponownie.",
     "codeExpired": "Ten kod wygasł. Wyślij nowy.",
     "sameEmail": "To już jest twój adres e-mail.",
-    "chooseGender": "Wybierz swoją płeć."
+    "chooseGender": "Wybierz swoją płeć.",
+    "callsUnavailable": "Rozmowy wideo są teraz niedostępne.",
+    "callsOff": "Rozmowy wideo są wyłączone w tym czacie.",
+    "callLocked": "Możecie zadzwonić przez wideo, gdy oboje coś napiszecie.",
+    "callBusy": "Ta osoba ma inną rozmowę. Spróbuj za chwilę.",
+    "callOver": "Ta rozmowa już się zakończyła."
   },
   "landing": {
     "subtitle": "Przesuwaj, dopasowuj się i rozmawiaj z ludźmi w pobliżu, w swoim języku.",
@@ -359,5 +366,39 @@
     "doneTitle": "Gotowe, {{name}}!",
     "doneText": "Twój profil jest gotowy. Czas poznawać ludzi.",
     "start": "Zacznij odkrywać"
+  },
+  "call": {
+    "title": "Rozmowa wideo",
+    "start": "Zadzwoń wideo do {{name}}",
+    "locked": "Możecie zadzwonić przez wideo, gdy oboje coś napiszecie.",
+    "off": "{{name}} nie odbiera rozmów wideo.",
+    "calling": "Dzwonię…",
+    "incoming": "{{name}} dzwoni do ciebie przez wideo",
+    "accept": "Odbierz",
+    "decline": "Odrzuć",
+    "connecting": "Łączenie…",
+    "reconnecting": "Ponowne łączenie…",
+    "mute": "Wycisz",
+    "unmute": "Włącz dźwięk",
+    "cameraOff": "Wyłącz kamerę",
+    "cameraOn": "Włącz kamerę",
+    "flip": "Przełącz kamerę",
+    "end": "Zakończ",
+    "report": "Zgłoś",
+    "reportTitle": "Zgłosić {{name}}?",
+    "reportText": "Rozmowa się kończy, {{name}} zostaje zablokowany, a nasz zespół sprawdzi, co się stało.",
+    "reportConfirm": "Zgłoś i zablokuj",
+    "theirCameraOff": "Kamera {{name}} jest wyłączona",
+    "noAnswer": "Brak odpowiedzi",
+    "declinedBy": "{{name}} nie może teraz rozmawiać",
+    "ended": "Rozmowa zakończona",
+    "permission": "Zezwól na kamerę i mikrofon, aby dzwonić przez wideo.",
+    "logAnswered": "Rozmowa wideo · {{time}}",
+    "logMissed": "Nieodebrana rozmowa wideo",
+    "logDeclined": "Odrzucona rozmowa wideo",
+    "push": "{{name}} dzwoni do ciebie przez wideo",
+    "pushText": "Dotknij, aby odebrać",
+    "missedPush": "Nieodebrana rozmowa wideo od {{name}}",
+    "missedPushText": "Oddzwoń, gdy znajdziesz chwilę."
   }
 }

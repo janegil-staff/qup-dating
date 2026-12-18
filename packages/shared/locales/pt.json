@@ -141,7 +141,9 @@
     "notifyMatches": "Novos matches",
     "privacy": "Privacidade",
     "showActive": "Mostrar quando estou ativo",
-    "showActiveText": "Os outros veem “Ativo agora” ou “Ativo hoje” e um ponto verde no seu perfil."
+    "showActiveText": "Os outros veem “Ativo agora” ou “Ativo hoje” e um ponto verde no seu perfil.",
+    "allowCalls": "Chamadas de vídeo",
+    "allowCallsText": "Deixe seus matches te ligarem por vídeo. Desativado, você também não pode ligar para eles."
   },
   "errors": {
     "generic": "Algo deu errado. Tente novamente.",
@@ -166,7 +168,12 @@
     "codeWrong": "Esse código não está certo. Verifique o e-mail e tente de novo.",
     "codeExpired": "Esse código expirou. Peça um novo.",
     "sameEmail": "Esse já é o seu e-mail.",
-    "chooseGender": "Escolha seu gênero."
+    "chooseGender": "Escolha seu gênero.",
+    "callsUnavailable": "Chamadas de vídeo não estão disponíveis agora.",
+    "callsOff": "As chamadas de vídeo estão desativadas neste chat.",
+    "callLocked": "Vocês podem fazer chamada de vídeo depois que os dois escreverem algo.",
+    "callBusy": "A pessoa está em outra chamada. Tente de novo daqui a pouco.",
+    "callOver": "Esta chamada já terminou."
   },
   "landing": {
     "subtitle": "Deslize, dê match e converse com pessoas perto de você, no seu idioma.",
@@ -359,5 +366,39 @@
     "doneTitle": "Tudo pronto, {{name}}!",
     "doneText": "Seu perfil está pronto. Hora de conhecer pessoas.",
     "start": "Começar a descobrir"
+  },
+  "call": {
+    "title": "Chamada de vídeo",
+    "start": "Ligar por vídeo para {{name}}",
+    "locked": "Vocês podem fazer chamada de vídeo depois que os dois escreverem algo.",
+    "off": "{{name}} não aceita chamadas de vídeo.",
+    "calling": "Chamando…",
+    "incoming": "{{name}} está te ligando por vídeo",
+    "accept": "Atender",
+    "decline": "Recusar",
+    "connecting": "Conectando…",
+    "reconnecting": "Reconectando…",
+    "mute": "Silenciar",
+    "unmute": "Ativar som",
+    "cameraOff": "Desligar câmera",
+    "cameraOn": "Ligar câmera",
+    "flip": "Trocar câmera",
+    "end": "Encerrar",
+    "report": "Denunciar",
+    "reportTitle": "Denunciar {{name}}?",
+    "reportText": "A chamada termina, {{name}} é bloqueado(a) e nossa equipe analisa o que aconteceu.",
+    "reportConfirm": "Denunciar e bloquear",
+    "theirCameraOff": "A câmera de {{name}} está desligada",
+    "noAnswer": "Sem resposta",
+    "declinedBy": "{{name}} não pode falar agora",
+    "ended": "Chamada encerrada",
+    "permission": "Permita a câmera e o microfone para fazer chamadas de vídeo.",
+    "logAnswered": "Chamada de vídeo · {{time}}",
+    "logMissed": "Chamada de vídeo perdida",
+    "logDeclined": "Chamada de vídeo recusada",
+    "push": "{{name}} está te ligando por vídeo",
+    "pushText": "Toque para atender",
+    "missedPush": "Chamada de vídeo perdida de {{name}}",
+    "missedPushText": "Ligue de volta quando puder."
   }
 }

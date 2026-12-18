@@ -141,7 +141,9 @@
     "notifyMatches": "Nye matcher",
     "privacy": "Personvern",
     "showActive": "Vis når jeg er aktiv",
-    "showActiveText": "Andre ser «Aktiv nå» eller «Aktiv i dag» og en grønn prikk på profilen din."
+    "showActiveText": "Andre ser «Aktiv nå» eller «Aktiv i dag» og en grønn prikk på profilen din.",
+    "allowCalls": "Videosamtaler",
+    "allowCallsText": "La matchene dine videoringe deg. Når det er av, kan du heller ikke ringe dem."
   },
   "errors": {
     "generic": "Noe gikk galt. Prøv igjen.",
@@ -166,7 +168,12 @@
     "codeWrong": "Koden er feil. Sjekk e-posten og prøv igjen.",
     "codeExpired": "Koden har utløpt. Send en ny.",
     "sameEmail": "Det er allerede e-postadressen din.",
-    "chooseGender": "Velg kjønnet ditt."
+    "chooseGender": "Velg kjønnet ditt.",
+    "callsUnavailable": "Videosamtaler er ikke tilgjengelige akkurat nå.",
+    "callsOff": "Videosamtaler er slått av for denne chatten.",
+    "callLocked": "Dere kan videoringe når dere begge har skrevet noe.",
+    "callBusy": "Hen er i en annen samtale. Prøv igjen om litt.",
+    "callOver": "Denne samtalen er allerede avsluttet."
   },
   "landing": {
     "subtitle": "Sveip, match og chat med folk i nærheten, på ditt eget språk.",
@@ -359,5 +366,39 @@
     "doneTitle": "Du er klar, {{name}}!",
     "doneText": "Profilen din er klar. Nå kan du møte folk.",
     "start": "Begynn å oppdage"
+  },
+  "call": {
+    "title": "Videosamtale",
+    "start": "Videoring {{name}}",
+    "locked": "Dere kan videoringe når dere begge har skrevet noe.",
+    "off": "{{name}} tar ikke imot videosamtaler.",
+    "calling": "Ringer …",
+    "incoming": "{{name}} videoringer deg",
+    "accept": "Svar",
+    "decline": "Avvis",
+    "connecting": "Kobler til …",
+    "reconnecting": "Kobler til igjen …",
+    "mute": "Demp",
+    "unmute": "Slå på lyd",
+    "cameraOff": "Slå av kamera",
+    "cameraOn": "Slå på kamera",
+    "flip": "Bytt kamera",
+    "end": "Avslutt",
+    "report": "Rapporter",
+    "reportTitle": "Rapportere {{name}}?",
+    "reportText": "Samtalen avsluttes, {{name}} blokkeres, og teamet vårt ser på hva som skjedde.",
+    "reportConfirm": "Rapporter og blokker",
+    "theirCameraOff": "Kameraet til {{name}} er av",
+    "noAnswer": "Ingen svar",
+    "declinedBy": "{{name}} kan ikke snakke nå",
+    "ended": "Samtalen er avsluttet",
+    "permission": "Gi tilgang til kamera og mikrofon for å videoringe.",
+    "logAnswered": "Videosamtale · {{time}}",
+    "logMissed": "Tapt videosamtale",
+    "logDeclined": "Avvist videosamtale",
+    "push": "{{name}} videoringer deg",
+    "pushText": "Trykk for å svare",
+    "missedPush": "Tapt videosamtale fra {{name}}",
+    "missedPushText": "Ring tilbake når det passer."
   }
 }

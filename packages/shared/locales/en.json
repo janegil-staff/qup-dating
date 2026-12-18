@@ -141,7 +141,9 @@
     "notifyMatches": "New matches",
     "privacy": "Privacy",
     "showActive": "Show when I'm active",
-    "showActiveText": "Others see “Active now” or “Active today” and a green dot on your profile."
+    "showActiveText": "Others see “Active now” or “Active today” and a green dot on your profile.",
+    "allowCalls": "Video calls",
+    "allowCallsText": "Let your matches video call you. When it's off, you can't call them either."
   },
   "errors": {
     "generic": "Something went wrong. Please try again.",
@@ -166,7 +168,12 @@
     "codeWrong": "That code isn't right. Check the email and try again.",
     "codeExpired": "That code has expired. Send a new one.",
     "sameEmail": "That's already your email address.",
-    "chooseGender": "Choose your gender."
+    "chooseGender": "Choose your gender.",
+    "callsUnavailable": "Video calls aren't available right now.",
+    "callsOff": "Video calls are turned off for this chat.",
+    "callLocked": "You can video call once you've both written something.",
+    "callBusy": "They're in another call. Try again in a bit.",
+    "callOver": "This call has already ended."
   },
   "landing": {
     "subtitle": "Swipe, match and chat with people near you, in your own language.",
@@ -359,5 +366,39 @@
     "doneTitle": "You're ready, {{name}}!",
     "doneText": "Your profile is set up. Time to meet people.",
     "start": "Start discovering"
+  },
+  "call": {
+    "title": "Video call",
+    "start": "Video call {{name}}",
+    "locked": "You can video call once you've both written something.",
+    "off": "{{name}} doesn't take video calls.",
+    "calling": "Calling…",
+    "incoming": "{{name}} is video calling you",
+    "accept": "Accept",
+    "decline": "Decline",
+    "connecting": "Connecting…",
+    "reconnecting": "Reconnecting…",
+    "mute": "Mute",
+    "unmute": "Unmute",
+    "cameraOff": "Turn off camera",
+    "cameraOn": "Turn on camera",
+    "flip": "Switch camera",
+    "end": "End call",
+    "report": "Report",
+    "reportTitle": "Report {{name}}?",
+    "reportText": "The call ends, {{name}} is blocked, and our team looks at what happened.",
+    "reportConfirm": "Report and block",
+    "theirCameraOff": "{{name}}'s camera is off",
+    "noAnswer": "No answer",
+    "declinedBy": "{{name}} can't talk right now",
+    "ended": "Call ended",
+    "permission": "Allow the camera and microphone to video call.",
+    "logAnswered": "Video call · {{time}}",
+    "logMissed": "Missed video call",
+    "logDeclined": "Declined video call",
+    "push": "{{name}} is video calling you",
+    "pushText": "Tap to answer",
+    "missedPush": "Missed video call from {{name}}",
+    "missedPushText": "Call back when you're free."
   }
 }

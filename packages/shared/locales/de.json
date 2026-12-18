@@ -141,7 +141,9 @@
     "notifyMatches": "Neue Matches",
     "privacy": "Privatsphäre",
     "showActive": "Zeigen, wenn ich aktiv bin",
-    "showActiveText": "Andere sehen „Jetzt aktiv“ oder „Heute aktiv“ und einen grünen Punkt in deinem Profil."
+    "showActiveText": "Andere sehen „Jetzt aktiv“ oder „Heute aktiv“ und einen grünen Punkt in deinem Profil.",
+    "allowCalls": "Videoanrufe",
+    "allowCallsText": "Lass deine Matches dich per Video anrufen. Ist es aus, kannst du sie auch nicht anrufen."
   },
   "errors": {
     "generic": "Etwas ist schiefgelaufen. Bitte versuche es erneut.",
@@ -166,7 +168,12 @@
     "codeWrong": "Der Code stimmt nicht. Prüfe die E-Mail und versuch es noch einmal.",
     "codeExpired": "Der Code ist abgelaufen. Fordere einen neuen an.",
     "sameEmail": "Das ist schon deine E-Mail-Adresse.",
-    "chooseGender": "Wähle dein Geschlecht."
+    "chooseGender": "Wähle dein Geschlecht.",
+    "callsUnavailable": "Videoanrufe sind gerade nicht verfügbar.",
+    "callsOff": "Videoanrufe sind für diesen Chat ausgeschaltet.",
+    "callLocked": "Ihr könnt per Video telefonieren, sobald ihr beide etwas geschrieben habt.",
+    "callBusy": "Die Person ist gerade in einem anderen Anruf. Versuch es gleich noch mal.",
+    "callOver": "Dieser Anruf ist bereits beendet."
   },
   "landing": {
     "subtitle": "Swipe, matche und chatte mit Menschen in deiner Nähe, in deiner eigenen Sprache.",
@@ -359,5 +366,39 @@
     "doneTitle": "Du bist bereit, {{name}}!",
     "doneText": "Dein Profil ist fertig. Zeit, Menschen kennenzulernen.",
     "start": "Entdecken"
+  },
+  "call": {
+    "title": "Videoanruf",
+    "start": "{{name}} per Video anrufen",
+    "locked": "Ihr könnt per Video telefonieren, sobald ihr beide etwas geschrieben habt.",
+    "off": "{{name}} nimmt keine Videoanrufe an.",
+    "calling": "Ruft an …",
+    "incoming": "{{name}} ruft dich per Video an",
+    "accept": "Annehmen",
+    "decline": "Ablehnen",
+    "connecting": "Verbinden …",
+    "reconnecting": "Verbindung wird wiederhergestellt …",
+    "mute": "Stummschalten",
+    "unmute": "Ton an",
+    "cameraOff": "Kamera aus",
+    "cameraOn": "Kamera an",
+    "flip": "Kamera wechseln",
+    "end": "Auflegen",
+    "report": "Melden",
+    "reportTitle": "{{name}} melden?",
+    "reportText": "Der Anruf endet, {{name}} wird blockiert, und unser Team prüft, was passiert ist.",
+    "reportConfirm": "Melden und blockieren",
+    "theirCameraOff": "Die Kamera von {{name}} ist aus",
+    "noAnswer": "Keine Antwort",
+    "declinedBy": "{{name}} kann gerade nicht sprechen",
+    "ended": "Anruf beendet",
+    "permission": "Erlaube Kamera und Mikrofon für Videoanrufe.",
+    "logAnswered": "Videoanruf · {{time}}",
+    "logMissed": "Verpasster Videoanruf",
+    "logDeclined": "Abgelehnter Videoanruf",
+    "push": "{{name}} ruft dich per Video an",
+    "pushText": "Zum Annehmen tippen",
+    "missedPush": "Verpasster Videoanruf von {{name}}",
+    "missedPushText": "Ruf zurück, wenn du Zeit hast."
   }
 }

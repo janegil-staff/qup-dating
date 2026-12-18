@@ -141,7 +141,9 @@
     "notifyMatches": "Nouveaux matchs",
     "privacy": "Confidentialité",
     "showActive": "Montrer quand je suis actif",
-    "showActiveText": "Les autres voient « Actif maintenant » ou « Actif aujourd'hui » et un point vert sur votre profil."
+    "showActiveText": "Les autres voient « Actif maintenant » ou « Actif aujourd'hui » et un point vert sur votre profil.",
+    "allowCalls": "Appels vidéo",
+    "allowCallsText": "Laissez vos matchs vous appeler en vidéo. Désactivé, vous ne pouvez pas les appeler non plus."
   },
   "errors": {
     "generic": "Une erreur s'est produite. Veuillez réessayer.",
@@ -166,7 +168,12 @@
     "codeWrong": "Ce code n'est pas correct. Vérifiez l'e-mail et réessayez.",
     "codeExpired": "Ce code a expiré. Demandez-en un nouveau.",
     "sameEmail": "C'est déjà votre adresse e-mail.",
-    "chooseGender": "Choisissez votre genre."
+    "chooseGender": "Choisissez votre genre.",
+    "callsUnavailable": "Les appels vidéo ne sont pas disponibles pour le moment.",
+    "callsOff": "Les appels vidéo sont désactivés pour cette discussion.",
+    "callLocked": "Vous pourrez vous appeler en vidéo quand vous aurez tous les deux écrit.",
+    "callBusy": "Cette personne est déjà en appel. Réessayez dans un instant.",
+    "callOver": "Cet appel est déjà terminé."
   },
   "landing": {
     "subtitle": "Swipez, matchez et discutez avec des gens près de chez vous, dans votre langue.",
@@ -359,5 +366,39 @@
     "doneTitle": "Vous êtes prêt·e, {{name}} !",
     "doneText": "Votre profil est prêt. Place aux rencontres.",
     "start": "Commencer à découvrir"
+  },
+  "call": {
+    "title": "Appel vidéo",
+    "start": "Appeler {{name}} en vidéo",
+    "locked": "Vous pourrez vous appeler en vidéo quand vous aurez tous les deux écrit.",
+    "off": "{{name}} ne prend pas les appels vidéo.",
+    "calling": "Appel en cours…",
+    "incoming": "{{name}} vous appelle en vidéo",
+    "accept": "Accepter",
+    "decline": "Refuser",
+    "connecting": "Connexion…",
+    "reconnecting": "Reconnexion…",
+    "mute": "Couper le micro",
+    "unmute": "Activer le micro",
+    "cameraOff": "Couper la caméra",
+    "cameraOn": "Activer la caméra",
+    "flip": "Changer de caméra",
+    "end": "Raccrocher",
+    "report": "Signaler",
+    "reportTitle": "Signaler {{name}} ?",
+    "reportText": "L'appel se termine, {{name}} est bloqué·e et notre équipe examine ce qui s'est passé.",
+    "reportConfirm": "Signaler et bloquer",
+    "theirCameraOff": "La caméra de {{name}} est coupée",
+    "noAnswer": "Pas de réponse",
+    "declinedBy": "{{name}} ne peut pas parler pour le moment",
+    "ended": "Appel terminé",
+    "permission": "Autorisez la caméra et le micro pour les appels vidéo.",
+    "logAnswered": "Appel vidéo · {{time}}",
+    "logMissed": "Appel vidéo manqué",
+    "logDeclined": "Appel vidéo refusé",
+    "push": "{{name}} vous appelle en vidéo",
+    "pushText": "Touchez pour répondre",
+    "missedPush": "Appel vidéo manqué de {{name}}",
+    "missedPushText": "Rappelez quand vous êtes disponible."
   }
 }
