@@ -1,20 +1,27 @@
 // apps/mobile/src/lib/callMedia.native.js
-// Video calls on iPhone and Android: LiveKit's WebRTC, set up once when the app starts. Needs a development or
-// store build with the LiveKit plugins (not Expo Go). The website build of the app uses callMedia.js instead.
-import { AndroidAudioTypePresets, AudioSession, VideoTrack, registerGlobals } from "@livekit/react-native";
+// Video calls on iPhone and Android: LiveKit's WebRTC, set up once when the app starts. It needs a development or
+// store build that includes LiveKit's native code (not Expo Go, and not a build from before video calls). Without
+// it the app works as before and just doesn't show the call button, instead of crashing on start.
+import { NativeModules } from "react-native";
 
-registerGlobals();
+const hasNativeCode = Boolean(NativeModules.LKRNWebRTCModule && NativeModules.LivekitReactNativeModule);
+const livekit = hasNativeCode ? require("@livekit/react-native") : null;
+livekit?.registerGlobals();
 
-export const callsSupported = true;
-export { VideoTrack };
+export const callsSupported = hasNativeCode;
+export const VideoTrack = livekit?.VideoTrack ?? (() => null);
+
+/** livekit-client, loaded only once WebRTC is set up. */
+export const livekitClient = () => require("livekit-client");
 
 /** Speaker on (it's a video call), and the phone treats it as a call for audio focus and Bluetooth. */
 export async function startCallAudio() {
-  await AudioSession.configureAudio({
-    android: { preferredOutputList: ["speaker"], audioTypeOptions: AndroidAudioTypePresets.communication },
+  if (!livekit) return;
+  await livekit.AudioSession.configureAudio({
+    android: { preferredOutputList: ["speaker"], audioTypeOptions: livekit.AndroidAudioTypePresets.communication },
     ios: { defaultOutput: "speaker" },
   });
-  await AudioSession.startAudioSession();
+  await livekit.AudioSession.startAudioSession();
 }
 
-export const stopCallAudio = () => AudioSession.stopAudioSession();
+export const stopCallAudio = async () => livekit?.AudioSession.stopAudioSession();

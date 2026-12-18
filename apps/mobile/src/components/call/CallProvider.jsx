@@ -8,13 +8,12 @@ import { LinearGradient } from "expo-linear-gradient";
 import { activateKeepAwakeAsync, deactivateKeepAwake } from "expo-keep-awake";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { router } from "expo-router";
-import { Room, RoomEvent, Track } from "livekit-client";
 import { errorKey } from "@qup-dating/shared/i18n";
 import { callDuration } from "@qup-dating/shared/realtime";
 import { useT } from "../../lib/i18n";
 import { useAuth } from "../../lib/auth";
 import { useRealtime, useRealtimeContext } from "../../lib/realtime";
-import { callsSupported, startCallAudio, stopCallAudio, VideoTrack } from "../../lib/callMedia";
+import { callsSupported, livekitClient, startCallAudio, stopCallAudio, VideoTrack } from "../../lib/callMedia";
 import { colors, fonts } from "../../lib/theme";
 import { Avatar } from "../Avatar";
 
@@ -24,9 +23,13 @@ export const useCall = () => useContext(CallContext);
 const END_SCREEN_MS = 2200;
 const KEEP_AWAKE_TAG = "video-call";
 
+// LiveKit's names for the camera and for video tracks (CAMERA, VIDEO)
+const CAMERA = "camera";
+const VIDEO = "video";
+
 const cameraRef = (participant) => {
-  const publication = participant?.getTrackPublication(Track.Source.Camera);
-  return publication?.track ? { participant, publication, source: Track.Source.Camera } : null;
+  const publication = participant?.getTrackPublication(CAMERA);
+  return publication?.track ? { participant, publication, source: CAMERA } : null;
 };
 
 export function CallProvider({ children }) {
@@ -104,19 +107,20 @@ export function CallProvider({ children }) {
 
   const join = useCallback(
     async (url, token) => {
+      const { Room, RoomEvent } = livekitClient(); // loaded here, so the app starts fine without LiveKit's native code
       const r = new Room({ adaptiveStream: true, dynacast: true });
       room.current = r;
       r.on(RoomEvent.TrackSubscribed, (track, publication, participant) => {
-        if (track.kind === Track.Kind.Video) {
-          setRemote({ participant, publication, source: Track.Source.Camera });
+        if (track.kind === VIDEO) {
+          setRemote({ participant, publication, source: CAMERA });
           setRemoteCameraOff(publication.isMuted);
         }
         setPhase("live");
         setLiveSince((s) => s ?? Date.now());
       });
-      r.on(RoomEvent.TrackUnsubscribed, (track) => track.kind === Track.Kind.Video && setRemote(null));
-      r.on(RoomEvent.TrackMuted, (pub, participant) => pub.kind === Track.Kind.Video && !participant.isLocal && setRemoteCameraOff(true));
-      r.on(RoomEvent.TrackUnmuted, (pub, participant) => pub.kind === Track.Kind.Video && !participant.isLocal && setRemoteCameraOff(false));
+      r.on(RoomEvent.TrackUnsubscribed, (track) => track.kind === VIDEO && setRemote(null));
+      r.on(RoomEvent.TrackMuted, (pub, participant) => pub.kind === VIDEO && !participant.isLocal && setRemoteCameraOff(true));
+      r.on(RoomEvent.TrackUnmuted, (pub, participant) => pub.kind === VIDEO && !participant.isLocal && setRemoteCameraOff(false));
       const over = () => {
         if (room.current !== r) return;
         if (callRef.current?.id) api.endCall(callRef.current.id).catch(() => {});
@@ -231,7 +235,7 @@ export function CallProvider({ children }) {
     setLocal(cameraRef(room.current?.localParticipant));
   };
   const flipCamera = async () => {
-    const track = room.current?.localParticipant.getTrackPublication(Track.Source.Camera)?.videoTrack;
+    const track = room.current?.localParticipant.getTrackPublication(CAMERA)?.videoTrack;
     if (!track) return;
     const media = track.mediaStreamTrack;
     if (typeof media?._switchCamera === "function") media._switchCamera();
