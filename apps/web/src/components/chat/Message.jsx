@@ -1,11 +1,12 @@
 // apps/web/src/components/chat/Message.jsx
 // One chat message: text bubble, photo or GIF, with reactions underneath.
-// Double-click for ❤️; hover for the reaction picker, which also lets you delete your own messages (for both). A photo the check thinks may contain nudity is blurred for
+// Double-click for ❤️; the smiley (shown on hover) opens the reaction menu, which also lets you delete your own messages
+// (for both). The menu stays open until you pick something, click elsewhere or press Escape. A photo the check thinks may contain nudity is blurred for
 // the person it was sent to, until they choose to see it (and they can report it right there).
 "use client";
 /* eslint-disable @next/next/no-img-element */
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { REACTIONS } from "@qup-dating/shared/schemas";
 import { callLogText } from "@qup-dating/shared/realtime";
 import { CallIcon } from "@/components/call/CallIcons";
@@ -16,6 +17,21 @@ export function Message({ m, time, onReact, onDelete, onOpenPhoto, otherName = "
   const t = useT();
   const [picking, setPicking] = useState(false);
   const [confirming, setConfirming] = useState(false);
+  const root = useRef(null);
+  const close = () => (setPicking(false), setConfirming(false));
+
+  // Moving the mouse to the menu shouldn't close it: only a click outside it, or Escape
+  useEffect(() => {
+    if (!picking) return;
+    const outside = (e) => !root.current?.contains(e.target) && close();
+    const escape = (e) => e.key === "Escape" && close();
+    document.addEventListener("pointerdown", outside);
+    document.addEventListener("keydown", escape);
+    return () => {
+      document.removeEventListener("pointerdown", outside);
+      document.removeEventListener("keydown", escape);
+    };
+  }, [picking]);
   const [revealed, setRevealed] = useState(false);
   const hidden = m.kind === "photo" && m.media?.sensitive && !m.mine && !revealed;
   const mineReaction = m.reactions?.find((r) => r.mine)?.emoji ?? null;
@@ -31,7 +47,7 @@ export function Message({ m, time, onReact, onDelete, onOpenPhoto, otherName = "
   const ratio = media && m.media ? `${m.media.width} / ${m.media.height}` : undefined;
 
   return (
-    <div className={`group relative flex max-w-[75%] flex-col ${m.mine ? "items-end self-end" : "items-start self-start"}`} onMouseLeave={() => !confirming && setPicking(false)}>
+    <div className={`group relative flex max-w-[75%] flex-col ${m.mine ? "items-end self-end" : "items-start self-start"}`} ref={root}>
       {m.kind === "reply" && m.quote && (
         <div className={`mb-1 flex items-center gap-2 ${m.mine ? "flex-row-reverse" : ""}`}>
           <Quote quote={m.quote} small className={m.quote.photo ? "" : "max-w-64"} />
@@ -88,7 +104,7 @@ export function Message({ m, time, onReact, onDelete, onOpenPhoto, otherName = "
           onClick={() => (setPicking(!picking), setConfirming(false))}
           aria-label={t("chat.react")}
           aria-expanded={picking}
-          className="flex size-8 shrink-0 items-center justify-center rounded-full text-muted opacity-0 transition hover:bg-surface hover:text-ink focus-visible:opacity-100 group-hover:opacity-100"
+          className={`flex size-8 shrink-0 items-center justify-center rounded-full text-muted transition hover:bg-surface hover:text-ink focus-visible:opacity-100 group-hover:opacity-100 ${picking ? "opacity-100" : "opacity-0"}`}
         >
           <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden>
             <circle cx="12" cy="12" r="9" />
@@ -100,13 +116,13 @@ export function Message({ m, time, onReact, onDelete, onOpenPhoto, otherName = "
       {picking && confirming && (
         <div role="alertdialog" aria-label={t("chat.deleteConfirm")} className={`pop-in absolute -top-14 z-10 flex items-center gap-2 whitespace-nowrap rounded-full bg-surface p-1.5 ps-4 shadow-xl ring-1 ring-line ${m.mine ? "end-0" : "start-0"}`}>
           <span className="text-sm font-medium text-ink">{t("chat.deleteConfirm")}</span>
-          <button type="button" onClick={() => (setPicking(false), setConfirming(false))} className="rounded-full px-3 py-1.5 text-sm font-medium text-ink-soft hover:bg-tint">
+          <button type="button" onClick={close} className="rounded-full px-3 py-1.5 text-sm font-medium text-ink-soft hover:bg-tint">
             {t("account.cancel")}
           </button>
           <button
             type="button"
             autoFocus
-            onClick={() => (setPicking(false), setConfirming(false), onDelete(m))}
+            onClick={() => (close(), onDelete(m))}
             className="rounded-full bg-red-600 px-3.5 py-1.5 text-sm font-semibold text-white hover:bg-red-700"
           >
             {t("chat.delete")}
