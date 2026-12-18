@@ -341,5 +341,23 @@
     "resent": "Un nuovo codice è in arrivo.",
     "spam": "Non lo trovi? Controlla la cartella spam.",
     "later": "Più tardi"
+  },
+  "setup": {
+    "later": "Più tardi",
+    "step": "Passo {{n}} di {{total}}",
+    "back": "Indietro",
+    "continue": "Continua",
+    "skip": "Salta",
+    "photosTitle": "Aggiungi le tue foto",
+    "photosText": "I profili con foto ricevono molti più like. La prima foto è quella che si vede per prima.",
+    "interestsTitle": "Cosa ti piace?",
+    "interestsText": "Scegline almeno 3. Ci aiutano a trovare persone con cui hai qualcosa in comune.",
+    "goalTitle": "Cosa cerchi?",
+    "goalText": "Compare sul tuo profilo, così incontri chi vuole la stessa cosa. Puoi cambiarlo quando vuoi.",
+    "promptTitle": "Raccontaci di te",
+    "promptText": "Scegli una domanda e rispondi. Una bella risposta dà agli altri un motivo per scriverti.",
+    "doneTitle": "Sei pronto, {{name}}!",
+    "doneText": "Il tuo profilo è pronto. È ora di conoscere persone.",
+    "start": "Inizia a scoprire"
   }
 }

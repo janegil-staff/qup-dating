@@ -29,10 +29,24 @@ export default function AppLayout({ children }) {
     router.replace("/");
   }, [router]);
 
-  if (!me)
+  // New accounts go through the guided setup first (once)
+  const setupPending = me?.onboarded === false && pathname !== "/onboarding";
+  useEffect(() => {
+    if (setupPending) router.replace("/onboarding");
+  }, [setupPending, router]);
+
+  if (!me || setupPending)
     return (
       <ThemeProvider className="flex items-center justify-center text-muted">
         <span>…</span>
+      </ThemeProvider>
+    );
+
+  // The guided setup gets the whole screen, without the top bar
+  if (pathname === "/onboarding")
+    return (
+      <ThemeProvider>
+        <MeContext.Provider value={{ me, setMe }}>{children}</MeContext.Provider>
       </ThemeProvider>
     );
 

@@ -341,5 +341,23 @@
     "resent": "新验证码已发出。",
     "spam": "没收到？请检查垃圾邮件。",
     "later": "稍后"
+  },
+  "setup": {
+    "later": "稍后再说",
+    "step": "第 {{n}} 步，共 {{total}} 步",
+    "back": "返回",
+    "continue": "继续",
+    "skip": "跳过",
+    "photosTitle": "添加照片",
+    "photosText": "有照片的资料会收到多得多的喜欢。第一张照片会最先被看到。",
+    "interestsTitle": "你喜欢什么？",
+    "interestsText": "至少选 3 个。我们会用它们帮你找到有共同点的人。",
+    "goalTitle": "你在寻找什么？",
+    "goalText": "它会显示在你的资料上，让你遇到想要同样关系的人。随时可以修改。",
+    "promptTitle": "介绍一下自己",
+    "promptText": "选一个问题并回答。好的回答能让别人有话题给你发消息。",
+    "doneTitle": "准备好了，{{name}}！",
+    "doneText": "你的资料已设置好，开始认识新朋友吧。",
+    "start": "开始探索"
   }
 }

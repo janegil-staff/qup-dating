@@ -84,3 +84,12 @@ test("hiding activity: others get no lastActiveAt, the person still sees their o
   assert.ok(settingsSchema.safeParse({ showActive: true }).success);
   assert.ok(!settingsSchema.safeParse({ notify: { likes: "no" } }).success);
 });
+
+test("the guided setup: new accounts start not onboarded, older ones count as done, and it can only be finished", async () => {
+  const { settingsSchema } = await import("@qup-dating/shared/schemas");
+  const base = { _id: "a".repeat(24), name: "Jan", email: "jan@example.com", birthDate: new Date("1983-03-14"), photos: [] };
+  assert.equal(privateProfile({ ...base, onboarded: false }).onboarded, false);
+  assert.equal(privateProfile(base).onboarded, true);
+  assert.ok(settingsSchema.safeParse({ onboarded: true }).success);
+  assert.ok(!settingsSchema.safeParse({ onboarded: false }).success);
+});

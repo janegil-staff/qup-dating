@@ -341,5 +341,23 @@
     "resent": "Yeni bir kod yolda.",
     "spam": "Bulamadın mı? Spam klasörüne bak.",
     "later": "Sonra"
+  },
+  "setup": {
+    "later": "Sonra yap",
+    "step": "Adım {{n}}/{{total}}",
+    "back": "Geri",
+    "continue": "Devam",
+    "skip": "Atla",
+    "photosTitle": "Fotoğraf ekle",
+    "photosText": "Fotoğraflı profiller çok daha fazla beğeni alır. İlk fotoğrafın ilk görülen fotoğraftır.",
+    "interestsTitle": "Nelerden hoşlanırsın?",
+    "interestsText": "En az 3 tane seç. Ortak noktan olan insanları bunlarla buluruz.",
+    "goalTitle": "Ne arıyorsun?",
+    "goalText": "Profilinde görünür, böylece aynı şeyi isteyenlerle tanışırsın. İstediğin zaman değiştirebilirsin.",
+    "promptTitle": "Biraz kendinden bahset",
+    "promptText": "Bir soru seç ve cevapla. İyi bir cevap, insanlara sana yazmak için bir sebep verir.",
+    "doneTitle": "Hazırsın, {{name}}!",
+    "doneText": "Profilin hazır. İnsanlarla tanışma zamanı.",
+    "start": "Keşfetmeye başla"
   }
 }

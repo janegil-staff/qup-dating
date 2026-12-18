@@ -341,5 +341,23 @@
     "resent": "Nový kód je na cestě.",
     "spam": "Nemůžete ho najít? Podívejte se do spamu.",
     "later": "Později"
+  },
+  "setup": {
+    "later": "Udělat později",
+    "step": "Krok {{n}} z {{total}}",
+    "back": "Zpět",
+    "continue": "Pokračovat",
+    "skip": "Přeskočit",
+    "photosTitle": "Přidejte fotky",
+    "photosText": "Profily s fotkami dostávají mnohem víc lajků. První fotku uvidí ostatní jako první.",
+    "interestsTitle": "Co máte rádi?",
+    "interestsText": "Vyberte aspoň 3. Podle nich najdeme lidi, se kterými máte něco společného.",
+    "goalTitle": "Co hledáte?",
+    "goalText": "Zobrazí se na profilu, takže potkáte lidi, kteří chtějí totéž. Můžete to kdykoli změnit.",
+    "promptTitle": "Řekněte něco o sobě",
+    "promptText": "Vyberte otázku a odpovězte. Dobrá odpověď dá ostatním důvod vám napsat.",
+    "doneTitle": "Hotovo, {{name}}!",
+    "doneText": "Váš profil je připravený. Čas poznávat lidi.",
+    "start": "Začít objevovat"
   }
 }

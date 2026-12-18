@@ -44,6 +44,7 @@ export function privateProfile(user) {
     emailVerified: user.emailVerified !== false,
     paused: Boolean(user.paused),
     showActive: user.showActive !== false,
+    onboarded: user.onboarded !== false,
     notify: { messages: user.notify?.messages !== false, matches: user.notify?.matches !== false, likes: user.notify?.likes !== false },
     verification: verificationView(user.verification),
   };

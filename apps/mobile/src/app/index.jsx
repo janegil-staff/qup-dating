@@ -12,5 +12,5 @@ export default function Index() {
         <ActivityIndicator color={colors.rose} />
       </View>
     );
-  return <Redirect href={me ? "/discover" : "/welcome"} />;
+  return <Redirect href={!me ? "/welcome" : me.onboarded === false ? "/onboarding" : "/discover"} />;
 }

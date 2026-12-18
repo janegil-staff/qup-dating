@@ -341,5 +341,23 @@
     "resent": "En ny kod är på väg.",
     "spam": "Hittar du den inte? Kolla skräpposten.",
     "later": "Senare"
+  },
+  "setup": {
+    "later": "Gör det senare",
+    "step": "Steg {{n}} av {{total}}",
+    "back": "Tillbaka",
+    "continue": "Fortsätt",
+    "skip": "Hoppa över",
+    "photosTitle": "Lägg till bilder",
+    "photosText": "Profiler med bilder får långt fler likes. Din första bild är den folk ser först.",
+    "interestsTitle": "Vad gillar du?",
+    "interestsText": "Välj minst 3. Vi använder dem för att hitta folk ni har något gemensamt med.",
+    "goalTitle": "Vad söker du?",
+    "goalText": "Det syns på din profil, så du träffar folk som vill samma sak. Du kan ändra det när som helst.",
+    "promptTitle": "Berätta lite om dig",
+    "promptText": "Välj en fråga och svara. Ett bra svar ger folk något att skriva till dig om.",
+    "doneTitle": "Du är redo, {{name}}!",
+    "doneText": "Din profil är klar. Dags att träffa folk.",
+    "start": "Börja upptäcka"
   }
 }

@@ -27,9 +27,10 @@ import { GenderPicker } from "../components/GenderPicker";
 import { withDetail } from "../lib/pickPhoto";
 
 /** Into the app, with welcome and sign-in cleared away so back (or a swipe) can't return to them. */
-function goToApp() {
+// New accounts start with the guided setup
+function goToApp(user) {
   if (router.canDismiss()) router.dismissAll();
-  router.replace("/discover");
+  router.replace(user?.onboarded === false ? "/onboarding" : "/discover");
 }
 
 export default function SignIn() {
@@ -61,7 +62,7 @@ export default function SignIn() {
         setForm((f) => ({ ...f, name: res.name || f.name }));
       } else {
         await signIn(res);
-        goToApp();
+        goToApp(res.user);
       }
     } catch (err) {
       // Our API said no. Development builds show the status: 503 = client IDs not set on the API, 401 = token refused.
@@ -83,7 +84,7 @@ export default function SignIn() {
         locale,
       });
       await signIn(res);
-      goToApp();
+      goToApp(res.user);
     } catch (err) {
       setError(withDetail(t(errorKey(err)), err)); // development builds also show where it tried
     } finally {
@@ -99,7 +100,7 @@ export default function SignIn() {
         ? await api.register({ ...form, gender: form.gender || undefined, locale })
         : await api.login({ email: form.email, password: form.password });
       await signIn(res);
-      goToApp();
+      goToApp(res.user);
     } catch (err) {
       setError(withDetail(t(errorKey(err)), err)); // development builds also show where it tried
     } finally {

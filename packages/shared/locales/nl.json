@@ -341,5 +341,23 @@
     "resent": "Er is een nieuwe code onderweg.",
     "spam": "Niet gevonden? Kijk in je spammap.",
     "later": "Later"
+  },
+  "setup": {
+    "later": "Later doen",
+    "step": "Stap {{n}} van {{total}}",
+    "back": "Terug",
+    "continue": "Doorgaan",
+    "skip": "Overslaan",
+    "photosTitle": "Voeg foto's toe",
+    "photosText": "Profielen met foto's krijgen veel meer likes. Je eerste foto zien mensen als eerste.",
+    "interestsTitle": "Waar hou je van?",
+    "interestsText": "Kies er minstens 3. Zo vinden we mensen met wie je iets gemeen hebt.",
+    "goalTitle": "Wat zoek je?",
+    "goalText": "Het staat op je profiel, zodat je mensen ontmoet die hetzelfde willen. Je kunt het altijd aanpassen.",
+    "promptTitle": "Vertel iets over jezelf",
+    "promptText": "Kies een vraag en beantwoord die. Een goed antwoord geeft anderen iets om je over te schrijven.",
+    "doneTitle": "Je bent klaar, {{name}}!",
+    "doneText": "Je profiel staat klaar. Tijd om mensen te ontmoeten.",
+    "start": "Begin met ontdekken"
   }
 }

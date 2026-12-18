@@ -341,5 +341,23 @@
     "resent": "Novi kod je na putu.",
     "spam": "Ne možeš ga naći? Provjeri mapu neželjene pošte.",
     "later": "Kasnije"
+  },
+  "setup": {
+    "later": "Kasnije",
+    "step": "Korak {{n}} od {{total}}",
+    "back": "Natrag",
+    "continue": "Nastavi",
+    "skip": "Preskoči",
+    "photosTitle": "Dodaj fotografije",
+    "photosText": "Profili s fotografijama dobivaju puno više lajkova. Prvu fotografiju drugi vide prvu.",
+    "interestsTitle": "Što voliš?",
+    "interestsText": "Odaberi barem 3. Pomoću njih nalazimo ljude s kojima imaš nešto zajedničko.",
+    "goalTitle": "Što tražiš?",
+    "goalText": "Prikazuje se na profilu, pa upoznaješ ljude koji žele isto. Možeš promijeniti bilo kada.",
+    "promptTitle": "Reci nešto o sebi",
+    "promptText": "Odaberi pitanje i odgovori. Dobar odgovor drugima daje povod da ti pišu.",
+    "doneTitle": "Spreman si, {{name}}!",
+    "doneText": "Tvoj profil je spreman. Vrijeme je za upoznavanje.",
+    "start": "Počni otkrivati"
   }
 }

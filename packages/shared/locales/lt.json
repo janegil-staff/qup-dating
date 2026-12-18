@@ -341,5 +341,23 @@
     "resent": "Naujas kodas jau keliauja.",
     "spam": "Nerandi? Patikrink šlamšto aplanką.",
     "later": "Vėliau"
+  },
+  "setup": {
+    "later": "Vėliau",
+    "step": "{{n}} žingsnis iš {{total}}",
+    "back": "Atgal",
+    "continue": "Toliau",
+    "skip": "Praleisti",
+    "photosTitle": "Pridėk nuotraukų",
+    "photosText": "Profiliai su nuotraukomis gauna daug daugiau patiktukų. Pirmą nuotrauką kiti mato pirmiausia.",
+    "interestsTitle": "Kas tau patinka?",
+    "interestsText": "Pasirink bent 3. Pagal juos randame žmones, su kuriais turi ką nors bendro.",
+    "goalTitle": "Ko ieškai?",
+    "goalText": "Tai matoma tavo profilyje, kad sutiktum žmones, norinčius to paties. Gali pakeisti bet kada.",
+    "promptTitle": "Papasakok apie save",
+    "promptText": "Pasirink klausimą ir atsakyk. Geras atsakymas duoda kitiems priežastį tau parašyti.",
+    "doneTitle": "Viskas paruošta, {{name}}!",
+    "doneText": "Tavo profilis paruoštas. Laikas susipažinti.",
+    "start": "Pradėti atrasti"
   }
 }

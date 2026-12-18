@@ -72,6 +72,7 @@ const userSchema = new mongoose.Schema(
     emailVerified: { type: Boolean, default: true },
     pendingEmail: { type: String, select: false }, // a new address waiting for its code (account settings)
     paused: { type: Boolean, default: false },
+    onboarded: { type: Boolean, default: true }, // false for new accounts until the guided setup is finished or skipped
     showActive: { type: Boolean, default: true }, // false: others don't see "Active now/today" or the green dot
     // Push notifications, by kind (settings). The phone's own settings can still turn all of them off.
     notify: {

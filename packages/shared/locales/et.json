@@ -341,5 +341,23 @@
     "resent": "Uus kood on teel.",
     "spam": "Ei leia? Vaata rämpsposti kausta.",
     "later": "Hiljem"
+  },
+  "setup": {
+    "later": "Hiljem",
+    "step": "Samm {{n}}/{{total}}",
+    "back": "Tagasi",
+    "continue": "Jätka",
+    "skip": "Jäta vahele",
+    "photosTitle": "Lisa fotod",
+    "photosText": "Fotodega profiilid saavad palju rohkem meeldimisi. Esimest fotot näevad teised esimesena.",
+    "interestsTitle": "Mis sulle meeldib?",
+    "interestsText": "Vali vähemalt 3. Nende abil leiame inimesi, kellega sul on midagi ühist.",
+    "goalTitle": "Mida sa otsid?",
+    "goalText": "See on su profiilil, et kohtuksid inimestega, kes tahavad sama. Saad seda igal ajal muuta.",
+    "promptTitle": "Räägi endast",
+    "promptText": "Vali küsimus ja vasta. Hea vastus annab teistele põhjuse sulle kirjutada.",
+    "doneTitle": "Valmis, {{name}}!",
+    "doneText": "Su profiil on valmis. Aeg inimestega kohtuda.",
+    "start": "Alusta avastamist"
   }
 }

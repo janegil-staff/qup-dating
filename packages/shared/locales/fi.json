@@ -341,5 +341,23 @@
     "resent": "Uusi koodi on matkalla.",
     "spam": "Etkö löydä sitä? Tarkista roskapostikansio.",
     "later": "Myöhemmin"
+  },
+  "setup": {
+    "later": "Tee myöhemmin",
+    "step": "Vaihe {{n}}/{{total}}",
+    "back": "Takaisin",
+    "continue": "Jatka",
+    "skip": "Ohita",
+    "photosTitle": "Lisää kuvia",
+    "photosText": "Kuvalliset profiilit saavat paljon enemmän tykkäyksiä. Ensimmäinen kuva näkyy ensimmäisenä.",
+    "interestsTitle": "Mistä pidät?",
+    "interestsText": "Valitse vähintään 3. Niiden avulla löydämme ihmisiä, joiden kanssa teillä on yhteistä.",
+    "goalTitle": "Mitä etsit?",
+    "goalText": "Se näkyy profiilissasi, joten tapaat ihmisiä, jotka haluavat samaa. Voit muuttaa sitä milloin vain.",
+    "promptTitle": "Kerro itsestäsi",
+    "promptText": "Valitse kysymys ja vastaa siihen. Hyvä vastaus antaa muille aiheen kirjoittaa sinulle.",
+    "doneTitle": "Olet valmis, {{name}}!",
+    "doneText": "Profiilisi on valmis. Nyt voit tavata ihmisiä.",
+    "start": "Aloita löytäminen"
   }
 }

@@ -341,5 +341,23 @@
     "resent": "Un cod nou e pe drum.",
     "spam": "Nu-l găsești? Verifică dosarul de spam.",
     "later": "Mai târziu"
+  },
+  "setup": {
+    "later": "Mai târziu",
+    "step": "Pasul {{n}} din {{total}}",
+    "back": "Înapoi",
+    "continue": "Continuă",
+    "skip": "Sari peste",
+    "photosTitle": "Adaugă fotografii",
+    "photosText": "Profilurile cu fotografii primesc mult mai multe aprecieri. Prima fotografie e cea văzută prima.",
+    "interestsTitle": "Ce îți place?",
+    "interestsText": "Alege cel puțin 3. Le folosim ca să găsim oameni cu care ai lucruri în comun.",
+    "goalTitle": "Ce cauți?",
+    "goalText": "Apare pe profil, ca să cunoști oameni care vor același lucru. Îl poți schimba oricând.",
+    "promptTitle": "Spune ceva despre tine",
+    "promptText": "Alege o întrebare și răspunde. Un răspuns bun le dă altora motiv să-ți scrie.",
+    "doneTitle": "Ești gata, {{name}}!",
+    "doneText": "Profilul tău e gata. E timpul să cunoști oameni.",
+    "start": "Începe să descoperi"
   }
 }

@@ -341,5 +341,23 @@
     "resent": "Jauns kods ir ceļā.",
     "spam": "Nevari atrast? Pārbaudi surogātpasta mapi.",
     "later": "Vēlāk"
+  },
+  "setup": {
+    "later": "Vēlāk",
+    "step": "{{n}}. solis no {{total}}",
+    "back": "Atpakaļ",
+    "continue": "Turpināt",
+    "skip": "Izlaist",
+    "photosTitle": "Pievieno fotoattēlus",
+    "photosText": "Profili ar fotoattēliem saņem daudz vairāk patīk. Pirmo fotoattēlu citi redz pirmo.",
+    "interestsTitle": "Kas tev patīk?",
+    "interestsText": "Izvēlies vismaz 3. Pēc tām atrodam cilvēkus, ar kuriem tev ir kas kopīgs.",
+    "goalTitle": "Ko tu meklē?",
+    "goalText": "Tas redzams tavā profilā, lai satiktu cilvēkus, kas vēlas to pašu. Vari mainīt jebkurā laikā.",
+    "promptTitle": "Pastāsti par sevi",
+    "promptText": "Izvēlies jautājumu un atbildi. Laba atbilde dod citiem iemeslu tev uzrakstīt.",
+    "doneTitle": "Viss gatavs, {{name}}!",
+    "doneText": "Tavs profils ir gatavs. Laiks iepazīties.",
+    "start": "Sākt atklāt"
   }
 }

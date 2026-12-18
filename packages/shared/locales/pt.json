@@ -341,5 +341,23 @@
     "resent": "Um novo código está a caminho.",
     "spam": "Não encontrou? Verifique a pasta de spam.",
     "later": "Depois"
+  },
+  "setup": {
+    "later": "Fazer depois",
+    "step": "Etapa {{n}} de {{total}}",
+    "back": "Voltar",
+    "continue": "Continuar",
+    "skip": "Pular",
+    "photosTitle": "Adicione suas fotos",
+    "photosText": "Perfis com fotos recebem muito mais curtidas. Sua primeira foto é a que aparece primeiro.",
+    "interestsTitle": "Do que você gosta?",
+    "interestsText": "Escolha pelo menos 3. Usamos para encontrar pessoas com quem você tem algo em comum.",
+    "goalTitle": "O que você procura?",
+    "goalText": "Aparece no seu perfil, para você conhecer quem quer o mesmo. Você pode mudar quando quiser.",
+    "promptTitle": "Conte sobre você",
+    "promptText": "Escolha uma pergunta e responda. Uma boa resposta dá às pessoas um motivo para te escrever.",
+    "doneTitle": "Tudo pronto, {{name}}!",
+    "doneText": "Seu perfil está pronto. Hora de conhecer pessoas.",
+    "start": "Começar a descobrir"
   }
 }

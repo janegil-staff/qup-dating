@@ -341,5 +341,23 @@
     "resent": "A new code is on its way.",
     "spam": "Can't find it? Check your spam folder.",
     "later": "Later"
+  },
+  "setup": {
+    "later": "Do this later",
+    "step": "Step {{n}} of {{total}}",
+    "back": "Back",
+    "continue": "Continue",
+    "skip": "Skip",
+    "photosTitle": "Add your photos",
+    "photosText": "People like profiles with photos far more. Your first photo is the one they see first.",
+    "interestsTitle": "What are you into?",
+    "interestsText": "Pick at least 3. We use them to find people you have things in common with.",
+    "goalTitle": "What are you looking for?",
+    "goalText": "It shows on your profile, so you meet people who want the same. You can change it any time.",
+    "promptTitle": "Tell people about you",
+    "promptText": "Pick a question and answer it. A good answer gives people something to write to you about.",
+    "doneTitle": "You're ready, {{name}}!",
+    "doneText": "Your profile is set up. Time to meet people.",
+    "start": "Start discovering"
   }
 }

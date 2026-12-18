@@ -341,5 +341,23 @@
     "resent": "Úton van egy új kód.",
     "spam": "Nem találod? Nézd meg a spam mappát.",
     "later": "Később"
+  },
+  "setup": {
+    "later": "Később",
+    "step": "{{n}}. lépés / {{total}}",
+    "back": "Vissza",
+    "continue": "Tovább",
+    "skip": "Kihagyás",
+    "photosTitle": "Adj hozzá fotókat",
+    "photosText": "A fotós profilok sokkal több kedvelést kapnak. Az első fotódat látják először.",
+    "interestsTitle": "Mit szeretsz?",
+    "interestsText": "Válassz legalább 3-at. Ezek alapján keresünk olyanokat, akikkel van közös bennetek.",
+    "goalTitle": "Mit keresel?",
+    "goalText": "Megjelenik a profilodon, így olyanokkal találkozol, akik ugyanezt akarják. Bármikor módosíthatod.",
+    "promptTitle": "Mesélj magadról",
+    "promptText": "Válassz egy kérdést, és válaszolj rá. Egy jó válasz okot ad másoknak, hogy írjanak neked.",
+    "doneTitle": "Kész vagy, {{name}}!",
+    "doneText": "A profilod elkészült. Ideje ismerkedni.",
+    "start": "Felfedezés indítása"
   }
 }

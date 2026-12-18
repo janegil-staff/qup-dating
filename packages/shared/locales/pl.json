@@ -341,5 +341,23 @@
     "resent": "Nowy kod jest w drodze.",
     "spam": "Nie możesz go znaleźć? Sprawdź folder spam.",
     "later": "Później"
+  },
+  "setup": {
+    "later": "Zrób to później",
+    "step": "Krok {{n}} z {{total}}",
+    "back": "Wstecz",
+    "continue": "Dalej",
+    "skip": "Pomiń",
+    "photosTitle": "Dodaj zdjęcia",
+    "photosText": "Profile ze zdjęciami dostają dużo więcej polubień. Pierwsze zdjęcie ludzie widzą jako pierwsze.",
+    "interestsTitle": "Co lubisz?",
+    "interestsText": "Wybierz co najmniej 3. Dzięki nim znajdziemy osoby, z którymi masz coś wspólnego.",
+    "goalTitle": "Czego szukasz?",
+    "goalText": "Widać to na twoim profilu, więc poznasz osoby, które chcą tego samego. Możesz to zmienić w każdej chwili.",
+    "promptTitle": "Opowiedz coś o sobie",
+    "promptText": "Wybierz pytanie i odpowiedz. Dobra odpowiedź daje innym powód, by do ciebie napisać.",
+    "doneTitle": "Gotowe, {{name}}!",
+    "doneText": "Twój profil jest gotowy. Czas poznawać ludzi.",
+    "start": "Zacznij odkrywać"
   }
 }

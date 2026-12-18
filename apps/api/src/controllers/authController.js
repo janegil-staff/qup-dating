@@ -38,6 +38,7 @@ export async function register(req, res) {
       interestedIn: defaultInterestedIn(gender), // changeable in settings
       locale,
       emailVerified: false,
+      onboarded: false, // the apps show the guided setup first
     });
   } catch (err) {
     if (err?.code === 11000) throw new HttpError(409, "errors.emailTaken");
@@ -204,6 +205,7 @@ export async function socialComplete(req, res) {
       interestedIn: defaultInterestedIn(gender), // changeable in settings
       locale,
       passwordSet: false,
+      onboarded: false, // the apps show the guided setup first
       [field]: claims.sub,
       ...(claims.appleToken ? { appleRefreshToken: claims.appleToken } : {}),
     });

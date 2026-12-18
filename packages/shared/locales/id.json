@@ -341,5 +341,23 @@
     "resent": "Kode baru sedang dikirim.",
     "spam": "Tidak ketemu? Cek folder spam.",
     "later": "Nanti"
+  },
+  "setup": {
+    "later": "Nanti saja",
+    "step": "Langkah {{n}} dari {{total}}",
+    "back": "Kembali",
+    "continue": "Lanjut",
+    "skip": "Lewati",
+    "photosTitle": "Tambahkan fotomu",
+    "photosText": "Profil dengan foto mendapat jauh lebih banyak suka. Foto pertamamu yang dilihat duluan.",
+    "interestsTitle": "Apa yang kamu suka?",
+    "interestsText": "Pilih minimal 3. Kami pakai untuk menemukan orang yang punya kesamaan denganmu.",
+    "goalTitle": "Kamu mencari apa?",
+    "goalText": "Ditampilkan di profilmu, supaya kamu bertemu orang yang mencari hal yang sama. Bisa diubah kapan saja.",
+    "promptTitle": "Ceritakan tentang dirimu",
+    "promptText": "Pilih pertanyaan lalu jawab. Jawaban yang bagus memberi orang alasan untuk mengirim pesan.",
+    "doneTitle": "Sudah siap, {{name}}!",
+    "doneText": "Profilmu sudah siap. Saatnya bertemu orang baru.",
+    "start": "Mulai menjelajah"
   }
 }

@@ -341,5 +341,23 @@
     "resent": "Mã mới đang được gửi.",
     "spam": "Không thấy? Hãy kiểm tra thư mục spam.",
     "later": "Để sau"
+  },
+  "setup": {
+    "later": "Để sau",
+    "step": "Bước {{n}}/{{total}}",
+    "back": "Quay lại",
+    "continue": "Tiếp tục",
+    "skip": "Bỏ qua",
+    "photosTitle": "Thêm ảnh của bạn",
+    "photosText": "Hồ sơ có ảnh nhận được nhiều lượt thích hơn hẳn. Ảnh đầu tiên là ảnh mọi người thấy trước.",
+    "interestsTitle": "Bạn thích gì?",
+    "interestsText": "Chọn ít nhất 3. Chúng tôi dùng chúng để tìm người có điểm chung với bạn.",
+    "goalTitle": "Bạn đang tìm gì?",
+    "goalText": "Điều này hiện trên hồ sơ, để bạn gặp người muốn điều giống bạn. Có thể đổi bất cứ lúc nào.",
+    "promptTitle": "Kể về bạn",
+    "promptText": "Chọn một câu hỏi và trả lời. Một câu trả lời hay cho người khác lý do để nhắn bạn.",
+    "doneTitle": "Sẵn sàng rồi, {{name}}!",
+    "doneText": "Hồ sơ của bạn đã xong. Đến lúc gặp gỡ mọi người.",
+    "start": "Bắt đầu khám phá"
   }
 }
