@@ -6,6 +6,7 @@ import { publicProfile } from "../lib/serialize.js";
 import { superLikesUsed } from "./likeController.js";
 import { superLikesLeft } from "../lib/likes.js";
 import { choosePicks, nextPicksAt, pickDay } from "../lib/picks.js";
+import { HAS_VISIBLE_PHOTO } from "../lib/photoCheck.js";
 
 const PAGE_SIZE = 20;
 const PICKS_POOL = 150; // the nearest people the day's picks are chosen from
@@ -30,7 +31,7 @@ async function baseFilter(me, exclude) {
   const filter = {
     _id: { $nin: [me._id, ...exclude, ...blocked, ...blockedBy] },
     birthDate: birthDateRange(me.ageMin, me.ageMax),
-    "photos.0": { $exists: true }, // only people with at least one photo
+    ...HAS_VISIBLE_PHOTO, // only people with at least one photo others may see
     bannedAt: null, // also matches people without the field
     paused: { $ne: true }, // paused profiles are hidden
   };

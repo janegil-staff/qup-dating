@@ -201,7 +201,13 @@
     "makeMain": "Ana fotoğraf yap",
     "delete": "Sil",
     "needOne": "Başkalarının seni Keşfet'te görebilmesi için bir fotoğraf ekle.",
-    "uploading": "Yükleniyor…"
+    "uploading": "Yükleniyor…",
+    "checking": "Kontrol ediliyor",
+    "notShown": "Gösterilmiyor",
+    "checkingText": "Teşekkürler! Yeni fotoğraflar başkaları görmeden önce kontrol edilir. Genelde uzun sürmez.",
+    "rejectedText": "Bu fotoğraf kurallarımızı ihlal ediyor, bu yüzden başkaları göremez. Sil ve başka birini seç.",
+    "removedPush": "Profilinden bir fotoğraf kaldırıldı",
+    "removedPushText": "Fotoğraf kurallarımızı ihlal ediyordu. Başka bir fotoğraf ekleyebilirsin."
   },
   "account": {
     "delete": "Hesabı sil",

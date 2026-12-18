@@ -201,7 +201,13 @@
     "makeMain": "Đặt làm ảnh chính",
     "delete": "Xóa",
     "needOne": "Thêm một ảnh để người khác có thể thấy bạn trong Khám phá.",
-    "uploading": "Đang tải lên…"
+    "uploading": "Đang tải lên…",
+    "checking": "Đang kiểm tra",
+    "notShown": "Không hiển thị",
+    "checkingText": "Cảm ơn bạn! Ảnh mới được kiểm tra trước khi người khác thấy. Thường không mất nhiều thời gian.",
+    "rejectedText": "Ảnh này vi phạm quy tắc của chúng tôi nên người khác sẽ không thấy. Hãy xóa và chọn ảnh khác.",
+    "removedPush": "Một ảnh đã bị gỡ khỏi hồ sơ của bạn",
+    "removedPushText": "Ảnh đó vi phạm quy tắc ảnh của chúng tôi. Bạn có thể thêm ảnh khác."
   },
   "account": {
     "delete": "Xóa tài khoản",

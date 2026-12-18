@@ -10,6 +10,7 @@ import { emitToUser } from "../lib/realtime.js";
 import { pushTo } from "../lib/chat.js";
 import { Message } from "../models/Message.js";
 import { DAY_MS, LIKES, kmBetween, openingMessages, quoteFor, sortReceived, superLikesLeft } from "../lib/likes.js";
+import { HAS_VISIBLE_PHOTO } from "../lib/photoCheck.js";
 
 /** How many super likes this user sent in the last 24 hours. */
 export const superLikesUsed = (userId) => Like.countDocuments({ from: userId, action: "superlike", updatedAt: { $gte: new Date(Date.now() - DAY_MS) } });
@@ -112,7 +113,7 @@ export async function received(req, res) {
   const skip = new Set([...decided, ...blocked, ...blockedBy].map(String));
   const waiting = sortReceived(likes.filter((l) => !skip.has(String(l.from)))).slice(0, 100);
 
-  const users = await User.find({ _id: { $in: waiting.map((l) => l.from) }, bannedAt: null, paused: { $ne: true }, "photos.0": { $exists: true } }).lean();
+  const users = await User.find({ _id: { $in: waiting.map((l) => l.from) }, bannedAt: null, paused: { $ne: true }, ...HAS_VISIBLE_PHOTO }).lean();
   const byId = new Map(users.map((u) => [String(u._id), u]));
   const people = waiting
     .filter((l) => byId.has(String(l.from)))

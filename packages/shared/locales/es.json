@@ -201,7 +201,13 @@
     "makeMain": "Poner como foto principal",
     "delete": "Eliminar",
     "needOne": "Añade una foto para que otras personas te vean en Descubrir.",
-    "uploading": "Subiendo…"
+    "uploading": "Subiendo…",
+    "checking": "En revisión",
+    "notShown": "No visible",
+    "checkingText": "¡Gracias! Las fotos nuevas se revisan antes de que otros puedan verlas. Normalmente no tarda mucho.",
+    "rejectedText": "Esta foto incumple nuestras normas, así que los demás no la verán. Bórrala y elige otra.",
+    "removedPush": "Se ha eliminado una foto de tu perfil",
+    "removedPushText": "Incumplía nuestras normas de fotos. Puedes añadir otra."
   },
   "account": {
     "delete": "Eliminar cuenta",

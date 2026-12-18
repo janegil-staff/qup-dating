@@ -201,7 +201,13 @@
     "makeMain": "Définir comme photo principale",
     "delete": "Supprimer",
     "needOne": "Ajoutez une photo pour que les autres vous voient dans Découvrir.",
-    "uploading": "Envoi en cours…"
+    "uploading": "Envoi en cours…",
+    "checking": "En cours de vérification",
+    "notShown": "Non visible",
+    "checkingText": "Merci ! Les nouvelles photos sont vérifiées avant d'être visibles. Cela ne prend généralement pas longtemps.",
+    "rejectedText": "Cette photo enfreint nos règles, les autres ne la verront donc pas. Supprimez-la et choisissez-en une autre.",
+    "removedPush": "Une photo a été retirée de votre profil",
+    "removedPushText": "Elle enfreignait nos règles. Vous pouvez en ajouter une autre."
   },
   "account": {
     "delete": "Supprimer le compte",

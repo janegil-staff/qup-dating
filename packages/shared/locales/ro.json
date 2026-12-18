@@ -201,7 +201,13 @@
     "makeMain": "Setează ca principală",
     "delete": "Șterge",
     "needOne": "Adaugă o fotografie ca ceilalți să te vadă în Descoperă.",
-    "uploading": "Se încarcă…"
+    "uploading": "Se încarcă…",
+    "checking": "Se verifică",
+    "notShown": "Nu se afișează",
+    "checkingText": "Mulțumim! Fotografiile noi sunt verificate înainte ca alții să le vadă. De obicei durează puțin.",
+    "rejectedText": "Această fotografie încalcă regulile noastre, așa că alții nu o vor vedea. Șterge-o și alege alta.",
+    "removedPush": "O fotografie a fost eliminată din profilul tău",
+    "removedPushText": "Încălca regulile noastre pentru fotografii. Poți adăuga alta."
   },
   "account": {
     "delete": "Șterge contul",

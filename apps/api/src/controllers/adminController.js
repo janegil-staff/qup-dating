@@ -2,7 +2,7 @@
 // Moderation: the report queue, one report with its context, and the admin's decision.
 import mongoose from "mongoose";
 import { v2 as cloudinary } from "cloudinary";
-import { REPORT_STATUSES } from "@qup-dating/shared/schemas";
+import { REPORT_STATUSES, ageFrom } from "@qup-dating/shared/schemas";
 import { Report } from "../models/Report.js";
 import { User } from "../models/User.js";
 import { Match, pairKeyOf } from "../models/Match.js";
@@ -10,6 +10,7 @@ import { Message } from "../models/Message.js";
 import { HttpError } from "../lib/HttpError.js";
 import { ownsPublicId } from "../lib/photos.js";
 import { cloudinaryConfigured } from "../lib/seedPhotos.js";
+import { HIDDEN } from "../lib/photoCheck.js";
 import { disconnectUser, emitToUser } from "../lib/realtime.js";
 import { pushTo } from "../lib/chat.js";
 import { SELFIE_TYPE, decided, reasonKey, reviewView, selfieUrl, verificationView } from "../lib/verification.js";
@@ -18,6 +19,7 @@ import { conversationView, personCard, personDetail, reportView, resolution, res
 const LIST_LIMIT = 100;
 const MESSAGE_LIMIT = 200;
 const PENDING = { "verification.status": "pending", bannedAt: null };
+const HELD = { "photos.status": { $in: HIDDEN }, bannedAt: null }; // people with photos held by the automatic check
 const PERSON_FIELDS = "name email photos bannedAt banReason birthDate gender bio locale createdAt lastActiveAt";
 
 /** Loads users by id into a Map (deleted accounts are simply missing). */
@@ -35,13 +37,14 @@ function validId(id) {
 // GET /api/admin/summary
 export async function summary(req, res) {
   const weekAgo = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000);
-  const [open, handledThisWeek, banned, verifications] = await Promise.all([
+  const [open, handledThisWeek, banned, verifications, photos] = await Promise.all([
     Report.countDocuments({ status: "open" }),
     Report.countDocuments({ status: { $ne: "open" }, handledAt: { $gte: weekAgo } }),
     User.countDocuments({ bannedAt: { $ne: null } }),
     User.countDocuments(PENDING),
+    countHeldPhotos(),
   ]);
-  res.json({ open, handledThisWeek, banned, verifications });
+  res.json({ open, handledThisWeek, banned, verifications, photos });
 }
 
 // GET /api/admin/reports?status=open|dismissed|actioned
@@ -167,4 +170,66 @@ export async function decideVerification(req, res) {
   })).catch(() => {});
 
   res.json({ remaining: await User.countDocuments(PENDING) });
+}
+
+// ---- Photos held by the automatic check (lib/photoCheck.js) ----
+
+async function countHeldPhotos() {
+  const [row] = await User.aggregate([{ $match: HELD }, { $unwind: "$photos" }, { $match: { "photos.status": { $in: HIDDEN } } }, { $count: "n" }]);
+  return row?.n ?? 0;
+}
+
+// GET /api/admin/photos — held photos, oldest first, each with the person's other photos for comparison
+export async function listHeldPhotos(req, res) {
+  const rows = await User.aggregate([
+    { $match: HELD },
+    { $unwind: "$photos" },
+    { $match: { "photos.status": { $in: HIDDEN } } },
+    { $sort: { "photos.checkedAt": 1 } },
+    { $limit: LIST_LIMIT },
+  ]);
+  const owners = new Map((await User.find({ _id: { $in: rows.map((r) => r._id) } }).select("name birthDate photos createdAt verification").lean()).map((u) => [String(u._id), u]));
+  const photos = rows.map((r) => {
+    const owner = owners.get(String(r._id));
+    return {
+      userId: String(r._id),
+      name: owner?.name ?? "",
+      age: owner?.birthDate ? ageFrom(owner.birthDate.toISOString().slice(0, 10)) : null,
+      joinedAt: owner?.createdAt ?? null,
+      verified: owner?.verification?.status === "approved",
+      url: r.photos.url,
+      status: r.photos.status,
+      reason: r.photos.reason ?? null,
+      scores: r.photos.scores ?? null,
+      checkedAt: r.photos.checkedAt ?? null,
+      others: (owner?.photos ?? []).filter((p) => p.url !== r.photos.url).map((p) => p.url),
+    };
+  });
+  res.json({ total: await countHeldPhotos(), photos });
+}
+
+// POST /api/admin/photos — { userId, url, action: "allow" | "remove" }. Remove deletes it, also on Cloudinary, and
+// tells the person.
+export async function decidePhoto(req, res) {
+  const { userId, url, action } = req.body;
+  const user = await User.findById(validId(userId));
+  const index = user?.photos.findIndex((p) => p.url === url) ?? -1;
+  if (!user || index < 0) throw new HttpError(404, "errors.generic");
+  const photo = user.photos[index];
+  if (!HIDDEN.includes(photo.status)) throw new HttpError(409, "errors.generic"); // someone else got there first
+
+  if (action === "allow") {
+    photo.status = "ok";
+    photo.reviewedBy = req.user._id;
+    await user.save();
+  } else {
+    user.photos.splice(index, 1);
+    await user.save();
+    if (photo.publicId && ownsPublicId(user._id, photo.publicId) && cloudinaryConfigured()) {
+      await cloudinary.uploader.destroy(photo.publicId, { invalidate: true }).catch(() => {});
+    }
+    pushTo(String(user._id), (t) => ({ title: t("photos.removedPush"), body: t("photos.removedPushText"), data: { url: "/profile" } })).catch(() => {});
+  }
+  emitToUser(String(user._id), "profile:changed", {});
+  res.json({ remaining: await countHeldPhotos() });
 }

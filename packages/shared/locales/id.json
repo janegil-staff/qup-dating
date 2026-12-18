@@ -201,7 +201,13 @@
     "makeMain": "Jadikan foto utama",
     "delete": "Hapus",
     "needOne": "Tambahkan foto agar orang lain bisa melihatmu di Jelajahi.",
-    "uploading": "Mengunggah…"
+    "uploading": "Mengunggah…",
+    "checking": "Sedang diperiksa",
+    "notShown": "Tidak ditampilkan",
+    "checkingText": "Terima kasih! Foto baru diperiksa sebelum orang lain bisa melihatnya. Biasanya tidak lama.",
+    "rejectedText": "Foto ini melanggar aturan foto kami, jadi orang lain tidak akan melihatnya. Hapus dan pilih foto lain.",
+    "removedPush": "Sebuah foto dihapus dari profilmu",
+    "removedPushText": "Foto itu melanggar aturan foto kami. Kamu boleh menambahkan foto lain."
   },
   "account": {
     "delete": "Hapus akun",

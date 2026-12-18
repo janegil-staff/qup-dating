@@ -1,6 +1,7 @@
 // apps/mobile/src/components/PhotoGrid.jsx
 // Up to 6 photos. Tap an empty slot to pick a photo (cropped to 3:4), tap a photo to make it the
-// main photo or delete it. The first photo is the main photo.
+// main photo or delete it. The first photo is the main photo. New photos are checked automatically: until then (or
+// if they break the photo rules) others don't see them, and they show "Being checked" or "Not shown" here.
 import { useState } from "react";
 import { ActivityIndicator, Image, Modal, Platform, Pressable, StyleSheet, Text, View } from "react-native";
 import Ionicons from "@expo/vector-icons/Ionicons";
@@ -9,6 +10,7 @@ import { uploadPhoto } from "@qup-dating/shared/api";
 import { errorKey } from "@qup-dating/shared/i18n";
 import { useT } from "../lib/i18n";
 import { useAuth } from "../lib/auth";
+import { useRealtime } from "../lib/realtime";
 import { colors, fonts } from "../lib/theme";
 import { useColors, useStyles } from "../lib/themeMode";
 
@@ -22,17 +24,23 @@ export function PhotoGrid() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [selected, setSelected] = useState(null); // index of the photo whose menu is open
+  const [notice, setNotice] = useState(""); // after an upload the check held back
   const photos = me?.photos ?? [];
+  const statusOf = (i) => me?.photoStatus?.[i] ?? "ok";
 
   const run = async (fn) => {
     setError("");
     try {
-      const { user } = await fn();
-      setMe(user);
+      const result = await fn();
+      setMe(result.user);
+      return result;
     } catch (err) {
       setError(withDetail(t(errorKey(err)), err));
     }
   };
+
+  // A moderator allowed or removed a held photo
+  useRealtime("profile:changed", () => api.me().then((r) => setMe(r.user)).catch(() => {}));
 
   const pick = async () => {
     let file;
@@ -44,7 +52,10 @@ export function PhotoGrid() {
     }
     if (!file) return;
     setBusy(true);
-    await run(() => uploadPhoto(api, file));
+    setNotice("");
+    const result = await run(() => uploadPhoto(api, file));
+    if (result?.check?.status === "rejected") setNotice(t("photos.rejectedText"));
+    else if (result?.check?.status === "review") setNotice(t("photos.checkingText"));
     setBusy(false);
   };
 
@@ -68,7 +79,13 @@ export function PhotoGrid() {
           if (url)
             return (
               <Pressable key={url} onPress={() => setSelected(i)} style={styles.slot}>
-                <Image source={{ uri: url }} style={styles.photo} />
+                <Image source={{ uri: url }} style={styles.photo} blurRadius={statusOf(i) === "rejected" ? 18 : 0} />
+                {statusOf(i) !== "ok" && (
+                  <View style={[styles.held, statusOf(i) === "rejected" && styles.heldRejected]}>
+                    <Ionicons name={statusOf(i) === "rejected" ? "eye-off" : "time-outline"} size={22} color={colors.white} />
+                    <Text style={styles.heldText}>{statusOf(i) === "rejected" ? t("photos.notShown") : t("photos.checking")}</Text>
+                  </View>
+                )}
                 {i === 0 && (
                   <View style={styles.mainBadge}>
                     <Text style={styles.mainText}>{t("photos.main")}</Text>
@@ -91,6 +108,7 @@ export function PhotoGrid() {
           );
         })}
       </View>
+      {!!notice && <Text style={styles.notice}>{notice}</Text>}
       {!!error && <Text style={styles.error}>{error}</Text>}
 
       <Modal visible={selected !== null} transparent animationType="fade" onRequestClose={() => setSelected(null)}>
@@ -123,6 +141,10 @@ const makeStyles = (c) => ({
   mainBadge: { position: "absolute", top: 6, start: 6, backgroundColor: colors.rose, borderRadius: 999, paddingHorizontal: 8, paddingVertical: 3 },
   mainText: { color: colors.white, fontFamily: fonts.semibold, fontSize: 11 },
   error: { color: colors.danger, fontFamily: fonts.medium },
+  notice: { backgroundColor: c.tint, borderRadius: 16, paddingHorizontal: 14, paddingVertical: 11, fontFamily: fonts.regular, fontSize: 14, lineHeight: 20, color: c.inkSoft },
+  held: { ...StyleSheet.absoluteFillObject, backgroundColor: "rgba(0,0,0,0.45)", alignItems: "center", justifyContent: "center", gap: 4, padding: 6 },
+  heldRejected: { backgroundColor: "rgba(127,29,29,0.6)" },
+  heldText: { color: colors.white, fontFamily: fonts.semibold, fontSize: 12, textAlign: "center" },
   backdrop: { flex: 1, backgroundColor: "rgba(45,10,36,0.35)", justifyContent: "flex-end" },
   sheet: { backgroundColor: c.surface, borderTopLeftRadius: 24, borderTopRightRadius: 24, padding: 12, paddingBottom: 40 },
   sheetRow: { flexDirection: "row", alignItems: "center", gap: 14, padding: 16 },

@@ -69,6 +69,10 @@ const sections = [
             approved, or the reason it wasn&apos;t, with the time and the moderator who decided. We delete the selfie as soon as it has been reviewed.
           </li>
           <li>
+            <strong>Photo checks:</strong> for each new profile photo, the result of the automatic check (scores for nudity and violence), and
+            a moderator&apos;s decision if it was held back. A photo that is held back is shown only to you until a moderator has looked at it.
+          </li>
+          <li>
             <strong>Safety:</strong> reports you send, reports about you, people you block, and the decisions and notes of our moderators.
           </li>
           <li>
@@ -77,6 +81,8 @@ const sections = [
           </li>
           <li>
             <strong>Technical data:</strong> our hosting providers keep short-lived logs with IP addresses and times, to run the service and stop abuse.
+            When something goes wrong in the app or on the website, an error report is sent: what failed and where, the app or browser version, the
+            type of device, and your account ID. It never includes your messages, photos or what you typed.
           </li>
         </ul>
         <p>We don&apos;t use advertising, tracking pixels or analytics tools.</p>
@@ -177,6 +183,11 @@ const sections = [
             back to your account (not your name, email or account ID) go to KLIPY through our server. The GIFs themselves load from KLIPY, so KLIPY sees your device&apos;s IP address when one is shown.
           </li>
           <li>Resend: sends emails, such as password reset links.</li>
+          <li>Sentry: receives the error reports described above, so we can fix problems. Stored in the EU.</li>
+          <li>
+            Sightengine: checks each new profile photo for nudity and violence before others can see it. The photo is sent by its link and isn&apos;t
+            kept by Sightengine after the check.
+          </li>
           <li>
             LiveKit: carries the picture and sound of video calls between the two of you, without recording them. LiveKit sees the IP addresses of the
             devices in the call.

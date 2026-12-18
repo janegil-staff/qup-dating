@@ -201,7 +201,13 @@
     "makeMain": "Padarīt par galveno",
     "delete": "Dzēst",
     "needOne": "Pievieno fotoattēlu, lai citi tevi redzētu sadaļā Atklāj.",
-    "uploading": "Augšupielādē…"
+    "uploading": "Augšupielādē…",
+    "checking": "Tiek pārbaudīts",
+    "notShown": "Netiek rādīts",
+    "checkingText": "Paldies! Jaunos foto pārbaudām, pirms tos redz citi. Parasti tas neaizņem ilgu laiku.",
+    "rejectedText": "Šis foto pārkāpj mūsu noteikumus, tāpēc citi to neredzēs. Izdzēs to un izvēlies citu.",
+    "removedPush": "No tava profila tika noņemts foto",
+    "removedPushText": "Tas pārkāpa mūsu foto noteikumus. Vari pievienot citu."
   },
   "account": {
     "delete": "Dzēst kontu",

@@ -1,6 +1,10 @@
 // apps/api/src/lib/serialize.js
 import { ageFrom } from "@qup-dating/shared/schemas";
 import { verificationView } from "./verification.js";
+import { HIDDEN } from "./photoCheck.js";
+
+const urlOf = (p) => (typeof p === "string" ? p : p.url);
+const visible = (p) => typeof p === "string" || !HIDDEN.includes(p.status); // held photos only for their owner
 
 /** What other people may see about a user. */
 export function publicProfile(user, distanceMeters) {
@@ -10,7 +14,7 @@ export function publicProfile(user, distanceMeters) {
     age: ageFrom(user.birthDate.toISOString().slice(0, 10)),
     bio: user.bio ?? "",
     gender: user.gender ?? null,
-    photos: (user.photos ?? []).map((p) => (typeof p === "string" ? p : p.url)),
+    photos: (user.photos ?? []).filter(visible).map(urlOf),
     distanceKm: distanceMeters == null ? null : Math.max(1, Math.round(distanceMeters / 1000)),
     prompts: (user.prompts ?? []).map(({ key, answer }) => ({ key, answer })),
     interests: [...(user.interests ?? [])],
@@ -28,6 +32,9 @@ export function publicProfile(user, distanceMeters) {
 export function privateProfile(user) {
   return {
     ...publicProfile(user),
+    // All your own photos, also those held by the photo check, and how each one stands (same order)
+    photos: (user.photos ?? []).map(urlOf),
+    photoStatus: (user.photos ?? []).map((p) => (typeof p === "string" ? "ok" : (p.status ?? "ok"))),
     email: user.email,
     birthDate: user.birthDate.toISOString().slice(0, 10),
     interestedIn: user.interestedIn,

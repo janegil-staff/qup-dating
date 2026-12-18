@@ -14,7 +14,19 @@ const pointSchema = new mongoose.Schema(
 );
 
 // A profile photo. publicId is set for photos the user uploaded, so they can be deleted on Cloudinary.
-const photoSchema = new mongoose.Schema({ url: { type: String, required: true }, publicId: String }, { _id: false });
+// status: the automatic check (lib/photoCheck.js). Only "ok" photos are shown to others; seed and older photos have none.
+const photoSchema = new mongoose.Schema(
+  {
+    url: { type: String, required: true },
+    publicId: String,
+    status: { type: String, enum: ["ok", "review", "rejected"] },
+    reason: String, // why it's held: nudity, gore, suggestive, checkFailed
+    scores: { explicit: Number, suggestive: Number, gore: Number },
+    checkedAt: Date,
+    reviewedBy: { type: mongoose.Schema.Types.ObjectId, ref: "User" },
+  },
+  { _id: false }
+);
 
 // A profile prompt: one of the questions in PROMPTS and the person's answer
 const promptSchema = new mongoose.Schema({ key: { type: String, enum: PROMPTS, required: true }, answer: { type: String, required: true, maxlength: 150 } }, { _id: false });

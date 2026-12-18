@@ -201,7 +201,13 @@
     "makeMain": "Als Hauptfoto festlegen",
     "delete": "Löschen",
     "needOne": "Füge ein Foto hinzu, damit andere dich unter Entdecken sehen.",
-    "uploading": "Wird hochgeladen …"
+    "uploading": "Wird hochgeladen …",
+    "checking": "Wird geprüft",
+    "notShown": "Nicht sichtbar",
+    "checkingText": "Danke! Neue Fotos werden geprüft, bevor andere sie sehen. Das dauert meist nicht lange.",
+    "rejectedText": "Dieses Foto verstößt gegen unsere Fotoregeln, darum sehen andere es nicht. Lösch es und wähl ein anderes.",
+    "removedPush": "Ein Foto wurde aus deinem Profil entfernt",
+    "removedPushText": "Es hat gegen unsere Fotoregeln verstoßen. Du kannst gern ein anderes hinzufügen."
   },
   "account": {
     "delete": "Konto löschen",

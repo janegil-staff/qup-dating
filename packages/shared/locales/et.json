@@ -201,7 +201,13 @@
     "makeMain": "Tee põhifotoks",
     "delete": "Kustuta",
     "needOne": "Lisa foto, et teised näeksid sind vaates Avasta.",
-    "uploading": "Üleslaadimine…"
+    "uploading": "Üleslaadimine…",
+    "checking": "Kontrollimisel",
+    "notShown": "Ei näidata",
+    "checkingText": "Aitäh! Uusi fotosid kontrollitakse enne, kui teised neid näevad. Tavaliselt ei võta see kaua.",
+    "rejectedText": "See foto rikub meie reegleid, seega teised seda ei näe. Kustuta see ja vali mõni teine.",
+    "removedPush": "Sinu profiililt eemaldati foto",
+    "removedPushText": "See rikkus meie fotoreegleid. Võid lisada uue."
   },
   "account": {
     "delete": "Kustuta konto",

@@ -20,6 +20,8 @@ if (isProd) {
     ["APPLE_PRIVATE_KEY", "revoking Sign in with Apple when an account is deleted (App Store rule)"],
     ["KLIPY_API_KEY", "GIFs in chat"],
     ["LIVEKIT_API_SECRET", "video calls"],
+    ["SENTRY_DSN", "error reports"],
+    ["SIGHTENGINE_API_SECRET", "automatic checks of new profile photos (nudity, gore)"],
     ["PROXY_SECRET", "per-visitor rate limits for the website"],
   ]) {
     if (!process.env[name] && !(name === "CLOUDINARY_URL" && process.env.CLOUDINARY_CLOUD_NAME)) console.warn(`${name} is not set: ${what} won't work.`);
@@ -58,6 +60,11 @@ export const env = {
     url: process.env.LIVEKIT_URL ?? "", // wss://<project>.livekit.cloud
     apiKey: process.env.LIVEKIT_API_KEY ?? "",
     apiSecret: process.env.LIVEKIT_API_SECRET ?? "",
+  },
+  // Automatic checks of new profile photos (sightengine.com → API keys). Without them, photos aren't checked.
+  sightengine: {
+    apiUser: process.env.SIGHTENGINE_API_USER ?? "",
+    apiSecret: process.env.SIGHTENGINE_API_SECRET ?? "",
   },
   // Shared with the website (same value in both): lets it pass on the visitor's IP. See lib/clientIp.js.
   proxySecret: process.env.PROXY_SECRET ?? "",

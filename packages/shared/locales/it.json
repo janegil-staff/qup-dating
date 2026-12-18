@@ -201,7 +201,13 @@
     "makeMain": "Imposta come principale",
     "delete": "Elimina",
     "needOne": "Aggiungi una foto così gli altri possono vederti in Scopri.",
-    "uploading": "Caricamento…"
+    "uploading": "Caricamento…",
+    "checking": "In verifica",
+    "notShown": "Non visibile",
+    "checkingText": "Grazie! Le nuove foto vengono verificate prima che gli altri possano vederle. Di solito ci vuole poco.",
+    "rejectedText": "Questa foto viola le nostre regole, quindi gli altri non la vedranno. Eliminala e scegline un'altra.",
+    "removedPush": "Una foto è stata rimossa dal tuo profilo",
+    "removedPushText": "Violava le nostre regole sulle foto. Puoi aggiungerne un'altra."
   },
   "account": {
     "delete": "Elimina account",

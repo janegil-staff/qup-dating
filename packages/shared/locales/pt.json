@@ -201,7 +201,13 @@
     "makeMain": "Definir como foto principal",
     "delete": "Excluir",
     "needOne": "Adicione uma foto para que outras pessoas vejam você em Descobrir.",
-    "uploading": "Enviando…"
+    "uploading": "Enviando…",
+    "checking": "Em análise",
+    "notShown": "Não exibida",
+    "checkingText": "Obrigado! Fotos novas são analisadas antes que outras pessoas possam vê-las. Normalmente não demora.",
+    "rejectedText": "Esta foto viola nossas regras, então ninguém mais a verá. Exclua-a e escolha outra.",
+    "removedPush": "Uma foto foi removida do seu perfil",
+    "removedPushText": "Ela violava nossas regras de fotos. Você pode adicionar outra."
   },
   "account": {
     "delete": "Excluir conta",

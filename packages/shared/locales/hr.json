@@ -201,7 +201,13 @@
     "makeMain": "Postavi kao glavnu",
     "delete": "Izbriši",
     "needOne": "Dodaj fotografiju kako bi te drugi vidjeli u Otkrij.",
-    "uploading": "Prijenos…"
+    "uploading": "Prijenos…",
+    "checking": "Provjerava se",
+    "notShown": "Ne prikazuje se",
+    "checkingText": "Hvala! Nove fotografije provjeravamo prije nego što ih drugi vide. Obično ne traje dugo.",
+    "rejectedText": "Ova fotografija krši naša pravila pa je drugi neće vidjeti. Izbriši je i odaberi drugu.",
+    "removedPush": "S tvog profila uklonjena je fotografija",
+    "removedPushText": "Kršila je naša pravila za fotografije. Slobodno dodaj drugu."
   },
   "account": {
     "delete": "Izbriši račun",

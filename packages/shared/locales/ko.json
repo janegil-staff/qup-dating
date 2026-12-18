@@ -201,7 +201,13 @@
     "makeMain": "대표 사진으로 설정",
     "delete": "삭제",
     "needOne": "사진을 추가해야 둘러보기에서 다른 사람들에게 보여요.",
-    "uploading": "업로드 중…"
+    "uploading": "업로드 중…",
+    "checking": "확인 중",
+    "notShown": "표시 안 됨",
+    "checkingText": "감사합니다! 새 사진은 다른 사람에게 보이기 전에 확인돼요. 보통 오래 걸리지 않아요.",
+    "rejectedText": "이 사진은 사진 규칙에 어긋나서 다른 사람에게 보이지 않아요. 삭제하고 다른 사진을 골라 주세요.",
+    "removedPush": "프로필에서 사진이 삭제되었어요",
+    "removedPushText": "사진 규칙에 어긋났어요. 다른 사진을 추가해도 돼요."
   },
   "account": {
     "delete": "계정 삭제",

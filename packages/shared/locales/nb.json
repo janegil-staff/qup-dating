@@ -201,7 +201,13 @@
     "makeMain": "Gjør til hovedbilde",
     "delete": "Slett",
     "needOne": "Legg til et bilde så andre kan se deg i Oppdag.",
-    "uploading": "Laster opp …"
+    "uploading": "Laster opp …",
+    "checking": "Sjekkes",
+    "notShown": "Vises ikke",
+    "checkingText": "Takk! Nye bilder sjekkes før andre kan se dem. Det tar vanligvis ikke lang tid.",
+    "rejectedText": "Dette bildet bryter bildereglene våre, så andre ser det ikke. Slett det og velg et annet.",
+    "removedPush": "Et bilde ble fjernet fra profilen din",
+    "removedPushText": "Det brøt bildereglene våre. Du er velkommen til å legge til et annet."
   },
   "account": {
     "delete": "Slett konto",

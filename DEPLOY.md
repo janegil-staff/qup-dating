@@ -99,6 +99,30 @@ New people who come through Google or Apple are asked for their date of birth be
 
 The app needs a build made after video calls were added (it contains LiveKit's native code). Expo Go and older builds hide the button.
 
+## 4d. Error reports: Sentry
+
+1. sentry.io → create an organization in the **EU** data region → three projects: Node.js (API), Next.js (website), React Native (app).
+2. Copy each project's DSN:
+   - API (DigitalOcean): `SENTRY_DSN`
+   - Website (Vercel): `NEXT_PUBLIC_SENTRY_DSN` and `SENTRY_DSN` (the Next.js project's DSN in both)
+   - App: `EXPO_PUBLIC_SENTRY_DSN` in `apps/mobile/eas.json` (preview and production). A DSN isn't secret.
+3. Without a DSN nothing is sent. Reports never contain messages, photos, what people typed, emails or IP addresses
+   (`packages/shared/src/errorReports.js` removes them), only what failed, where, the device or browser and the account ID.
+4. Check: Sentry → Issues stays empty in normal use. Turn on email alerts for new issues.
+
+Source maps (readable stack traces) for the app need a Sentry auth token in EAS; it works without, just less readable.
+
+## 4e. Photo checks: Sightengine
+
+1. sightengine.com → sign up → API keys → `SIGHTENGINE_API_USER` and `SIGHTENGINE_API_SECRET` on the API.
+   The free plan is for testing only; for the live app take a paid plan (each photo is 2 operations: nudity and gore).
+2. Every new profile photo is checked before others can see it:
+   - nudity or gore: **not shown**, the person is asked to choose another, a moderator confirms
+   - borderline (very suggestive), or the check failed: **being checked**, hidden until a moderator decides
+   - everything else: shown at once
+3. Held photos are in the admin area under **Photos**: Allow (shown from then on) or Remove (deleted, the person is told).
+4. Without the keys, photos aren't checked (like before), and the API's start log says so in production.
+
 ## 5. First admin
 
 From your computer, against the production database:
@@ -163,6 +187,11 @@ For App Review and Google Play:
 | `LIVEKIT_URL`         | ✓   |     |     | `wss://<project>.livekit.cloud` (video calls)                |
 | `LIVEKIT_API_KEY`     | ✓   |     |     | cloud.livekit.io → Settings → Keys                           |
 | `LIVEKIT_API_SECRET`  | ✓   |     |     | same place; never in the website or the app                  |
+| `SENTRY_DSN`          | ✓   | ✓   |     | Sentry project DSN (API project on the API, Next.js on Vercel) |
+| `NEXT_PUBLIC_SENTRY_DSN` |  | ✓   |     | the Next.js project's DSN                                    |
+| `EXPO_PUBLIC_SENTRY_DSN` |  |     | ✓   | the React Native project's DSN, in `eas.json`                 |
+| `SIGHTENGINE_API_USER` | ✓  |     |     | sightengine.com → API keys                                   |
+| `SIGHTENGINE_API_SECRET` | ✓ |    |     | same place (secret)                                          |
 | `GOOGLE_CLIENT_IDS`   | ✓   |     |     | Web, iOS and Android client IDs, comma-separated             |
 | `APPLE_CLIENT_IDS`    | ✓   |     |     | `com.qup.dating`                                             |
 | `APPLE_TEAM_ID`       | ✓   |     |     | `Z4P9762QN5`                                                 |
@@ -185,7 +214,8 @@ For App Review and Google Play:
 - [ ] Sign in with Apple key on the API (`APPLE_KEY_ID`, `APPLE_PRIVATE_KEY`), so deleted accounts are revoked
 
 - [ ] Company details and contact email in `apps/web/src/lib/legal.js`
-- [ ] Data processing agreements with MongoDB, DigitalOcean, Vercel, Cloudinary, Resend, KLIPY and LiveKit
+- [ ] Data processing agreements with MongoDB, DigitalOcean, Vercel, Cloudinary, Resend, KLIPY, LiveKit, Sentry and Sightengine
+- [ ] Sentry DSNs set, and a test error shows up in Sentry; photo checks on (Sightengine keys), and someone checks Admin → Photos daily
 - [ ] How long handled reports are kept
 - [ ] A lawyer has read the privacy policy and terms
-- [ ] At least one admin who checks reports and verification selfies every day
+- [ ] At least one admin who checks reports, verification selfies and held photos every day

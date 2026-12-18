@@ -201,7 +201,13 @@
     "makeMain": "Make main photo",
     "delete": "Delete",
     "needOne": "Add a photo so other people can see you in Discover.",
-    "uploading": "Uploading…"
+    "uploading": "Uploading…",
+    "checking": "Being checked",
+    "notShown": "Not shown",
+    "checkingText": "Thanks! New photos are checked before others can see them. It usually doesn't take long.",
+    "rejectedText": "This photo breaks our photo rules, so others won't see it. Delete it and choose another one.",
+    "removedPush": "A photo was removed from your profile",
+    "removedPushText": "It broke our photo rules. You're welcome to add another one."
   },
   "account": {
     "delete": "Delete account",

@@ -13,7 +13,8 @@
     "./realtime": "./src/realtime.js",
     "./locales/*": "./locales/*",
     "./profile-options": "./src/profileOptions.js",
-    "./dates": "./src/dates.js"
+    "./dates": "./src/dates.js",
+    "./error-reports": "./src/errorReports.js"
   },
   "scripts": {
     "test": "node --test"

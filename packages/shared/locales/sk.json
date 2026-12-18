@@ -201,7 +201,13 @@
     "makeMain": "Nastaviť ako hlavnú",
     "delete": "Vymazať",
     "needOne": "Pridaj fotku, aby ťa ostatní videli v Objavuj.",
-    "uploading": "Nahráva sa…"
+    "uploading": "Nahráva sa…",
+    "checking": "Kontroluje sa",
+    "notShown": "Nezobrazuje sa",
+    "checkingText": "Vďaka! Nové fotky kontrolujeme, kým ich uvidia ostatní. Zvyčajne to netrvá dlho.",
+    "rejectedText": "Táto fotka porušuje naše pravidlá, takže ju ostatní neuvidia. Vymažte ju a vyberte inú.",
+    "removedPush": "Z vášho profilu bola odstránená fotka",
+    "removedPushText": "Porušovala naše pravidlá pre fotky. Môžete pridať inú."
   },
   "account": {
     "delete": "Odstrániť účet",

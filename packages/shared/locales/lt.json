@@ -201,7 +201,13 @@
     "makeMain": "Padaryti pagrindine",
     "delete": "Ištrinti",
     "needOne": "Pridėk nuotrauką, kad kiti matytų tave skiltyje Atrask.",
-    "uploading": "Įkeliama…"
+    "uploading": "Įkeliama…",
+    "checking": "Tikrinama",
+    "notShown": "Nerodoma",
+    "checkingText": "Ačiū! Naujos nuotraukos patikrinamos, kol jų dar nemato kiti. Paprastai tai neužtrunka.",
+    "rejectedText": "Ši nuotrauka pažeidžia mūsų taisykles, todėl kiti jos nematys. Ištrink ją ir pasirink kitą.",
+    "removedPush": "Iš tavo profilio pašalinta nuotrauka",
+    "removedPushText": "Ji pažeidė mūsų nuotraukų taisykles. Gali pridėti kitą."
   },
   "account": {
     "delete": "Ištrinti paskyrą",

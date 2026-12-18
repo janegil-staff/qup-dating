@@ -201,7 +201,13 @@
     "makeMain": "Gør til hovedbillede",
     "delete": "Slet",
     "needOne": "Tilføj et billede, så andre kan se dig i Udforsk.",
-    "uploading": "Uploader …"
+    "uploading": "Uploader …",
+    "checking": "Tjekkes",
+    "notShown": "Vises ikke",
+    "checkingText": "Tak! Nye billeder tjekkes, før andre kan se dem. Det tager som regel ikke lang tid.",
+    "rejectedText": "Dette billede bryder vores billedregler, så andre kan ikke se det. Slet det og vælg et andet.",
+    "removedPush": "Et billede blev fjernet fra din profil",
+    "removedPushText": "Det brød vores billedregler. Du er velkommen til at tilføje et andet."
   },
   "account": {
     "delete": "Slet konto",

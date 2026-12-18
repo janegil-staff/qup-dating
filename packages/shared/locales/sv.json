@@ -201,7 +201,13 @@
     "makeMain": "Gör till huvudbild",
     "delete": "Radera",
     "needOne": "Lägg till en bild så att andra kan se dig i Upptäck.",
-    "uploading": "Laddar upp …"
+    "uploading": "Laddar upp …",
+    "checking": "Granskas",
+    "notShown": "Visas inte",
+    "checkingText": "Tack! Nya bilder granskas innan andra kan se dem. Det brukar gå snabbt.",
+    "rejectedText": "Den här bilden bryter mot våra bildregler, så andra ser den inte. Ta bort den och välj en annan.",
+    "removedPush": "En bild togs bort från din profil",
+    "removedPushText": "Den bröt mot våra bildregler. Du får gärna lägga till en annan."
   },
   "account": {
     "delete": "Radera konto",

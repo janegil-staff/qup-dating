@@ -188,6 +188,11 @@ export const verifyDecisionSchema = z
   .strict()
   .refine((d) => d.action === "approve" || d.reason, { message: "errors.required", path: ["reason"] });
 
+/** A moderator's decision on a photo held by the automatic check: show it after all, or remove it. */
+export const photoDecisionSchema = z
+  .object({ userId: objectId, url: z.string().url().max(500), action: z.enum(["allow", "remove"]) })
+  .strict();
+
 export const resolveReportSchema = z.object({
   action: z.enum(REPORT_ACTIONS),
   note: z.string().trim().max(1000).optional(),

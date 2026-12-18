@@ -4,6 +4,7 @@ import { HttpError } from "../lib/HttpError.js";
 import { privateProfile } from "../lib/serialize.js";
 import { MAX_PHOTOS, ownsPublicId, photoUrl, reorder, signUpload } from "../lib/photos.js";
 import { cloudinaryConfigured } from "../lib/seedPhotos.js";
+import { checkPhoto } from "../lib/photoCheck.js";
 
 function requireCloudinary() {
   if (!cloudinaryConfigured()) throw new HttpError(503, "errors.photoUpload");
@@ -16,7 +17,8 @@ export function sign(req, res) {
   res.json(signUpload(cloudinary, req.user._id));
 }
 
-// POST /api/photos — { publicId } after the upload finished; checks it on Cloudinary and adds it
+// POST /api/photos — { publicId } after the upload finished; checks it on Cloudinary, runs the automatic photo
+// check, and adds it. Photos held by the check are only shown to their owner (check.status: review | rejected).
 export async function addPhoto(req, res) {
   requireCloudinary();
   const { publicId } = req.body;
@@ -31,9 +33,11 @@ export async function addPhoto(req, res) {
     throw new HttpError(400, "errors.photoUpload");
   }
 
-  req.user.photos.push({ publicId, url: photoUrl(cloudinary, publicId, resource.version) });
+  const url = photoUrl(cloudinary, publicId, resource.version);
+  const check = await checkPhoto(url);
+  req.user.photos.push({ publicId, url, status: check.status, reason: check.reason ?? undefined, scores: check.scores ?? undefined, checkedAt: new Date() });
   await req.user.save();
-  res.status(201).json({ user: privateProfile(req.user) });
+  res.status(201).json({ user: privateProfile(req.user), check: { status: check.status } });
 }
 
 // DELETE /api/photos/:index — removes the photo, and the image on Cloudinary

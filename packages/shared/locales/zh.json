@@ -201,7 +201,13 @@
     "makeMain": "设为主照片",
     "delete": "删除",
     "needOne": "添加一张照片，别人才能在“发现”中看到你。",
-    "uploading": "正在上传…"
+    "uploading": "正在上传…",
+    "checking": "审核中",
+    "notShown": "不显示",
+    "checkingText": "谢谢！新照片会在他人看到之前审核，通常很快。",
+    "rejectedText": "这张照片违反了我们的照片规则，别人不会看到。请删除并换一张。",
+    "removedPush": "你个人资料中的一张照片已被移除",
+    "removedPushText": "它违反了我们的照片规则。你可以添加另一张。"
   },
   "account": {
     "delete": "删除账号",

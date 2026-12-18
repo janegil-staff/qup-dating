@@ -201,7 +201,13 @@
     "makeMain": "Legyen ez a fő fotó",
     "delete": "Törlés",
     "needOne": "Adj hozzá egy fotót, hogy mások lássanak a Felfedezésben.",
-    "uploading": "Feltöltés…"
+    "uploading": "Feltöltés…",
+    "checking": "Ellenőrzés alatt",
+    "notShown": "Nem látható",
+    "checkingText": "Köszönjük! Az új fotókat ellenőrizzük, mielőtt mások láthatnák. Általában nem tart sokáig.",
+    "rejectedText": "Ez a fotó sérti a szabályainkat, ezért mások nem látják. Töröld, és válassz másikat.",
+    "removedPush": "Egy fotót eltávolítottunk a profilodról",
+    "removedPushText": "Sértette a fotószabályainkat. Nyugodtan tölts fel másikat."
   },
   "account": {
     "delete": "Fiók törlése",

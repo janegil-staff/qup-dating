@@ -10,8 +10,9 @@ import { RealtimeProvider } from "../lib/realtime";
 import { CallProvider } from "../components/call/CallProvider";
 import { ThemeProvider, useColors } from "../lib/themeMode";
 import { colors } from "../lib/theme";
+import { withErrorReports } from "../lib/errorReports";
 
-export default function RootLayout() {
+function RootLayout() {
   const [fontsLoaded] = useFonts({ Outfit_400Regular, Outfit_500Medium, Outfit_600SemiBold, Outfit_700Bold });
   if (!fontsLoaded) return <View style={{ flex: 1, backgroundColor: colors.blush }} />;
 
@@ -31,6 +32,8 @@ export default function RootLayout() {
     </SafeAreaProvider>
   );
 }
+
+export default withErrorReports(RootLayout);
 
 function Screens() {
   const c = useColors();

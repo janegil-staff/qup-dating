@@ -201,7 +201,13 @@
     "makeMain": "Als hoofdfoto instellen",
     "delete": "Verwijderen",
     "needOne": "Voeg een foto toe zodat anderen je kunnen zien bij Ontdekken.",
-    "uploading": "Uploaden…"
+    "uploading": "Uploaden…",
+    "checking": "Wordt gecontroleerd",
+    "notShown": "Niet zichtbaar",
+    "checkingText": "Bedankt! Nieuwe foto's worden gecontroleerd voordat anderen ze zien. Dat duurt meestal niet lang.",
+    "rejectedText": "Deze foto breekt onze fotoregels, dus anderen zien hem niet. Verwijder hem en kies een andere.",
+    "removedPush": "Er is een foto van je profiel verwijderd",
+    "removedPushText": "Hij brak onze fotoregels. Je mag gerust een andere toevoegen."
   },
   "account": {
     "delete": "Account verwijderen",

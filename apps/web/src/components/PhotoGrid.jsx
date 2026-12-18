@@ -7,35 +7,46 @@ import { uploadPhoto } from "@qup-dating/shared/api";
 import { errorKey } from "@qup-dating/shared/i18n";
 import { useT } from "@/lib/i18n-client";
 import { api } from "@/lib/api";
+import { useRealtime } from "@/lib/realtime";
 
 const MAX = 6;
 
 // Up to 6 photos. Click or drop files on an empty slot to upload, drag photos to reorder,
-// the first one is the main photo.
+// the first one is the main photo. New photos are checked automatically: until then (or if they break the photo
+// rules) others don't see them, and they show "Being checked" or "Not shown" here.
 export function PhotoGrid({ me, setMe }) {
   const t = useT();
   const input = useRef(null);
   const [busy, setBusy] = useState(0); // photos still uploading
   const [error, setError] = useState("");
   const [dragFrom, setDragFrom] = useState(null);
+  const [notice, setNotice] = useState(""); // after an upload the check held back
   const photos = me.photos ?? [];
+  const statusOf = (i) => me.photoStatus?.[i] ?? "ok";
 
   const run = async (fn) => {
     setError("");
     try {
-      const { user } = await fn();
-      setMe(user);
+      const result = await fn();
+      setMe(result.user);
+      return result;
     } catch (err) {
       setError(t(errorKey(err)));
     }
   };
 
+  // A moderator allowed or removed a held photo
+  useRealtime("profile:changed", () => api.me().then((r) => setMe(r.user)).catch(() => {}));
+
   const upload = async (files) => {
     const images = [...files].filter((f) => f.type.startsWith("image/")).slice(0, MAX - photos.length);
     if (!images.length) return;
     setBusy(images.length);
+    setNotice("");
     for (const file of images) {
-      await run(() => uploadPhoto(api, file));
+      const result = await run(() => uploadPhoto(api, file));
+      if (result?.check?.status === "rejected") setNotice(t("photos.rejectedText"));
+      else if (result?.check?.status === "review") setNotice((n) => n || t("photos.checkingText"));
       setBusy((n) => n - 1);
     }
   };
@@ -68,8 +79,21 @@ export function PhotoGrid({ me, setMe }) {
               }}
               className="group relative aspect-[3/4] cursor-grab overflow-hidden rounded-2xl bg-tint shadow-sm active:cursor-grabbing"
             >
-              <img src={url} alt="" className="size-full object-cover" draggable={false} />
-              {i === 0 && (
+              <img src={url} alt="" className={`size-full object-cover ${statusOf(i) === "rejected" ? "blur-md" : ""}`} draggable={false} />
+              {statusOf(i) !== "ok" && (
+                <>
+                  <span className={`absolute inset-0 ${statusOf(i) === "rejected" ? "bg-red-900/55" : "bg-black/40"}`} />
+                  <span
+                    className={`absolute inset-x-2 top-2 flex items-center justify-center gap-1 rounded-full px-2 py-1 text-center text-xs font-semibold text-white ${
+                      statusOf(i) === "rejected" ? "bg-red-600" : "bg-black/60 backdrop-blur"
+                    }`}
+                  >
+                    <span aria-hidden="true">{statusOf(i) === "rejected" ? "⊘" : "⏳"}</span>
+                    {statusOf(i) === "rejected" ? t("photos.notShown") : t("photos.checking")}
+                  </span>
+                </>
+              )}
+              {i === 0 && statusOf(i) === "ok" && (
                 <span className="absolute start-2 top-2 rounded-full bg-brand-600 px-2.5 py-1 text-xs font-semibold text-white">{t("photos.main")}</span>
               )}
               <div className="absolute inset-x-0 bottom-0 flex flex-wrap justify-end gap-1.5 bg-gradient-to-t from-black/60 to-transparent p-2 opacity-100 transition sm:opacity-0 sm:group-hover:opacity-100 sm:group-focus-within:opacity-100">
@@ -121,6 +145,7 @@ export function PhotoGrid({ me, setMe }) {
           e.target.value = "";
         }}
       />
+      {notice && <p className="rounded-2xl bg-tint px-4 py-3 text-sm text-ink-soft">{notice}</p>}
       {error && <p className="text-sm text-red-600">{error}</p>}
     </section>
   );

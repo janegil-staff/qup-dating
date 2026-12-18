@@ -64,6 +64,12 @@ services:
         type: SECRET
       - key: LIVEKIT_API_SECRET
         type: SECRET
+      - key: SENTRY_DSN
+        type: SECRET
+      - key: SIGHTENGINE_API_USER
+        type: SECRET
+      - key: SIGHTENGINE_API_SECRET
+        type: SECRET
       - key: APPLE_PRIVATE_KEY
         type: SECRET
 domains:

@@ -131,6 +131,8 @@ export function createApi({ baseUrl = "", getToken, timeoutMs = 20000 } = {}) {
     adminUnban: (userId) => request("POST", `/admin/users/${userId}/unban`),
     adminVerifications: () => request("GET", "/admin/verifications"),
     adminVerify: (userId, action, reason) => request("POST", `/admin/verifications/${userId}`, { action, reason }),
+    adminPhotos: () => request("GET", "/admin/photos"),
+    adminPhotoDecision: (userId, url, action) => request("POST", "/admin/photos", { userId, url, action }),
   };
 }
 

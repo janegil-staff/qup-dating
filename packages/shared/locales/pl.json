@@ -201,7 +201,13 @@
     "makeMain": "Ustaw jako główne",
     "delete": "Usuń",
     "needOne": "Dodaj zdjęcie, aby inni mogli zobaczyć cię w Odkrywaj.",
-    "uploading": "Przesyłanie…"
+    "uploading": "Przesyłanie…",
+    "checking": "Sprawdzane",
+    "notShown": "Niewidoczne",
+    "checkingText": "Dziękujemy! Nowe zdjęcia są sprawdzane, zanim zobaczą je inni. Zwykle nie trwa to długo.",
+    "rejectedText": "To zdjęcie łamie nasze zasady, więc inni go nie zobaczą. Usuń je i wybierz inne.",
+    "removedPush": "Usunięto zdjęcie z twojego profilu",
+    "removedPushText": "Łamało nasze zasady dotyczące zdjęć. Możesz dodać inne."
   },
   "account": {
     "delete": "Usuń konto",

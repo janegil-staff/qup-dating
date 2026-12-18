@@ -201,7 +201,13 @@
     "makeMain": "Tee pääkuvaksi",
     "delete": "Poista",
     "needOne": "Lisää kuva, jotta muut näkevät sinut Löydä-näkymässä.",
-    "uploading": "Ladataan…"
+    "uploading": "Ladataan…",
+    "checking": "Tarkistetaan",
+    "notShown": "Ei näytetä",
+    "checkingText": "Kiitos! Uudet kuvat tarkistetaan ennen kuin muut näkevät ne. Se ei yleensä kestä kauan.",
+    "rejectedText": "Tämä kuva rikkoo kuvasääntöjämme, joten muut eivät näe sitä. Poista se ja valitse toinen.",
+    "removedPush": "Kuva poistettiin profiilistasi",
+    "removedPushText": "Se rikkoi kuvasääntöjämme. Voit lisätä toisen kuvan."
   },
   "account": {
     "delete": "Poista tili",

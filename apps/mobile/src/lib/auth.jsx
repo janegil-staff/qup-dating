@@ -3,6 +3,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import { createApi } from "@qup-dating/shared/api";
 import { API_URL } from "./config";
 import { storage } from "./storage";
+import { setReportUser } from "./errorReports";
 
 const TOKEN_KEY = "session";
 const AuthContext = createContext(null);
@@ -13,6 +14,11 @@ export function AuthProvider({ children }) {
   const [ready, setReady] = useState(false);
 
   const api = useMemo(() => createApi({ baseUrl: API_URL, getToken: () => token.current }), []);
+
+  // Error reports know which account had the problem (its ID only)
+  useEffect(() => {
+    setReportUser(me?.id ?? null);
+  }, [me?.id]);
 
   useEffect(() => {
     (async () => {
