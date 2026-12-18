@@ -51,7 +51,8 @@ test("held photos are hidden from others, and shown to their owner with how they
   const mine = privateProfile(user);
   assert.deepEqual(mine.photos, ["a.jpg", "b.jpg", "c.jpg", "d.jpg"]);
   assert.deepEqual(mine.photoStatus, ["rejected", "ok", "ok", "review"]);
-  assert.deepEqual(HAS_VISIBLE_PHOTO, { photos: { $elemMatch: { status: { $nin: ["review", "rejected"] } } } });
+  // Photos others may see: new-style ones that aren't held, and old-style plain URL strings
+  assert.deepEqual(HAS_VISIBLE_PHOTO, { $or: [{ photos: { $elemMatch: { status: { $nin: ["review", "rejected"] } } } }, { photos: { $type: "string" } }] });
 });
 
 test("chat photos: nudity or gore is shown blurred, a failed check isn't", async () => {

@@ -20,8 +20,13 @@ export default function LikesPage() {
   const [people, setPeople] = useState(null);
   const [open, setOpen] = useState(null); // person shown in the dialog
   const [expanded, setExpanded] = useState(false);
+  const [failed, setFailed] = useState(false); // the list couldn't be loaded: say so, don't show "empty"
 
-  const load = () => api.likesReceived().then((r) => setPeople(r.people)).catch(() => setPeople([]));
+  const load = () =>
+    api
+      .likesReceived()
+      .then((r) => (setPeople(r.people), setFailed(false)))
+      .catch(() => (setPeople([]), setFailed(true)));
   useEffect(() => {
     load();
   }, []);
@@ -56,7 +61,12 @@ export default function LikesPage() {
           <span className="flex size-16 items-center justify-center rounded-full bg-tint text-rose">
             <HeartIcon className="size-8" />
           </span>
-          <p className="max-w-xs text-ink-soft">{t("likes.empty")}</p>
+          <p className="max-w-xs text-ink-soft">{failed ? t("errors.generic") : t("likes.empty")}</p>
+          {failed && (
+            <button onClick={load} className="rounded-full bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-brand-700">
+              {t("verify.tryAgain")}
+            </button>
+          )}
         </div>
       )}
 

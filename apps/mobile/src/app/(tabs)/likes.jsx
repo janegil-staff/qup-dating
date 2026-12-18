@@ -28,8 +28,16 @@ export default function Likes() {
   const [people, setPeople] = useState(null);
   const [open, setOpen] = useState(null);
   const [refreshing, setRefreshing] = useState(false);
+  const [failed, setFailed] = useState(false); // the list couldn't be loaded: say so, don't show "empty"
 
-  const load = useCallback(() => api.likesReceived().then((r) => setPeople(r.people)).catch(() => setPeople([])), [api]);
+  const load = useCallback(
+    () =>
+      api
+        .likesReceived()
+        .then((r) => (setPeople(r.people), setFailed(false)))
+        .catch(() => (setPeople([]), setFailed(true))),
+    [api]
+  );
   useFocusEffect(
     useCallback(() => {
       load();
@@ -77,7 +85,12 @@ export default function Likes() {
               <View style={styles.emptyIcon}>
                 <Ionicons name="star" size={34} color={colors.rose} />
               </View>
-              <Text style={styles.empty}>{t("likes.empty")}</Text>
+              <Text style={styles.empty}>{failed ? t("errors.generic") : t("likes.empty")}</Text>
+              {failed && (
+                <Pressable onPress={load} style={styles.retry} accessibilityRole="button">
+                  <Text style={styles.retryText}>{t("verify.tryAgain")}</Text>
+                </Pressable>
+              )}
             </View>
           }
           renderItem={({ item: p }) => (
@@ -167,6 +180,8 @@ export default function Likes() {
 }
 
 const makeStyles = (c) => ({
+  retry: { backgroundColor: colors.rose, borderRadius: 999, paddingHorizontal: 22, paddingVertical: 12 },
+  retryText: { color: colors.white, fontFamily: fonts.semibold, fontSize: 15 },
   screen: { flex: 1, backgroundColor: c.canvas },
   header: { paddingHorizontal: 16, paddingTop: 10, paddingBottom: 12 },
   title: { fontFamily: fonts.bold, fontSize: 28, color: c.ink },

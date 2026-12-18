@@ -13,8 +13,12 @@ export const HIDDEN = ["review", "rejected"];
 // Scores are 0–1. Explicit = sexual activity, sexual display or erotica (bare breasts, buttocks, genitals).
 export const LIMITS = { explicit: 0.5, gore: 0.6, unsure: 0.25, suggestive: 0.85 };
 
-/** MongoDB filter: people with at least one photo that others may see. */
-export const HAS_VISIBLE_PHOTO = { photos: { $elemMatch: { status: { $nin: HIDDEN } } } };
+/**
+ * MongoDB filter: people with at least one photo that others may see. Older (seed) data stores photos as plain URL
+ * strings, which $elemMatch on a field never matches, so those count too: they were never held by a check.
+ * It uses $or, so don't spread it into a filter that has its own $or (wrap both in $and instead).
+ */
+export const HAS_VISIBLE_PHOTO = { $or: [{ photos: { $elemMatch: { status: { $nin: HIDDEN } } } }, { photos: { $type: "string" } }] };
 
 export const photoChecksConfigured = (config = env.sightengine) => Boolean(config.apiUser && config.apiSecret);
 
