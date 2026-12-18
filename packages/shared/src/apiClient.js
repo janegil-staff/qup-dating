@@ -134,6 +134,8 @@ export function createApi({ baseUrl = "", getToken, timeoutMs = 20000 } = {}) {
     adminVerify: (userId, action, reason) => request("POST", `/admin/verifications/${userId}`, { action, reason }),
     adminPhotos: () => request("GET", "/admin/photos"),
     adminPhotoDecision: (userId, url, action) => request("POST", "/admin/photos", { userId, url, action }),
+    adminSeed: () => request("GET", "/admin/seed"),
+    adminSeedRun: (action) => request("POST", "/admin/seed", { action }),
   };
 }
 

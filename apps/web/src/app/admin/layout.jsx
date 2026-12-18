@@ -26,6 +26,7 @@ export default function AdminLayout({ children }) {
     { href: "/admin", label: "Reports", count: counts?.open },
     { href: "/admin/verifications", label: "Verifications", count: counts?.verifications },
     { href: "/admin/photos", label: "Photos", count: counts?.photos },
+    { href: "/admin/test-data", label: "Test data", count: null },
   ];
 
   useEffect(() => {

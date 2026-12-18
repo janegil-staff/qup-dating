@@ -48,6 +48,10 @@ deletes them together with all likes to and from them, their matches and every m
 blocks and reports, including ones made by real users, and the seed photos on Cloudinary.
 Both commands refuse to run with `NODE_ENV=production`.
 
+The same can be done on any server from the website: **Admin → Test data** adds or removes them, with a progress bar while the
+photos upload. Adding only works while the database has at most 25 real accounts (`npm run seed` has the same limit), so test
+profiles never end up among real users; removing always works.
+
 ## Languages
 
 35 languages live in `packages/shared/locales/<code>.json`, one file per language, all with the same keys.

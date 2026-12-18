@@ -13,7 +13,7 @@ await connectDb();
 // Seed profiles are invented people: in production they'd be shown to real users as if they were real
 if (env.isProd) {
   const seeded = await User.countDocuments({ seed: true }).catch(() => 0);
-  if (seeded) console.error(`WARNING: ${seeded} seed (test) profiles are in the production database. Remove them: npm run seed:clear with this MONGODB_URI.`);
+  if (seeded) console.error(`WARNING: ${seeded} seed (test) profiles are in the production database. Remove them on the website: Admin → Test data → Remove test profiles.`);
 }
 
 const server = http.createServer(createApp());

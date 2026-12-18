@@ -193,6 +193,9 @@ export const photoDecisionSchema = z
   .object({ userId: objectId, url: z.string().url().max(500), action: z.enum(["allow", "remove"]) })
   .strict();
 
+/** Admin → Test data: add the test profiles (removing old ones first), or remove them. */
+export const seedActionSchema = z.object({ action: z.enum(["seed", "clear"]) }).strict();
+
 export const resolveReportSchema = z.object({
   action: z.enum(REPORT_ACTIONS),
   note: z.string().trim().max(1000).optional(),

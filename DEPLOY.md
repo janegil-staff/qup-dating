@@ -135,13 +135,16 @@ MONGODB_URI="<production URI>" npm run admin -w apps/api -- you@qupda.com
 
 Sign up on the website with that email first.
 
-**Never put seed data in production.** Seed profiles are invented people with one shared password. `npm run seed` refuses when
-`NODE_ENV=production`, and also when the database already has more than 25 real accounts. If some ever got there, remove them and
-their photos with:
+**Seed data only before launch.** Seed profiles are invented people, and the test account's password is in the code. To try the
+live site before launch, add them in **Admin → Test data** on the website. That only works while the database has at most 25 real
+accounts (`npm run seed` has the same limit, and refuses with `NODE_ENV=production`). **Remove them before launch**, with
+**Remove test profiles** on the same page, or:
 
 ```bash
 MONGODB_URI="<production URI>" npm run seed:clear -w apps/api
 ```
+
+As long as seed profiles are in the production database, the API logs a warning when it starts.
 
 ## 6. App: EAS
 

@@ -15,6 +15,11 @@ import { disconnectUser, emitToUser } from "../lib/realtime.js";
 import { pushTo } from "../lib/chat.js";
 import { SELFIE_TYPE, decided, reasonKey, reviewView, selfieUrl, verificationView } from "../lib/verification.js";
 import { conversationView, personCard, personDetail, reportView, resolution, resolvedScope } from "../lib/moderation.js";
+import { Like } from "../models/Like.js";
+import { Block } from "../models/Block.js";
+import { REAL_USERS_LIMIT, clearSeedData, seedDatabase, seedPhotos } from "../lib/seedRunner.js";
+import { seedJobs } from "../lib/seedJob.js";
+import { TEST_EMAIL } from "../lib/seedData.js";
 
 const LIST_LIMIT = 100;
 const MESSAGE_LIMIT = 200;
@@ -232,6 +237,48 @@ export async function decidePhoto(req, res) {
   }
   emitToUser(String(user._id), "profile:changed", {});
   res.json({ remaining: await countHeldPhotos() });
+}
+
+// ---- Test data: the seed profiles (npm run seed / seed:clear), from the website ----
+
+const SEED_MODELS = { User, Like, Match, Message, Block, Report };
+
+async function seedState() {
+  const [profiles, realUsers] = await Promise.all([User.countDocuments({ seed: true }), User.countDocuments({ seed: { $ne: true } })]);
+  let photos = 0;
+  try {
+    photos = seedPhotos().total;
+  } catch {}
+  return {
+    profiles: Math.max(0, profiles - 1), // without the test account
+    realUsers,
+    limit: REAL_USERS_LIMIT,
+    // Invented people never go into a database with real users: adding is only allowed before launch
+    canSeed: realUsers <= REAL_USERS_LIMIT && photos > 0 && cloudinaryConfigured(),
+    photos,
+    cloudinary: cloudinaryConfigured(),
+    testEmail: TEST_EMAIL,
+    job: seedJobs.status(),
+  };
+}
+
+// GET /api/admin/seed — how many test profiles there are, whether they can be added now, and the running job
+export async function seedStatus(req, res) {
+  res.json(await seedState());
+}
+
+// POST /api/admin/seed — { action: "seed" | "clear" }; runs in the background, the page polls GET /api/admin/seed
+export async function runSeed(req, res) {
+  const { action } = req.body;
+  if (seedJobs.running()) throw new HttpError(409, "errors.generic");
+  if (action === "seed" && !(await seedState()).canSeed) throw new HttpError(409, "errors.generic");
+
+  const by = req.user.email;
+  seedJobs.start(action, async (progress) => {
+    console.log(`Admin ${by}: ${action === "seed" ? "adding" : "removing"} test profiles`);
+    return action === "seed" ? seedDatabase(SEED_MODELS, cloudinary, { onProgress: progress }) : clearSeedData(SEED_MODELS, cloudinary);
+  });
+  res.status(202).json(await seedState());
 }
 
 // GET /api/admin/test-error — throws on purpose, so you can see that error reports reach Sentry (admins only)
