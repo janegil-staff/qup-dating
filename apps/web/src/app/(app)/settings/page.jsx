@@ -4,6 +4,7 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { GENDERS } from "@qup-dating/shared/schemas";
 import { placeLabel } from "@qup-dating/shared/profile-options";
@@ -22,6 +23,7 @@ import { Card, Chip, SwitchRow } from "@/components/settings/ui";
 export default function SettingsPage() {
   const t = useT();
   const { me, setMe } = useMe();
+  const router = useRouter();
 
   // Notifications and privacy switches: show the change at once, put it back if saving fails
   const save = async (change, call) => {
@@ -79,6 +81,16 @@ export default function SettingsPage() {
 
       <Appearance />
 
+      <button
+        type="button"
+        onClick={async () => {
+          await api.logout().catch(() => {});
+          router.replace("/");
+        }}
+        className="mx-auto block rounded-full px-4 py-2 text-sm font-medium text-muted hover:bg-tint hover:text-ink"
+      >
+        {t("auth.signOut")}
+      </button>
       <DeleteAccount />
       <p className="flex flex-wrap justify-center gap-x-5 gap-y-1 text-sm text-muted">
         <Link href="/terms" className="hover:text-ink">
