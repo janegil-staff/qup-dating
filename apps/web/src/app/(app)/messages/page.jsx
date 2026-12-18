@@ -3,7 +3,7 @@
 "use client";
 
 import Link from "next/link";
-import { timeAgo } from "@qup-dating/shared/realtime";
+import { lastMessageText, timeAgo } from "@qup-dating/shared/realtime";
 import { useI18n } from "@/lib/i18n-client";
 import { useMatchList } from "@/lib/useMatchList";
 import { Avatar } from "@/components/Avatar";
@@ -43,7 +43,7 @@ export default function MessagesPage() {
                 <span className="mt-0.5 flex items-center justify-between gap-3">
                   <span className={`truncate text-sm ${m.unread ? "font-medium text-ink" : "text-muted"}`}>
                     {m.lastMessage.mine && <span className="text-muted">✓ </span>}
-                    {m.lastMessage.kind === "call" ? `📹 ${t("call.title")}` : m.lastMessage.kind === "photo" ? `📷 ${t("chat.photo")}` : m.lastMessage.kind === "gif" ? "GIF" : m.lastMessage.text || "❤️"}
+                    {lastMessageText(m.lastMessage, t)}
                   </span>
                   {m.unread > 0 && (
                     <span className="flex h-5 min-w-5 shrink-0 items-center justify-center rounded-full bg-brand-600 px-1.5 text-xs font-bold text-white">{m.unread}</span>

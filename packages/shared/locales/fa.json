@@ -106,7 +106,10 @@
     "toMatches": "دیدن مچ‌ها",
     "sensitive": "این عکس ممکن است برهنگی داشته باشد",
     "tapToView": "برای دیدن بزنید",
-    "sensitiveMine": "برای {{name}} تار نمایش داده می‌شود"
+    "sensitiveMine": "برای {{name}} تار نمایش داده می‌شود",
+    "delete": "حذف",
+    "deleted": "پیام حذف شد",
+    "deleteConfirm": "برای هر دوی شما حذف شود؟"
   },
   "safety": {
     "report": "گزارش",

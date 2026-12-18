@@ -65,6 +65,12 @@ export async function klipySearch({ apiKey, q, page = 1, perPage = 24, locale, c
   return { gifs: parseKlipy(json), hasNext: Boolean(json?.data?.has_next) };
 }
 
+/** Only the sender can delete a message, once. A video call's line in the chat isn't a message anyone wrote. */
+export const canDelete = (message, userId) => Boolean(message) && !message.deletedAt && message.kind !== "call" && String(message.from) === String(userId);
+
+/** What a message becomes when it's deleted: nothing of what was sent is kept. */
+export const erased = () => ({ text: "", media: undefined, quote: undefined, reactions: [] });
+
 /** What both people see of the reactions on a message: { emoji, mine } each. */
 export const reactionsFor = (reactions = [], userId) => reactions.map((r) => ({ emoji: r.emoji, mine: String(r.user) === String(userId) }));
 

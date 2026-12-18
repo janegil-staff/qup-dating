@@ -106,7 +106,10 @@
     "toMatches": "Eşleşmelerini gör",
     "sensitive": "Bu fotoğraf çıplaklık içerebilir",
     "tapToView": "Görmek için dokun",
-    "sensitiveMine": "{{name}} için bulanık gösteriliyor"
+    "sensitiveMine": "{{name}} için bulanık gösteriliyor",
+    "delete": "Sil",
+    "deleted": "Mesaj silindi",
+    "deleteConfirm": "İkiniz için de silinsin mi?"
   },
   "safety": {
     "report": "Bildir",

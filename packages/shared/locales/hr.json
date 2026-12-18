@@ -106,7 +106,10 @@
     "toMatches": "Pogledaj matcheve",
     "sensitive": "Ova fotografija možda sadrži golotinju",
     "tapToView": "Dodirni za prikaz",
-    "sensitiveMine": "Prikazano mutno za {{name}}"
+    "sensitiveMine": "Prikazano mutno za {{name}}",
+    "delete": "Izbriši",
+    "deleted": "Poruka je izbrisana",
+    "deleteConfirm": "Izbrisati za oboje?"
   },
   "safety": {
     "report": "Prijavi korisnika",

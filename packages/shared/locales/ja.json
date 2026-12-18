@@ -106,7 +106,10 @@
     "toMatches": "マッチを見る",
     "sensitive": "この写真には裸が含まれている可能性があります",
     "tapToView": "タップして表示",
-    "sensitiveMine": "{{name}}さんにはぼかして表示"
+    "sensitiveMine": "{{name}}さんにはぼかして表示",
+    "delete": "削除",
+    "deleted": "メッセージは削除されました",
+    "deleteConfirm": "2人とも削除しますか？"
   },
   "safety": {
     "report": "通報",

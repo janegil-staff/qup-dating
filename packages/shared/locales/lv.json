@@ -106,7 +106,10 @@
     "toMatches": "Skatīt matchus",
     "sensitive": "Šajā foto var būt kailums",
     "tapToView": "Pieskaries, lai skatītu",
-    "sensitiveMine": "Rādīts izplūdis lietotājam {{name}}"
+    "sensitiveMine": "Rādīts izplūdis lietotājam {{name}}",
+    "delete": "Dzēst",
+    "deleted": "Ziņa izdzēsta",
+    "deleteConfirm": "Dzēst jums abiem?"
   },
   "safety": {
     "report": "Ziņot",

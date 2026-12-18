@@ -41,7 +41,7 @@ export async function unreadFor(userId, models = { Match, Message }) {
   for (const m of matches) {
     const readAt = new Date(m.lastReadAt?.[me] ?? 0);
     if (!(new Date(m.lastMessage.createdAt) > readAt)) continue;
-    const count = await models.Message.countDocuments({ match: m._id, from: { $ne: userId }, createdAt: { $gt: readAt } });
+    const count = await models.Message.countDocuments({ match: m._id, from: { $ne: userId }, createdAt: { $gt: readAt }, deletedAt: null });
     if (count) {
       messages += count;
       chats += 1;

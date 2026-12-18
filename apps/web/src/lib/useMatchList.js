@@ -26,6 +26,7 @@ export function useMatchList() {
     })
   );
   useRealtime("match:new", () => load());
+  useRealtime("message:deleted", () => load()); // the preview and unread count may change
   useRealtime("match:ended", () => load()); // unmatched, or someone deleted their account
   useRealtime("presence", ({ userId, online, lastActiveAt }) =>
     setMatches((list) => list?.map((m) => (m.person.id === userId ? { ...m, person: { ...m.person, online, lastActiveAt } } : m)))

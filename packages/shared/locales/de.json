@@ -106,7 +106,10 @@
     "toMatches": "Deine Matches ansehen",
     "sensitive": "Dieses Foto könnte Nacktheit zeigen",
     "tapToView": "Zum Ansehen tippen",
-    "sensitiveMine": "Für {{name}} unscharf angezeigt"
+    "sensitiveMine": "Für {{name}} unscharf angezeigt",
+    "delete": "Löschen",
+    "deleted": "Nachricht gelöscht",
+    "deleteConfirm": "Für euch beide löschen?"
   },
   "safety": {
     "report": "Melden",

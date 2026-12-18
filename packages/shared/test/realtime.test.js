@@ -1,7 +1,7 @@
 // packages/shared/test/realtime.test.js
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { activeRecently, dayLabel, presenceKey, timeAgo } from "../src/realtime.js";
+import { activeRecently, dayLabel, erasedMessage, lastMessageText, presenceKey, timeAgo } from "../src/realtime.js";
 
 const now = new Date(2026, 11, 17, 15, 0);
 
@@ -54,4 +54,19 @@ test("call length reads like a clock, and the chat line fits the outcome", async
   assert.deepEqual(callLogText({ status: "answered", seconds: 65 }), ["call.logAnswered", { time: "1:05" }]);
   assert.deepEqual(callLogText({ status: "missed" }), ["call.logMissed", {}]);
   assert.deepEqual(callLogText({ status: "declined" }), ["call.logDeclined", {}]);
+});
+
+test("a deleted message keeps only who sent it and when", () => {
+  const m = { id: "1", kind: "photo", text: "hi", media: { url: "u" }, quote: { prompt: "p" }, reactions: [{ emoji: "❤️", mine: true }], mine: true, createdAt: "x" };
+  assert.deepEqual(erasedMessage(m), { id: "1", kind: "photo", text: "", media: null, quote: null, reactions: [], mine: true, createdAt: "x", deleted: true });
+});
+
+test("lastMessageText: what a chat list shows for the last message", () => {
+  const t = (k) => ({ "chat.deleted": "Message deleted", "call.title": "Video call", "chat.photo": "Photo" })[k];
+  assert.equal(lastMessageText({ kind: "deleted", text: "" }, t), "Message deleted");
+  assert.equal(lastMessageText({ kind: "call" }, t), "📹 Video call");
+  assert.equal(lastMessageText({ kind: "photo" }, t), "📷 Photo");
+  assert.equal(lastMessageText({ kind: "gif" }, t), "GIF");
+  assert.equal(lastMessageText({ kind: "text", text: "Hei" }, t), "Hei");
+  assert.equal(lastMessageText({ kind: "reply", text: "" }, t), "❤️");
 });

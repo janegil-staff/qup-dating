@@ -106,7 +106,10 @@
     "toMatches": "See your matches",
     "sensitive": "This photo may contain nudity",
     "tapToView": "Tap to view",
-    "sensitiveMine": "Shown blurred to {{name}}"
+    "sensitiveMine": "Shown blurred to {{name}}",
+    "delete": "Delete",
+    "deleted": "Message deleted",
+    "deleteConfirm": "Delete for both of you?"
   },
   "safety": {
     "report": "Report",

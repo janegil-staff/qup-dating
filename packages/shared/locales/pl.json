@@ -106,7 +106,10 @@
     "toMatches": "Zobacz dopasowania",
     "sensitive": "To zdjęcie może zawierać nagość",
     "tapToView": "Dotknij, aby zobaczyć",
-    "sensitiveMine": "Pokazane rozmyte dla {{name}}"
+    "sensitiveMine": "Pokazane rozmyte dla {{name}}",
+    "delete": "Usuń",
+    "deleted": "Wiadomość usunięta",
+    "deleteConfirm": "Usunąć dla was obojga?"
   },
   "safety": {
     "report": "Zgłoś",

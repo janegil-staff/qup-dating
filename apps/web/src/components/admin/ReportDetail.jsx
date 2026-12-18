@@ -180,7 +180,7 @@ function Conversation({ conversation, person, reporter }) {
                 <div
                   className={`max-w-[80%] rounded-2xl px-3.5 py-2 text-[15px] leading-snug ${theirs ? "rounded-es-md bg-red-50 text-slate-900 ring-1 ring-red-200" : "rounded-ee-md bg-slate-200 text-slate-800"}`}
                 >
-                  <p className="whitespace-pre-wrap break-words">{m.text}</p>
+                  {m.deleted ? <p className="italic opacity-70">Deleted by the sender</p> : <p className="whitespace-pre-wrap break-words">{m.text}</p>}
                   <p className="mt-0.5 text-[11px] text-slate-500">{when(m.createdAt)}</p>
                 </div>
               </li>

@@ -106,7 +106,10 @@
     "toMatches": "अपने मैच देखें",
     "sensitive": "इस फ़ोटो में नग्नता हो सकती है",
     "tapToView": "देखने के लिए टैप करें",
-    "sensitiveMine": "{{name}} को धुंधली दिखाई गई"
+    "sensitiveMine": "{{name}} को धुंधली दिखाई गई",
+    "delete": "हटाएँ",
+    "deleted": "संदेश हटा दिया गया",
+    "deleteConfirm": "आप दोनों के लिए हटाएँ?"
   },
   "safety": {
     "report": "रिपोर्ट करें",

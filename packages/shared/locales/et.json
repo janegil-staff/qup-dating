@@ -106,7 +106,10 @@
     "toMatches": "Vaata matche",
     "sensitive": "See foto võib sisaldada alastust",
     "tapToView": "Puuduta vaatamiseks",
-    "sensitiveMine": "Näidatakse udusena kasutajale {{name}}"
+    "sensitiveMine": "Näidatakse udusena kasutajale {{name}}",
+    "delete": "Kustuta",
+    "deleted": "Sõnum kustutatud",
+    "deleteConfirm": "Kas kustutada teie mõlema jaoks?"
   },
   "safety": {
     "report": "Teata",

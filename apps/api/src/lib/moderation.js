@@ -62,7 +62,7 @@ export function conversationView(match, messages, reporterId) {
     endedAt: match.endedAt ?? null,
     messages: [...messages]
       .sort((a, b) => new Date(a.createdAt) - new Date(b.createdAt))
-      .map((m) => ({ id: idOf(m), by: idOf(m.from) === idOf(reporterId) ? "reporter" : "reported", text: m.text, createdAt: m.createdAt })),
+      .map((m) => ({ id: idOf(m), by: idOf(m.from) === idOf(reporterId) ? "reporter" : "reported", text: m.text, ...(m.deletedAt && { deleted: true }), createdAt: m.createdAt })),
   };
 }
 

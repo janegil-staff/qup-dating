@@ -106,7 +106,10 @@
     "toMatches": "Peržiūrėti porininkus",
     "sensitive": "Šioje nuotraukoje gali būti nuogumo",
     "tapToView": "Bakstelėk, kad pamatytum",
-    "sensitiveMine": "Rodoma sulieta naudotojui {{name}}"
+    "sensitiveMine": "Rodoma sulieta naudotojui {{name}}",
+    "delete": "Ištrinti",
+    "deleted": "Žinutė ištrinta",
+    "deleteConfirm": "Ištrinti jums abiem?"
   },
   "safety": {
     "report": "Pranešti",

@@ -106,7 +106,10 @@
     "toMatches": "Vezi match-urile",
     "sensitive": "Această fotografie poate conține nuditate",
     "tapToView": "Atinge pentru a vedea",
-    "sensitiveMine": "Afișată estompat pentru {{name}}"
+    "sensitiveMine": "Afișată estompat pentru {{name}}",
+    "delete": "Șterge",
+    "deleted": "Mesaj șters",
+    "deleteConfirm": "Ștergi pentru amândoi?"
   },
   "safety": {
     "report": "Raportează",

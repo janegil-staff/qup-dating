@@ -106,7 +106,10 @@
     "toMatches": "Xem các match",
     "sensitive": "Ảnh này có thể chứa nội dung khỏa thân",
     "tapToView": "Nhấn để xem",
-    "sensitiveMine": "Hiển thị mờ cho {{name}}"
+    "sensitiveMine": "Hiển thị mờ cho {{name}}",
+    "delete": "Xóa",
+    "deleted": "Tin nhắn đã bị xóa",
+    "deleteConfirm": "Xóa với cả hai người?"
   },
   "safety": {
     "report": "Báo cáo",

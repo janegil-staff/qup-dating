@@ -106,7 +106,10 @@
     "toMatches": "Δες τα match σου",
     "sensitive": "Αυτή η φωτογραφία μπορεί να περιέχει γυμνό",
     "tapToView": "Πάτησε για προβολή",
-    "sensitiveMine": "Εμφανίζεται θολή για {{name}}"
+    "sensitiveMine": "Εμφανίζεται θολή για {{name}}",
+    "delete": "Διαγραφή",
+    "deleted": "Το μήνυμα διαγράφηκε",
+    "deleteConfirm": "Διαγραφή και για τους δύο;"
   },
   "safety": {
     "report": "Αναφορά",

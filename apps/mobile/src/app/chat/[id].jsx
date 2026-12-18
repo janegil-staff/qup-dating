@@ -6,7 +6,7 @@ import { LinearGradient } from "expo-linear-gradient";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { router, useLocalSearchParams } from "expo-router";
 import { errorKey } from "@qup-dating/shared/i18n";
-import { dayLabel, presenceKey } from "@qup-dating/shared/realtime";
+import { dayLabel, erasedMessage as erased, presenceKey } from "@qup-dating/shared/realtime";
 import { useI18n } from "../../lib/i18n";
 import { useAuth } from "../../lib/auth";
 import { useRealtime, useRealtimeContext } from "../../lib/realtime";
@@ -136,6 +136,9 @@ export default function Chat() {
   useRealtime("message:reaction", ({ matchId, messageId, reactions }) => {
     if (matchId === id) setMessages((items) => items.map((m) => (m.id === messageId ? { ...m, reactions } : m)));
   });
+  useRealtime("message:deleted", ({ matchId, messageId }) => {
+    if (matchId === id) setMessages((items) => items.map((m) => (m.id === messageId ? erased(m) : m)));
+  });
 
   useEffect(() => {
     api
@@ -214,6 +217,17 @@ export default function Chat() {
     } catch {}
   };
 
+  // Deleted for both: shown at once, put back if the server says no
+  const remove = async (m) => {
+    setPicking(null);
+    setMessages((items) => items.map((x) => (x.id === m.id ? erased(x) : x)));
+    try {
+      await api.deleteMessage(id, m.id);
+    } catch {
+      setMessages((items) => items.map((x) => (x.id === m.id ? m : x)));
+    }
+  };
+
   const block = async () => {
     setMenu(false);
     await api.block(person.id).catch(() => {});
@@ -263,6 +277,7 @@ export default function Chat() {
             picking={picking === m.id}
             onPick={setPicking}
             onReact={react}
+            onDelete={remove}
             onOpenPhoto={setPhoto}
             otherName={person?.name ?? ""}
             onReportPhoto={() => setReporting({ reason: "inappropriate", note: "Reported from a photo in the chat" })}

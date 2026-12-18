@@ -106,7 +106,10 @@
     "toMatches": "Lihat match kamu",
     "sensitive": "Foto ini mungkin mengandung ketelanjangan",
     "tapToView": "Ketuk untuk melihat",
-    "sensitiveMine": "Ditampilkan buram untuk {{name}}"
+    "sensitiveMine": "Ditampilkan buram untuk {{name}}",
+    "delete": "Hapus",
+    "deleted": "Pesan dihapus",
+    "deleteConfirm": "Hapus untuk kalian berdua?"
   },
   "safety": {
     "report": "Laporkan",

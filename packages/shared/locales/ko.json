@@ -106,7 +106,10 @@
     "toMatches": "매치 보기",
     "sensitive": "이 사진에는 노출이 있을 수 있어요",
     "tapToView": "탭해서 보기",
-    "sensitiveMine": "{{name}}님에게는 흐리게 표시됨"
+    "sensitiveMine": "{{name}}님에게는 흐리게 표시됨",
+    "delete": "삭제",
+    "deleted": "삭제된 메시지입니다",
+    "deleteConfirm": "두 사람 모두에게서 삭제할까요?"
   },
   "safety": {
     "report": "신고",

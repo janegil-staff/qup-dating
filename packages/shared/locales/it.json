@@ -106,7 +106,10 @@
     "toMatches": "Vedi i tuoi match",
     "sensitive": "Questa foto potrebbe contenere nudità",
     "tapToView": "Tocca per vedere",
-    "sensitiveMine": "Mostrata sfocata a {{name}}"
+    "sensitiveMine": "Mostrata sfocata a {{name}}",
+    "delete": "Elimina",
+    "deleted": "Messaggio eliminato",
+    "deleteConfirm": "Eliminare per entrambi?"
   },
   "safety": {
     "report": "Segnala",

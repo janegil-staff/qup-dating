@@ -1,6 +1,6 @@
 // apps/web/src/components/chat/Message.jsx
 // One chat message: text bubble, photo or GIF, with reactions underneath.
-// Double-click for ❤️; hover for the reaction picker. A photo the check thinks may contain nudity is blurred for
+// Double-click for ❤️; hover for the reaction picker, which also lets you delete your own messages (for both). A photo the check thinks may contain nudity is blurred for
 // the person it was sent to, until they choose to see it (and they can report it right there).
 "use client";
 /* eslint-disable @next/next/no-img-element */
@@ -12,9 +12,10 @@ import { CallIcon } from "@/components/call/CallIcons";
 import { useT } from "@/lib/i18n-client";
 import { Quote } from "@/components/profile/Quote";
 
-export function Message({ m, time, onReact, onOpenPhoto, otherName = "", onReportPhoto }) {
+export function Message({ m, time, onReact, onDelete, onOpenPhoto, otherName = "", onReportPhoto }) {
   const t = useT();
   const [picking, setPicking] = useState(false);
+  const [confirming, setConfirming] = useState(false);
   const [revealed, setRevealed] = useState(false);
   const hidden = m.kind === "photo" && m.media?.sensitive && !m.mine && !revealed;
   const mineReaction = m.reactions?.find((r) => r.mine)?.emoji ?? null;
@@ -24,12 +25,13 @@ export function Message({ m, time, onReact, onOpenPhoto, otherName = "", onRepor
   };
 
   if (m.kind === "call") return <CallLine m={m} time={time} />;
+  if (m.deleted) return <DeletedLine m={m} time={time} />;
 
   const media = m.kind === "photo" || m.kind === "gif";
   const ratio = media && m.media ? `${m.media.width} / ${m.media.height}` : undefined;
 
   return (
-    <div className={`group relative flex max-w-[75%] flex-col ${m.mine ? "items-end self-end" : "items-start self-start"}`} onMouseLeave={() => setPicking(false)}>
+    <div className={`group relative flex max-w-[75%] flex-col ${m.mine ? "items-end self-end" : "items-start self-start"}`} onMouseLeave={() => !confirming && setPicking(false)}>
       {m.kind === "reply" && m.quote && (
         <div className={`mb-1 flex items-center gap-2 ${m.mine ? "flex-row-reverse" : ""}`}>
           <Quote quote={m.quote} small className={m.quote.photo ? "" : "max-w-64"} />
@@ -83,7 +85,7 @@ export function Message({ m, time, onReact, onOpenPhoto, otherName = "", onRepor
         )}
         <button
           type="button"
-          onClick={() => setPicking(!picking)}
+          onClick={() => (setPicking(!picking), setConfirming(false))}
           aria-label={t("chat.react")}
           aria-expanded={picking}
           className="flex size-8 shrink-0 items-center justify-center rounded-full text-muted opacity-0 transition hover:bg-surface hover:text-ink focus-visible:opacity-100 group-hover:opacity-100"
@@ -95,7 +97,23 @@ export function Message({ m, time, onReact, onOpenPhoto, otherName = "", onRepor
         </button>
       </div>
 
-      {picking && (
+      {picking && confirming && (
+        <div role="alertdialog" aria-label={t("chat.deleteConfirm")} className={`pop-in absolute -top-14 z-10 flex items-center gap-2 whitespace-nowrap rounded-full bg-surface p-1.5 ps-4 shadow-xl ring-1 ring-line ${m.mine ? "end-0" : "start-0"}`}>
+          <span className="text-sm font-medium text-ink">{t("chat.deleteConfirm")}</span>
+          <button type="button" onClick={() => (setPicking(false), setConfirming(false))} className="rounded-full px-3 py-1.5 text-sm font-medium text-ink-soft hover:bg-tint">
+            {t("account.cancel")}
+          </button>
+          <button
+            type="button"
+            autoFocus
+            onClick={() => (setPicking(false), setConfirming(false), onDelete(m))}
+            className="rounded-full bg-red-600 px-3.5 py-1.5 text-sm font-semibold text-white hover:bg-red-700"
+          >
+            {t("chat.delete")}
+          </button>
+        </div>
+      )}
+      {picking && !confirming && (
         <div role="menu" className={`pop-in absolute -top-12 z-10 flex gap-0.5 rounded-full bg-surface p-1 shadow-xl ring-1 ring-line ${m.mine ? "end-0" : "start-0"}`}>
           {REACTIONS.map((emoji) => (
             <button
@@ -107,6 +125,22 @@ export function Message({ m, time, onReact, onOpenPhoto, otherName = "", onRepor
               {emoji}
             </button>
           ))}
+          {m.mine && onDelete && (
+            <>
+              <span className="mx-0.5 my-1.5 w-px bg-line" aria-hidden />
+              <button
+                role="menuitem"
+                onClick={() => setConfirming(true)}
+                aria-label={t("chat.delete")}
+                title={t("chat.delete")}
+                className="flex size-9 items-center justify-center rounded-full text-muted transition hover:bg-rose/10 hover:text-rose"
+              >
+                <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                  <path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3" />
+                </svg>
+              </button>
+            </>
+          )}
         </div>
       )}
 
@@ -129,6 +163,25 @@ export function Message({ m, time, onReact, onOpenPhoto, otherName = "", onRepor
         </div>
       )}
     </div>
+  );
+}
+
+/** Where a deleted message was: "Message deleted", on the sender's side. */
+function DeletedLine({ m, time }) {
+  const t = useT();
+  return (
+    <p
+      title={time}
+      className={`flex max-w-[75%] items-center gap-1.5 px-4 py-2.5 text-sm italic text-muted ring-1 ring-line ${
+        m.mine ? "self-end rounded-3xl rounded-ee-lg" : "self-start rounded-3xl rounded-es-lg"
+      }`}
+    >
+      <svg viewBox="0 0 24 24" className="size-4 shrink-0" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden>
+        <circle cx="12" cy="12" r="8.5" />
+        <path d="m6 6 12 12" />
+      </svg>
+      {t("chat.deleted")}
+    </p>
   );
 }
 

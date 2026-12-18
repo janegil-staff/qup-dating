@@ -106,7 +106,10 @@
     "toMatches": "查看配对",
     "sensitive": "此照片可能包含裸露内容",
     "tapToView": "点按查看",
-    "sensitiveMine": "对 {{name}} 显示为模糊"
+    "sensitiveMine": "对 {{name}} 显示为模糊",
+    "delete": "删除",
+    "deleted": "消息已删除",
+    "deleteConfirm": "为你们双方删除？"
   },
   "safety": {
     "report": "举报",

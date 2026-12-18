@@ -106,7 +106,10 @@
     "toMatches": "Bekijk je matches",
     "sensitive": "Deze foto kan naakt bevatten",
     "tapToView": "Tik om te bekijken",
-    "sensitiveMine": "Wazig getoond aan {{name}}"
+    "sensitiveMine": "Wazig getoond aan {{name}}",
+    "delete": "Verwijderen",
+    "deleted": "Bericht verwijderd",
+    "deleteConfirm": "Voor jullie allebei verwijderen?"
   },
   "safety": {
     "report": "Melden",

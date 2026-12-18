@@ -6,7 +6,7 @@ import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { Fragment, useCallback, useEffect, useRef, useState } from "react";
 import { errorKey } from "@qup-dating/shared/i18n";
-import { dayLabel, presenceKey, timeAgo } from "@qup-dating/shared/realtime";
+import { dayLabel, erasedMessage as erased, presenceKey, timeAgo } from "@qup-dating/shared/realtime";
 import { useI18n } from "@/lib/i18n-client";
 import { useRealtime, useRealtimeContext } from "@/lib/realtime";
 import { api } from "@/lib/api";
@@ -101,6 +101,9 @@ export default function ChatPage() {
   useRealtime("message:reaction", ({ matchId, messageId, reactions }) => {
     if (matchId === id) setMessages((list) => list.map((m) => (m.id === messageId ? { ...m, reactions } : m)));
   });
+  useRealtime("message:deleted", ({ matchId, messageId }) => {
+    if (matchId === id) setMessages((list) => list.map((m) => (m.id === messageId ? erased(m) : m)));
+  });
   useRealtime("presence", ({ userId, online, lastActiveAt }) =>
     setPerson((p) => (p && p.id === userId ? { ...p, online, lastActiveAt } : p))
   );
@@ -171,6 +174,16 @@ export default function ChatPage() {
       const { reactions } = await api.react(id, m.id, emoji);
       setMessages((list) => list.map((x) => (x.id === m.id ? { ...x, reactions } : x)));
     } catch {}
+  };
+
+  // Deleted for both: shown at once, put back if the server says no
+  const remove = async (m) => {
+    setMessages((list) => list.map((x) => (x.id === m.id ? erased(x) : x)));
+    try {
+      await api.deleteMessage(id, m.id);
+    } catch {
+      setMessages((list) => list.map((x) => (x.id === m.id ? m : x)));
+    }
   };
 
   const block = async () => {
@@ -313,6 +326,7 @@ export default function ChatPage() {
                   m={m}
                   time={new Date(m.createdAt).toLocaleTimeString(locale, { hour: "2-digit", minute: "2-digit" })}
                   onReact={react}
+                  onDelete={remove}
                   onOpenPhoto={setPhoto}
                   otherName={person.name}
                   onReportPhoto={() => setReporting({ reason: "inappropriate", note: "Reported from a photo in the chat" })}

@@ -106,7 +106,10 @@
     "toMatches": "Se matchene dine",
     "sensitive": "Dette bildet kan inneholde nakenhet",
     "tapToView": "Trykk for å se",
-    "sensitiveMine": "Vises uskarpt for {{name}}"
+    "sensitiveMine": "Vises uskarpt for {{name}}",
+    "delete": "Slett",
+    "deleted": "Meldingen er slettet",
+    "deleteConfirm": "Slette for dere begge?"
   },
   "safety": {
     "report": "Rapporter",

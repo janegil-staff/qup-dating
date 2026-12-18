@@ -99,6 +99,7 @@ export function createApi({ baseUrl = "", getToken, timeoutMs = 20000 } = {}) {
     sendMessage: (matchId, text) => request("POST", `/matches/${matchId}/messages`, { text }),
     sendGif: (matchId, gif) => request("POST", `/matches/${matchId}/messages`, { gif }),
     react: (matchId, messageId, emoji) => request("POST", `/matches/${matchId}/messages/${messageId}/reaction`, { emoji }),
+    deleteMessage: (matchId, messageId) => request("DELETE", `/matches/${matchId}/messages/${messageId}`),
     chatPhotoSign: (matchId) => request("POST", `/matches/${matchId}/photo-sign`),
     gifs: (q = "", page = 1) => request("GET", `/gifs?q=${encodeURIComponent(q)}&page=${page}`),
     gifsEnabled: () => request("GET", "/gifs?probe=1").then((r) => r.enabled),

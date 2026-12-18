@@ -106,7 +106,10 @@
     "toMatches": "عرض تطابقاتك",
     "sensitive": "قد تحتوي هذه الصورة على عُري",
     "tapToView": "اضغط للعرض",
-    "sensitiveMine": "تظهر ضبابية لـ {{name}}"
+    "sensitiveMine": "تظهر ضبابية لـ {{name}}",
+    "delete": "حذف",
+    "deleted": "تم حذف الرسالة",
+    "deleteConfirm": "حذف لديكما كليكما؟"
   },
   "safety": {
     "report": "إبلاغ",

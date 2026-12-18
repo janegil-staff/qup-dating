@@ -106,7 +106,10 @@
     "toMatches": "Matchek megtekintése",
     "sensitive": "Ez a fotó meztelenséget tartalmazhat",
     "tapToView": "Koppints a megtekintéshez",
-    "sensitiveMine": "Elmosva látja: {{name}}"
+    "sensitiveMine": "Elmosva látja: {{name}}",
+    "delete": "Törlés",
+    "deleted": "Üzenet törölve",
+    "deleteConfirm": "Törlöd mindkettőtöknél?"
   },
   "safety": {
     "report": "Jelentés",

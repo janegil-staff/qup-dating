@@ -4,7 +4,7 @@ import { VerifiedBadge } from "../../components/VerifiedBadge";
 import { ActivityIndicator, FlatList, Pressable, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { router } from "expo-router";
-import { timeAgo } from "@qup-dating/shared/realtime";
+import { lastMessageText, timeAgo } from "@qup-dating/shared/realtime";
 import { useI18n } from "../../lib/i18n";
 import { useMatchList } from "../../lib/useMatchList";
 import { colors, fonts } from "../../lib/theme";
@@ -52,7 +52,7 @@ export default function Messages() {
               <View style={styles.rowTop}>
                 <Text numberOfLines={1} style={[styles.preview, m.unread > 0 && { color: c.ink, fontFamily: fonts.medium }]}>
                   {m.lastMessage.mine ? "✓ " : ""}
-                  {m.lastMessage.kind === "call" ? `📹 ${t("call.title")}` : m.lastMessage.kind === "photo" ? `📷 ${t("chat.photo")}` : m.lastMessage.kind === "gif" ? "GIF" : m.lastMessage.text || "❤️"}
+                  {lastMessageText(m.lastMessage, t)}
                 </Text>
                 {m.unread > 0 && (
                   <View style={styles.badge}>

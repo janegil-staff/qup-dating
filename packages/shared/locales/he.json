@@ -106,7 +106,10 @@
     "toMatches": "להתאמות שלך",
     "sensitive": "ייתכן שבתמונה הזו יש עירום",
     "tapToView": "הקשה לצפייה",
-    "sensitiveMine": "מוצגת מטושטשת ל{{name}}"
+    "sensitiveMine": "מוצגת מטושטשת ל{{name}}",
+    "delete": "מחיקה",
+    "deleted": "ההודעה נמחקה",
+    "deleteConfirm": "למחוק אצל שניכם?"
   },
   "safety": {
     "report": "דיווח",

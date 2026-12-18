@@ -106,7 +106,10 @@
     "toMatches": "Näytä matchit",
     "sensitive": "Tässä kuvassa voi olla alastomuutta",
     "tapToView": "Näytä napauttamalla",
-    "sensitiveMine": "Näytetään sumennettuna: {{name}}"
+    "sensitiveMine": "Näytetään sumennettuna: {{name}}",
+    "delete": "Poista",
+    "deleted": "Viesti poistettu",
+    "deleteConfirm": "Poistetaanko molemmilta?"
   },
   "safety": {
     "report": "Ilmoita",

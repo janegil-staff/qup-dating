@@ -62,6 +62,7 @@ export function buildExport({ user, likesSent = [], likesReceived = [], matches 
             at: iso(x.createdAt),
             ...(x.text ? { text: x.text } : {}),
             ...(x.media?.url ? { [x.kind === "gif" ? "gif" : "photo"]: x.media.url } : {}),
+            ...(x.deletedAt ? { deleted: true } : {}),
           })),
       };
     }),

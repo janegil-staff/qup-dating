@@ -106,7 +106,10 @@
     "toMatches": "Ver tus matches",
     "sensitive": "Esta foto puede contener desnudos",
     "tapToView": "Toca para ver",
-    "sensitiveMine": "Se muestra difuminada a {{name}}"
+    "sensitiveMine": "Se muestra difuminada a {{name}}",
+    "delete": "Eliminar",
+    "deleted": "Mensaje eliminado",
+    "deleteConfirm": "¿Eliminar para los dos?"
   },
   "safety": {
     "report": "Denunciar",

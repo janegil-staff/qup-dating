@@ -106,7 +106,10 @@
     "toMatches": "ดูแมตช์ของคุณ",
     "sensitive": "รูปนี้อาจมีภาพเปลือย",
     "tapToView": "แตะเพื่อดู",
-    "sensitiveMine": "แสดงแบบเบลอให้ {{name}}"
+    "sensitiveMine": "แสดงแบบเบลอให้ {{name}}",
+    "delete": "ลบ",
+    "deleted": "ข้อความถูกลบแล้ว",
+    "deleteConfirm": "ลบสำหรับทั้งสองคนไหม"
   },
   "safety": {
     "report": "รายงาน",

@@ -106,7 +106,10 @@
     "toMatches": "Se dina matchningar",
     "sensitive": "Den här bilden kan innehålla nakenhet",
     "tapToView": "Tryck för att visa",
-    "sensitiveMine": "Visas suddig för {{name}}"
+    "sensitiveMine": "Visas suddig för {{name}}",
+    "delete": "Radera",
+    "deleted": "Meddelandet har raderats",
+    "deleteConfirm": "Radera för er båda?"
   },
   "safety": {
     "report": "Rapportera",

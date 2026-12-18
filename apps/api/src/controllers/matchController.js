@@ -8,7 +8,7 @@ import { publicProfile } from "../lib/serialize.js";
 import { emitToUser, isOnline } from "../lib/realtime.js";
 import { markRead, pushTo, unreadFor } from "../lib/chat.js";
 import { preview } from "../lib/push.js";
-import { chatPhotoUrl, isKlipyUrl, ownsChatPhoto, reactionsFor, signChatUpload } from "../lib/chatMedia.js";
+import { canDelete, chatPhotoUrl, erased, isKlipyUrl, ownsChatPhoto, reactionsFor, signChatUpload } from "../lib/chatMedia.js";
 import { cloudinaryConfigured } from "../lib/seedPhotos.js";
 import { callsConfigured, callsUnlocked } from "../lib/calls.js";
 import { isSensitive } from "../lib/photoCheck.js";
@@ -23,7 +23,7 @@ async function findMyMatch(req, populate = false) {
 
 const otherUser = (match, myId) => match.users.find((u) => String(u._id ?? u) !== String(myId));
 
-const toMessage = (m, myId) => ({
+const toMessage = (m, myId) => (m.deletedAt ? deletedMessage(m, myId) : {
   id: String(m._id),
   kind: m.kind ?? "text",
   text: m.text ?? "",
@@ -31,6 +31,20 @@ const toMessage = (m, myId) => ({
   call: m.kind === "call" && m.call ? { status: m.call.status, seconds: m.call.seconds ?? 0 } : null,
   quote: m.kind === "reply" && m.quote ? { prompt: m.quote.prompt ?? null, answer: m.quote.answer ?? null, photo: m.quote.photo ?? null } : null,
   reactions: reactionsFor(m.reactions, myId),
+  mine: String(m.from) === String(myId),
+  createdAt: m.createdAt,
+});
+
+/** A deleted message: only that there was one, from whom and when ("Message deleted"). */
+const deletedMessage = (m, myId) => ({
+  id: String(m._id),
+  kind: m.kind ?? "text",
+  deleted: true,
+  text: "",
+  media: null,
+  call: null,
+  quote: null,
+  reactions: [],
   mine: String(m.from) === String(myId),
   createdAt: m.createdAt,
 });
@@ -50,7 +64,7 @@ export async function listMatches(req, res) {
       const other = otherUser(m, me);
       if (!other?.name) return null;
       const readAt = m.lastReadAt?.get(String(me)) ?? new Date(0);
-      const unread = m.lastMessage?.createdAt > readAt ? await Message.countDocuments({ match: m._id, from: { $ne: me }, createdAt: { $gt: readAt } }) : 0;
+      const unread = m.lastMessage?.createdAt > readAt ? await Message.countDocuments({ match: m._id, from: { $ne: me }, createdAt: { $gt: readAt }, deletedAt: null }) : 0;
       return {
         id: String(m._id),
         person: personWithPresence(other),
@@ -155,7 +169,7 @@ export async function chatPhotoSign(req, res) {
 export async function react(req, res) {
   const match = await findMyMatch(req);
   if (!mongoose.isValidObjectId(req.params.messageId)) throw new HttpError(404, "errors.generic");
-  const message = await Message.findOne({ _id: req.params.messageId, match: match._id });
+  const message = await Message.findOne({ _id: req.params.messageId, match: match._id, deletedAt: null });
   if (!message) throw new HttpError(404, "errors.generic");
 
   const me = String(req.user._id);
@@ -168,6 +182,35 @@ export async function react(req, res) {
     emitToUser(userId, "message:reaction", { matchId, messageId: String(message._id), reactions: reactionsFor(message.reactions, userId) });
   }
   res.json({ reactions: reactionsFor(message.reactions, me) });
+}
+
+// DELETE /api/matches/:id/messages/:messageId — the sender deletes it for both. The text, photo or GIF is erased at
+// once (an uploaded photo from Cloudinary too); both see "Message deleted" in its place.
+export async function deleteMessage(req, res) {
+  const match = await findMyMatch(req);
+  if (!mongoose.isValidObjectId(req.params.messageId)) throw new HttpError(404, "errors.generic");
+  const message = await Message.findOne({ _id: req.params.messageId, match: match._id });
+  if (!message) throw new HttpError(404, "errors.generic");
+  if (message.deletedAt) return res.status(204).end(); // tapped twice, or deleted on another device
+  if (!canDelete(message, req.user._id)) throw new HttpError(403, "errors.generic");
+
+  const photo = message.kind === "photo" ? message.media?.publicId : null;
+  message.set({ ...erased(), deletedAt: new Date() });
+  await message.save();
+  if (photo && ownsChatPhoto(match._id, req.user._id, photo) && cloudinaryConfigured()) {
+    cloudinary.uploader.destroy(photo, { invalidate: true }).catch(() => {});
+  }
+
+  // The chat list shows "Message deleted" when it was the last one
+  if (match.lastMessage?.createdAt && +match.lastMessage.createdAt === +message.createdAt && String(match.lastMessage.from) === String(message.from)) {
+    match.set({ "lastMessage.text": "", "lastMessage.kind": "deleted" });
+    await match.save();
+  }
+
+  const matchId = String(match._id);
+  for (const userId of match.users.map(String)) emitToUser(userId, "message:deleted", { matchId, messageId: String(message._id) });
+  emitToUser(String(otherUser(match, req.user._id)), "unread:changed", {}); // if they hadn't read it, it no longer counts
+  res.status(204).end();
 }
 
 // POST /api/matches/:id/unmatch — ends the match for both, without blocking. The chat disappears for both;

@@ -101,3 +101,15 @@ export function callLogText(call) {
   if (call?.status === "declined") return ["call.logDeclined", {}];
   return ["call.logMissed", {}];
 }
+
+/** A message as it shows once its sender deleted it ("Message deleted"): nothing of what was sent is kept. */
+export const erasedMessage = (m) => ({ ...m, deleted: true, text: "", media: null, quote: null, reactions: [] });
+
+/** What a chat list shows for the last message: the text, "📷 Photo", "GIF", a call, or "Message deleted". */
+export function lastMessageText(last, t) {
+  if (last.kind === "deleted") return t("chat.deleted");
+  if (last.kind === "call") return `📹 ${t("call.title")}`;
+  if (last.kind === "photo") return `📷 ${t("chat.photo")}`;
+  if (last.kind === "gif") return "GIF";
+  return last.text || "❤️";
+}

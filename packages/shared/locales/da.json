@@ -106,7 +106,10 @@
     "toMatches": "Se dine matches",
     "sensitive": "Dette billede kan indeholde nøgenhed",
     "tapToView": "Tryk for at se",
-    "sensitiveMine": "Vises sløret for {{name}}"
+    "sensitiveMine": "Vises sløret for {{name}}",
+    "delete": "Slet",
+    "deleted": "Beskeden er slettet",
+    "deleteConfirm": "Slet for jer begge?"
   },
   "safety": {
     "report": "Anmeld",

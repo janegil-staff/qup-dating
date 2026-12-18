@@ -1,6 +1,6 @@
 // apps/mobile/src/components/ChatMessage.jsx
 // One chat message: text bubble, photo or GIF, with reactions underneath.
-// Double-tap for ❤️, long-press for all reactions, tap a photo to see it full size.
+// Double-tap for ❤️, long-press for all reactions (and Delete on your own), tap a photo to see it full size.
 import { useRef, useState } from "react";
 import { Image, Pressable, StyleSheet, Text, View } from "react-native";
 import { LinearGradient } from "expo-linear-gradient";
@@ -15,15 +15,17 @@ import { Quote } from "./Quote";
 
 const MAX_MEDIA = 240;
 
-export function ChatMessage({ m, time, picking, onPick, onReact, onOpenPhoto, otherName = "", onReportPhoto }) {
+export function ChatMessage({ m, time, picking, onPick, onReact, onDelete, onOpenPhoto, otherName = "", onReportPhoto }) {
   if (m.kind === "call") return <CallLine m={m} time={time} />;
-  return <Bubble m={m} picking={picking} onPick={onPick} onReact={onReact} onOpenPhoto={onOpenPhoto} otherName={otherName} onReportPhoto={onReportPhoto} />;
+  if (m.deleted) return <DeletedLine m={m} />;
+  return <Bubble m={m} picking={picking} onPick={onPick} onReact={onReact} onDelete={onDelete} onOpenPhoto={onOpenPhoto} otherName={otherName} onReportPhoto={onReportPhoto} />;
 }
 
 // A photo the check thinks may contain nudity is blurred for the person it was sent to, until they choose to see it
 // (and they can report it right there). The sender is told it's shown blurred.
-function Bubble({ m, picking, onPick, onReact, onOpenPhoto, otherName, onReportPhoto }) {
+function Bubble({ m, picking, onPick, onReact, onDelete, onOpenPhoto, otherName, onReportPhoto }) {
   const [revealed, setRevealed] = useState(false);
+  const [confirming, setConfirming] = useState(false);
   const hidden = m.kind === "photo" && m.media?.sensitive && !m.mine && !revealed;
   const t = useT();
   const styles = useStyles(makeStyles);
@@ -47,7 +49,13 @@ function Bubble({ m, picking, onPick, onReact, onOpenPhoto, otherName, onReportP
   };
   const onLongPress = () => {
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});
+    setConfirming(false);
     onPick(picking ? null : m.id);
+  };
+  const remove = () => {
+    Haptics.notificationAsync(Haptics.NotificationFeedbackType.Warning).catch(() => {});
+    setConfirming(false);
+    onDelete(m);
   };
 
   const media = (m.kind === "photo" || m.kind === "gif") && m.media;
@@ -102,13 +110,32 @@ function Bubble({ m, picking, onPick, onReact, onOpenPhoto, otherName, onReportP
   return (
     <View style={{ alignItems: m.mine ? "flex-end" : "flex-start", maxWidth: "80%" }}>
       {quote}
-      {picking && (
+      {picking && confirming && (
+        <View style={[styles.picker, styles.confirm]} accessibilityRole="alert">
+          <Text style={styles.confirmText}>{t("chat.deleteConfirm")}</Text>
+          <Pressable onPress={() => setConfirming(false)} style={styles.confirmCancel} accessibilityRole="button">
+            <Text style={styles.confirmCancelText}>{t("account.cancel")}</Text>
+          </Pressable>
+          <Pressable onPress={remove} style={styles.confirmDelete} accessibilityRole="button">
+            <Text style={styles.confirmDeleteText}>{t("chat.delete")}</Text>
+          </Pressable>
+        </View>
+      )}
+      {picking && !confirming && (
         <View style={styles.picker} accessibilityRole="menu">
           {REACTIONS.map((emoji) => (
             <Pressable key={emoji} onPress={() => react(emoji)} style={[styles.pickerItem, mineReaction === emoji && styles.pickerOn]} accessibilityRole="menuitem" accessibilityLabel={emoji}>
               <Text style={styles.pickerEmoji}>{emoji}</Text>
             </Pressable>
           ))}
+          {m.mine && onDelete && (
+            <>
+              <View style={styles.pickerDivider} />
+              <Pressable onPress={() => setConfirming(true)} style={styles.pickerItem} accessibilityRole="menuitem" accessibilityLabel={t("chat.delete")}>
+                <Ionicons name="trash-outline" size={21} color={colors.rose} />
+              </Pressable>
+            </>
+          )}
         </View>
       )}
       {content && (
@@ -151,7 +178,31 @@ const makeStyles = (c) => ({
   pickerItem: { width: 38, height: 38, borderRadius: 19, alignItems: "center", justifyContent: "center" },
   pickerOn: { backgroundColor: c.tint },
   pickerEmoji: { fontSize: 22 },
+  pickerDivider: { width: StyleSheet.hairlineWidth, backgroundColor: c.line, marginVertical: 6, marginHorizontal: 2 },
+  confirm: { alignItems: "center", gap: 6, paddingStart: 14 },
+  confirmText: { fontFamily: fonts.medium, fontSize: 14, color: c.ink, flexShrink: 1 },
+  confirmCancel: { borderRadius: 999, paddingHorizontal: 10, paddingVertical: 8 },
+  confirmCancelText: { fontFamily: fonts.medium, fontSize: 14, color: c.muted },
+  confirmDelete: { backgroundColor: colors.danger, borderRadius: 999, paddingHorizontal: 14, paddingVertical: 8 },
+  confirmDeleteText: { fontFamily: fonts.semibold, fontSize: 14, color: colors.white },
+  deleted: { flexDirection: "row", alignItems: "center", gap: 6, borderRadius: 22, borderWidth: 1, borderColor: c.line, paddingHorizontal: 14, paddingVertical: 9 },
+  deletedText: { fontFamily: fonts.regular, fontStyle: "italic", fontSize: 14, color: c.muted },
 });
+
+/** Where a deleted message was: "Message deleted", on the sender's side. */
+function DeletedLine({ m }) {
+  const t = useT();
+  const c = useColors();
+  const styles = useStyles(makeStyles);
+  return (
+    <View style={{ alignItems: m.mine ? "flex-end" : "flex-start", maxWidth: "80%" }}>
+      <View style={[styles.deleted, m.mine ? { borderBottomEndRadius: 6 } : { borderBottomStartRadius: 6 }]}>
+        <Ionicons name="ban-outline" size={15} color={c.muted} />
+        <Text style={styles.deletedText}>{t("chat.deleted")}</Text>
+      </View>
+    </View>
+  );
+}
 
 /** A video call in the chat: "Video call · 3:25", or missed / declined. Missed calls to you are in rose. */
 function CallLine({ m, time }) {

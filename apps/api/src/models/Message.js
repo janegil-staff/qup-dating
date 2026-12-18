@@ -11,6 +11,7 @@ const messageSchema = new mongoose.Schema(
     media: { url: String, width: Number, height: Number, publicId: String, sensitive: Boolean }, // photo or GIF; sensitive: shown blurred
     call: { status: { type: String, enum: ["answered", "missed", "declined"] }, seconds: Number }, // how a video call went
     reactions: { type: [{ _id: false, user: { type: mongoose.Schema.Types.ObjectId, ref: "User" }, emoji: String }], default: [] }, // one per person
+    deletedAt: Date, // deleted by the sender: the text, photo or GIF is erased, both see "Message deleted"
   },
   { timestamps: true }
 );

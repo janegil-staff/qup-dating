@@ -106,7 +106,10 @@
     "toMatches": "Zobraziť matche",
     "sensitive": "Táto fotka môže obsahovať nahotu",
     "tapToView": "Ťuknutím zobrazíte",
-    "sensitiveMine": "Zobrazené rozmazane pre {{name}}"
+    "sensitiveMine": "Zobrazené rozmazane pre {{name}}",
+    "delete": "Vymazať",
+    "deleted": "Správa bola vymazaná",
+    "deleteConfirm": "Vymazať pre vás oboch?"
   },
   "safety": {
     "report": "Nahlásiť",

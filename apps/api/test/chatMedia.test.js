@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { v2 as cloudinary } from "cloudinary";
 import { messageSchema, reactionSchema, REACTIONS } from "@qup-dating/shared/schemas";
 import { createApp } from "../src/app.js";
-import { chatFolder, isKlipyUrl, klipyCustomerId, klipySearch, ownsChatPhoto, parseKlipy, reactionsFor, signChatUpload } from "../src/lib/chatMedia.js";
+import { canDelete, chatFolder, erased, isKlipyUrl, klipyCustomerId, klipySearch, ownsChatPhoto, parseKlipy, reactionsFor, signChatUpload } from "../src/lib/chatMedia.js";
 
 const MATCH = "m".repeat(24);
 const ME = "a".repeat(24);
@@ -115,4 +115,25 @@ test("KLIPY gets a stable code per person that doesn't reveal the account", () =
   assert.equal(a.includes("64b7f0c2"), false, "the account ID isn't in it");
   assert.notEqual(a, klipyCustomerId("64b7f0c2a1b2c3d4e5f60719", "secret-1"), "another person, another code");
   assert.notEqual(a, klipyCustomerId("64b7f0c2a1b2c3d4e5f60718", "secret-2"), "can't be worked out without the secret");
+});
+
+test("only the sender can delete a message, once, and never a video call's line", () => {
+  const msg = { from: "ann", kind: "text" };
+  assert.equal(canDelete(msg, "ann"), true);
+  assert.equal(canDelete(msg, "bo"), false);
+  assert.equal(canDelete({ ...msg, kind: "photo" }, "ann"), true);
+  assert.equal(canDelete({ ...msg, kind: "call" }, "ann"), false);
+  assert.equal(canDelete({ ...msg, deletedAt: new Date() }, "ann"), false);
+  assert.equal(canDelete(null, "ann"), false);
+});
+
+test("a deleted message keeps nothing of what was sent", () => {
+  const e = erased();
+  assert.deepEqual(e, { text: "", media: undefined, quote: undefined, reactions: [] });
+  assert.notEqual(erased().reactions, e.reactions); // a fresh array each time
+});
+
+test("deleting a message needs a session", async () => {
+  const res = await fetch(`${base}/matches/abc/messages/def`, { method: "DELETE" });
+  assert.equal(res.status, 401);
 });
