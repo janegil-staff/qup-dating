@@ -113,7 +113,12 @@
     "block": "Estä",
     "unmatch": "Poista match",
     "unmatchTitle": "Poistetaanko match käyttäjän {{name}} kanssa?",
-    "unmatchText": "Keskustelu katoaa teiltä molemmilta, ettekä näe toisianne enää."
+    "unmatchText": "Keskustelu katoaa teiltä molemmilta, ettekä näe toisianne enää.",
+    "scamTitle": "Pysy turvassa",
+    "scamMoney": "Älä koskaan lähetä rahaa, lahjakortteja tai kryptoa kenellekään, jota et ole tavannut, olipa tarina mikä tahansa.",
+    "scamOffApp": "Huijarit pyytävät usein siirtymään toiseen sovellukseen näin aikaisin. Ota rauhallisesti.",
+    "scamContact": "Ole varovainen linkkien ja puhelinnumeroiden kanssa, jotka tulevat joltakulta, jota et ole tavannut.",
+    "shareTip": "Vinkki: jatkakaa keskustelua täällä, kunnes olette tavanneet. Se on turvallisempaa, ja voit ilmoittaa tai estää, jos jokin tuntuu väärältä."
   },
   "settings": {
     "language": "Kieli",

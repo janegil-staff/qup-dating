@@ -113,7 +113,12 @@
     "block": "Zablokovať",
     "unmatch": "Zrušiť zhodu",
     "unmatchTitle": "Zrušiť zhodu s {{name}}?",
-    "unmatchText": "Chat zmizne vám obom a už sa neuvidíte."
+    "unmatchText": "Chat zmizne vám obom a už sa neuvidíte.",
+    "scamTitle": "Buďte v bezpečí",
+    "scamMoney": "Nikdy neposielajte peniaze, darčekové karty ani kryptomeny niekomu, koho ste nestretli, nech je príbeh akýkoľvek.",
+    "scamOffApp": "Prechod do inej aplikácie takto skoro často chcú podvodníci. Neponáhľajte sa.",
+    "scamContact": "Buďte opatrní s odkazmi a telefónnymi číslami od niekoho, koho ste nestretli.",
+    "shareTip": "Tip: píšte si tu, kým sa nestretnete. Je to bezpečnejšie a môžete nahlásiť alebo zablokovať, ak vám niečo nesedí."
   },
   "settings": {
     "language": "Jazyk",

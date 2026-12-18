@@ -113,7 +113,12 @@
     "block": "Blockieren",
     "unmatch": "Match auflösen",
     "unmatchTitle": "Match mit {{name}} auflösen?",
-    "unmatchText": "Der Chat verschwindet für euch beide, und ihr seht euch nicht wieder."
+    "unmatchText": "Der Chat verschwindet für euch beide, und ihr seht euch nicht wieder.",
+    "scamTitle": "Bleib sicher",
+    "scamMoney": "Schick nie Geld, Gutscheine oder Krypto an jemanden, den du nicht getroffen hast, egal welche Geschichte erzählt wird.",
+    "scamOffApp": "So früh in eine andere App zu wechseln, verlangen Betrüger oft. Lass dir Zeit.",
+    "scamContact": "Sei vorsichtig mit Links und Telefonnummern von jemandem, den du nicht getroffen hast.",
+    "shareTip": "Tipp: Schreibt hier weiter, bis ihr euch getroffen habt. Das ist sicherer, und du kannst melden oder blockieren, wenn sich etwas falsch anfühlt."
   },
   "settings": {
     "language": "Sprache",

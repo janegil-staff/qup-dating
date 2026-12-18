@@ -113,7 +113,12 @@
     "block": "Bloquear",
     "unmatch": "Desfazer match",
     "unmatchTitle": "Desfazer o match com {{name}}?",
-    "unmatchText": "A conversa some para vocês dois, e vocês não se verão mais."
+    "unmatchText": "A conversa some para vocês dois, e vocês não se verão mais.",
+    "scamTitle": "Fique seguro",
+    "scamMoney": "Nunca envie dinheiro, cartões-presente ou cripto para alguém que você não conheceu pessoalmente, seja qual for a história.",
+    "scamOffApp": "Mudar para outro app tão cedo é algo que golpistas costumam pedir. Vá com calma.",
+    "scamContact": "Cuidado com links e números de telefone de alguém que você não conheceu.",
+    "shareTip": "Dica: continuem conversando aqui até se conhecerem. É mais seguro, e você pode denunciar ou bloquear se algo parecer errado."
   },
   "settings": {
     "language": "Idioma",

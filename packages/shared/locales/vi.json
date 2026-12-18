@@ -113,7 +113,12 @@
     "block": "Chặn",
     "unmatch": "Hủy ghép đôi",
     "unmatchTitle": "Hủy ghép đôi với {{name}}?",
-    "unmatchText": "Cuộc trò chuyện sẽ biến mất với cả hai, và hai bạn sẽ không thấy nhau nữa."
+    "unmatchText": "Cuộc trò chuyện sẽ biến mất với cả hai, và hai bạn sẽ không thấy nhau nữa.",
+    "scamTitle": "Giữ an toàn",
+    "scamMoney": "Đừng bao giờ gửi tiền, thẻ quà tặng hay tiền điện tử cho người bạn chưa gặp, dù câu chuyện là gì.",
+    "scamOffApp": "Chuyển sang ứng dụng khác sớm như vậy là điều kẻ lừa đảo hay đề nghị. Đừng vội.",
+    "scamContact": "Cẩn thận với đường link và số điện thoại từ người bạn chưa gặp.",
+    "shareTip": "Mẹo: hãy trò chuyện ở đây cho đến khi gặp nhau. An toàn hơn, và bạn có thể báo cáo hoặc chặn nếu thấy có gì không ổn."
   },
   "settings": {
     "language": "Ngôn ngữ",

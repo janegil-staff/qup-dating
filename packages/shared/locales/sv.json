@@ -113,7 +113,12 @@
     "block": "Blockera",
     "unmatch": "Ta bort matchning",
     "unmatchTitle": "Ta bort matchningen med {{name}}?",
-    "unmatchText": "Chatten försvinner för er båda, och ni ser inte varandra igen."
+    "unmatchText": "Chatten försvinner för er båda, och ni ser inte varandra igen.",
+    "scamTitle": "Var trygg",
+    "scamMoney": "Skicka aldrig pengar, presentkort eller krypto till någon du inte har träffat, oavsett historia.",
+    "scamOffApp": "Att byta till en annan app så tidigt är något bedragare ofta ber om. Ta det lugnt.",
+    "scamContact": "Var försiktig med länkar och telefonnummer från någon du inte har träffat.",
+    "shareTip": "Tips: fortsätt chatta här tills ni har träffats. Det är tryggare, och du kan anmäla eller blockera om något känns fel."
   },
   "settings": {
     "language": "Språk",

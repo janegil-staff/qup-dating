@@ -113,7 +113,12 @@
     "block": "Bloquer",
     "unmatch": "Annuler le match",
     "unmatchTitle": "Annuler le match avec {{name}} ?",
-    "unmatchText": "La discussion disparaît pour vous deux, et vous ne vous reverrez plus."
+    "unmatchText": "La discussion disparaît pour vous deux, et vous ne vous reverrez plus.",
+    "scamTitle": "Restez prudent",
+    "scamMoney": "N'envoyez jamais d'argent, de cartes cadeaux ou de crypto à quelqu'un que vous n'avez pas rencontré, quelle que soit l'histoire.",
+    "scamOffApp": "Passer sur une autre appli si tôt, c'est souvent ce que demandent les arnaqueurs. Prenez votre temps.",
+    "scamContact": "Méfiez-vous des liens et numéros de téléphone d'une personne que vous n'avez pas rencontrée.",
+    "shareTip": "Astuce : continuez à discuter ici jusqu'à votre rencontre. C'est plus sûr, et vous pouvez signaler ou bloquer si quelque chose cloche."
   },
   "settings": {
     "language": "Langue",

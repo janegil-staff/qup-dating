@@ -116,7 +116,7 @@ const call = (method, path, as, body) =>
   });
 
 test("every admin route needs a session", async () => {
-  for (const [method, path] of [["GET", "/admin/summary"], ["GET", "/admin/reports"], ["GET", `/admin/reports/${REPORT}`], ["POST", `/admin/reports/${REPORT}/resolve`], ["POST", `/admin/users/${MEMBER}/unban`]]) {
+  for (const [method, path] of [["GET", "/admin/summary"], ["GET", "/admin/reports"], ["GET", `/admin/reports/${REPORT}`], ["POST", `/admin/reports/${REPORT}/resolve`], ["POST", `/admin/users/${MEMBER}/unban`], ["GET", "/admin/photos"], ["POST", "/admin/photos"], ["GET", "/admin/test-error"]]) {
     const res = await call(method, path);
     assert.equal(res.status, 401, path);
   }
@@ -127,6 +127,8 @@ test("signed-in people who aren't admins get 403", async () => {
   const res = await call("GET", "/admin/reports", MEMBER);
   assert.equal(res.status, 403);
   assert.deepEqual(await res.json(), { error: "errors.generic" });
+  signedInAs();
+  assert.equal((await call("GET", "/admin/test-error", MEMBER)).status, 403, "only admins can make the test error");
 });
 
 test("a banned account is shut out of everything, with its own message", async () => {

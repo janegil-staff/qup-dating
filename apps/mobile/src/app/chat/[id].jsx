@@ -20,6 +20,8 @@ import { ChatMessage } from "../../components/ChatMessage";
 import { VerifiedBadge } from "../../components/VerifiedBadge";
 import { useCall } from "../../components/call/CallProvider";
 import { ReportSheet } from "../../components/safety/ReportSheet";
+import { ScamWarning } from "../../components/safety/ScamWarning";
+import { scamWarnings, shareTip } from "@qup-dating/shared/safety";
 import { GifPicker } from "../../components/GifPicker";
 
 const TYPING_IDLE_MS = 3000;
@@ -240,6 +242,8 @@ export default function Chat() {
   };
 
   const lastMine = [...messages].reverse().find((m) => m.mine);
+  const warnings = scamWarnings(messages); // early-scam signals in their messages (money, other apps, links)
+  const tip = shareTip(text, messages);
   const seen = lastMine && otherReadAt && new Date(otherReadAt) >= new Date(lastMine.createdAt);
   const status = otherTyping ? t("chat.typing") : presenceKey(person) ? t(presenceKey(person)) : "";
 
@@ -265,6 +269,9 @@ export default function Chat() {
           />
           {m.kind !== "call" && (!grouped || index === messages.length - 1) ? <Text style={styles.time}>{clock(m.createdAt, locale)}</Text> : null}
         </Wrap>
+        {warnings.has(m.id) && (
+          <ScamWarning kind={warnings.get(m.id)} onReport={() => setReporting({ reason: "fake", note: `Reported from a scam warning (${warnings.get(m.id)})` })} />
+        )}
         {m === lastMine && seen && (
           <View style={styles.seen}>
             {person && <Avatar person={person} size={16} />}
@@ -375,6 +382,7 @@ export default function Chat() {
           }
         />
         {!!error && <Text style={styles.error}>{error}</Text>}
+        {tip && <Text style={styles.tip}>{t("safety.shareTip")}</Text>}
         <View style={styles.composer}>
           <Pressable onPress={sendPhoto} disabled={uploading} hitSlop={6} accessibilityLabel={t("chat.addPhoto")} style={styles.tool}>
             {uploading ? <ActivityIndicator color={colors.rose} /> : <Ionicons name="image-outline" size={26} color={colors.rose} />}
@@ -419,6 +427,7 @@ const makeStyles = (c) => ({
   status: { fontFamily: fonts.regular, fontSize: 12, color: c.muted },
   menu: { position: "absolute", top: 100, end: 16, zIndex: 10, backgroundColor: c.surface, borderRadius: 14, paddingVertical: 4, minWidth: 190, borderWidth: 1, borderColor: c.line, elevation: 6, shadowColor: "#000", shadowOpacity: 0.15, shadowRadius: 12 },
   menuItem: { flexDirection: "row", gap: 10, alignItems: "center", paddingHorizontal: 16, paddingVertical: 12 },
+  tip: { paddingHorizontal: 16, paddingVertical: 10, backgroundColor: c.tint, borderTopWidth: 1, borderColor: c.line, fontFamily: fonts.regular, fontSize: 14, lineHeight: 20, color: c.inkSoft },
   callHint: { flexDirection: "row", alignItems: "center", gap: 8, paddingHorizontal: 16, paddingVertical: 10, backgroundColor: c.tint, borderBottomWidth: 1, borderColor: c.line },
   callHintText: { flex: 1, fontFamily: fonts.regular, fontSize: 14, color: c.ink },
   menuLine: { height: 1, backgroundColor: c.line, marginHorizontal: 12 },

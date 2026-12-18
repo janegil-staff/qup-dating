@@ -113,7 +113,12 @@
     "block": "Letiltás",
     "unmatch": "Pár megszüntetése",
     "unmatchTitle": "Megszünteted a párt vele: {{name}}?",
-    "unmatchText": "A csevegés mindkettőtöknél eltűnik, és többé nem látjátok egymást."
+    "unmatchText": "A csevegés mindkettőtöknél eltűnik, és többé nem látjátok egymást.",
+    "scamTitle": "Vigyázz magadra",
+    "scamMoney": "Soha ne küldj pénzt, ajándékkártyát vagy kriptót olyannak, akivel nem találkoztál, bármi is a történet.",
+    "scamOffApp": "Ilyen korán másik appra váltani: ezt gyakran kérik a csalók. Ne siess.",
+    "scamContact": "Légy óvatos a linkekkel és telefonszámokkal olyantól, akivel nem találkoztál.",
+    "shareTip": "Tipp: írjatok itt, amíg nem találkoztatok. Ez biztonságosabb, és jelenthetsz vagy letilthatsz, ha valami nem stimmel."
   },
   "settings": {
     "language": "Nyelv",

@@ -113,7 +113,12 @@
     "block": "Blokkeren",
     "unmatch": "Match opheffen",
     "unmatchTitle": "Match met {{name}} opheffen?",
-    "unmatchText": "De chat verdwijnt voor jullie allebei, en jullie zien elkaar niet meer."
+    "unmatchText": "De chat verdwijnt voor jullie allebei, en jullie zien elkaar niet meer.",
+    "scamTitle": "Blijf veilig",
+    "scamMoney": "Stuur nooit geld, cadeaukaarten of crypto naar iemand die je niet hebt ontmoet, wat het verhaal ook is.",
+    "scamOffApp": "Zo vroeg naar een andere app gaan, is iets waar oplichters vaak om vragen. Neem de tijd.",
+    "scamContact": "Wees voorzichtig met links en telefoonnummers van iemand die je niet hebt ontmoet.",
+    "shareTip": "Tip: blijf hier chatten tot jullie elkaar hebben ontmoet. Dat is veiliger, en je kunt melden of blokkeren als iets niet goed voelt."
   },
   "settings": {
     "language": "Taal",

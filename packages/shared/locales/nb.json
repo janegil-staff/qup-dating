@@ -113,7 +113,12 @@
     "block": "Blokker",
     "unmatch": "Fjern match",
     "unmatchTitle": "Fjerne matchen med {{name}}?",
-    "unmatchText": "Samtalen forsvinner for dere begge, og dere ser ikke hverandre igjen."
+    "unmatchText": "Samtalen forsvinner for dere begge, og dere ser ikke hverandre igjen.",
+    "scamTitle": "Vær trygg",
+    "scamMoney": "Send aldri penger, gavekort eller krypto til noen du ikke har møtt, uansett hva historien er.",
+    "scamOffApp": "Å bytte til en annen app så tidlig er noe svindlere ofte ber om. Ta deg tid.",
+    "scamContact": "Vær forsiktig med lenker og telefonnumre fra noen du ikke har møtt.",
+    "shareTip": "Tips: fortsett å skrive her til dere har møttes. Det er tryggere, og du kan rapportere eller blokkere hvis noe føles feil."
   },
   "settings": {
     "language": "Språk",

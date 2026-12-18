@@ -113,7 +113,12 @@
     "block": "Engelle",
     "unmatch": "Eşleşmeyi kaldır",
     "unmatchTitle": "{{name}} ile eşleşme kaldırılsın mı?",
-    "unmatchText": "Sohbet ikiniz için de kaybolur ve birbirinizi bir daha görmezsiniz."
+    "unmatchText": "Sohbet ikiniz için de kaybolur ve birbirinizi bir daha görmezsiniz.",
+    "scamTitle": "Güvende kal",
+    "scamMoney": "Hikâye ne olursa olsun, tanışmadığın birine asla para, hediye kartı veya kripto gönderme.",
+    "scamOffApp": "Bu kadar erken başka bir uygulamaya geçmek dolandırıcıların sık istediği bir şeydir. Acele etme.",
+    "scamContact": "Tanışmadığın birinden gelen bağlantılara ve telefon numaralarına dikkat et.",
+    "shareTip": "İpucu: tanışana kadar burada yazışın. Daha güvenli ve bir şey ters giderse şikâyet edebilir ya da engelleyebilirsin."
   },
   "settings": {
     "language": "Dil",

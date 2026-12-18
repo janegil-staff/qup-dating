@@ -233,3 +233,8 @@ export async function decidePhoto(req, res) {
   emitToUser(String(user._id), "profile:changed", {});
   res.json({ remaining: await countHeldPhotos() });
 }
+
+// GET /api/admin/test-error — throws on purpose, so you can see that error reports reach Sentry (admins only)
+export function testError() {
+  throw new Error("Test error from the admin area (to check that Sentry works)");
+}

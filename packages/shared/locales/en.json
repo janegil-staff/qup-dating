@@ -113,7 +113,12 @@
     "block": "Block",
     "unmatch": "Unmatch",
     "unmatchTitle": "Unmatch {{name}}?",
-    "unmatchText": "The chat disappears for both of you, and you won't see each other again."
+    "unmatchText": "The chat disappears for both of you, and you won't see each other again.",
+    "scamTitle": "Stay safe",
+    "scamMoney": "Never send money, gift cards or crypto to someone you haven't met, whatever the story.",
+    "scamOffApp": "Moving to another app this early is something scammers often ask for. Take your time.",
+    "scamContact": "Be careful with links and phone numbers from someone you haven't met.",
+    "shareTip": "Tip: keep chatting here until you've met. It's safer, and you can report or block if something feels wrong."
   },
   "settings": {
     "language": "Language",

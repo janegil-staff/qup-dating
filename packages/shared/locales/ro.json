@@ -113,7 +113,12 @@
     "block": "Blochează",
     "unmatch": "Anulează potrivirea",
     "unmatchTitle": "Anulezi potrivirea cu {{name}}?",
-    "unmatchText": "Conversația dispare pentru amândoi și nu vă veți mai vedea."
+    "unmatchText": "Conversația dispare pentru amândoi și nu vă veți mai vedea.",
+    "scamTitle": "Ai grijă de tine",
+    "scamMoney": "Nu trimite niciodată bani, carduri cadou sau cripto cuiva pe care nu l-ai întâlnit, oricare ar fi povestea.",
+    "scamOffApp": "Mutarea pe altă aplicație atât de devreme e ceva ce cer adesea escrocii. Nu te grăbi.",
+    "scamContact": "Ai grijă la linkuri și numere de telefon de la cineva pe care nu l-ai întâlnit.",
+    "shareTip": "Sfat: continuați să vorbiți aici până vă întâlniți. E mai sigur și poți raporta sau bloca dacă ceva nu e în regulă."
   },
   "settings": {
     "language": "Limbă",

@@ -113,7 +113,12 @@
     "block": "Bloker",
     "unmatch": "Fjern match",
     "unmatchTitle": "Fjern matchet med {{name}}?",
-    "unmatchText": "Chatten forsvinder for jer begge, og I ser ikke hinanden igen."
+    "unmatchText": "Chatten forsvinder for jer begge, og I ser ikke hinanden igen.",
+    "scamTitle": "Pas på dig selv",
+    "scamMoney": "Send aldrig penge, gavekort eller krypto til nogen, du ikke har mødt, uanset historien.",
+    "scamOffApp": "At skifte til en anden app så tidligt er noget, svindlere ofte beder om. Tag dig god tid.",
+    "scamContact": "Vær forsigtig med links og telefonnumre fra nogen, du ikke har mødt.",
+    "shareTip": "Tip: bliv ved med at skrive her, til I har mødt hinanden. Det er mere sikkert, og du kan anmelde eller blokere, hvis noget føles forkert."
   },
   "settings": {
     "language": "Sprog",

@@ -113,7 +113,12 @@
     "block": "Bloquear",
     "unmatch": "Deshacer match",
     "unmatchTitle": "¿Deshacer el match con {{name}}?",
-    "unmatchText": "El chat desaparece para los dos y no volveréis a veros."
+    "unmatchText": "El chat desaparece para los dos y no volveréis a veros.",
+    "scamTitle": "Cuídate",
+    "scamMoney": "Nunca envíes dinero, tarjetas regalo ni cripto a alguien que no conoces en persona, sea cual sea la historia.",
+    "scamOffApp": "Pasar a otra app tan pronto es algo que suelen pedir los estafadores. Tómate tu tiempo.",
+    "scamContact": "Ten cuidado con enlaces y números de teléfono de alguien a quien no conoces en persona.",
+    "shareTip": "Consejo: seguid hablando aquí hasta que os conozcáis. Es más seguro, y puedes denunciar o bloquear si algo no te cuadra."
   },
   "settings": {
     "language": "Idioma",

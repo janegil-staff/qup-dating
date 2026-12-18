@@ -210,6 +210,8 @@ For App Review and Google Play:
 
 ## Before the public launch
 
+- [ ] The whole test round in `LAUNCH-TESTING.md` is ticked off, on two phones and the website, against production
+
 - [ ] Production secrets are new (not the development ones) and none has been in a screenshot or a commit
 - [ ] No seed profiles in the production database (the API's start log warns if there are)
 - [ ] `https://api.dating.qupda.com/api/health` answers, and the website signs up, chats and calls against it

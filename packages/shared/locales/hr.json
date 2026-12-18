@@ -113,7 +113,12 @@
     "block": "Blokiraj",
     "unmatch": "Poništi podudaranje",
     "unmatchTitle": "Poništiti podudaranje s {{name}}?",
-    "unmatchText": "Razgovor nestaje za oboje i više se nećete vidjeti."
+    "unmatchText": "Razgovor nestaje za oboje i više se nećete vidjeti.",
+    "scamTitle": "Čuvaj se",
+    "scamMoney": "Nikad ne šalji novac, poklon-kartice ili kripto nekome koga nisi upoznao/la, kakva god bila priča.",
+    "scamOffApp": "Prelazak na drugu aplikaciju ovako rano nešto je što prevaranti često traže. Ne žuri.",
+    "scamContact": "Budi oprezan/na s poveznicama i brojevima telefona od nekoga koga nisi upoznao/la.",
+    "shareTip": "Savjet: dopisujte se ovdje dok se ne upoznate. Sigurnije je, a možeš prijaviti ili blokirati ako ti nešto ne štima."
   },
   "settings": {
     "language": "Jezik",

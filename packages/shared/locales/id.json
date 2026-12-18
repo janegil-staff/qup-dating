@@ -113,7 +113,12 @@
     "block": "Blokir",
     "unmatch": "Batalkan match",
     "unmatchTitle": "Batalkan match dengan {{name}}?",
-    "unmatchText": "Obrolan akan hilang untuk kalian berdua, dan kalian tidak akan saling melihat lagi."
+    "unmatchText": "Obrolan akan hilang untuk kalian berdua, dan kalian tidak akan saling melihat lagi.",
+    "scamTitle": "Tetap aman",
+    "scamMoney": "Jangan pernah mengirim uang, kartu hadiah, atau kripto ke orang yang belum kamu temui, apa pun ceritanya.",
+    "scamOffApp": "Pindah ke aplikasi lain secepat ini sering diminta oleh penipu. Santai saja.",
+    "scamContact": "Hati-hati dengan tautan dan nomor telepon dari orang yang belum kamu temui.",
+    "shareTip": "Tips: tetap ngobrol di sini sampai kalian bertemu. Lebih aman, dan kamu bisa melapor atau memblokir kalau ada yang terasa janggal."
   },
   "settings": {
     "language": "Bahasa",

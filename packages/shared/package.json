@@ -14,7 +14,8 @@
     "./locales/*": "./locales/*",
     "./profile-options": "./src/profileOptions.js",
     "./dates": "./src/dates.js",
-    "./error-reports": "./src/errorReports.js"
+    "./error-reports": "./src/errorReports.js",
+    "./safety": "./src/safety.js"
   },
   "scripts": {
     "test": "node --test"

@@ -113,7 +113,12 @@
     "block": "Zablokuj",
     "unmatch": "Cofnij dopasowanie",
     "unmatchTitle": "Cofnąć dopasowanie z {{name}}?",
-    "unmatchText": "Czat zniknie dla was obojga i nie zobaczycie się więcej."
+    "unmatchText": "Czat zniknie dla was obojga i nie zobaczycie się więcej.",
+    "scamTitle": "Uważaj na siebie",
+    "scamMoney": "Nigdy nie wysyłaj pieniędzy, kart podarunkowych ani kryptowalut komuś, kogo nie spotkałeś, bez względu na historię.",
+    "scamOffApp": "Tak szybkie przejście do innej aplikacji to coś, o co często proszą oszuści. Nie spiesz się.",
+    "scamContact": "Uważaj na linki i numery telefonów od kogoś, kogo nie spotkałeś.",
+    "shareTip": "Wskazówka: piszcie tutaj, dopóki się nie spotkacie. To bezpieczniejsze, a w razie czego możesz zgłosić lub zablokować."
   },
   "settings": {
     "language": "Język",

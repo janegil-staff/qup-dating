@@ -113,7 +113,12 @@
     "block": "Blokuoti",
     "unmatch": "Atšaukti porą",
     "unmatchTitle": "Atšaukti porą su {{name}}?",
-    "unmatchText": "Pokalbis dings jums abiem, ir daugiau vienas kito nematysite."
+    "unmatchText": "Pokalbis dings jums abiem, ir daugiau vienas kito nematysite.",
+    "scamTitle": "Būk saugus",
+    "scamMoney": "Niekada nesiųsk pinigų, dovanų kortelių ar kriptovaliutos žmogui, kurio nesi sutikęs, kad ir kokia būtų istorija.",
+    "scamOffApp": "Taip anksti persikelti į kitą programėlę dažnai prašo sukčiai. Neskubėk.",
+    "scamContact": "Būk atsargus su nuorodomis ir telefono numeriais iš žmogaus, kurio nesi sutikęs.",
+    "shareTip": "Patarimas: susirašinėkite čia, kol susitiksite. Taip saugiau, o jei kas atrodo ne taip, gali pranešti ar užblokuoti."
   },
   "settings": {
     "language": "Kalba",

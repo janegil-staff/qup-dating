@@ -113,7 +113,12 @@
     "block": "Bloķēt",
     "unmatch": "Atcelt pāri",
     "unmatchTitle": "Atcelt pāri ar {{name}}?",
-    "unmatchText": "Saruna pazudīs jums abiem, un jūs vairs neredzēsiet viens otru."
+    "unmatchText": "Saruna pazudīs jums abiem, un jūs vairs neredzēsiet viens otru.",
+    "scamTitle": "Esi drošībā",
+    "scamMoney": "Nekad nesūti naudu, dāvanu kartes vai kriptovalūtu kādam, ko neesi saticis, lai kāds būtu stāsts.",
+    "scamOffApp": "Tik agri pāriet uz citu lietotni bieži lūdz krāpnieki. Nesteidzies.",
+    "scamContact": "Esi uzmanīgs ar saitēm un tālruņa numuriem no kāda, ko neesi saticis.",
+    "shareTip": "Padoms: sarakstieties šeit, līdz esat satikušies. Tā ir drošāk, un tu vari ziņot vai bloķēt, ja kas šķiet nepareizi."
   },
   "settings": {
     "language": "Valoda",

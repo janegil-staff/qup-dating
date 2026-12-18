@@ -3,7 +3,7 @@ import { Router } from "express";
 import { photoDecisionSchema, resolveReportSchema, verifyDecisionSchema } from "@qup-dating/shared/schemas";
 import { validate } from "../middleware/validate.js";
 import { requireAdmin, requireAuth } from "../middleware/auth.js";
-import { decidePhoto, decideVerification, getReport, listHeldPhotos, listReports, listVerifications, resolveReport, summary, unban } from "../controllers/adminController.js";
+import { decidePhoto, decideVerification, testError, getReport, listHeldPhotos, listReports, listVerifications, resolveReport, summary, unban } from "../controllers/adminController.js";
 
 const router = Router();
 
@@ -16,6 +16,7 @@ router.post("/users/:id/unban", unban);
 router.get("/verifications", listVerifications);
 router.post("/verifications/:id", validate(verifyDecisionSchema), decideVerification);
 router.get("/photos", listHeldPhotos);
+router.get("/test-error", testError);
 router.post("/photos", validate(photoDecisionSchema), decidePhoto);
 
 export default router;

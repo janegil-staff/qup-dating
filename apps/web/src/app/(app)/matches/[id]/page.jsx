@@ -17,6 +17,8 @@ import { sendChatPhoto } from "@qup-dating/shared/api";
 import { useCall } from "@/components/call/CallProvider";
 import { CallIcon } from "@/components/call/CallIcons";
 import { ReportSheet } from "@/components/safety/ReportSheet";
+import { ScamWarning } from "@/components/safety/ScamWarning";
+import { scamWarnings, shareTip } from "@qup-dating/shared/safety";
 
 const TYPING_IDLE_MS = 3000;
 
@@ -197,6 +199,8 @@ export default function ChatPage() {
   };
 
   const lastMine = [...messages].reverse().find((m) => m.mine);
+  const warnings = scamWarnings(messages); // early-scam signals in their messages (money, other apps, links)
+  const tip = shareTip(text, messages);
   const seen = lastMine && otherReadAt && new Date(otherReadAt) >= new Date(lastMine.createdAt);
 
   return (
@@ -322,6 +326,9 @@ export default function ChatPage() {
                   {t("chat.seen")}
                 </p>
               )}
+              {warnings.has(m.id) && (
+                <ScamWarning kind={warnings.get(m.id)} onReport={() => setReporting({ reason: "fake", note: `Reported from a scam warning (${warnings.get(m.id)})` })} />
+              )}
             </Fragment>
           );
         })}
@@ -338,6 +345,7 @@ export default function ChatPage() {
       </div>
 
       {error && <p className="px-4 pt-2 text-sm text-red-600">{error}</p>}
+      {tip && <p className="border-t border-line bg-tint px-4 py-2.5 text-sm text-ink-soft">{t("safety.shareTip")}</p>}
       {gifOpen && <GifPicker onPick={sendGif} onClose={() => setGifOpen(false)} />}
       <form onSubmit={send} className="flex items-center gap-1.5 border-t border-line bg-surface p-3">
         <input ref={fileInput} type="file" accept="image/*" hidden onChange={(e) => sendPhoto(e.target.files?.[0])} />

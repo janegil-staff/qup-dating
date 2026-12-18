@@ -113,7 +113,12 @@
     "block": "Blokeeri",
     "unmatch": "Tühista sobivus",
     "unmatchTitle": "Tühistada sobivus kasutajaga {{name}}?",
-    "unmatchText": "Vestlus kaob teie mõlema jaoks ja te ei näe enam teineteist."
+    "unmatchText": "Vestlus kaob teie mõlema jaoks ja te ei näe enam teineteist.",
+    "scamTitle": "Ole ettevaatlik",
+    "scamMoney": "Ära saada kunagi raha, kinkekaarte ega krüptot kellelegi, keda sa pole kohanud, olgu lugu milline tahes.",
+    "scamOffApp": "Nii vara teise rakendusse kolimist paluvad petturid sageli. Võta aega.",
+    "scamContact": "Ole ettevaatlik linkide ja telefoninumbritega kelleltki, keda sa pole kohanud.",
+    "shareTip": "Vihje: suhelge siin, kuni olete kohtunud. See on turvalisem ning saad teatada või blokeerida, kui miski tundub vale."
   },
   "settings": {
     "language": "Keel",
