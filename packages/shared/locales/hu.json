@@ -103,7 +103,10 @@
     "noMessages": "Még nincs beszélgetésed. Köszönj valamelyik matchednek!",
     "noNewMatches": "Most nincs új match. A beszélgetéseid az Üzenetekben vannak.",
     "toMessages": "Ugrás az üzenetekhez",
-    "toMatches": "Matchek megtekintése"
+    "toMatches": "Matchek megtekintése",
+    "sensitive": "Ez a fotó meztelenséget tartalmazhat",
+    "tapToView": "Koppints a megtekintéshez",
+    "sensitiveMine": "Elmosva látja: {{name}}"
   },
   "safety": {
     "report": "Jelentés",
@@ -412,5 +415,19 @@
     "pushText": "Koppints a fogadáshoz",
     "missedPush": "Nem fogadott videohívás tőle: {{name}}",
     "missedPushText": "Hívd vissza, ha ráérsz."
+  },
+  "report": {
+    "title": "{{name}} jelentése",
+    "why": "Mi történt?",
+    "fake": "Hamis profil vagy csalás",
+    "harassment": "Durva, fenyegető vagy zaklató",
+    "inappropriate": "Meztelen vagy szexuális fotók vagy üzenetek",
+    "spam": "Spam vagy árusítás",
+    "underage": "18 év alattinak tűnik",
+    "other": "Valami más",
+    "details": "Írj többet (nem kötelező)",
+    "blocks": "{{name}} le is lesz tiltva, így többé nem látjátok egymást.",
+    "send": "Jelentés és letiltás",
+    "thanks": "Köszönjük a jelzést. Csapatunk minden jelentést átnéz."
   }
 }

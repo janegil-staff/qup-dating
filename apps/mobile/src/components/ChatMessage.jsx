@@ -1,7 +1,7 @@
 // apps/mobile/src/components/ChatMessage.jsx
 // One chat message: text bubble, photo or GIF, with reactions underneath.
 // Double-tap for ❤️, long-press for all reactions, tap a photo to see it full size.
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { Image, Pressable, StyleSheet, Text, View } from "react-native";
 import { LinearGradient } from "expo-linear-gradient";
 import * as Haptics from "expo-haptics";
@@ -15,12 +15,16 @@ import { Quote } from "./Quote";
 
 const MAX_MEDIA = 240;
 
-export function ChatMessage({ m, time, picking, onPick, onReact, onOpenPhoto }) {
+export function ChatMessage({ m, time, picking, onPick, onReact, onOpenPhoto, otherName = "", onReportPhoto }) {
   if (m.kind === "call") return <CallLine m={m} time={time} />;
-  return <Bubble m={m} picking={picking} onPick={onPick} onReact={onReact} onOpenPhoto={onOpenPhoto} />;
+  return <Bubble m={m} picking={picking} onPick={onPick} onReact={onReact} onOpenPhoto={onOpenPhoto} otherName={otherName} onReportPhoto={onReportPhoto} />;
 }
 
-function Bubble({ m, picking, onPick, onReact, onOpenPhoto }) {
+// A photo the check thinks may contain nudity is blurred for the person it was sent to, until they choose to see it
+// (and they can report it right there). The sender is told it's shown blurred.
+function Bubble({ m, picking, onPick, onReact, onOpenPhoto, otherName, onReportPhoto }) {
+  const [revealed, setRevealed] = useState(false);
+  const hidden = m.kind === "photo" && m.media?.sensitive && !m.mine && !revealed;
   const t = useT();
   const styles = useStyles(makeStyles);
   const lastTap = useRef(0);
@@ -31,6 +35,7 @@ function Bubble({ m, picking, onPick, onReact, onOpenPhoto }) {
     onReact(m, mineReaction === emoji ? null : emoji);
   };
   const onPress = () => {
+    if (hidden) return; // only the buttons on the blurred photo do something
     const now = Date.now();
     if (now - lastTap.current < 300) {
       lastTap.current = 0;
@@ -51,7 +56,27 @@ function Bubble({ m, picking, onPick, onReact, onOpenPhoto }) {
     const scale = Math.min(1, MAX_MEDIA / Math.max(m.media.width, 1));
     const width = Math.max(120, m.media.width * scale);
     const height = Math.min(320, (width * m.media.height) / Math.max(m.media.width, 1));
-    content = <Image source={{ uri: m.media.url }} style={[styles.media, { width, height }]} accessibilityLabel={m.kind === "photo" ? t("chat.photo") : "GIF"} />;
+    content = hidden ? (
+      <View style={[styles.media, { width, height: Math.max(height, 190), overflow: "hidden" }]}>
+        <Image source={{ uri: m.media.url }} style={StyleSheet.absoluteFill} blurRadius={45} />
+        <View style={styles.sensitive}>
+          <Ionicons name="eye-off" size={24} color={colors.white} />
+          <Text style={styles.sensitiveText}>{t("chat.sensitive")}</Text>
+          <View style={{ flexDirection: "row", gap: 8 }}>
+            <Pressable onPress={() => setRevealed(true)} style={styles.sensitiveView} accessibilityRole="button">
+              <Text style={styles.sensitiveViewText}>{t("chat.tapToView")}</Text>
+            </Pressable>
+            {onReportPhoto && (
+              <Pressable onPress={onReportPhoto} style={styles.sensitiveReport} accessibilityRole="button">
+                <Text style={styles.sensitiveReportText}>{t("safety.report")}</Text>
+              </Pressable>
+            )}
+          </View>
+        </View>
+      </View>
+    ) : (
+      <Image source={{ uri: m.media.url }} style={[styles.media, { width, height }]} accessibilityLabel={m.kind === "photo" ? t("chat.photo") : "GIF"} />
+    );
   } else if (m.mine) {
     content = (
       <LinearGradient colors={gradients.rose} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={[styles.bubble, styles.mine]}>
@@ -91,6 +116,7 @@ function Bubble({ m, picking, onPick, onReact, onOpenPhoto }) {
           {content}
         </Pressable>
       )}
+      {m.kind === "photo" && m.media?.sensitive && m.mine && !!otherName && <Text style={styles.sensitiveMine}>{t("chat.sensitiveMine", { name: otherName })}</Text>}
       {m.reactions?.length > 0 && (
         <View style={[styles.reactions, m.mine ? { marginEnd: 10 } : { marginStart: 10 }]}>
           {m.reactions.map((r, i) => (
@@ -105,6 +131,13 @@ function Bubble({ m, picking, onPick, onReact, onOpenPhoto }) {
 }
 
 const makeStyles = (c) => ({
+  sensitive: { ...StyleSheet.absoluteFillObject, backgroundColor: "rgba(0,0,0,0.45)", alignItems: "center", justifyContent: "center", gap: 8, padding: 12 },
+  sensitiveText: { fontFamily: fonts.semibold, fontSize: 14, color: colors.white, textAlign: "center" },
+  sensitiveView: { backgroundColor: "rgba(255,255,255,0.92)", borderRadius: 999, paddingHorizontal: 14, paddingVertical: 7 },
+  sensitiveViewText: { fontFamily: fonts.semibold, fontSize: 13, color: "#2d0a24" },
+  sensitiveReport: { backgroundColor: colors.danger, borderRadius: 999, paddingHorizontal: 14, paddingVertical: 7 },
+  sensitiveReportText: { fontFamily: fonts.semibold, fontSize: 13, color: colors.white },
+  sensitiveMine: { fontFamily: fonts.regular, fontSize: 12, color: c.muted, marginTop: 4 },
   bubble: { paddingHorizontal: 15, paddingVertical: 10, borderRadius: 22 },
   mine: { borderBottomEndRadius: 6 },
   theirs: { backgroundColor: c.surface, borderBottomStartRadius: 6, borderWidth: StyleSheet.hairlineWidth, borderColor: c.line },

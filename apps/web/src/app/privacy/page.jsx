@@ -70,7 +70,8 @@ const sections = [
           </li>
           <li>
             <strong>Photo checks:</strong> for each new profile photo, the result of the automatic check (scores for nudity and violence), and
-            a moderator&apos;s decision if it was held back. A photo that is held back is shown only to you until a moderator has looked at it.
+            a moderator&apos;s decision if it was held back. A photo that is held back is shown only to you until a moderator has looked at it. For
+            photos sent in chats, only whether it is shown blurred.
           </li>
           <li>
             <strong>Safety:</strong> reports you send, reports about you, people you block, and the decisions and notes of our moderators.
@@ -185,8 +186,9 @@ const sections = [
           <li>Resend: sends emails, such as password reset links.</li>
           <li>Sentry: receives the error reports described above, so we can fix problems. Stored in the EU.</li>
           <li>
-            Sightengine: checks each new profile photo for nudity and violence before others can see it. The photo is sent by its link and isn&apos;t
-            kept by Sightengine after the check.
+            Sightengine: checks each new profile photo for nudity and violence before others can see it, and each photo sent in a chat, so one that
+            may contain nudity is shown blurred until the other person chooses to see it. The photo is sent by its link and isn&apos;t kept by
+            Sightengine after the check.
           </li>
           <li>
             LiveKit: carries the picture and sound of video calls between the two of you, without recording them. LiveKit sees the IP addresses of the

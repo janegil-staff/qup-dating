@@ -103,7 +103,10 @@
     "noMessages": "Ainda não há conversas. Diga oi para um dos seus matches!",
     "noNewMatches": "Nenhum match novo agora. Suas conversas estão em Mensagens.",
     "toMessages": "Ir para Mensagens",
-    "toMatches": "Ver seus matches"
+    "toMatches": "Ver seus matches",
+    "sensitive": "Esta foto pode conter nudez",
+    "tapToView": "Toque para ver",
+    "sensitiveMine": "Exibida desfocada para {{name}}"
   },
   "safety": {
     "report": "Denunciar",
@@ -412,5 +415,19 @@
     "pushText": "Toque para atender",
     "missedPush": "Chamada de vídeo perdida de {{name}}",
     "missedPushText": "Ligue de volta quando puder."
+  },
+  "report": {
+    "title": "Denunciar {{name}}",
+    "why": "O que aconteceu?",
+    "fake": "Perfil falso ou golpe",
+    "harassment": "Grosseiro, ameaçador ou assediador",
+    "inappropriate": "Fotos ou mensagens nuas ou sexuais",
+    "spam": "Spam ou vendendo algo",
+    "underage": "Parece ter menos de 18",
+    "other": "Outra coisa",
+    "details": "Conte mais (opcional)",
+    "blocks": "{{name}} também será bloqueado, então vocês não se verão mais.",
+    "send": "Denunciar e bloquear",
+    "thanks": "Obrigado por avisar. Nossa equipe analisa cada denúncia."
   }
 }

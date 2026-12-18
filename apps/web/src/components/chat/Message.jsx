@@ -1,6 +1,7 @@
 // apps/web/src/components/chat/Message.jsx
 // One chat message: text bubble, photo or GIF, with reactions underneath.
-// Double-click for ❤️; hover for the reaction picker.
+// Double-click for ❤️; hover for the reaction picker. A photo the check thinks may contain nudity is blurred for
+// the person it was sent to, until they choose to see it (and they can report it right there).
 "use client";
 /* eslint-disable @next/next/no-img-element */
 
@@ -11,9 +12,11 @@ import { CallIcon } from "@/components/call/CallIcons";
 import { useT } from "@/lib/i18n-client";
 import { Quote } from "@/components/profile/Quote";
 
-export function Message({ m, time, onReact, onOpenPhoto }) {
+export function Message({ m, time, onReact, onOpenPhoto, otherName = "", onReportPhoto }) {
   const t = useT();
   const [picking, setPicking] = useState(false);
+  const [revealed, setRevealed] = useState(false);
+  const hidden = m.kind === "photo" && m.media?.sensitive && !m.mine && !revealed;
   const mineReaction = m.reactions?.find((r) => r.mine)?.emoji ?? null;
   const react = (emoji) => {
     setPicking(false);
@@ -34,7 +37,27 @@ export function Message({ m, time, onReact, onOpenPhoto }) {
         </div>
       )}
       <div className={`flex items-center gap-1.5 ${m.mine ? "flex-row-reverse" : ""}`}>
-        {m.kind === "reply" && !m.text ? null : media ? (
+        {m.kind === "reply" && !m.text ? null : hidden ? (
+          <div className="relative overflow-hidden rounded-3xl bg-surface-2 shadow-sm ring-1 ring-line" style={{ aspectRatio: ratio, width: Math.min(280, m.media?.width ?? 280) }}>
+            <img src={m.media?.url} alt="" className="h-full w-full scale-110 object-cover blur-2xl" loading="lazy" />
+            <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-black/45 p-4 text-center text-white">
+              <span aria-hidden="true" className="text-2xl">
+                ⊘
+              </span>
+              <p className="text-sm font-semibold">{t("chat.sensitive")}</p>
+              <div className="flex gap-2">
+                <button type="button" onClick={() => setRevealed(true)} className="rounded-full bg-white/90 px-4 py-1.5 text-sm font-semibold text-[#2d0a24] hover:bg-white">
+                  {t("chat.tapToView")}
+                </button>
+                {onReportPhoto && (
+                  <button type="button" onClick={onReportPhoto} className="rounded-full bg-red-600 px-4 py-1.5 text-sm font-semibold text-white hover:bg-red-700">
+                    {t("safety.report")}
+                  </button>
+                )}
+              </div>
+            </div>
+          </div>
+        ) : media ? (
           <button
             type="button"
             title={time}
@@ -85,6 +108,10 @@ export function Message({ m, time, onReact, onOpenPhoto }) {
             </button>
           ))}
         </div>
+      )}
+
+      {m.kind === "photo" && m.media?.sensitive && m.mine && otherName && (
+        <p className="mt-1 text-xs text-muted">{t("chat.sensitiveMine", { name: otherName })}</p>
       )}
 
       {m.reactions?.length > 0 && (

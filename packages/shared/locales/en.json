@@ -103,7 +103,10 @@
     "noMessages": "No conversations yet. Say hi to one of your matches!",
     "noNewMatches": "No new matches right now. Your conversations are in Messages.",
     "toMessages": "Go to Messages",
-    "toMatches": "See your matches"
+    "toMatches": "See your matches",
+    "sensitive": "This photo may contain nudity",
+    "tapToView": "Tap to view",
+    "sensitiveMine": "Shown blurred to {{name}}"
   },
   "safety": {
     "report": "Report",
@@ -412,5 +415,19 @@
     "pushText": "Tap to answer",
     "missedPush": "Missed video call from {{name}}",
     "missedPushText": "Call back when you're free."
+  },
+  "report": {
+    "title": "Report {{name}}",
+    "why": "What happened?",
+    "fake": "Fake profile or scam",
+    "harassment": "Rude, threatening or harassing",
+    "inappropriate": "Nude or sexual photos or messages",
+    "spam": "Spam or selling something",
+    "underage": "Seems to be under 18",
+    "other": "Something else",
+    "details": "Tell us more (optional)",
+    "blocks": "{{name}} is blocked too, so you won't see each other again.",
+    "send": "Report and block",
+    "thanks": "Thanks for telling us. Our team looks at every report."
   }
 }

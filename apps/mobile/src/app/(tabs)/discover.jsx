@@ -18,6 +18,7 @@ import { ProfileCard, ProfileDetails, Stamp } from "../../components/ProfileCard
 import { useRealtimeContext } from "../../lib/realtime";
 import { LikeComment } from "../../components/LikeComment";
 import { LocationPicker } from "../../components/LocationPicker";
+import { ReportSheet } from "../../components/safety/ReportSheet";
 import { useColors } from "../../lib/themeMode";
 
 const LEAVE_MS = 260;
@@ -150,15 +151,17 @@ export default function Discover() {
     [pan]
   );
 
+  const [reporting, setReporting] = useState(false);
+  const skip = () => {
+    setPeople((p) => p.slice(1));
+    reset();
+  };
   const safety = async (kind) => {
     setMenu(false);
     setDetails(false);
-    try {
-      if (kind === "block") await api.block(person.id);
-      else await api.report(person.id, "other");
-    } catch {}
-    setPeople((p) => p.slice(1));
-    reset();
+    if (kind === "report") return setReporting(true); // the report sheet asks what happened, then blocks
+    await api.block(person.id).catch(() => {});
+    skip();
   };
 
   const rotate = pan.x.interpolate({ inputRange: [-300, 0, 300], outputRange: ["-18deg", "0deg", "18deg"] });
@@ -298,6 +301,17 @@ export default function Discover() {
           decide("like", undefined, extra);
         }}
       />
+
+      {reporting && person && (
+        <ReportSheet
+          person={person}
+          onClose={() => setReporting(false)}
+          onDone={() => {
+            setReporting(false);
+            skip();
+          }}
+        />
+      )}
 
       {/* Report / block */}
       <Modal visible={menu} transparent animationType="fade" onRequestClose={() => setMenu(false)}>

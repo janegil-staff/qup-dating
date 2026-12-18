@@ -5,6 +5,7 @@ import { timeAgo } from "@qup-dating/shared/realtime";
 export const REASONS = {
   harassment: { label: "Harassment", tone: "bg-red-50 text-red-800 ring-red-200" },
   underage: { label: "Under 18", tone: "bg-red-50 text-red-800 ring-red-200" },
+  inappropriate: { label: "Sexual content", tone: "bg-red-50 text-red-800 ring-red-200" },
   spam: { label: "Spam", tone: "bg-amber-50 text-amber-800 ring-amber-200" },
   fake: { label: "Fake profile", tone: "bg-violet-50 text-violet-800 ring-violet-200" },
   other: { label: "Other", tone: "bg-slate-100 text-slate-700 ring-slate-200" },

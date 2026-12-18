@@ -103,7 +103,10 @@
     "noMessages": "Pokalbių dar nėra. Pasisveikink su kuriuo nors porininku!",
     "noNewMatches": "Naujų porininkų dabar nėra. Tavo pokalbiai – skiltyje Žinutės.",
     "toMessages": "Eiti į žinutes",
-    "toMatches": "Peržiūrėti porininkus"
+    "toMatches": "Peržiūrėti porininkus",
+    "sensitive": "Šioje nuotraukoje gali būti nuogumo",
+    "tapToView": "Bakstelėk, kad pamatytum",
+    "sensitiveMine": "Rodoma sulieta naudotojui {{name}}"
   },
   "safety": {
     "report": "Pranešti",
@@ -412,5 +415,19 @@
     "pushText": "Bakstelėk, kad atsilieptum",
     "missedPush": "Praleistas vaizdo skambutis nuo {{name}}",
     "missedPushText": "Paskambink, kai turėsi laiko."
+  },
+  "report": {
+    "title": "Pranešti apie {{name}}",
+    "why": "Kas nutiko?",
+    "fake": "Netikras profilis arba sukčiavimas",
+    "harassment": "Nemandagus, grasinantis arba priekabiaujantis",
+    "inappropriate": "Nuogos ar seksualios nuotraukos ar žinutės",
+    "spam": "Šlamštas arba pardavimas",
+    "underage": "Atrodo jaunesnis nei 18",
+    "other": "Kita",
+    "details": "Papasakok daugiau (neprivaloma)",
+    "blocks": "{{name}} taip pat bus užblokuotas, todėl daugiau vienas kito nematysite.",
+    "send": "Pranešti ir užblokuoti",
+    "thanks": "Ačiū, kad pranešei. Mūsų komanda peržiūri kiekvieną pranešimą."
   }
 }

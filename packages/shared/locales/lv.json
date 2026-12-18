@@ -103,7 +103,10 @@
     "noMessages": "Vēl nav sarunu. Pasveicini kādu no saviem matchiem!",
     "noNewMatches": "Pašlaik nav jaunu matchu. Tavas sarunas ir sadaļā Ziņas.",
     "toMessages": "Uz Ziņām",
-    "toMatches": "Skatīt matchus"
+    "toMatches": "Skatīt matchus",
+    "sensitive": "Šajā foto var būt kailums",
+    "tapToView": "Pieskaries, lai skatītu",
+    "sensitiveMine": "Rādīts izplūdis lietotājam {{name}}"
   },
   "safety": {
     "report": "Ziņot",
@@ -412,5 +415,19 @@
     "pushText": "Pieskaries, lai atbildētu",
     "missedPush": "Neatbildēts videozvans no {{name}}",
     "missedPushText": "Atzvani, kad būs laiks."
+  },
+  "report": {
+    "title": "Ziņot par {{name}}",
+    "why": "Kas notika?",
+    "fake": "Viltus profils vai krāpšana",
+    "harassment": "Rupjš, draudīgs vai uzmācīgs",
+    "inappropriate": "Kailas vai seksuālas fotogrāfijas vai ziņas",
+    "spam": "Surogātpasts vai pārdošana",
+    "underage": "Šķiet jaunāks par 18",
+    "other": "Kaut kas cits",
+    "details": "Pastāsti vairāk (pēc izvēles)",
+    "blocks": "{{name}} arī tiks bloķēts, tāpēc jūs vairs viens otru neredzēsiet.",
+    "send": "Ziņot un bloķēt",
+    "thanks": "Paldies, ka paziņoji. Mūsu komanda izskata katru ziņojumu."
   }
 }

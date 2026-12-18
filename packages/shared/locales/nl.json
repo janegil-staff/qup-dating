@@ -103,7 +103,10 @@
     "noMessages": "Nog geen gesprekken. Zeg hoi tegen een van je matches!",
     "noNewMatches": "Nu geen nieuwe matches. Je gesprekken staan bij Berichten.",
     "toMessages": "Naar Berichten",
-    "toMatches": "Bekijk je matches"
+    "toMatches": "Bekijk je matches",
+    "sensitive": "Deze foto kan naakt bevatten",
+    "tapToView": "Tik om te bekijken",
+    "sensitiveMine": "Wazig getoond aan {{name}}"
   },
   "safety": {
     "report": "Melden",
@@ -412,5 +415,19 @@
     "pushText": "Tik om op te nemen",
     "missedPush": "Gemist videogesprek van {{name}}",
     "missedPushText": "Bel terug als je tijd hebt."
+  },
+  "report": {
+    "title": "{{name}} melden",
+    "why": "Wat is er gebeurd?",
+    "fake": "Nepprofiel of oplichting",
+    "harassment": "Onbeleefd, bedreigend of intimiderend",
+    "inappropriate": "Naakte of seksuele foto's of berichten",
+    "spam": "Spam of iets verkopen",
+    "underage": "Lijkt jonger dan 18",
+    "other": "Iets anders",
+    "details": "Vertel ons meer (optioneel)",
+    "blocks": "{{name}} wordt ook geblokkeerd, dus jullie zien elkaar niet meer.",
+    "send": "Melden en blokkeren",
+    "thanks": "Bedankt dat je het meldt. Ons team bekijkt elke melding."
   }
 }

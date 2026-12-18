@@ -19,6 +19,7 @@ import { sendChatPhoto } from "@qup-dating/shared/api";
 import { ChatMessage } from "../../components/ChatMessage";
 import { VerifiedBadge } from "../../components/VerifiedBadge";
 import { useCall } from "../../components/call/CallProvider";
+import { ReportSheet } from "../../components/safety/ReportSheet";
 import { GifPicker } from "../../components/GifPicker";
 
 const TYPING_IDLE_MS = 3000;
@@ -82,6 +83,7 @@ export default function Chat() {
   const [photo, setPhoto] = useState(null);
   const [calls, setCalls] = useState(null); // { available, allowed, unlocked } for video calls
   const [callHint, setCallHint] = useState("");
+  const [reporting, setReporting] = useState(null); // { reason, note } while the report sheet is open
   const call = useCall();
   const list = useRef(null);
   const typingTimer = useRef(null);
@@ -251,7 +253,16 @@ export default function Chat() {
       <View>
         {newDay && <Text style={styles.day}>{dayLabel(m.createdAt, locale)}</Text>}
         <Wrap style={{ marginTop: grouped ? 3 : 10, alignItems: m.kind === "call" ? "center" : m.mine ? "flex-end" : "flex-start" }}>
-          <ChatMessage m={m} time={clock(m.createdAt, locale)} picking={picking === m.id} onPick={setPicking} onReact={react} onOpenPhoto={setPhoto} />
+          <ChatMessage
+            m={m}
+            time={clock(m.createdAt, locale)}
+            picking={picking === m.id}
+            onPick={setPicking}
+            onReact={react}
+            onOpenPhoto={setPhoto}
+            otherName={person?.name ?? ""}
+            onReportPhoto={() => setReporting({ reason: "inappropriate", note: "Reported from a photo in the chat" })}
+          />
           {m.kind !== "call" && (!grouped || index === messages.length - 1) ? <Text style={styles.time}>{clock(m.createdAt, locale)}</Text> : null}
         </Wrap>
         {m === lastMine && seen && (
@@ -305,11 +316,19 @@ export default function Chat() {
             <Text style={[styles.menuText, { color: c.ink }]}>{t("safety.unmatch")}</Text>
           </Pressable>
           <View style={styles.menuLine} />
+          <Pressable onPress={() => (setMenu(false), setReporting({}))} style={styles.menuItem} accessibilityRole="menuitem">
+            <Ionicons name="flag-outline" size={20} color={colors.danger} />
+            <Text style={styles.menuText}>{t("safety.report")}</Text>
+          </Pressable>
+          <View style={styles.menuLine} />
           <Pressable onPress={block} style={styles.menuItem} accessibilityRole="menuitem">
             <Ionicons name="ban-outline" size={20} color={colors.danger} />
             <Text style={styles.menuText}>{t("safety.block")}</Text>
           </Pressable>
         </View>
+      )}
+      {reporting && person && (
+        <ReportSheet person={person} reason={reporting.reason} note={reporting.note} onClose={() => setReporting(null)} onDone={() => (setReporting(null), leave())} />
       )}
       <Modal visible={confirmUnmatch} transparent animationType="fade" onRequestClose={() => setConfirmUnmatch(false)}>
         <Pressable style={styles.dialogBackdrop} onPress={() => setConfirmUnmatch(false)}>

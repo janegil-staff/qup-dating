@@ -103,7 +103,10 @@
     "noMessages": "Ingen samtaler ennå. Si hei til en av matchene dine!",
     "noNewMatches": "Ingen nye matcher akkurat nå. Samtalene dine ligger i Meldinger.",
     "toMessages": "Gå til Meldinger",
-    "toMatches": "Se matchene dine"
+    "toMatches": "Se matchene dine",
+    "sensitive": "Dette bildet kan inneholde nakenhet",
+    "tapToView": "Trykk for å se",
+    "sensitiveMine": "Vises uskarpt for {{name}}"
   },
   "safety": {
     "report": "Rapporter",
@@ -412,5 +415,19 @@
     "pushText": "Trykk for å svare",
     "missedPush": "Tapt videosamtale fra {{name}}",
     "missedPushText": "Ring tilbake når det passer."
+  },
+  "report": {
+    "title": "Rapporter {{name}}",
+    "why": "Hva skjedde?",
+    "fake": "Falsk profil eller svindel",
+    "harassment": "Frekk, truende eller trakasserende",
+    "inappropriate": "Nakne eller seksuelle bilder eller meldinger",
+    "spam": "Spam eller salg",
+    "underage": "Ser ut til å være under 18",
+    "other": "Noe annet",
+    "details": "Fortell oss mer (valgfritt)",
+    "blocks": "{{name}} blir også blokkert, så dere ser ikke hverandre igjen.",
+    "send": "Rapporter og blokker",
+    "thanks": "Takk for at du sier ifra. Teamet vårt ser på alle rapporter."
   }
 }

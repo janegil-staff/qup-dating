@@ -16,6 +16,7 @@ import { GifPicker } from "@/components/chat/GifPicker";
 import { sendChatPhoto } from "@qup-dating/shared/api";
 import { useCall } from "@/components/call/CallProvider";
 import { CallIcon } from "@/components/call/CallIcons";
+import { ReportSheet } from "@/components/safety/ReportSheet";
 
 const TYPING_IDLE_MS = 3000;
 
@@ -37,6 +38,7 @@ export default function ChatPage() {
   const [photo, setPhoto] = useState(null); // full-size photo being viewed
   const [calls, setCalls] = useState(null); // { available, allowed, unlocked } for video calls
   const [callHint, setCallHint] = useState("");
+  const [reporting, setReporting] = useState(null); // { reason, note } while the report sheet is open
   const call = useCall();
   const fileInput = useRef(null);
   const bottom = useRef(null);
@@ -237,6 +239,9 @@ export default function ChatPage() {
             <button role="menuitem" onClick={() => (setMenu(false), setConfirmUnmatch(true))} className="px-4 py-2.5 text-start text-ink hover:bg-tint">
               {t("safety.unmatch")}
             </button>
+            <button role="menuitem" onClick={() => (setMenu(false), setReporting({}))} className="px-4 py-2.5 text-start text-red-600 hover:bg-tint">
+              {t("safety.report")}
+            </button>
             <button role="menuitem" onClick={block} className="px-4 py-2.5 text-start text-red-600 hover:bg-tint">
               {t("safety.block")}
             </button>
@@ -305,6 +310,8 @@ export default function ChatPage() {
                   time={new Date(m.createdAt).toLocaleTimeString(locale, { hour: "2-digit", minute: "2-digit" })}
                   onReact={react}
                   onOpenPhoto={setPhoto}
+                  otherName={person.name}
+                  onReportPhoto={() => setReporting({ reason: "inappropriate", note: "Reported from a photo in the chat" })}
                 />
               </div>
               {m === lastMine && seen && (
@@ -381,6 +388,9 @@ export default function ChatPage() {
         </button>
       </form>
 
+      {reporting && (
+        <ReportSheet person={person} reason={reporting.reason} note={reporting.note} onClose={() => setReporting(null)} onDone={() => router.replace("/messages")} />
+      )}
       {photo && (
         <button type="button" onClick={() => setPhoto(null)} className="fixed inset-0 z-50 flex cursor-zoom-out items-center justify-center bg-black/85 p-6" aria-label={t("swipe.close")}>
           {/* eslint-disable-next-line @next/next/no-img-element */}

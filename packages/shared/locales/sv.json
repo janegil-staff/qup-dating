@@ -103,7 +103,10 @@
     "noMessages": "Inga konversationer än. Säg hej till någon av dina matchningar!",
     "noNewMatches": "Inga nya matchningar just nu. Dina konversationer finns under Meddelanden.",
     "toMessages": "Gå till Meddelanden",
-    "toMatches": "Se dina matchningar"
+    "toMatches": "Se dina matchningar",
+    "sensitive": "Den här bilden kan innehålla nakenhet",
+    "tapToView": "Tryck för att visa",
+    "sensitiveMine": "Visas suddig för {{name}}"
   },
   "safety": {
     "report": "Rapportera",
@@ -412,5 +415,19 @@
     "pushText": "Tryck för att svara",
     "missedPush": "Missat videosamtal från {{name}}",
     "missedPushText": "Ring tillbaka när det passar."
+  },
+  "report": {
+    "title": "Anmäl {{name}}",
+    "why": "Vad hände?",
+    "fake": "Falsk profil eller bedrägeri",
+    "harassment": "Otrevlig, hotfull eller trakasserande",
+    "inappropriate": "Nakna eller sexuella bilder eller meddelanden",
+    "spam": "Spam eller försäljning",
+    "underage": "Verkar vara under 18",
+    "other": "Något annat",
+    "details": "Berätta mer (valfritt)",
+    "blocks": "{{name}} blockeras också, så ni ser inte varandra igen.",
+    "send": "Anmäl och blockera",
+    "thanks": "Tack för att du säger till. Vårt team går igenom varje anmälan."
   }
 }

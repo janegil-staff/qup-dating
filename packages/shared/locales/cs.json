@@ -103,7 +103,10 @@
     "noMessages": "Zatím žádné konverzace. Pozdravte někoho ze svých matchů!",
     "noNewMatches": "Teď žádné nové matche. Vaše konverzace najdete ve Zprávách.",
     "toMessages": "Přejít do zpráv",
-    "toMatches": "Zobrazit matche"
+    "toMatches": "Zobrazit matche",
+    "sensitive": "Tato fotka může obsahovat nahotu",
+    "tapToView": "Klepnutím zobrazíte",
+    "sensitiveMine": "Zobrazeno rozmazaně pro {{name}}"
   },
   "safety": {
     "report": "Nahlásit",
@@ -412,5 +415,19 @@
     "pushText": "Klepnutím přijmete",
     "missedPush": "Zmeškaný videohovor od {{name}}",
     "missedPushText": "Zavolejte zpět, až budete mít čas."
+  },
+  "report": {
+    "title": "Nahlásit {{name}}",
+    "why": "Co se stalo?",
+    "fake": "Falešný profil nebo podvod",
+    "harassment": "Hrubé, výhružné nebo obtěžující",
+    "inappropriate": "Nahé nebo sexuální fotky či zprávy",
+    "spam": "Spam nebo prodej",
+    "underage": "Vypadá na méně než 18",
+    "other": "Něco jiného",
+    "details": "Napište nám víc (nepovinné)",
+    "blocks": "{{name}} bude také zablokován, takže se už neuvidíte.",
+    "send": "Nahlásit a zablokovat",
+    "thanks": "Díky, že nám dáváte vědět. Náš tým prochází každé nahlášení."
   }
 }

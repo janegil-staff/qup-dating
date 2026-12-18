@@ -12,7 +12,7 @@ export const GENDERS = ["woman", "man", "nonbinary"];
  *  Only a starting point: it can be changed in settings any time. */
 export const defaultInterestedIn = (gender) => (gender === "woman" ? ["man"] : gender === "man" ? ["woman"] : [...GENDERS]);
 const gender = z.enum(GENDERS, { error: "errors.chooseGender" });
-export const REPORT_REASONS = ["spam", "fake", "harassment", "underage", "other"];
+export const REPORT_REASONS = ["fake", "harassment", "inappropriate", "spam", "underage", "other"];
 export const REPORT_STATUSES = ["open", "dismissed", "actioned"];
 /** What an admin does with a report: no rule broken, remove all their photos, or ban the account. */
 export const REPORT_ACTIONS = ["dismiss", "photos", "ban"];

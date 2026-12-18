@@ -103,7 +103,10 @@
     "noMessages": "Vestlusi veel pole. Ütle mõnele oma matchile tere!",
     "noNewMatches": "Praegu uusi matche pole. Sinu vestlused on Sõnumite all.",
     "toMessages": "Mine sõnumitesse",
-    "toMatches": "Vaata matche"
+    "toMatches": "Vaata matche",
+    "sensitive": "See foto võib sisaldada alastust",
+    "tapToView": "Puuduta vaatamiseks",
+    "sensitiveMine": "Näidatakse udusena kasutajale {{name}}"
   },
   "safety": {
     "report": "Teata",
@@ -412,5 +415,19 @@
     "pushText": "Puuduta vastamiseks",
     "missedPush": "Vastamata videokõne: {{name}}",
     "missedPushText": "Helista tagasi, kui sul aega on."
+  },
+  "report": {
+    "title": "Teata kasutajast {{name}}",
+    "why": "Mis juhtus?",
+    "fake": "Võltsprofiil või pettus",
+    "harassment": "Ebaviisakas, ähvardav või ahistav",
+    "inappropriate": "Alasti või seksuaalsed fotod või sõnumid",
+    "spam": "Rämpspost või müük",
+    "underage": "Tundub alla 18-aastane",
+    "other": "Midagi muud",
+    "details": "Räägi lähemalt (valikuline)",
+    "blocks": "{{name}} blokeeritakse samuti, nii et te ei näe enam teineteist.",
+    "send": "Teata ja blokeeri",
+    "thanks": "Aitäh, et andsid teada. Meie tiim vaatab iga teate üle."
   }
 }

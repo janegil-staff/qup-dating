@@ -13,6 +13,7 @@ import { ProfileCard } from "@/components/profile/ProfileCard";
 import { HeartIcon, PinIcon, SparklesIcon, StarIcon, UndoIcon, XIcon } from "@/components/profile/icons";
 import { LikeComment } from "@/components/profile/LikeComment";
 import { LocationPicker } from "@/components/LocationPicker";
+import { ReportSheet } from "@/components/safety/ReportSheet";
 
 const LEAVE_MS = 320;
 const SWIPE = 110; // px to count as a swipe
@@ -39,6 +40,7 @@ export default function DiscoverPage() {
   const [people, setPeople] = useState(null);
   const [superLeft, setSuperLeft] = useState(null);
   const [expanded, setExpanded] = useState(false);
+  const [reporting, setReporting] = useState(false);
   const [leaving, setLeaving] = useState(null); // "like" | "pass" | "superlike" while the card flies out
   const [drag, setDrag] = useState(STILL);
   const [last, setLast] = useState(null); // { person } of the last swipe, for Undo
@@ -299,7 +301,7 @@ export default function DiscoverPage() {
               stampOpacity={leaving ? 1 : dragStrength}
               footer={
                 <div className="flex justify-center gap-6 border-t border-petal px-5 py-5 text-sm text-plum/50">
-                  <button onClick={safety((id) => api.report(id, "other"))} className="hover:text-red-700">
+                  <button onClick={() => setReporting(true)} className="hover:text-red-700">
                     {t("safety.report")}
                   </button>
                   <button onClick={safety(api.block)} className="hover:text-red-700">
@@ -356,6 +358,16 @@ export default function DiscoverPage() {
       <div aria-live="polite" className="pointer-events-none fixed inset-x-0 bottom-8 flex justify-center px-4">
         {toast && <p className="rounded-full bg-white px-5 py-2.5 text-center text-sm font-medium text-plum shadow-xl">{toast}</p>}
       </div>
+      {reporting && person && (
+        <ReportSheet
+          person={person}
+          onClose={() => setReporting(false)}
+          onDone={() => {
+            setReporting(false);
+            next();
+          }}
+        />
+      )}
     </div>
   );
 }

@@ -103,7 +103,10 @@
     "noMessages": "Noch keine Unterhaltungen. Sag Hallo zu einem deiner Matches!",
     "noNewMatches": "Gerade keine neuen Matches. Deine Unterhaltungen findest du unter Nachrichten.",
     "toMessages": "Zu den Nachrichten",
-    "toMatches": "Deine Matches ansehen"
+    "toMatches": "Deine Matches ansehen",
+    "sensitive": "Dieses Foto könnte Nacktheit zeigen",
+    "tapToView": "Zum Ansehen tippen",
+    "sensitiveMine": "Für {{name}} unscharf angezeigt"
   },
   "safety": {
     "report": "Melden",
@@ -412,5 +415,19 @@
     "pushText": "Zum Annehmen tippen",
     "missedPush": "Verpasster Videoanruf von {{name}}",
     "missedPushText": "Ruf zurück, wenn du Zeit hast."
+  },
+  "report": {
+    "title": "{{name}} melden",
+    "why": "Was ist passiert?",
+    "fake": "Fake-Profil oder Betrug",
+    "harassment": "Unhöflich, bedrohlich oder belästigend",
+    "inappropriate": "Nackte oder sexuelle Fotos oder Nachrichten",
+    "spam": "Spam oder Verkauf",
+    "underage": "Scheint unter 18 zu sein",
+    "other": "Etwas anderes",
+    "details": "Erzähl uns mehr (optional)",
+    "blocks": "{{name}} wird auch blockiert, ihr seht euch also nicht mehr.",
+    "send": "Melden und blockieren",
+    "thanks": "Danke für deinen Hinweis. Unser Team prüft jede Meldung."
   }
 }

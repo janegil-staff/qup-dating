@@ -103,7 +103,10 @@
     "noMessages": "还没有对话。去和你的配对打个招呼吧！",
     "noNewMatches": "暂时没有新配对。你的对话都在消息里。",
     "toMessages": "前往消息",
-    "toMatches": "查看配对"
+    "toMatches": "查看配对",
+    "sensitive": "此照片可能包含裸露内容",
+    "tapToView": "点按查看",
+    "sensitiveMine": "对 {{name}} 显示为模糊"
   },
   "safety": {
     "report": "举报",
@@ -412,5 +415,19 @@
     "pushText": "点按接听",
     "missedPush": "来自 {{name}} 的未接视频通话",
     "missedPushText": "有空时回拨吧。"
+  },
+  "report": {
+    "title": "举报 {{name}}",
+    "why": "发生了什么？",
+    "fake": "虚假资料或诈骗",
+    "harassment": "粗鲁、威胁或骚扰",
+    "inappropriate": "裸露或色情的照片或消息",
+    "spam": "垃圾信息或推销",
+    "underage": "看起来未满 18 岁",
+    "other": "其他",
+    "details": "告诉我们更多（可选）",
+    "blocks": "{{name}} 也会被屏蔽，你们将不会再看到彼此。",
+    "send": "举报并屏蔽",
+    "thanks": "感谢告诉我们。我们的团队会查看每一条举报。"
   }
 }

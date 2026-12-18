@@ -103,7 +103,10 @@
     "noMessages": "Chưa có cuộc trò chuyện nào. Hãy chào một match của bạn!",
     "noNewMatches": "Hiện chưa có match mới. Các cuộc trò chuyện của bạn nằm trong Tin nhắn.",
     "toMessages": "Đến Tin nhắn",
-    "toMatches": "Xem các match"
+    "toMatches": "Xem các match",
+    "sensitive": "Ảnh này có thể chứa nội dung khỏa thân",
+    "tapToView": "Nhấn để xem",
+    "sensitiveMine": "Hiển thị mờ cho {{name}}"
   },
   "safety": {
     "report": "Báo cáo",
@@ -412,5 +415,19 @@
     "pushText": "Nhấn để trả lời",
     "missedPush": "Cuộc gọi video nhỡ từ {{name}}",
     "missedPushText": "Hãy gọi lại khi bạn rảnh."
+  },
+  "report": {
+    "title": "Báo cáo {{name}}",
+    "why": "Chuyện gì đã xảy ra?",
+    "fake": "Hồ sơ giả hoặc lừa đảo",
+    "harassment": "Thô lỗ, đe dọa hoặc quấy rối",
+    "inappropriate": "Ảnh hoặc tin nhắn khỏa thân, tình dục",
+    "spam": "Spam hoặc bán hàng",
+    "underage": "Có vẻ dưới 18 tuổi",
+    "other": "Lý do khác",
+    "details": "Kể thêm cho chúng tôi (không bắt buộc)",
+    "blocks": "{{name}} cũng sẽ bị chặn, hai bạn sẽ không thấy nhau nữa.",
+    "send": "Báo cáo và chặn",
+    "thanks": "Cảm ơn bạn đã báo. Đội ngũ của chúng tôi xem xét mọi báo cáo."
   }
 }

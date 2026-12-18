@@ -103,7 +103,10 @@
     "noMessages": "Încă nu ai conversații. Salută unul dintre match-urile tale!",
     "noNewMatches": "Niciun match nou acum. Conversațiile tale sunt la Mesaje.",
     "toMessages": "Mergi la Mesaje",
-    "toMatches": "Vezi match-urile"
+    "toMatches": "Vezi match-urile",
+    "sensitive": "Această fotografie poate conține nuditate",
+    "tapToView": "Atinge pentru a vedea",
+    "sensitiveMine": "Afișată estompat pentru {{name}}"
   },
   "safety": {
     "report": "Raportează",
@@ -412,5 +415,19 @@
     "pushText": "Atinge pentru a răspunde",
     "missedPush": "Apel video ratat de la {{name}}",
     "missedPushText": "Sună înapoi când ai timp."
+  },
+  "report": {
+    "title": "Raportează pe {{name}}",
+    "why": "Ce s-a întâmplat?",
+    "fake": "Profil fals sau înșelătorie",
+    "harassment": "Nepoliticos, amenințător sau hărțuitor",
+    "inappropriate": "Fotografii sau mesaje nud ori sexuale",
+    "spam": "Spam sau vânzări",
+    "underage": "Pare să aibă sub 18 ani",
+    "other": "Altceva",
+    "details": "Spune-ne mai multe (opțional)",
+    "blocks": "{{name}} va fi și blocat(ă), așa că nu vă veți mai vedea.",
+    "send": "Raportează și blochează",
+    "thanks": "Mulțumim că ne-ai spus. Echipa noastră verifică fiecare raport."
   }
 }

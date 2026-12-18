@@ -103,7 +103,10 @@
     "noMessages": "Belum ada obrolan. Sapa salah satu match kamu!",
     "noNewMatches": "Belum ada match baru. Obrolanmu ada di Pesan.",
     "toMessages": "Buka Pesan",
-    "toMatches": "Lihat match kamu"
+    "toMatches": "Lihat match kamu",
+    "sensitive": "Foto ini mungkin mengandung ketelanjangan",
+    "tapToView": "Ketuk untuk melihat",
+    "sensitiveMine": "Ditampilkan buram untuk {{name}}"
   },
   "safety": {
     "report": "Laporkan",
@@ -412,5 +415,19 @@
     "pushText": "Ketuk untuk menjawab",
     "missedPush": "Panggilan video tak terjawab dari {{name}}",
     "missedPushText": "Telepon balik saat kamu senggang."
+  },
+  "report": {
+    "title": "Laporkan {{name}}",
+    "why": "Apa yang terjadi?",
+    "fake": "Profil palsu atau penipuan",
+    "harassment": "Kasar, mengancam, atau melecehkan",
+    "inappropriate": "Foto atau pesan telanjang atau seksual",
+    "spam": "Spam atau berjualan",
+    "underage": "Sepertinya di bawah 18 tahun",
+    "other": "Lainnya",
+    "details": "Ceritakan lebih lanjut (opsional)",
+    "blocks": "{{name}} juga akan diblokir, jadi kalian tidak akan saling melihat lagi.",
+    "send": "Laporkan dan blokir",
+    "thanks": "Terima kasih sudah memberi tahu. Tim kami memeriksa setiap laporan."
   }
 }

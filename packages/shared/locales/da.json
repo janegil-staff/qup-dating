@@ -103,7 +103,10 @@
     "noMessages": "Ingen samtaler endnu. Sig hej til et af dine matches!",
     "noNewMatches": "Ingen nye matches lige nu. Dine samtaler ligger under Beskeder.",
     "toMessages": "Gå til Beskeder",
-    "toMatches": "Se dine matches"
+    "toMatches": "Se dine matches",
+    "sensitive": "Dette billede kan indeholde nøgenhed",
+    "tapToView": "Tryk for at se",
+    "sensitiveMine": "Vises sløret for {{name}}"
   },
   "safety": {
     "report": "Anmeld",
@@ -412,5 +415,19 @@
     "pushText": "Tryk for at besvare",
     "missedPush": "Mistet videoopkald fra {{name}}",
     "missedPushText": "Ring tilbage, når det passer."
+  },
+  "report": {
+    "title": "Anmeld {{name}}",
+    "why": "Hvad skete der?",
+    "fake": "Falsk profil eller svindel",
+    "harassment": "Uhøflig, truende eller chikanerende",
+    "inappropriate": "Nøgne eller seksuelle billeder eller beskeder",
+    "spam": "Spam eller salg",
+    "underage": "Ser ud til at være under 18",
+    "other": "Noget andet",
+    "details": "Fortæl os mere (valgfrit)",
+    "blocks": "{{name}} bliver også blokeret, så I ser ikke hinanden igen.",
+    "send": "Anmeld og bloker",
+    "thanks": "Tak, fordi du siger til. Vores team ser på hver anmeldelse."
   }
 }

@@ -103,7 +103,10 @@
     "noMessages": "Henüz sohbet yok. Eşleşmelerinden birine merhaba de!",
     "noNewMatches": "Şu an yeni eşleşme yok. Sohbetlerin Mesajlar'da.",
     "toMessages": "Mesajlara git",
-    "toMatches": "Eşleşmelerini gör"
+    "toMatches": "Eşleşmelerini gör",
+    "sensitive": "Bu fotoğraf çıplaklık içerebilir",
+    "tapToView": "Görmek için dokun",
+    "sensitiveMine": "{{name}} için bulanık gösteriliyor"
   },
   "safety": {
     "report": "Bildir",
@@ -412,5 +415,19 @@
     "pushText": "Cevaplamak için dokun",
     "missedPush": "{{name}} adlı kişiden cevapsız görüntülü arama",
     "missedPushText": "Müsait olunca geri ara."
+  },
+  "report": {
+    "title": "{{name}} kişisini şikâyet et",
+    "why": "Ne oldu?",
+    "fake": "Sahte profil veya dolandırıcılık",
+    "harassment": "Kaba, tehditkâr veya taciz edici",
+    "inappropriate": "Çıplak veya cinsel fotoğraf ya da mesajlar",
+    "spam": "Spam veya satış",
+    "underage": "18 yaşından küçük görünüyor",
+    "other": "Başka bir şey",
+    "details": "Biraz daha anlat (isteğe bağlı)",
+    "blocks": "{{name}} da engellenir, bir daha birbirinizi görmezsiniz.",
+    "send": "Şikâyet et ve engelle",
+    "thanks": "Bildirdiğin için teşekkürler. Ekibimiz her şikâyeti inceler."
   }
 }

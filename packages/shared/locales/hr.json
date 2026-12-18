@@ -103,7 +103,10 @@
     "noMessages": "Još nema razgovora. Pozdravi nekoga od svojih matcheva!",
     "noNewMatches": "Trenutno nema novih matcheva. Razgovori su ti u Porukama.",
     "toMessages": "Idi na Poruke",
-    "toMatches": "Pogledaj matcheve"
+    "toMatches": "Pogledaj matcheve",
+    "sensitive": "Ova fotografija možda sadrži golotinju",
+    "tapToView": "Dodirni za prikaz",
+    "sensitiveMine": "Prikazano mutno za {{name}}"
   },
   "safety": {
     "report": "Prijavi korisnika",
@@ -412,5 +415,19 @@
     "pushText": "Dodirni za javljanje",
     "missedPush": "Propušteni videopoziv od {{name}}",
     "missedPushText": "Nazovi kad budeš slobodan."
+  },
+  "report": {
+    "title": "Prijavi {{name}}",
+    "why": "Što se dogodilo?",
+    "fake": "Lažni profil ili prijevara",
+    "harassment": "Nepristojno, prijeteće ili uznemirujuće",
+    "inappropriate": "Gole ili seksualne fotografije ili poruke",
+    "spam": "Spam ili prodaja",
+    "underage": "Čini se mlađim od 18",
+    "other": "Nešto drugo",
+    "details": "Reci nam više (neobavezno)",
+    "blocks": "{{name}} će biti i blokiran(a), pa se više nećete vidjeti.",
+    "send": "Prijavi i blokiraj",
+    "thanks": "Hvala što si nam javio/la. Naš tim pregledava svaku prijavu."
   }
 }

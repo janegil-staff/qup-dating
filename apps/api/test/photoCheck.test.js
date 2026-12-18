@@ -53,3 +53,13 @@ test("held photos are hidden from others, and shown to their owner with how they
   assert.deepEqual(mine.photoStatus, ["rejected", "ok", "ok", "review"]);
   assert.deepEqual(HAS_VISIBLE_PHOTO, { photos: { $elemMatch: { status: { $nin: ["review", "rejected"] } } } });
 });
+
+test("chat photos: nudity or gore is shown blurred, a failed check isn't", async () => {
+  const { isSensitive } = await import("../src/lib/photoCheck.js");
+  const reply = (r) => async () => ({ status: 200, json: async () => r });
+  assert.equal(await isSensitive("u", { config, fetchImpl: reply(answer({ sexual_display: 0.9 })) }), true);
+  assert.equal(await isSensitive("u", { config, fetchImpl: reply(answer({ very_suggestive: 0.95 })) }), true);
+  assert.equal(await isSensitive("u", { config, fetchImpl: reply(answer()) }), false);
+  assert.equal(await isSensitive("u", { config, log: { warn() {} }, fetchImpl: async () => { throw new Error("down"); } }), false);
+  assert.equal(await isSensitive("u", { config: { apiUser: "", apiSecret: "" } }), false);
+});

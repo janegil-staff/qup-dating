@@ -103,7 +103,10 @@
     "noMessages": "아직 대화가 없어요. 매치에게 인사해 보세요!",
     "noNewMatches": "지금은 새 매치가 없어요. 대화는 메시지에 있어요.",
     "toMessages": "메시지로 가기",
-    "toMatches": "매치 보기"
+    "toMatches": "매치 보기",
+    "sensitive": "이 사진에는 노출이 있을 수 있어요",
+    "tapToView": "탭해서 보기",
+    "sensitiveMine": "{{name}}님에게는 흐리게 표시됨"
   },
   "safety": {
     "report": "신고",
@@ -412,5 +415,19 @@
     "pushText": "탭해서 받기",
     "missedPush": "{{name}}님의 부재중 영상 통화",
     "missedPushText": "여유 있을 때 다시 걸어 보세요."
+  },
+  "report": {
+    "title": "{{name}}님 신고",
+    "why": "무슨 일이 있었나요?",
+    "fake": "가짜 프로필 또는 사기",
+    "harassment": "무례함, 위협 또는 괴롭힘",
+    "inappropriate": "노출 또는 성적인 사진·메시지",
+    "spam": "스팸 또는 판매",
+    "underage": "18세 미만으로 보임",
+    "other": "기타",
+    "details": "자세히 알려 주세요(선택)",
+    "blocks": "{{name}}님도 차단되어 서로 다시 볼 수 없어요.",
+    "send": "신고하고 차단",
+    "thanks": "알려 주셔서 감사해요. 모든 신고를 팀에서 확인해요."
   }
 }

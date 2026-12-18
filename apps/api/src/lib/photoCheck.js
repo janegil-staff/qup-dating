@@ -33,6 +33,15 @@ export function decidePhoto(result) {
   return { status: "ok", reason: null, scores };
 }
 
+/**
+ * Chat photos aren't blocked (adults may send each other what they like), but a photo that may contain nudity or
+ * gore is shown blurred to the other person, with "Tap to view" and a way to report it. A failed check doesn't blur.
+ */
+export async function isSensitive(url, options) {
+  const check = await checkPhoto(url, options);
+  return check.status !== "ok" && check.reason !== "checkFailed";
+}
+
 /** Checks one photo by its URL. A failed check (network, quota) holds the photo for a moderator instead of showing it. */
 export async function checkPhoto(url, { config = env.sightengine, fetchImpl = fetch, log = console } = {}) {
   if (!photoChecksConfigured(config)) return { status: "ok", reason: null, scores: null };

@@ -11,6 +11,7 @@ import { preview } from "../lib/push.js";
 import { chatPhotoUrl, isKlipyUrl, ownsChatPhoto, reactionsFor, signChatUpload } from "../lib/chatMedia.js";
 import { cloudinaryConfigured } from "../lib/seedPhotos.js";
 import { callsConfigured, callsUnlocked } from "../lib/calls.js";
+import { isSensitive } from "../lib/photoCheck.js";
 
 async function findMyMatch(req, populate = false) {
   let q = Match.findOne({ _id: req.params.id, users: req.user._id, endedAt: null });
@@ -26,7 +27,7 @@ const toMessage = (m, myId) => ({
   id: String(m._id),
   kind: m.kind ?? "text",
   text: m.text ?? "",
-  media: m.media?.url ? { url: m.media.url, width: m.media.width, height: m.media.height } : null,
+  media: m.media?.url ? { url: m.media.url, width: m.media.width, height: m.media.height, sensitive: Boolean(m.media.sensitive) } : null,
   call: m.kind === "call" && m.call ? { status: m.call.status, seconds: m.call.seconds ?? 0 } : null,
   quote: m.kind === "reply" && m.quote ? { prompt: m.quote.prompt ?? null, answer: m.quote.answer ?? null, photo: m.quote.photo ?? null } : null,
   reactions: reactionsFor(m.reactions, myId),
@@ -97,10 +98,9 @@ async function mediaFor(body, match, me) {
     } catch {
       throw new HttpError(400, "errors.photoUpload");
     }
-    return {
-      kind: "photo",
-      media: { url: chatPhotoUrl(cloudinary, body.photo, resource.version), width: resource.width, height: resource.height, publicId: body.photo },
-    };
+    const url = chatPhotoUrl(cloudinary, body.photo, resource.version);
+    const sensitive = await isSensitive(url); // may contain nudity: blurred for the other person until they tap it
+    return { kind: "photo", media: { url, width: resource.width, height: resource.height, publicId: body.photo, ...(sensitive && { sensitive: true }) } };
   }
   return { kind: "text", text: body.text };
 }

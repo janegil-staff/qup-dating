@@ -103,7 +103,10 @@
     "noMessages": "Ei vielä keskusteluja. Sano hei jollekin matchillesi!",
     "noNewMatches": "Ei uusia matcheja juuri nyt. Keskustelusi ovat Viesteissä.",
     "toMessages": "Siirry viesteihin",
-    "toMatches": "Näytä matchit"
+    "toMatches": "Näytä matchit",
+    "sensitive": "Tässä kuvassa voi olla alastomuutta",
+    "tapToView": "Näytä napauttamalla",
+    "sensitiveMine": "Näytetään sumennettuna: {{name}}"
   },
   "safety": {
     "report": "Ilmoita",
@@ -412,5 +415,19 @@
     "pushText": "Vastaa napauttamalla",
     "missedPush": "Vastaamaton videopuhelu: {{name}}",
     "missedPushText": "Soita takaisin, kun ehdit."
+  },
+  "report": {
+    "title": "Ilmoita {{name}}",
+    "why": "Mitä tapahtui?",
+    "fake": "Valeprofiili tai huijaus",
+    "harassment": "Tyly, uhkaava tai häiritsevä",
+    "inappropriate": "Alastomia tai seksuaalisia kuvia tai viestejä",
+    "spam": "Roskapostia tai myyntiä",
+    "underage": "Vaikuttaa alle 18-vuotiaalta",
+    "other": "Jotain muuta",
+    "details": "Kerro lisää (valinnainen)",
+    "blocks": "{{name}} myös estetään, joten ette näe toisianne enää.",
+    "send": "Ilmoita ja estä",
+    "thanks": "Kiitos ilmoituksesta. Tiimimme käy jokaisen ilmoituksen läpi."
   }
 }

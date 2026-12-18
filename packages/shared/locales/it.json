@@ -103,7 +103,10 @@
     "noMessages": "Ancora nessuna conversazione. Saluta uno dei tuoi match!",
     "noNewMatches": "Nessun nuovo match al momento. Le tue conversazioni sono in Messaggi.",
     "toMessages": "Vai ai messaggi",
-    "toMatches": "Vedi i tuoi match"
+    "toMatches": "Vedi i tuoi match",
+    "sensitive": "Questa foto potrebbe contenere nudità",
+    "tapToView": "Tocca per vedere",
+    "sensitiveMine": "Mostrata sfocata a {{name}}"
   },
   "safety": {
     "report": "Segnala",
@@ -412,5 +415,19 @@
     "pushText": "Tocca per rispondere",
     "missedPush": "Videochiamata persa da {{name}}",
     "missedPushText": "Richiama quando sei libero."
+  },
+  "report": {
+    "title": "Segnala {{name}}",
+    "why": "Cos'è successo?",
+    "fake": "Profilo falso o truffa",
+    "harassment": "Maleducato, minaccioso o molesto",
+    "inappropriate": "Foto o messaggi di nudo o sessuali",
+    "spam": "Spam o vendita",
+    "underage": "Sembra minorenne",
+    "other": "Altro",
+    "details": "Raccontaci di più (facoltativo)",
+    "blocks": "Anche {{name}} viene bloccato, quindi non vi vedrete più.",
+    "send": "Segnala e blocca",
+    "thanks": "Grazie per averci avvisato. Il nostro team esamina ogni segnalazione."
   }
 }

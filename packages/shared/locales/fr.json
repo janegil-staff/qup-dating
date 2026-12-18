@@ -103,7 +103,10 @@
     "noMessages": "Pas encore de conversation. Dites bonjour à l'un de vos matchs !",
     "noNewMatches": "Pas de nouveau match pour l'instant. Vos conversations sont dans Messages.",
     "toMessages": "Aller aux messages",
-    "toMatches": "Voir vos matchs"
+    "toMatches": "Voir vos matchs",
+    "sensitive": "Cette photo peut contenir de la nudité",
+    "tapToView": "Touchez pour voir",
+    "sensitiveMine": "Affichée floutée pour {{name}}"
   },
   "safety": {
     "report": "Signaler",
@@ -412,5 +415,19 @@
     "pushText": "Touchez pour répondre",
     "missedPush": "Appel vidéo manqué de {{name}}",
     "missedPushText": "Rappelez quand vous êtes disponible."
+  },
+  "report": {
+    "title": "Signaler {{name}}",
+    "why": "Que s'est-il passé ?",
+    "fake": "Faux profil ou arnaque",
+    "harassment": "Impoli, menaçant ou harcelant",
+    "inappropriate": "Photos ou messages dénudés ou sexuels",
+    "spam": "Spam ou vente",
+    "underage": "Semble avoir moins de 18 ans",
+    "other": "Autre chose",
+    "details": "Dites-nous en plus (facultatif)",
+    "blocks": "{{name}} sera aussi bloqué·e, vous ne vous verrez plus.",
+    "send": "Signaler et bloquer",
+    "thanks": "Merci de nous l'avoir signalé. Notre équipe examine chaque signalement."
   }
 }

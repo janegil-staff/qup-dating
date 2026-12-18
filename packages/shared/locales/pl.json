@@ -103,7 +103,10 @@
     "noMessages": "Nie masz jeszcze rozmów. Przywitaj się z kimś z dopasowań!",
     "noNewMatches": "Brak nowych dopasowań. Twoje rozmowy są w Wiadomościach.",
     "toMessages": "Przejdź do wiadomości",
-    "toMatches": "Zobacz dopasowania"
+    "toMatches": "Zobacz dopasowania",
+    "sensitive": "To zdjęcie może zawierać nagość",
+    "tapToView": "Dotknij, aby zobaczyć",
+    "sensitiveMine": "Pokazane rozmyte dla {{name}}"
   },
   "safety": {
     "report": "Zgłoś",
@@ -412,5 +415,19 @@
     "pushText": "Dotknij, aby odebrać",
     "missedPush": "Nieodebrana rozmowa wideo od {{name}}",
     "missedPushText": "Oddzwoń, gdy znajdziesz chwilę."
+  },
+  "report": {
+    "title": "Zgłoś {{name}}",
+    "why": "Co się stało?",
+    "fake": "Fałszywy profil lub oszustwo",
+    "harassment": "Niegrzeczne, groźne lub nękające",
+    "inappropriate": "Nagie lub seksualne zdjęcia albo wiadomości",
+    "spam": "Spam lub sprzedaż",
+    "underage": "Wygląda na osobę poniżej 18 lat",
+    "other": "Coś innego",
+    "details": "Napisz więcej (opcjonalnie)",
+    "blocks": "{{name}} też zostanie zablokowany, więc nie zobaczycie się już.",
+    "send": "Zgłoś i zablokuj",
+    "thanks": "Dziękujemy za zgłoszenie. Nasz zespół sprawdza każde z nich."
   }
 }

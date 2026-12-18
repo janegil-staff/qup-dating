@@ -121,7 +121,9 @@ Source maps (readable stack traces) for the app need a Sentry auth token in EAS;
    - borderline (very suggestive), or the check failed: **being checked**, hidden until a moderator decides
    - everything else: shown at once
 3. Held photos are in the admin area under **Photos**: Allow (shown from then on) or Remove (deleted, the person is told).
-4. Without the keys, photos aren't checked (like before), and the API's start log says so in production.
+4. Photos sent in chats are checked too, but never blocked: one that may contain nudity is shown **blurred** to the other
+   person, with "Tap to view" and "Report" on it. The sender sees that it was shown blurred.
+5. Without the keys, photos aren't checked (like before), and the API's start log says so in production.
 
 ## 5. First admin
 
@@ -160,8 +162,9 @@ For App Review and Google Play:
 
 - Age rating 18+ (Apple: 17+, the highest), and say in the review notes that it's a dating app with video calls between matches.
 - Privacy policy URL: `https://dating.qupda.com/privacy`. Terms: `https://dating.qupda.com/terms`.
-- Account deletion is under Settings → Delete account (and at `https://dating.qupda.com/delete-account`). Report and block are on every
-  profile, in every chat and in video calls (guideline 1.2 for user content).
+- Account deletion is under Settings → Delete account (and at `https://dating.qupda.com/delete-account`). Report (with a reason, and it
+  also blocks) is on every profile in Discover, in every chat's menu, on blurred photos in chats and in video calls; block is in the same
+  places (guideline 1.2 for user content). Photos that may contain nudity are blurred in chats until tapped.
 - App Store privacy labels: name, email, birth date, photos, coarse location, messages, and audio/video for calls (not stored), all linked
   to the account and used only for the app's own features. Camera and microphone are asked for when a call starts.
 - Give the reviewers a test account in the production database, with a photo and a match to chat with.
