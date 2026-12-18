@@ -6,7 +6,7 @@ import { Message } from "../models/Message.js";
 import { HttpError } from "../lib/HttpError.js";
 import { publicProfile } from "../lib/serialize.js";
 import { emitToUser, isOnline } from "../lib/realtime.js";
-import { markRead, pushTo } from "../lib/chat.js";
+import { markRead, pushTo, unreadFor } from "../lib/chat.js";
 import { preview } from "../lib/push.js";
 import { chatPhotoUrl, isKlipyUrl, ownsChatPhoto, reactionsFor, signChatUpload } from "../lib/chatMedia.js";
 import { cloudinaryConfigured } from "../lib/seedPhotos.js";
@@ -116,7 +116,12 @@ export async function sendMessage(req, res) {
   const matchId = String(match._id);
   emitToUser(otherId, "message:new", { matchId, message: toMessage(message, otherId) });
   emitToUser(String(me._id), "message:new", { matchId, message: toMessage(message, me._id) }); // your other devices
-  pushTo(otherId, (t) => ({ title: me.name, body: summary(message.kind, message.text, t), data: { url: `/chat/${matchId}`, matchId } }), "messages").catch(() => {});
+  // The push also sets the number on the app icon: everything they haven't read
+  if (!isOnline(otherId)) {
+    unreadFor(otherId)
+      .then(({ messages }) => pushTo(otherId, (t) => ({ title: me.name, body: summary(message.kind, message.text, t), badge: messages, data: { url: `/chat/${matchId}`, matchId } }), "messages"))
+      .catch(() => {});
+  }
 
   res.status(201).json({ message: toMessage(message, me._id) });
 }
@@ -126,7 +131,13 @@ export async function readMatch(req, res) {
   const match = await findMyMatch(req);
   const at = await markRead(match._id, req.user._id);
   emitToUser(String(otherUser(match, req.user._id)), "read", { matchId: String(match._id), userId: String(req.user._id), at });
+  emitToUser(String(req.user._id), "unread:changed", {}); // the Matches badge on all your devices
   res.json({ at });
+}
+
+// GET /api/matches/unread — { messages, chats } you haven't read, for the badge on Matches
+export async function unreadCount(req, res) {
+  res.json(await unreadFor(req.user._id));
 }
 
 // POST /api/matches/:id/photo-sign — permission to upload one photo to this chat
@@ -163,5 +174,6 @@ export async function unmatch(req, res) {
   if (!match) throw new HttpError(404, "errors.generic");
   const other = match.users.map(String).find((u) => u !== String(req.user._id));
   if (other) emitToUser(other, "match:ended", { matchId: String(match._id) });
+  emitToUser(String(req.user._id), "unread:changed", {}); // an unread chat may have gone
   res.status(204).end();
 }

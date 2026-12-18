@@ -12,7 +12,11 @@ const icon = (name) => ({ color, focused }) => <Ionicons name={focused ? name : 
 export default function TabsLayout() {
   const t = useT();
   const { ready, me } = useAuth();
-  const likes = useRealtimeContext()?.likes ?? 0;
+  const realtime = useRealtimeContext();
+  const likes = realtime?.likes ?? 0;
+  const unread = realtime?.unread ?? 0; // messages you haven't read
+  const count = (n) => (n ? (n > 99 ? "99+" : n) : undefined);
+  const badgeStyle = { backgroundColor: colors.rose, fontFamily: fonts.semibold, fontSize: 11 };
   const c = useColors();
   if (ready && !me) return <Redirect href="/welcome" />;
   if (me?.onboarded === false) return <Redirect href="/onboarding" />;
@@ -34,11 +38,11 @@ export default function TabsLayout() {
         options={{
           title: t("nav.likes"),
           tabBarIcon: icon("star"),
-          tabBarBadge: likes ? (likes > 99 ? "99+" : likes) : undefined,
-          tabBarBadgeStyle: { backgroundColor: colors.rose, fontFamily: fonts.semibold, fontSize: 11 },
+          tabBarBadge: count(likes),
+          tabBarBadgeStyle: badgeStyle,
         }}
       />
-      <Tabs.Screen name="matches" options={{ title: t("nav.matches"), tabBarIcon: icon("chatbubbles") }} />
+      <Tabs.Screen name="matches" options={{ title: t("nav.matches"), tabBarIcon: icon("chatbubbles"), tabBarBadge: count(unread), tabBarBadgeStyle: badgeStyle }} />
       <Tabs.Screen name="profile" options={{ title: t("nav.profile"), tabBarIcon: icon("person") }} />
     </Tabs>
   );

@@ -1,6 +1,6 @@
 // apps/mobile/src/lib/realtime.jsx
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
-import { AppState } from "react-native";
+import { AppState, Platform } from "react-native";
 import * as Notifications from "expo-notifications";
 import { router } from "expo-router";
 import { connectRealtime } from "@qup-dating/shared/realtime";
@@ -18,11 +18,22 @@ export function RealtimeProvider({ children }) {
   const [connected, setConnected] = useState(false);
   const [celebration, setCelebration] = useState(null);
   const [likes, setLikes] = useState(0); // badge on the Likes tab
+  const [unread, setUnread] = useState(0); // badge on the Matches tab and the app icon
 
   const refreshLikes = useCallback(() => {
     api
       .likesReceived()
       .then((r) => setLikes(r.people.length))
+      .catch(() => {});
+  }, [api]);
+
+  const refreshUnread = useCallback(() => {
+    api
+      .unread()
+      .then((r) => {
+        setUnread(r.messages);
+        if (Platform.OS !== "web") Notifications.setBadgeCountAsync(r.messages).catch(() => {});
+      })
       .catch(() => {});
   }, [api]);
 
@@ -37,13 +48,18 @@ export function RealtimeProvider({ children }) {
       refreshLikes();
     });
     socket.on("like:new", refreshLikes);
+    socket.on("message:new", ({ message }) => !message?.mine && refreshUnread());
+    socket.on("unread:changed", refreshUnread);
+    socket.on("match:ended", refreshUnread);
     refreshLikes();
+    refreshUnread();
 
     // Offline in the background (so pushes arrive), back online when the app returns
     const sub = AppState.addEventListener("change", (state) => {
       if (state === "active" && !socket.connected) {
         socket.connect();
         refreshLikes();
+        refreshUnread();
       }
       if (state === "background") socket.disconnect();
     });
@@ -73,7 +89,7 @@ export function RealtimeProvider({ children }) {
   }, []);
 
   return (
-    <RealtimeContext.Provider value={{ connected, emit, on, celebrate: setCelebration, likes, refreshLikes }}>
+    <RealtimeContext.Provider value={{ connected, emit, on, celebrate: setCelebration, likes, refreshLikes, unread, refreshUnread }}>
       {children}
       {celebration && <MatchCelebration match={celebration} me={me} onClose={() => setCelebration(null)} />}
     </RealtimeContext.Provider>

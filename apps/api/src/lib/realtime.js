@@ -57,6 +57,7 @@ export function initRealtime(httpServer, { corsOrigins = [], otherInMatch, peers
       if (!other) return;
       const at = await markRead(matchId, userId);
       emitToUser(other, "read", { matchId, userId, at });
+      emitToUser(userId, "unread:changed", {}); // the Matches badge on all your devices
     });
 
     socket.on("disconnect", async () => {

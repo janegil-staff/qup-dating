@@ -47,3 +47,12 @@ test("push texts come in the recipient's language", () => {
   assert.equal(tFor("ja")("swipe.itsAMatch"), "マッチしました！");
   assert.equal(tFor("unknown")("swipe.itsAMatch"), "It's a match!");
 });
+
+test("a badge number goes with the push when given", async () => {
+  let sent;
+  const fetchImpl = async (url, init) => ((sent = JSON.parse(init.body)), { json: async () => ({ data: [] }) });
+  await sendPush([tok(1)], { title: "Anna", body: "Hi", data: {}, badge: 4 }, fetchImpl);
+  assert.equal(sent[0].badge, 4);
+  await sendPush([tok(1)], { title: "Anna", body: "Hi", data: {} }, fetchImpl);
+  assert.equal("badge" in sent[0], false);
+});

@@ -52,8 +52,8 @@ export default function AppLayout({ children }) {
 
   const tabs = [
     { href: "/discover", label: t("nav.discover"), also: "/picks" },
-    { href: "/likes", label: t("nav.likes"), badge: true },
-    { href: "/matches", label: t("nav.matches") },
+    { href: "/likes", label: t("nav.likes"), badge: "likes" },
+    { href: "/matches", label: t("nav.matches"), badge: "unread" },
     { href: "/profile", label: t("nav.profile") },
     { href: "/settings", label: t("settings.title"), icon: <GearIcon className="size-4.5" />, compact: true }, // just the gear on phones
     ...(me.isAdmin ? [{ href: "/admin", label: "Admin" }] : []), // the admin page is English only
@@ -80,7 +80,7 @@ export default function AppLayout({ children }) {
               >
                 {tab.icon}
                 <span className={tab.compact ? "hidden sm:inline" : undefined}>{tab.label}</span>
-                {tab.badge && <LikesBadge active={pathname.startsWith(tab.href)} />}
+                {tab.badge && <CountBadge kind={tab.badge} active={pathname.startsWith(tab.href)} />}
               </Link>
             ))}
           </nav>
@@ -98,13 +98,13 @@ export default function AppLayout({ children }) {
   );
 }
 
-/** How many people liked you and are waiting for an answer. */
-function LikesBadge({ active }) {
-  const likes = useRealtimeContext()?.likes ?? 0;
-  if (!likes) return null;
+/** likes: people who liked you and are waiting for an answer. unread: messages you haven't read. */
+function CountBadge({ kind, active }) {
+  const count = useRealtimeContext()?.[kind] ?? 0;
+  if (!count) return null;
   return (
     <span className={`min-w-5 rounded-full px-1.5 text-center text-xs font-bold tabular-nums ${active ? "bg-surface text-brand-600" : "bg-brand-600 text-white"}`}>
-      {likes > 99 ? "99+" : likes}
+      {count > 99 ? "99+" : count}
     </span>
   );
 }

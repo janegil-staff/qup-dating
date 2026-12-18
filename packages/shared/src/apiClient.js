@@ -87,6 +87,7 @@ export function createApi({ baseUrl = "", getToken, timeoutMs = 20000 } = {}) {
 
     // Matches + chat
     matches: () => request("GET", "/matches"),
+    unread: () => request("GET", "/matches/unread"),
     unmatch: (matchId) => request("POST", `/matches/${matchId}/unmatch`),
     messages: (matchId, after) =>
       request("GET", `/matches/${matchId}/messages${after ? `?after=${encodeURIComponent(after)}` : ""}`),

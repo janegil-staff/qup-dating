@@ -15,11 +15,19 @@ export function RealtimeProvider({ me, children }) {
   const [connected, setConnected] = useState(false);
   const [celebration, setCelebration] = useState(null);
   const [likes, setLikes] = useState(0); // for the badge on the Likes tab
+  const [unread, setUnread] = useState(0); // messages you haven't read, for the badge on Matches
 
   const refreshLikes = useCallback(() => {
     api
       .likesReceived()
       .then((r) => setLikes(r.people.length))
+      .catch(() => {});
+  }, []);
+
+  const refreshUnread = useCallback(() => {
+    api
+      .unread()
+      .then((r) => setUnread(r.messages))
       .catch(() => {});
   }, []);
 
@@ -34,7 +42,12 @@ export function RealtimeProvider({ me, children }) {
       refreshLikes();
     });
     socket.on("like:new", refreshLikes);
+    socket.on("message:new", ({ message }) => !message?.mine && refreshUnread());
+    socket.on("unread:changed", refreshUnread);
+    socket.on("match:ended", refreshUnread);
+    socket.on("connect", refreshUnread); // also catches up after the laptop wakes
     refreshLikes();
+    refreshUnread();
     return () => {
       socket.disconnect();
       socketRef.current = null;
@@ -49,7 +62,7 @@ export function RealtimeProvider({ me, children }) {
   }, []);
 
   return (
-    <RealtimeContext.Provider value={{ connected, emit, on, celebrate: setCelebration, likes, refreshLikes }}>
+    <RealtimeContext.Provider value={{ connected, emit, on, celebrate: setCelebration, likes, refreshLikes, unread, refreshUnread }}>
       {children}
       {celebration && <MatchCelebration match={celebration} me={me} onClose={() => setCelebration(null)} />}
     </RealtimeContext.Provider>

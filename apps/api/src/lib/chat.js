@@ -2,6 +2,7 @@
 // Database helpers shared by the REST controllers and the real-time server.
 import mongoose from "mongoose";
 import { Match } from "../models/Match.js";
+import { Message } from "../models/Message.js";
 import { User } from "../models/User.js";
 import { isOnline } from "./realtime.js";
 import { sendPush } from "./push.js";
@@ -23,6 +24,30 @@ export async function peersOf(userId) {
   if (me?.showActive === false) return [];
   const matches = await Match.find({ users: userId, endedAt: null }, { users: 1 }).lean();
   return matches.map((m) => otherOf(m.users, userId));
+}
+
+/**
+ * Messages from others that userId hasn't read yet, and in how many chats (for the badge on Matches).
+ * Only chats whose last message is from the other person can have any: sending marks a chat read.
+ */
+export async function unreadFor(userId, models = { Match, Message }) {
+  const me = String(userId);
+  const matches = await models.Match.find(
+    { users: userId, endedAt: null, "lastMessage.createdAt": { $ne: null }, "lastMessage.from": { $ne: userId } },
+    { lastReadAt: 1, lastMessage: 1 }
+  ).lean();
+  let messages = 0;
+  let chats = 0;
+  for (const m of matches) {
+    const readAt = new Date(m.lastReadAt?.[me] ?? 0);
+    if (!(new Date(m.lastMessage.createdAt) > readAt)) continue;
+    const count = await models.Message.countDocuments({ match: m._id, from: { $ne: userId }, createdAt: { $gt: readAt } });
+    if (count) {
+      messages += count;
+      chats += 1;
+    }
+  }
+  return { messages, chats };
 }
 
 export async function markRead(matchId, userId) {

@@ -38,7 +38,7 @@ test("login rejects a bad email before touching the database", async () => {
 });
 
 test("protected routes need a session", async () => {
-  for (const path of ["/auth/me", "/discover", "/discover/picks", "/matches"]) {
+  for (const path of ["/auth/me", "/discover", "/discover/picks", "/matches", "/matches/unread"]) {
     const res = await fetch(`${base}${path}`);
     assert.equal(res.status, 401, path);
   }
