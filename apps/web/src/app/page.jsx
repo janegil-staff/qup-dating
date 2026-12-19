@@ -155,6 +155,9 @@ export default async function Home() {
           <Link href="/delete-account" className="hover:text-white">
             {t("account.delete")}
           </Link>
+          <Link href="/child-safety" className="hover:text-white">
+            Child safety
+          </Link>
         </p>
       </section>
     </ThemeProvider>
