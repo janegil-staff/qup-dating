@@ -445,7 +445,7 @@ export default function ChatPage() {
           <button
             type="button"
             onClick={() => setViewing(false)}
-            className="rounded-full bg-white/95 px-6 py-2.5 font-semibold text-ink shadow-xl transition hover:bg-white"
+            className="rounded-full bg-surface px-7 py-2.5 font-semibold text-ink shadow-xl ring-1 ring-line transition hover:bg-tint"
           >
             {t("swipe.close")}
           </button>
