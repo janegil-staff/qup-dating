@@ -11,6 +11,7 @@ import { useI18n } from "@/lib/i18n-client";
 import { useRealtime, useRealtimeContext } from "@/lib/realtime";
 import { api } from "@/lib/api";
 import { Avatar } from "@/components/Avatar";
+import { ProfileCard } from "@/components/profile/ProfileCard";
 import { Message } from "@/components/chat/Message";
 import { GifPicker } from "@/components/chat/GifPicker";
 import { sendChatPhoto } from "@qup-dating/shared/api";
@@ -41,6 +42,15 @@ export default function ChatPage() {
   const [calls, setCalls] = useState(null); // { available, allowed, unlocked } for video calls
   const [callHint, setCallHint] = useState("");
   const [reporting, setReporting] = useState(null); // { reason, note } while the report sheet is open
+  const [viewing, setViewing] = useState(false); // their full profile, opened from the header
+  const [expanded, setExpanded] = useState(false);
+  const openProfile = () => (setExpanded(false), setViewing(true));
+  useEffect(() => {
+    if (!viewing) return;
+    const onKey = (e) => e.key === "Escape" && setViewing(false);
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [viewing]);
   const call = useCall();
   const fileInput = useRef(null);
   const bottom = useRef(null);
@@ -222,21 +232,29 @@ export default function ChatPage() {
         <Link href="/messages" className="rounded-full p-1 text-xl text-muted hover:bg-tint rtl:-scale-x-100" aria-label={t("nav.messages")}>
           ←
         </Link>
-        <span className="relative">
-          <span className="block size-11 overflow-hidden rounded-full">
-            <Avatar person={person} size="lg" />
+        <button
+          type="button"
+          onClick={openProfile}
+          aria-label={`${t("swipe.viewProfile")}: ${person.name}`}
+          title={t("swipe.viewProfile")}
+          className="group -my-1 flex min-w-0 flex-1 items-center gap-3 rounded-2xl py-1 pe-3 text-start transition hover:bg-tint"
+        >
+          <span className="relative shrink-0">
+            <span className="block size-11 overflow-hidden rounded-full ring-2 ring-transparent transition group-hover:ring-rose/60">
+              <Avatar person={person} size="lg" />
+            </span>
+            {person.online && <span className="absolute bottom-0 end-0 size-3 rounded-full bg-emerald-500 ring-2 ring-white" />}
           </span>
-          {person.online && <span className="absolute bottom-0 end-0 size-3 rounded-full bg-emerald-500 ring-2 ring-white" />}
-        </span>
-        <span className="min-w-0 flex-1">
-          <span className="flex min-w-0 items-center gap-1 font-semibold">
-            <span className="truncate">{person.name}</span>
-            <VerifiedBadge person={person} className="size-4.5" />
+          <span className="min-w-0 flex-1">
+            <span className="flex min-w-0 items-center gap-1 font-semibold">
+              <span className="truncate">{person.name}</span>
+              <VerifiedBadge person={person} className="size-4.5" />
+            </span>
+            <span className={`block text-xs ${person.online ? "text-emerald-600" : "text-muted"}`}>
+              {otherTyping ? <span className="text-brand-600">{t("chat.typing")}</span> : presenceKey(person) ? t(presenceKey(person)) : ""}
+            </span>
           </span>
-          <span className={`block text-xs ${person.online ? "text-emerald-600" : "text-muted"}`}>
-            {otherTyping ? <span className="text-brand-600">{t("chat.typing")}</span> : presenceKey(person) ? t(presenceKey(person)) : ""}
-          </span>
-        </span>
+        </button>
         {calls?.available && (
           <button
             onClick={videoCall}
@@ -412,6 +430,26 @@ export default function ChatPage() {
 
       {reporting && (
         <ReportSheet person={person} reason={reporting.reason} note={reporting.note} onClose={() => setReporting(null)} onDone={() => router.replace("/messages")} />
+      )}
+      {viewing && (
+        <div
+          className="fixed inset-0 z-50 flex flex-col items-center justify-center gap-4 bg-black/75 p-4 backdrop-blur-sm"
+          onClick={() => setViewing(false)}
+          role="dialog"
+          aria-modal="true"
+          aria-label={person.name}
+        >
+          <div className="pop-in card-size relative" onClick={(e) => e.stopPropagation()}>
+            <ProfileCard person={person} expanded={expanded} onExpand={setExpanded} />
+          </div>
+          <button
+            type="button"
+            onClick={() => setViewing(false)}
+            className="rounded-full bg-white/95 px-6 py-2.5 font-semibold text-ink shadow-xl transition hover:bg-white"
+          >
+            {t("swipe.close")}
+          </button>
+        </div>
       )}
       {photo && (
         <button type="button" onClick={() => setPhoto(null)} className="fixed inset-0 z-50 flex cursor-zoom-out items-center justify-center bg-black/85 p-6" aria-label={t("swipe.close")}>

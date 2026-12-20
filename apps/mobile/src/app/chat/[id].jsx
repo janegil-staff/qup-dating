@@ -18,6 +18,7 @@ import { pickPhoto, withDetail } from "../../lib/pickPhoto";
 import { sendChatPhoto } from "@qup-dating/shared/api";
 import { ChatMessage } from "../../components/ChatMessage";
 import { VerifiedBadge } from "../../components/VerifiedBadge";
+import { ProfileDetails } from "../../components/ProfileCard";
 import { useCall } from "../../components/call/CallProvider";
 import { ReportSheet } from "../../components/safety/ReportSheet";
 import { ScamWarning } from "../../components/safety/ScamWarning";
@@ -86,6 +87,7 @@ export default function Chat() {
   const [calls, setCalls] = useState(null); // { available, allowed, unlocked } for video calls
   const [callHint, setCallHint] = useState("");
   const [reporting, setReporting] = useState(null); // { reason, note } while the report sheet is open
+  const [viewing, setViewing] = useState(false); // their full profile, opened from the header
   const call = useCall();
   const list = useRef(null);
   const typingTimer = useRef(null);
@@ -303,18 +305,26 @@ export default function Chat() {
         <Pressable onPress={() => router.back()} hitSlop={12}>
           <Ionicons name={I18nManager.isRTL ? "arrow-forward" : "arrow-back"} size={26} color={c.ink} />
         </Pressable>
-        {person && (
-          <View>
-            <Avatar person={person} size={42} />
-            {person.online && <View style={styles.onlineDot} />}
+        <Pressable
+          onPress={() => person && setViewing(true)}
+          disabled={!person}
+          accessibilityRole="button"
+          accessibilityLabel={person ? `${t("swipe.viewProfile")}: ${person.name}` : undefined}
+          style={({ pressed }) => [styles.headerPerson, pressed && { opacity: 0.6 }]}
+        >
+          {person && (
+            <View>
+              <Avatar person={person} size={42} />
+              {person.online && <View style={styles.onlineDot} />}
+            </View>
+          )}
+          <View style={{ flex: 1 }}>
+            <Text style={styles.headerName} numberOfLines={1}>
+              {person?.name ?? ""} <VerifiedBadge person={person} size={16} />
+            </Text>
+            {!!status && <Text style={[styles.status, (otherTyping || presenceKey(person) === "presence.now") && { color: otherTyping ? colors.rose : "#059669" }]}>{status}</Text>}
           </View>
-        )}
-        <View style={{ flex: 1 }}>
-          <Text style={styles.headerName} numberOfLines={1}>
-            {person?.name ?? ""} <VerifiedBadge person={person} size={16} />
-          </Text>
-          {!!status && <Text style={[styles.status, (otherTyping || presenceKey(person) === "presence.now") && { color: otherTyping ? colors.rose : "#059669" }]}>{status}</Text>}
-        </View>
+        </Pressable>
         {canShowCall && (
           <Pressable onPress={videoCall} disabled={call.busy} hitSlop={10} accessibilityRole="button" accessibilityLabel={t("call.start", { name: person.name })}>
             <Ionicons name="videocam-outline" size={27} color={calls.allowed && unlocked ? colors.rose : c.muted} />
@@ -430,6 +440,9 @@ export default function Chat() {
           {photo && <Image source={{ uri: photo }} style={styles.viewerImage} resizeMode="contain" />}
         </Pressable>
       </Modal>
+      <Modal visible={viewing && !!person} animationType="slide" presentationStyle="pageSheet" onRequestClose={() => setViewing(false)}>
+        {person && <ProfileDetails person={person} onClose={() => setViewing(false)} />}
+      </Modal>
     </SafeAreaView>
   );
 }
@@ -438,6 +451,7 @@ const makeStyles = (c) => ({
   screen: { flex: 1, backgroundColor: c.canvas },
   header: { flexDirection: "row", alignItems: "center", gap: 12, paddingHorizontal: 16, paddingVertical: 10, backgroundColor: c.surface, borderBottomWidth: 1, borderColor: c.line },
   onlineDot: { position: "absolute", bottom: 0, end: 0, width: 13, height: 13, borderRadius: 7, backgroundColor: "#10b981", borderWidth: 2, borderColor: colors.white },
+  headerPerson: { flex: 1, flexDirection: "row", alignItems: "center", gap: 12 },
   headerName: { fontFamily: fonts.semibold, fontSize: 17, color: c.ink },
   status: { fontFamily: fonts.regular, fontSize: 12, color: c.muted },
   menu: { position: "absolute", top: 100, end: 16, zIndex: 10, backgroundColor: c.surface, borderRadius: 14, paddingVertical: 4, minWidth: 190, borderWidth: 1, borderColor: c.line, elevation: 6, shadowColor: "#000", shadowOpacity: 0.15, shadowRadius: 12 },
