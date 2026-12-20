@@ -270,8 +270,9 @@ const styles = StyleSheet.create({
   superBadgeText: { color: colors.white, fontFamily: fonts.semibold, fontSize: 13 },
   stampText: { fontFamily: fonts.bold, fontSize: 36, letterSpacing: 2, textTransform: "uppercase" },
   detailPhoto: { width: "100%", aspectRatio: 4 / 5, backgroundColor: colors.plum },
-  closeButton: { position: "absolute", bottom: -24, end: 20, width: 50, height: 50, borderRadius: 25, backgroundColor: colors.rose, alignItems: "center", justifyContent: "center", zIndex: 2 },
-  details: { padding: 18, paddingTop: 30, gap: 14 },
+  // Fully inside the photo: a button hanging past its parent only gets taps on the part inside it
+  closeButton: { position: "absolute", bottom: 16, end: 16, width: 52, height: 52, borderRadius: 26, backgroundColor: colors.rose, alignItems: "center", justifyContent: "center", zIndex: 2, borderWidth: 2, borderColor: "rgba(255,255,255,0.85)", shadowColor: "#000", shadowOpacity: 0.3, shadowRadius: 10, shadowOffset: { width: 0, height: 4 }, elevation: 6 },
+  details: { padding: 18, paddingTop: 22, gap: 14 },
   distance: { color: colors.muted, fontFamily: fonts.regular, fontSize: 15, marginTop: 2, textAlign: I18nManager.isRTL ? "right" : "left" },
   section: { borderRadius: 22, borderWidth: 1, borderColor: colors.petal, padding: 16, gap: 8 },
   sectionLabel: { fontFamily: fonts.semibold, fontSize: 13.5, color: colors.muted, textAlign: I18nManager.isRTL ? "right" : "left" },
