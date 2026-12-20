@@ -8,6 +8,7 @@ import { getLocale } from "@/lib/locale";
 import { LanguageSelect } from "@/components/LanguageSelect";
 import { GlobeIcon, HeartLogo, HeartOutline, PinIcon, ShieldIcon, Wave } from "@/components/landing/Icons";
 import { ThemeProvider } from "@/lib/theme";
+import { StoreBadges } from "@/components/landing/StoreBadges";
 
 const Arrow = () => (
   <span aria-hidden="true" className="inline-block rtl:-scale-x-100">
@@ -79,6 +80,7 @@ export default async function Home() {
                 {t("auth.signIn")}
               </Link>
             </div>
+            <StoreBadges t={t} className="mt-6" />
           </div>
         </div>
 
@@ -137,12 +139,15 @@ export default async function Home() {
             <HeartLogo className="h-12 w-14 shrink-0" />
             <p className="font-script text-5xl font-semibold sm:text-6xl">{t("landing.ctaTitle")}</p>
           </div>
-          <Link
-            href="/sign-up"
-            className="inline-flex items-center gap-2 rounded-full border-2 border-white/80 px-8 py-4 text-lg font-semibold hover:bg-white hover:text-rose"
-          >
-            {t("auth.signUp")} <Arrow />
-          </Link>
+          <div className="flex flex-col items-center gap-5 md:items-end">
+            <Link
+              href="/sign-up"
+              className="inline-flex items-center gap-2 rounded-full border-2 border-white/80 px-8 py-4 text-lg font-semibold hover:bg-white hover:text-rose"
+            >
+              {t("auth.signUp")} <Arrow />
+            </Link>
+            <StoreBadges t={t} tone="light" className="justify-center md:justify-end" />
+          </div>
         </div>
         <p className="flex flex-wrap justify-center gap-x-5 gap-y-1 pb-8 text-sm text-white/60">
           <span>© {new Date().getFullYear()} Qup DA, Oslo</span>
