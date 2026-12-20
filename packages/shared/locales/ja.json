@@ -89,6 +89,7 @@
     "empty": "まだマッチはありません。スワイプを続けましょう！",
     "typing": "入力中…",
     "seen": "既読",
+    "sent": "送信済み",
     "online": "オンライン",
     "lastActive": "{{time}}にアクティブ",
     "newMatches": "新しいマッチ",

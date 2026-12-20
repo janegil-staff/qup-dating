@@ -225,6 +225,14 @@ export default function ChatPage() {
   const warnings = scamWarnings(messages); // early-scam signals in their messages (money, other apps, links)
   const tip = shareTip(text, messages);
   const seen = lastMine && otherReadAt && new Date(otherReadAt) >= new Date(lastMine.createdAt);
+  const seenAt = (() => {
+    if (!seen) return "";
+    const d = new Date(otherReadAt);
+    const today = d.toDateString() === new Date().toDateString();
+    return today
+      ? d.toLocaleTimeString(locale, { hour: "2-digit", minute: "2-digit" })
+      : d.toLocaleString(locale, { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+  })();
 
   return (
     <div className="-mx-4 -my-6 flex h-[calc(100dvh-57px)] flex-col overflow-hidden bg-surface sm:mx-0 sm:my-0 sm:h-[calc(100dvh-7rem)] sm:rounded-3xl sm:shadow">
@@ -350,12 +358,23 @@ export default function ChatPage() {
                   onReportPhoto={() => setReporting({ reason: "inappropriate", note: "Reported from a photo in the chat" })}
                 />
               </div>
-              {m === lastMine && seen && (
-                <p className="flex items-center justify-end gap-1.5 pe-1 text-xs text-muted">
-                  <span className="block size-4 overflow-hidden rounded-full">
-                    <Avatar person={person} size="lg" />
-                  </span>
-                  {t("chat.seen")}
+              {m === lastMine && (
+                <p className="flex items-center justify-end gap-1.5 pe-1 pt-1 text-xs" aria-live="polite">
+                  {seen ? (
+                    <>
+                      <span className="block size-4 overflow-hidden rounded-full ring-1 ring-line">
+                        <Avatar person={person} size="lg" />
+                      </span>
+                      <ReadTicks double className="h-3.5 w-5 text-rose" />
+                      <span className="font-semibold text-rose">{t("chat.seen")}</span>
+                      <span className="text-muted">{seenAt}</span>
+                    </>
+                  ) : (
+                    <>
+                      <ReadTicks className="h-3.5 w-5 text-muted" />
+                      <span className="text-muted">{t("chat.sent")}</span>
+                    </>
+                  )}
                 </p>
               )}
               {warnings.has(m.id) && (
@@ -458,5 +477,15 @@ export default function ChatPage() {
         </button>
       )}
     </div>
+  );
+}
+
+/** One tick = sent, two ticks = seen. */
+function ReadTicks({ double = false, className = "" }) {
+  return (
+    <svg viewBox="0 0 20 14" className={className} fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d={double ? "M1.5 7.5 5 11 12 3.5" : "M4 7.5 7.5 11 14.5 3.5"} />
+      {double && <path d="M9.5 10.2 10.3 11 17.5 3.5" />}
+    </svg>
   );
 }

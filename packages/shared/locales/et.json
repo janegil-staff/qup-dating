@@ -89,6 +89,7 @@
     "empty": "Sobivusi veel pole. Jätka libistamist!",
     "typing": "kirjutab…",
     "seen": "Nähtud",
+    "sent": "Saadetud",
     "online": "Praegu võrgus",
     "lastActive": "Aktiivne {{time}}",
     "newMatches": "Uued sobivused",

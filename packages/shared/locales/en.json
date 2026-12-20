@@ -89,6 +89,7 @@
     "empty": "No matches yet. Keep swiping!",
     "typing": "typing…",
     "seen": "Seen",
+    "sent": "Sent",
     "online": "Online now",
     "lastActive": "Active {{time}}",
     "newMatches": "New matches",

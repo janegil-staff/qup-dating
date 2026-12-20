@@ -89,6 +89,7 @@
     "empty": "아직 매치가 없어요. 계속 스와이프해 보세요!",
     "typing": "입력 중…",
     "seen": "읽음",
+    "sent": "전송됨",
     "online": "지금 접속 중",
     "lastActive": "{{time}} 활동",
     "newMatches": "새로운 매치",

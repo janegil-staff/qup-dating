@@ -89,6 +89,7 @@
     "empty": "Henüz eşleşme yok. Kaydırmaya devam et!",
     "typing": "yazıyor…",
     "seen": "Görüldü",
+    "sent": "Gönderildi",
     "online": "Şu an çevrimiçi",
     "lastActive": "{{time}} aktifti",
     "newMatches": "Yeni eşleşmeler",

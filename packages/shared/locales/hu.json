@@ -89,6 +89,7 @@
     "empty": "Még nincs párod. Lapozz tovább!",
     "typing": "ír…",
     "seen": "Látta",
+    "sent": "Elküldve",
     "online": "Most elérhető",
     "lastActive": "Aktív volt: {{time}}",
     "newMatches": "Új párok",

@@ -89,6 +89,7 @@
     "empty": "Ingen matcher ennå. Fortsett å sveipe!",
     "typing": "skriver …",
     "seen": "Sett",
+    "sent": "Sendt",
     "online": "Pålogget nå",
     "lastActive": "Aktiv {{time}}",
     "newMatches": "Nye matcher",

@@ -89,6 +89,7 @@
     "empty": "Pas encore de match. Continuez à swiper !",
     "typing": "écrit…",
     "seen": "Vu",
+    "sent": "Envoyé",
     "online": "En ligne",
     "lastActive": "Actif {{time}}",
     "newMatches": "Nouveaux matchs",

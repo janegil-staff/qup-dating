@@ -89,6 +89,7 @@
     "empty": "Ei vielä osumia. Jatka pyyhkäisemistä!",
     "typing": "kirjoittaa…",
     "seen": "Nähty",
+    "sent": "Lähetetty",
     "online": "Paikalla nyt",
     "lastActive": "Aktiivinen {{time}}",
     "newMatches": "Uudet osumat",

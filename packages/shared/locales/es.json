@@ -89,6 +89,7 @@
     "empty": "Aún no tienes matches. ¡Sigue deslizando!",
     "typing": "escribiendo…",
     "seen": "Visto",
+    "sent": "Enviado",
     "online": "En línea",
     "lastActive": "Activo {{time}}",
     "newMatches": "Nuevos matches",

@@ -89,6 +89,7 @@
     "empty": "还没有配对，继续滑动吧！",
     "typing": "正在输入…",
     "seen": "已读",
+    "sent": "已发送",
     "online": "在线",
     "lastActive": "{{time}}活跃",
     "newMatches": "新配对",
