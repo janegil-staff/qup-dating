@@ -72,13 +72,16 @@ function PhotoPage() {
   );
 }
 
+// What sets Qup Dating apart: 35 languages, video calls and profiles verified with a selfie
 function AboutPage() {
   const styles = useStyles(makeStyles);
   const t = useT();
+  const { height } = useWindowDimensions();
+  const roomForPhotos = height >= 780; // small phones, and the iPhone-sized window on an iPad, need the space for the text
   const features = [
     { icon: "globe-outline", title: t("landing.languageTitle"), text: t("landing.languageText") },
-    { icon: "location-outline", title: t("landing.nearTitle"), text: t("landing.nearText") },
-    { icon: "shield-checkmark-outline", title: t("landing.safeTitle"), text: t("landing.safeText") },
+    { icon: "videocam-outline", title: t("call.title"), text: t("call.locked") },
+    { icon: "shield-checkmark-outline", title: t("verify.title"), text: t("verify.intro") },
   ];
 
   return (
@@ -101,18 +104,20 @@ function AboutPage() {
         ))}
       </View>
 
-      <View style={styles.fan}>
-        <Image source={photos[0]} style={[styles.fanSide, { transform: [{ rotate: "-9deg" }], left: "8%" }]} />
-        <Image source={photos[2]} style={[styles.fanSide, { transform: [{ rotate: "9deg" }], right: "8%" }]} />
-        <View>
-          <Image source={photos[1]} style={styles.fanCenter} />
-          <View style={styles.fanHeart}>
-            <Ionicons name="heart" size={22} color={colors.white} />
+      {roomForPhotos && (
+        <View style={styles.fan}>
+          <Image source={photos[0]} style={[styles.fanSide, { transform: [{ rotate: "-9deg" }], left: "8%" }]} />
+          <Image source={photos[2]} style={[styles.fanSide, { transform: [{ rotate: "9deg" }], right: "8%" }]} />
+          <View>
+            <Image source={photos[1]} style={styles.fanCenter} />
+            <View style={styles.fanHeart}>
+              <Ionicons name="heart" size={22} color={colors.white} />
+            </View>
           </View>
+          <Ionicons name="heart-outline" size={26} color={colors.rose} style={{ position: "absolute", top: -6, left: "6%", transform: [{ rotate: "-15deg" }] }} />
+          <Ionicons name="heart-outline" size={30} color={colors.rose} style={{ position: "absolute", top: -12, right: "6%", transform: [{ rotate: "15deg" }] }} />
         </View>
-        <Ionicons name="heart-outline" size={26} color={colors.rose} style={{ position: "absolute", top: -6, left: "6%", transform: [{ rotate: "-15deg" }] }} />
-        <Ionicons name="heart-outline" size={30} color={colors.rose} style={{ position: "absolute", top: -12, right: "6%", transform: [{ rotate: "15deg" }] }} />
-      </View>
+      )}
 
       <View style={{ gap: 14, marginTop: "auto" }}>
         <Dots count={2} active={1} />
