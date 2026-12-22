@@ -24,6 +24,7 @@ import { Agreement } from "../components/LegalLinks";
 import { SocialButtons } from "../components/SocialButtons";
 import { BirthDateField } from "../components/BirthDateField";
 import { GenderPicker } from "../components/GenderPicker";
+import { googleAvailable } from "../lib/socialSignIn";
 import { withDetail } from "../lib/pickPhoto";
 
 /** Into the app, with welcome and sign-in cleared away so back (or a swipe) can't return to them. */
@@ -52,7 +53,7 @@ export default function SignIn() {
   const set = (k) => (v) => setForm((f) => ({ ...f, [k]: v }));
   const [finishing, setFinishing] = useState(null); // { provider, signupToken, name, email } after Google/Apple, for a new account
   const [emailOpen, setEmailOpen] = useState(false);
-  const [hasSocial, setHasSocial] = useState(false);
+  const [hasSocial, setHasSocial] = useState(googleAvailable); // known at once for Google, a moment later for Apple
   // Creating an account: the email form waits behind a button, so nobody thinks Apple or Google needs it filled in
   const showEmail = !signUp || !hasSocial || emailOpen;
   const viaApple = finishing?.provider === "apple"; // Apple already gave us the name and email: never ask again (guideline 4)

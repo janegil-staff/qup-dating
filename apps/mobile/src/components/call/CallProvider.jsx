@@ -2,7 +2,7 @@
 // Video calls in the app: rings (vibrates) for incoming calls wherever you are, and shows the call full-screen.
 // The API decides who may call and rings the other person; the video goes through LiveKit.
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
-import { Image, Modal, Pressable, StyleSheet, Text, Vibration, View } from "react-native";
+import { AppState, Image, Modal, Platform, Pressable, StyleSheet, Text, Vibration, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { LinearGradient } from "expo-linear-gradient";
 import { activateKeepAwakeAsync, deactivateKeepAwake } from "expo-keep-awake";
@@ -244,6 +244,31 @@ export function CallProvider({ children }) {
     setCameraOff(!cameraOff);
     setLocal(cameraRef(room.current?.localParticipant));
   };
+
+  // iPhone: the app has no background mode, so iOS pauses it when someone leaves it. Turn the camera off first, so the
+  // other person sees "camera off" instead of a frozen picture, and back on when they return. If they stay away too
+  // long the connection drops, and the call ends for both.
+  useEffect(() => {
+    if (Platform.OS !== "ios" || !call || cameraOff) return;
+    let paused = false;
+    const setCamera = async (on) => {
+      const participant = room.current?.localParticipant;
+      if (!participant) return;
+      await participant.setCameraEnabled(on);
+      if (on) setLocal(cameraRef(participant));
+    };
+    const sub = AppState.addEventListener("change", (state) => {
+      if (state === "background") {
+        paused = true;
+        setCamera(false).catch(() => {});
+      } else if (state === "active" && paused) {
+        paused = false;
+        setCamera(true).catch(() => setCameraOff(true)); // the camera didn't come back: show it as off
+      }
+    });
+    return () => sub.remove();
+  }, [call, cameraOff]);
+
   const flipCamera = async () => {
     const track = room.current?.localParticipant.getTrackPublication(CAMERA)?.videoTrack;
     if (!track) return;
