@@ -32,6 +32,7 @@
     "orEmail": "or with email",
     "finishTitle": "Almost there",
     "finishText": "Check your name and add your date of birth. You must be 18 or older to use Qup Dating.",
+    "nameFallback": "New member",
     "finish": "Finish"
   },
   "profile": {

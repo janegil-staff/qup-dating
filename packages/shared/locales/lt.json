@@ -32,6 +32,7 @@
     "orEmail": "arba el. paštu",
     "finishTitle": "Beveik baigta",
     "finishText": "Patikrinkite vardą ir įrašykite gimimo datą. Qup Dating gali naudotis tik 18 metų ir vyresni.",
+    "nameFallback": "Naujas narys",
     "finish": "Baigti"
   },
   "profile": {

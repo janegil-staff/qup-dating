@@ -32,6 +32,7 @@
     "orEmail": "vagy e-maillel",
     "finishTitle": "Majdnem kész",
     "finishText": "Ellenőrizd a neved, és add meg a születési dátumodat. A Qup Datinget csak 18 éves kortól lehet használni.",
+    "nameFallback": "Új tag",
     "finish": "Befejezés"
   },
   "profile": {

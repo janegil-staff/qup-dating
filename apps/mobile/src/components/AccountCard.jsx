@@ -1,6 +1,6 @@
 // apps/mobile/src/components/AccountCard.jsx
-// "Account" on the profile: the email and its optional "Email confirmed" badge, change email, change or set a
-// password, and email me my data. Pausing is under Privacy in settings.
+// "Account" on the profile: the email and its optional "Email confirmed" badge, change email, change the
+// password (only for accounts that have one: Google/Apple sign-in needs none) and email me my data. Pausing is under Privacy in settings.
 import { useState } from "react";
 import { I18nManager, Pressable, Text, View } from "react-native";
 import Ionicons from "@expo/vector-icons/Ionicons";
@@ -52,7 +52,7 @@ export function AccountCard() {
       )}
 
       <Row label={t("settings.changeEmail")} onPress={() => router.push("/account-email")} />
-      <Row label={t(me.hasPassword ? "settings.changePassword" : "settings.setPassword")} onPress={() => router.push("/account-password")} />
+      {me.hasPassword && <Row label={t("settings.changePassword")} onPress={() => router.push("/account-password")} />}
 
       <Row label={t("settings.emailData")} hint={t("settings.downloadText")} icon="mail-outline" onPress={emailData} />
     </View>

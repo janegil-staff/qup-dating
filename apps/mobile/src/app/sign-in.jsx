@@ -50,7 +50,12 @@ export default function SignIn() {
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   const set = (k) => (v) => setForm((f) => ({ ...f, [k]: v }));
-  const [finishing, setFinishing] = useState(null); // { signupToken, email } after Google/Apple, for a new account
+  const [finishing, setFinishing] = useState(null); // { provider, signupToken, name, email } after Google/Apple, for a new account
+  const [emailOpen, setEmailOpen] = useState(false);
+  const [hasSocial, setHasSocial] = useState(false);
+  // Creating an account: the email form waits behind a button, so nobody thinks Apple or Google needs it filled in
+  const showEmail = !signUp || !hasSocial || emailOpen;
+  const viaApple = finishing?.provider === "apple"; // Apple already gave us the name and email: never ask again (guideline 4)
 
   const social = async (input) => {
     setBusy(true);
@@ -58,7 +63,7 @@ export default function SignIn() {
     try {
       const res = await api.social(input);
       if (res.needsProfile) {
-        setFinishing(res);
+        setFinishing({ ...res, provider: input.provider });
         setForm((f) => ({ ...f, name: res.name || f.name }));
       } else {
         await signIn(res);
@@ -78,7 +83,7 @@ export default function SignIn() {
     try {
       const res = await api.socialComplete({
         signupToken: finishing.signupToken,
-        name: form.name,
+        name: (viaApple ? finishing.name : form.name) || undefined,
         birthDate: form.birthDate,
         gender: form.gender || undefined,
         locale,
@@ -142,19 +147,23 @@ export default function SignIn() {
             )}
           </Text>
           <Text style={styles.subtitle}>
-            {finishing ? t("auth.finishText") : t("app.tagline")}
+            {viaApple ? t("errors.mustBe18") : finishing ? t("auth.finishText") : t("app.tagline")}
           </Text>
 
           {finishing ? (
             <View style={styles.form}>
-              <Text style={styles.email}>{finishing.email}</Text>
-              <Field
-                icon="person-outline"
-                placeholder={t("auth.name")}
-                value={form.name}
-                onChangeText={set("name")}
-                autoComplete="given-name"
-              />
+              {!viaApple && (
+                <>
+                  <Text style={styles.email}>{finishing.email}</Text>
+                  <Field
+                    icon="person-outline"
+                    placeholder={t("auth.name")}
+                    value={form.name}
+                    onChangeText={set("name")}
+                    autoComplete="given-name"
+                  />
+                </>
+              )}
               <BirthDateField
                 placeholder={t("auth.birthDate")}
                 value={form.birthDate}
@@ -192,73 +201,100 @@ export default function SignIn() {
                   signUp={signUp}
                   onToken={social}
                   onError={setError}
+                  onAvailable={setHasSocial}
                   disabled={busy}
                 />
-                {signUp && (
-                  <Field
-                    icon="person-outline"
-                    placeholder={t("auth.name")}
-                    value={form.name}
-                    onChangeText={set("name")}
-                    autoComplete="given-name"
-                  />
-                )}
-                <Field
-                  icon="mail-outline"
-                  placeholder={t("auth.email")}
-                  value={form.email}
-                  onChangeText={set("email")}
-                  keyboardType="email-address"
-                  autoCapitalize="none"
-                  autoComplete="email"
-                />
-                <Field
-                  icon="lock-closed-outline"
-                  secure
-                  placeholder={t("auth.password")}
-                  value={form.password}
-                  onChangeText={set("password")}
-                  autoComplete={signUp ? "new-password" : "current-password"}
-                />
-                {!signUp && (
-                  <Pressable
-                    onPress={() =>
-                      router.push({
-                        pathname: "/forgot-password",
-                        params: { email: form.email },
-                      })
-                    }
-                    hitSlop={8}
-                    style={styles.forgot}
-                  >
-                    <Text style={styles.forgotText}>{t("auth.forgot")}</Text>
-                  </Pressable>
-                )}
-                {signUp && (
-                  <BirthDateField
-                    placeholder={t("auth.birthDate")}
-                    value={form.birthDate}
-                    onChange={set("birthDate")}
-                  />
-                )}
-                {signUp && <GenderPicker value={form.gender} onChange={set("gender")} />}
-                {!!error && (
-                  <View style={styles.error}>
-                    <Ionicons
-                      name="alert-circle"
-                      size={18}
-                      color={c.errorInk}
+                {showEmail ? (
+                  <>
+                    {signUp && (
+                      <Field
+                        icon="person-outline"
+                        placeholder={t("auth.name")}
+                        value={form.name}
+                        onChangeText={set("name")}
+                        autoComplete="given-name"
+                      />
+                    )}
+                    <Field
+                      icon="mail-outline"
+                      placeholder={t("auth.email")}
+                      value={form.email}
+                      onChangeText={set("email")}
+                      keyboardType="email-address"
+                      autoCapitalize="none"
+                      autoComplete="email"
                     />
-                    <Text style={styles.errorText}>{error}</Text>
-                  </View>
+                    <Field
+                      icon="lock-closed-outline"
+                      secure
+                      placeholder={t("auth.password")}
+                      value={form.password}
+                      onChangeText={set("password")}
+                      autoComplete={signUp ? "new-password" : "current-password"}
+                    />
+                    {!signUp && (
+                      <Pressable
+                        onPress={() =>
+                          router.push({
+                            pathname: "/forgot-password",
+                            params: { email: form.email },
+                          })
+                        }
+                        hitSlop={8}
+                        style={styles.forgot}
+                      >
+                        <Text style={styles.forgotText}>{t("auth.forgot")}</Text>
+                      </Pressable>
+                    )}
+                    {signUp && (
+                      <BirthDateField
+                        placeholder={t("auth.birthDate")}
+                        value={form.birthDate}
+                        onChange={set("birthDate")}
+                      />
+                    )}
+                    {signUp && <GenderPicker value={form.gender} onChange={set("gender")} />}
+                    {!!error && (
+                      <View style={styles.error}>
+                        <Ionicons
+                          name="alert-circle"
+                          size={18}
+                          color={c.errorInk}
+                        />
+                        <Text style={styles.errorText}>{error}</Text>
+                      </View>
+                    )}
+                    {signUp && <Agreement />}
+                    <PrimaryButton
+                      label={t(signUp ? "auth.signUp" : "auth.signIn")}
+                      onPress={submit}
+                      disabled={busy}
+                      style={{ marginTop: 8 }}
+                    />
+                  </>
+                ) : (
+                  <>
+                    {!!error && (
+                      <View style={styles.error}>
+                        <Ionicons
+                          name="alert-circle"
+                          size={18}
+                          color={c.errorInk}
+                        />
+                        <Text style={styles.errorText}>{error}</Text>
+                      </View>
+                    )}
+                    <Pressable
+                      onPress={() => setEmailOpen(true)}
+                      disabled={busy}
+                      accessibilityRole="button"
+                      style={({ pressed }) => [styles.emailButton, pressed && { opacity: 0.75 }]}
+                    >
+                      <Ionicons name="mail-outline" size={20} color={c.ink} />
+                      <Text style={styles.emailButtonText}>{t("auth.email")}</Text>
+                    </Pressable>
+                  </>
                 )}
-                {signUp && <Agreement />}
-                <PrimaryButton
-                  label={t(signUp ? "auth.signUp" : "auth.signIn")}
-                  onPress={submit}
-                  disabled={busy}
-                  style={{ marginTop: 8 }}
-                />
               </View>
 
               <Pressable
@@ -331,6 +367,18 @@ const makeStyles = (c) => ({
     textAlign: "center",
     marginTop: -14,
   },
+  emailButton: {
+    height: 50,
+    borderRadius: 999,
+    borderWidth: 1,
+    borderColor: c.line,
+    backgroundColor: c.surface,
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
+    gap: 10,
+  },
+  emailButtonText: { fontFamily: fonts.semibold, fontSize: 16, color: c.ink },
   forgotText: { color: c.muted, fontFamily: fonts.medium, fontSize: 14 },
   switch: {
     color: colors.rose,

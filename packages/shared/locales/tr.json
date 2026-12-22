@@ -32,6 +32,7 @@
     "orEmail": "veya e-postayla",
     "finishTitle": "Neredeyse bitti",
     "finishText": "Adını kontrol et ve doğum tarihini ekle. Qup Dating'i kullanmak için 18 yaşında veya daha büyük olmalısın.",
+    "nameFallback": "Yeni üye",
     "finish": "Bitir"
   },
   "profile": {

@@ -32,6 +32,7 @@
     "orEmail": "nebo e-mailem",
     "finishTitle": "Skoro hotovo",
     "finishText": "Zkontrolujte jméno a doplňte datum narození. Qup Dating mohou používat jen lidé od 18 let.",
+    "nameFallback": "Nový člen",
     "finish": "Dokončit"
   },
   "profile": {

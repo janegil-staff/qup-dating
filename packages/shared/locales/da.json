@@ -32,6 +32,7 @@
     "orEmail": "eller med e-mail",
     "finishTitle": "Næsten færdig",
     "finishText": "Tjek dit navn, og tilføj din fødselsdato. Du skal være 18 år eller ældre for at bruge Qup Dating.",
+    "nameFallback": "Nyt medlem",
     "finish": "Afslut"
   },
   "profile": {

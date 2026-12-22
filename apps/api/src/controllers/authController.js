@@ -181,7 +181,14 @@ export async function social(req, res) {
   res.json({ needsProfile: true, signupToken: signSignupToken({ provider, ...identity, appleToken }), name: name || identity.name || "", email: identity.email });
 }
 
-// POST /api/auth/social/complete — { signupToken, name, birthDate, locale }
+/**
+ * The name for a new Google/Apple account. Apple only shares it the first time someone uses the app, and we may not
+ * ask for it again (App Review, guideline 4), so an Apple account without one starts with a neutral name in their
+ * language. They can change it on their profile. Returns null when a name is missing and we may ask for it.
+ */
+export const socialName = (provider, name, locale) => name || (provider === "apple" ? tFor(locale)("auth.nameFallback") : null);
+
+// POST /api/auth/social/complete — { signupToken, name?, birthDate, gender, locale }
 export async function socialComplete(req, res) {
   const claims = readSignupToken(req.body.signupToken);
   if (!claims || !SOCIAL_PROVIDERS[claims.provider]) throw new HttpError(400, "errors.signupExpired");
@@ -195,7 +202,9 @@ export async function socialComplete(req, res) {
   }
   if (await User.exists({ email: claims.email })) throw new HttpError(409, "errors.emailTaken");
 
-  const { name, birthDate, gender, locale } = req.body;
+  const { birthDate, gender, locale } = req.body;
+  const name = socialName(claims.provider, req.body.name, locale);
+  if (!name) throw new HttpError(400, "errors.required");
   try {
     const user = await User.create({
       name,

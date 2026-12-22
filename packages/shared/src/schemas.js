@@ -64,7 +64,7 @@ export const socialSchema = z.object({
 // New account through Google/Apple: what they don't tell us. The birth date is what checks 18+.
 export const socialCompleteSchema = z.object({
   signupToken: z.string().min(20, "errors.signupExpired").max(2000, "errors.signupExpired"),
-  name,
+  name: name.optional(), // never asked for after Sign in with Apple (App Review, guideline 4); the API requires it for Google
   birthDate: birthDateSchema,
   gender,
   locale: z.enum(LOCALE_CODES).default("en"),

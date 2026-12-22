@@ -32,6 +32,7 @@
     "orEmail": "atau dengan email",
     "finishTitle": "Hampir selesai",
     "finishText": "Periksa namamu dan tambahkan tanggal lahir. Kamu harus berusia 18 tahun atau lebih untuk memakai Qup Dating.",
+    "nameFallback": "Anggota baru",
     "finish": "Selesai"
   },
   "profile": {

@@ -32,6 +32,7 @@
     "orEmail": "tai sähköpostilla",
     "finishTitle": "Melkein valmista",
     "finishText": "Tarkista nimesi ja lisää syntymäaikasi. Qup Datingin käyttäjien on oltava vähintään 18-vuotiaita.",
+    "nameFallback": "Uusi jäsen",
     "finish": "Valmis"
   },
   "profile": {

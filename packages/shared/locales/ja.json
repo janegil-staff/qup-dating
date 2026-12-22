@@ -32,6 +32,7 @@
     "orEmail": "またはメールで",
     "finishTitle": "あと少しです",
     "finishText": "名前を確認して生年月日を入力してください。Qup Datingは18歳以上の方のみご利用いただけます。",
+    "nameFallback": "新規メンバー",
     "finish": "完了"
   },
   "profile": {

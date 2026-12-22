@@ -32,6 +32,7 @@
     "orEmail": "oder mit E-Mail",
     "finishTitle": "Fast geschafft",
     "finishText": "Prüf deinen Namen und gib dein Geburtsdatum ein. Für Qup Dating musst du mindestens 18 Jahre alt sein.",
+    "nameFallback": "Neues Mitglied",
     "finish": "Fertig"
   },
   "profile": {

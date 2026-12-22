@@ -32,6 +32,7 @@
     "orEmail": "或使用邮箱",
     "finishTitle": "马上就好",
     "finishText": "请确认你的名字并填写出生日期。年满 18 岁才能使用 Qup Dating。",
+    "nameFallback": "新会员",
     "finish": "完成"
   },
   "profile": {

@@ -32,6 +32,7 @@
     "orEmail": "või e-postiga",
     "finishTitle": "Peaaegu valmis",
     "finishText": "Kontrolli oma nime ja lisa sünnikuupäev. Qup Datingut saavad kasutada ainult vähemalt 18-aastased.",
+    "nameFallback": "Uus liige",
     "finish": "Lõpeta"
   },
   "profile": {

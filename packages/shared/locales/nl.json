@@ -32,6 +32,7 @@
     "orEmail": "of met e-mail",
     "finishTitle": "Bijna klaar",
     "finishText": "Controleer je naam en vul je geboortedatum in. Je moet 18 jaar of ouder zijn om Qup Dating te gebruiken.",
+    "nameFallback": "Nieuw lid",
     "finish": "Afronden"
   },
   "profile": {

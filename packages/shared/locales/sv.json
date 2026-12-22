@@ -32,6 +32,7 @@
     "orEmail": "eller med e-post",
     "finishTitle": "Nästan klart",
     "finishText": "Kolla ditt namn och lägg till ditt födelsedatum. Du måste vara 18 år eller äldre för att använda Qup Dating.",
+    "nameFallback": "Ny medlem",
     "finish": "Slutför"
   },
   "profile": {

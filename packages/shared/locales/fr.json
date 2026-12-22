@@ -32,6 +32,7 @@
     "orEmail": "ou avec un e-mail",
     "finishTitle": "Presque fini",
     "finishText": "Vérifie ton prénom et ajoute ta date de naissance. Tu dois avoir 18 ans ou plus pour utiliser Qup Dating.",
+    "nameFallback": "Nouveau membre",
     "finish": "Terminer"
   },
   "profile": {

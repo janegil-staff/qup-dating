@@ -32,6 +32,7 @@
     "orEmail": "ili e-poštom",
     "finishTitle": "Skoro gotovo",
     "finishText": "Provjeri ime i dodaj datum rođenja. Za Qup Dating moraš imati najmanje 18 godina.",
+    "nameFallback": "Novi član",
     "finish": "Završi"
   },
   "profile": {

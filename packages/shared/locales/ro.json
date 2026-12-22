@@ -32,6 +32,7 @@
     "orEmail": "sau cu e-mail",
     "finishTitle": "Aproape gata",
     "finishText": "Verifică-ți numele și adaugă data nașterii. Trebuie să ai cel puțin 18 ani ca să folosești Qup Dating.",
+    "nameFallback": "Membru nou",
     "finish": "Finalizează"
   },
   "profile": {

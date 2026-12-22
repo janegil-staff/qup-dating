@@ -32,6 +32,7 @@
     "orEmail": "vai ar e-pastu",
     "finishTitle": "Gandrīz gatavs",
     "finishText": "Pārbaudi vārdu un ievadi dzimšanas datumu. Qup Dating var lietot tikai no 18 gadu vecuma.",
+    "nameFallback": "Jauns dalībnieks",
     "finish": "Pabeigt"
   },
   "profile": {

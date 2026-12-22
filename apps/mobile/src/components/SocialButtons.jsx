@@ -1,6 +1,7 @@
 // apps/mobile/src/components/SocialButtons.jsx
 // "Sign in with Apple" (iPhone, Apple's own button, as App Review expects) and "Continue with Google".
 // Both use their makers' dark style in the dark theme: Apple's white button, Google's dark one.
+// onAvailable(true/false) says whether there are any buttons.
 // onToken({ provider, idToken, name }) gets what the API needs; nothing shows when neither is available.
 import { useEffect, useState } from "react";
 import { Image, Pressable, StyleSheet, Text, View } from "react-native";
@@ -10,7 +11,7 @@ import { useColors } from "../lib/themeMode";
 import { appleAvailable, appleToken, googleAvailable, googleToken } from "../lib/socialSignIn";
 import { withDetail } from "../lib/pickPhoto";
 
-export function SocialButtons({ signUp, onToken, onError, disabled }) {
+export function SocialButtons({ signUp, onToken, onError, onAvailable, disabled }) {
   const { t } = useI18n();
   const c = useColors();
   const [apple, setApple] = useState(false);
@@ -19,6 +20,9 @@ export function SocialButtons({ signUp, onToken, onError, disabled }) {
   useEffect(() => {
     appleAvailable().then(setApple);
   }, []);
+  useEffect(() => {
+    onAvailable?.(apple || google);
+  }, [apple, google, onAvailable]);
 
   const run = async (provider, get) => {
     try {

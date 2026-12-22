@@ -32,6 +32,7 @@
     "orEmail": "או עם אימייל",
     "finishTitle": "כמעט סיימנו",
     "finishText": "בדקו את השם והוסיפו תאריך לידה. צריך להיות בני 18 ומעלה כדי להשתמש ב-Qup Dating.",
+    "nameFallback": "חבר חדש",
     "finish": "סיום"
   },
   "profile": {

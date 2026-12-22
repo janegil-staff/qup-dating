@@ -32,6 +32,7 @@
     "orEmail": "или по email",
     "finishTitle": "Почти готово",
     "finishText": "Проверьте имя и укажите дату рождения. Пользоваться Qup Dating можно с 18 лет.",
+    "nameFallback": "Новый участник",
     "finish": "Готово"
   },
   "profile": {

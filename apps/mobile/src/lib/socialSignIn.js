@@ -5,6 +5,7 @@
 import { Platform, TurboModuleRegistry } from "react-native";
 import { requireOptionalNativeModule } from "expo";
 import Constants, { ExecutionEnvironment } from "expo-constants";
+import { storage } from "./storage";
 
 // Expo Go signs in as Expo Go, not as com.qup.dating, so the API would refuse its tokens
 const inExpoGo = Constants.executionEnvironment === ExecutionEnvironment.StoreClient;
@@ -44,7 +45,21 @@ export async function googleToken() {
   return { idToken: response.data.idToken };
 }
 
-/** { idToken, name, authorizationCode } from Apple, or null if cancelled. Apple only shares the name the first time. */
+// Apple only shares the name the first time, so keep it on the phone in case they don't finish signing up at once.
+// (Secure storage keys allow letters, digits, ".", "-" and "_", which is all Apple's user IDs have.)
+const appleNameKey = (user) => `apple-name-${user}`;
+async function appleName(credential) {
+  const name = credential.fullName?.givenName?.trim().slice(0, 50); // 50: the longest name the API takes
+  try {
+    if (name) await storage.set(appleNameKey(credential.user), name);
+    else return (await storage.get(appleNameKey(credential.user))) ?? undefined;
+  } catch {
+    // no secure storage: carry on without
+  }
+  return name || undefined;
+}
+
+/** { idToken, name, authorizationCode } from Apple, or null if cancelled. */
 export async function appleToken() {
   const Apple = require("expo-apple-authentication");
   try {
@@ -53,7 +68,7 @@ export async function appleToken() {
     });
     if (!credential.identityToken) return null;
     // The one-time code lets the API revoke Apple access when the account is deleted (App Store rule)
-    return { idToken: credential.identityToken, name: credential.fullName?.givenName ?? undefined, authorizationCode: credential.authorizationCode ?? undefined };
+    return { idToken: credential.identityToken, name: await appleName(credential), authorizationCode: credential.authorizationCode ?? undefined };
   } catch (err) {
     if (err?.code === "ERR_REQUEST_CANCELED") return null;
     throw err;

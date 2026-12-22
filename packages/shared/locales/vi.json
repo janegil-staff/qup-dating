@@ -32,6 +32,7 @@
     "orEmail": "hoặc bằng email",
     "finishTitle": "Sắp xong rồi",
     "finishText": "Kiểm tra tên và thêm ngày sinh của bạn. Bạn phải từ 18 tuổi trở lên để dùng Qup Dating.",
+    "nameFallback": "Thành viên mới",
     "finish": "Hoàn tất"
   },
   "profile": {

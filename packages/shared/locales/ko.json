@@ -32,6 +32,7 @@
     "orEmail": "또는 이메일로",
     "finishTitle": "거의 다 됐어요",
     "finishText": "이름을 확인하고 생년월일을 입력하세요. Qup Dating은 만 18세 이상만 이용할 수 있어요.",
+    "nameFallback": "새 회원",
     "finish": "완료"
   },
   "profile": {

@@ -4,7 +4,7 @@ import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
 import { SignJWT, createLocalJWKSet, exportJWK, generateKeyPair } from "jose";
 import { verifyIdToken } from "../src/lib/socialAuth.js";
-import { findSocialUser } from "../src/controllers/authController.js";
+import { findSocialUser, socialName } from "../src/controllers/authController.js";
 import { readSignupToken, signSignupToken } from "../src/lib/token.js";
 import { socialCompleteSchema, socialSchema } from "@qup-dating/shared/schemas";
 
@@ -77,7 +77,15 @@ test("the sign-up token carries who Google/Apple vouched for, and only that", ()
   assert.equal(readSignupToken(withApple).appleToken, "sealed.token.value");
 });
 
-test("finishing sign-up needs a name, a gender and an 18+ birth date", () => {
+test("Apple accounts are never asked for a name; Google ones need it", () => {
+  assert.equal(socialName("apple", "Kari", "nb"), "Kari");
+  assert.equal(socialName("apple", undefined, "nb"), "Nytt medlem");
+  assert.equal(socialName("apple", undefined, "en"), "New member");
+  assert.equal(socialName("google", undefined, "en"), null);
+  assert.equal(socialCompleteSchema.safeParse({ signupToken: "x".repeat(40), gender: "woman", birthDate: "1990-05-01" }).success, true);
+});
+
+test("finishing sign-up needs a gender and an 18+ birth date", () => {
   const base = { signupToken: "x".repeat(40), name: "Kari", gender: "woman" };
   assert.equal(socialCompleteSchema.safeParse({ ...base, birthDate: "1990-05-01" }).success, true);
   const young = socialCompleteSchema.safeParse({ ...base, birthDate: "2015-05-01" });

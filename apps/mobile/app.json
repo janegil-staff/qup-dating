@@ -12,10 +12,7 @@
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false,
         "NSCameraUsageDescription": "Qup Dating uses the camera for video calls with your matches and for the selfie that verifies your profile.",
-        "NSMicrophoneUsageDescription": "Qup Dating uses the microphone for video calls with your matches.",
-        "UIBackgroundModes": [
-          "audio"
-        ]
+        "NSMicrophoneUsageDescription": "Qup Dating uses the microphone for video calls with your matches."
       },
       "usesAppleSignIn": true,
       "requireFullScreen": true
