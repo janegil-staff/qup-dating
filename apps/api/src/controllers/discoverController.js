@@ -23,7 +23,7 @@ function birthDateRange(ageMin, ageMax, today = new Date()) {
 }
 
 /** Who I may see: fits my filters and I fit theirs, has a photo, not banned, not me, not blocked either way. */
-async function baseFilter(me, exclude) {
+export async function baseFilter(me, exclude) {
   const [blocked, blockedBy] = await Promise.all([
     Block.find({ from: me._id }).distinct("to"),
     Block.find({ to: me._id }).distinct("from"),
@@ -40,10 +40,13 @@ async function baseFilter(me, exclude) {
   return filter;
 }
 
-/** Nearest first within my distance (any distance when worldwide); recently active first without a location. */
-async function findPeople(me, filter, limit) {
+/**
+ * Nearest first within my distance (any distance when worldwide); recently active first without a location.
+ * $geoNear only finds people who have a location, so worldwide the rest come after them, recently active first.
+ */
+export async function findPeople(me, filter, limit) {
   if (me.location?.coordinates?.length) {
-    return User.aggregate([
+    const near = await User.aggregate([
       {
         $geoNear: {
           near: { type: "Point", coordinates: [...me.location.coordinates] },
@@ -57,6 +60,12 @@ async function findPeople(me, filter, limit) {
       { $sort: { distance: 1, lastActiveAt: -1 } },
       { $limit: limit },
     ]);
+    if (!me.worldwide || near.length >= limit) return near;
+    const elsewhere = await User.find({ ...filter, "location.coordinates": { $exists: false } })
+      .sort({ lastActiveAt: -1 })
+      .limit(limit - near.length)
+      .lean();
+    return [...near, ...elsewhere];
   }
   return User.find(filter).sort({ lastActiveAt: -1 }).limit(limit).lean();
 }

@@ -38,6 +38,7 @@ export default function DiscoverPage() {
   const { me, setMe } = useMe();
   const realtime = useRealtimeContext();
   const [people, setPeople] = useState(null);
+  const [failed, setFailed] = useState(null); // why the people couldn't be loaded: say so, don't show "no more people"
   const [superLeft, setSuperLeft] = useState(null);
   const [expanded, setExpanded] = useState(false);
   const [reporting, setReporting] = useState(false);
@@ -56,14 +57,20 @@ export default function DiscoverPage() {
     setDrag(d);
   };
 
-  const load = () =>
-    api
+  const load = () => {
+    setPeople(null);
+    setFailed(null);
+    return api
       .discover()
       .then((r) => {
         setPeople(r.people);
         setSuperLeft(r.superLikesLeft ?? null);
       })
-      .catch(() => setPeople([]));
+      .catch((err) => {
+        setPeople([]);
+        setFailed(errorKey(err));
+      });
+  };
 
   useEffect(() => {
     // Everyone sets where they are once, so people near them can find them (the card below asks)
@@ -97,6 +104,7 @@ export default function DiscoverPage() {
 
   const person = people?.[0];
   const upNext = people?.[1];
+  const lastCard = people?.length === 1; // the API sends 20 at a time: get more after this one
 
   const next = () => {
     setPeople((p) => p.slice(1));
@@ -132,8 +140,9 @@ export default function DiscoverPage() {
       if (res?.superLikesLeft != null) setSuperLeft(res.superLikesLeft);
       setLast(res?.matched ? null : { person: decided });
       if (res?.matched) realtime?.celebrate(res);
+      if (lastCard) load(); // after the answer is saved, so this person doesn't come back
     },
-    [person, realtime, superLeft, t] // eslint-disable-line react-hooks/exhaustive-deps
+    [person, lastCard, realtime, superLeft, t] // eslint-disable-line react-hooks/exhaustive-deps
   );
 
   const undo = async () => {
@@ -196,6 +205,7 @@ export default function DiscoverPage() {
   const safety = (fn) => async () => {
     await fn(person.id).catch(() => {});
     next();
+    if (lastCard) load();
   };
 
   const [dragKind, dragStrength] = dragStamp(drag);
@@ -262,7 +272,10 @@ export default function DiscoverPage() {
       {people && !person && (
         <div className="card-size flex flex-col items-center justify-center gap-4 rounded-[28px] bg-white/5 p-10 text-center text-white/80 ring-1 ring-white/10">
           <span className="radar" aria-hidden />
-          <p className="max-w-xs text-lg">{t("swipe.empty")}</p>
+          <p className="max-w-xs text-lg">{t(failed ?? "swipe.empty")}</p>
+          <button onClick={load} className="rounded-full bg-rose px-5 py-2.5 text-sm font-semibold text-white transition hover:opacity-90">
+            {t("verify.tryAgain")}
+          </button>
         </div>
       )}
 
@@ -365,6 +378,7 @@ export default function DiscoverPage() {
           onDone={() => {
             setReporting(false);
             next();
+            if (lastCard) load();
           }}
         />
       )}
