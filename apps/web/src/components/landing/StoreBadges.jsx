@@ -1,7 +1,8 @@
 // apps/web/src/components/landing/StoreBadges.jsx
-// App Store (live) and Google Play (coming soon) badges for the landing page.
+// App Store and Google Play badges for the landing page.
 
 export const APP_STORE_URL = "https://apps.apple.com/us/app/qup-dating/id6849363629";
+export const PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=com.qup.dating";
 
 function AppleLogo({ className }) {
   return (
@@ -23,48 +24,35 @@ function PlayLogo({ className }) {
 }
 
 const base =
-  "inline-flex h-14 min-w-[10.5rem] items-center gap-3 rounded-2xl px-4 text-start transition duration-200";
+  "inline-flex h-14 min-w-[10.5rem] items-center gap-3 rounded-2xl px-4 text-start transition duration-200 bg-black text-white shadow-[0_10px_28px_-12px_rgba(0,0,0,0.65)] ring-1 ring-white/15 hover:-translate-y-0.5 hover:shadow-[0_16px_34px_-12px_rgba(0,0,0,0.7)] hover:ring-white/30";
 
-/**
- * `tone="light"` is for dark backgrounds (the plum closing band),
- * the default follows the page theme.
- */
-export function StoreBadges({ t, tone = "theme", className = "" }) {
-  const soon =
-    tone === "light"
-      ? "border border-dashed border-white/35 text-white/70"
-      : "border border-dashed border-line bg-surface/60 text-muted";
+function StoreBadge({ href, name, label, children }) {
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={`${label} ${name}`}
+      className={base}
+    >
+      {children}
+      <span className="flex flex-col leading-none">
+        <span className="text-[0.7rem] font-medium tracking-wide opacity-85">{label}</span>
+        <span className="mt-1 text-xl font-semibold tracking-tight" dir="ltr">{name}</span>
+      </span>
+    </a>
+  );
+}
 
+export function StoreBadges({ t, className = "" }) {
   return (
     <div className={`flex flex-wrap items-center gap-3 ${className}`}>
-      <a
-        href={APP_STORE_URL}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label={`${t("landing.storeDownload")} App Store`}
-        className={`${base} bg-black text-white shadow-[0_10px_28px_-12px_rgba(0,0,0,0.65)] ring-1 ring-white/15 hover:-translate-y-0.5 hover:shadow-[0_16px_34px_-12px_rgba(0,0,0,0.7)] hover:ring-white/30`}
-      >
+      <StoreBadge href={APP_STORE_URL} name="App Store" label={t("landing.storeDownload")}>
         <AppleLogo className="size-7 shrink-0" />
-        <span className="flex flex-col leading-none">
-          <span className="text-[0.7rem] font-medium tracking-wide opacity-85">{t("landing.storeDownload")}</span>
-          <span className="mt-1 text-xl font-semibold tracking-tight" dir="ltr">App Store</span>
-        </span>
-      </a>
-
-      <button
-        type="button"
-        disabled
-        aria-disabled="true"
-        aria-label={`Google Play, ${t("landing.storeSoon")}`}
-        title={t("landing.storeSoon")}
-        className={`${base} cursor-not-allowed select-none ${soon}`}
-      >
-        <PlayLogo className="size-6 shrink-0 opacity-60 grayscale" />
-        <span className="flex flex-col leading-none">
-          <span className="text-[0.7rem] font-medium uppercase tracking-wider">{t("landing.storeSoon")}</span>
-          <span className="mt-1 text-xl font-semibold tracking-tight" dir="ltr">Google Play</span>
-        </span>
-      </button>
+      </StoreBadge>
+      <StoreBadge href={PLAY_STORE_URL} name="Google Play" label={t("landing.storeGetOn")}>
+        <PlayLogo className="size-6 shrink-0" />
+      </StoreBadge>
     </div>
   );
 }

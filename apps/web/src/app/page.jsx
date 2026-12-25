@@ -146,7 +146,7 @@ export default async function Home() {
             >
               {t("auth.signUp")} <Arrow />
             </Link>
-            <StoreBadges t={t} tone="light" className="justify-center md:justify-end" />
+            <StoreBadges t={t} className="justify-center md:justify-end" />
           </div>
         </div>
         <p className="flex flex-wrap justify-center gap-x-5 gap-y-1 pb-8 text-sm text-white/60">
