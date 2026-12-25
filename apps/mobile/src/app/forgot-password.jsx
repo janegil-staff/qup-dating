@@ -1,7 +1,8 @@
 // apps/mobile/src/app/forgot-password.jsx
 // Sends a reset link by email. The link opens the website, where the new password is chosen.
 import { useState } from "react";
-import { I18nManager, KeyboardAvoidingView, Platform, Pressable, ScrollView, Text, View } from "react-native";
+import { I18nManager, Pressable, ScrollView, Text, View } from "react-native";
+import { KeyboardView } from "../components/KeyboardView";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { StatusBar } from "expo-status-bar";
 import Ionicons from "@expo/vector-icons/Ionicons";
@@ -44,7 +45,7 @@ export default function ForgotPassword() {
     <SafeAreaView style={styles.screen}>
       <StatusBar style={c.dark ? "light" : "dark"} />
       <View pointerEvents="none" style={styles.blob} />
-      <KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : undefined} style={{ flex: 1 }}>
+      <KeyboardView>
         <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
           <Pressable onPress={back} hitSlop={12} style={styles.back} accessibilityLabel={t("auth.backToSignIn")}>
             <Ionicons name={I18nManager.isRTL ? "arrow-forward" : "arrow-back"} size={26} color={c.ink} />
@@ -88,7 +89,7 @@ export default function ForgotPassword() {
             <Text style={styles.link}>{t("auth.backToSignIn")}</Text>
           </Pressable>
         </ScrollView>
-      </KeyboardAvoidingView>
+      </KeyboardView>
     </SafeAreaView>
   );
 }

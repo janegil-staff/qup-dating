@@ -1,7 +1,8 @@
 // apps/mobile/src/app/delete-account.jsx
 // Delete account (required by the App Store and Google Play). Asks for the password once more.
 import { useState } from "react";
-import { I18nManager, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import { I18nManager, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import { KeyboardView } from "../components/KeyboardView";
 import { SafeAreaView } from "react-native-safe-area-context";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { router } from "expo-router";
@@ -39,7 +40,7 @@ export default function DeleteAccount() {
 
   return (
     <SafeAreaView style={styles.screen}>
-      <KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : undefined} style={{ flex: 1 }}>
+      <KeyboardView>
         <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
           <Pressable onPress={back} hitSlop={12} style={styles.back} accessibilityLabel={t("account.cancel")}>
             <Ionicons name={I18nManager.isRTL ? "arrow-forward" : "arrow-back"} size={26} color={c.ink} />
@@ -74,7 +75,7 @@ export default function DeleteAccount() {
             </Pressable>
           </View>
         </ScrollView>
-      </KeyboardAvoidingView>
+      </KeyboardView>
     </SafeAreaView>
   );
 }

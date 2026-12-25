@@ -1,7 +1,8 @@
 // apps/mobile/src/app/account-email.jsx
 // Change the email: the new address gets a 6-digit code, and takes over once it's typed in.
 import { useState } from "react";
-import { I18nManager, KeyboardAvoidingView, Platform, Pressable, ScrollView, Text, TextInput, View } from "react-native";
+import { I18nManager, Pressable, ScrollView, Text, TextInput, View } from "react-native";
+import { KeyboardView } from "../components/KeyboardView";
 import { SafeAreaView } from "react-native-safe-area-context";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { router } from "expo-router";
@@ -53,7 +54,7 @@ export default function AccountEmail() {
 
   return (
     <SafeAreaView style={styles.screen}>
-      <KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : undefined} style={{ flex: 1 }}>
+      <KeyboardView>
         <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
           <Pressable onPress={back} hitSlop={12} style={styles.back} accessibilityLabel={t("account.cancel")}>
             <Ionicons name={I18nManager.isRTL ? "arrow-forward" : "arrow-back"} size={26} color={c.ink} />
@@ -107,7 +108,7 @@ export default function AccountEmail() {
             )}
           </View>
         </ScrollView>
-      </KeyboardAvoidingView>
+      </KeyboardView>
     </SafeAreaView>
   );
 }

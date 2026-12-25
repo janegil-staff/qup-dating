@@ -1,6 +1,7 @@
 // apps/mobile/src/app/chat/[id].jsx
 import { useCallback, useEffect, useRef, useState } from "react";
-import { ActivityIndicator, Animated, AppState, Easing, FlatList, I18nManager, Image, Modal, KeyboardAvoidingView, Platform, Pressable, StyleSheet, Text, TextInput, View } from "react-native";
+import { ActivityIndicator, Animated, AppState, Easing, FlatList, I18nManager, Image, Modal, Pressable, StyleSheet, Text, TextInput, View } from "react-native";
+import { KeyboardView } from "../../components/KeyboardView";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { LinearGradient } from "expo-linear-gradient";
 import Ionicons from "@expo/vector-icons/Ionicons";
@@ -94,6 +95,7 @@ export default function Chat() {
   const typingSent = useRef(false);
   const theirTypingTimer = useRef(null);
   const scrolledOnce = useRef(false);
+  const listHeight = useRef(0);
   const seenIds = useRef(new Set()); // only animate bubbles that arrive after opening the chat
 
   const add = (items) => setMessages((prev) => [...prev, ...items.filter((m) => !prev.some((p) => p.id === m.id))]);
@@ -378,12 +380,18 @@ export default function Chat() {
         </Pressable>
       </Modal>
 
-      <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === "ios" ? "padding" : undefined} keyboardVerticalOffset={10}>
+      <KeyboardView iosOffset={10}>
         <FlatList
           ref={list}
           data={messages}
           keyExtractor={(m) => m.id}
           contentContainerStyle={{ padding: 16, paddingBottom: 8, flexGrow: 1 }}
+          onLayout={(e) => {
+            // The keyboard makes the list shorter: stay at the newest message
+            const { height } = e.nativeEvent.layout;
+            if (height < listHeight.current) list.current?.scrollToEnd({ animated: false });
+            listHeight.current = height;
+          }}
           onContentSizeChange={() => {
             // Jump to the newest message when the chat opens; glide for new ones after that
             list.current?.scrollToEnd({ animated: scrolledOnce.current });
@@ -432,7 +440,7 @@ export default function Chat() {
             </LinearGradient>
           </Pressable>
         </View>
-      </KeyboardAvoidingView>
+      </KeyboardView>
 
       <GifPicker visible={gifOpen} onPick={sendGif} onClose={() => setGifOpen(false)} />
       <Modal visible={!!photo} transparent animationType="fade" onRequestClose={() => setPhoto(null)}>

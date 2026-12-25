@@ -2,7 +2,8 @@
 // Report someone: what happened (the reason moderators sort by), optional details, then they're also blocked.
 // Shows a thank-you, then calls onDone so the screen can move on (leave the chat, skip the card).
 import { useState } from "react";
-import { KeyboardAvoidingView, Modal, Platform, Pressable, ScrollView, Text, TextInput, View } from "react-native";
+import { Modal, Pressable, ScrollView, Text, TextInput, View } from "react-native";
+import { KeyboardView } from "../KeyboardView";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { REPORT_REASONS } from "@qup-dating/shared/schemas";
 import { errorKey } from "@qup-dating/shared/i18n";
@@ -39,7 +40,7 @@ export function ReportSheet({ person, reason: startReason = null, note = "", onC
 
   return (
     <Modal visible transparent animationType="slide" onRequestClose={sent ? onDone : onClose}>
-      <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === "ios" ? "padding" : undefined}>
+      <KeyboardView>
         <Pressable style={styles.backdrop} onPress={sent ? onDone : onClose}>
           <Pressable style={styles.sheet} onPress={() => {}}>
             {sent ? (
@@ -87,7 +88,7 @@ export function ReportSheet({ person, reason: startReason = null, note = "", onC
             )}
           </Pressable>
         </Pressable>
-      </KeyboardAvoidingView>
+      </KeyboardView>
     </Modal>
   );
 }

@@ -1,7 +1,8 @@
 // apps/mobile/src/components/LikeComment.jsx
 // Like one prompt or photo, with an optional comment. Opens from the hearts in the full profile.
 import { useState } from "react";
-import { KeyboardAvoidingView, Modal, Platform, Pressable, Text, TextInput, View } from "react-native";
+import { Modal, Pressable, Text, TextInput, View } from "react-native";
+import { KeyboardView } from "./KeyboardView";
 import { LinearGradient } from "expo-linear-gradient";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { COMMENT_MAX_LENGTH } from "@qup-dating/shared/schemas";
@@ -17,7 +18,7 @@ export function LikeComment({ person, item, onSend, onClose }) {
   const [comment, setComment] = useState("");
   return (
     <Modal visible={!!item} transparent animationType="slide" onRequestClose={onClose}>
-      <KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : undefined} style={styles.backdrop}>
+      <KeyboardView style={styles.backdrop}>
         <Pressable style={{ flex: 1 }} onPress={onClose} accessibilityLabel={t("swipe.close")} />
         <View style={styles.sheet}>
           <View style={styles.head}>
@@ -47,7 +48,7 @@ export function LikeComment({ person, item, onSend, onClose }) {
             </LinearGradient>
           </Pressable>
         </View>
-      </KeyboardAvoidingView>
+      </KeyboardView>
     </Modal>
   );
 }

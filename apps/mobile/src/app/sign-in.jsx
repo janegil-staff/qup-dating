@@ -3,13 +3,12 @@
 import { useState } from "react";
 import {
   I18nManager,
-  KeyboardAvoidingView,
-  Platform,
   Pressable,
   ScrollView,
   Text,
   View,
 } from "react-native";
+import { KeyboardView } from "../components/KeyboardView";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { StatusBar } from "expo-status-bar";
 import Ionicons from "@expo/vector-icons/Ionicons";
@@ -121,10 +120,7 @@ export default function SignIn() {
     <SafeAreaView style={styles.screen}>
       <StatusBar style={c.dark ? "light" : "dark"} />
       <View pointerEvents="none" style={styles.blob} />
-      <KeyboardAvoidingView
-        behavior={Platform.OS === "ios" ? "padding" : undefined}
-        style={{ flex: 1 }}
-      >
+      <KeyboardView>
         <ScrollView
           contentContainerStyle={styles.content}
           keyboardShouldPersistTaps="handled"
@@ -312,7 +308,7 @@ export default function SignIn() {
             </>
           )}
         </ScrollView>
-      </KeyboardAvoidingView>
+      </KeyboardView>
     </SafeAreaView>
   );
 }

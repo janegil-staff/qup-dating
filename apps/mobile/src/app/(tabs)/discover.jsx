@@ -3,6 +3,7 @@
 // Undo brings back the last one, and the whole profile opens from the info button.
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ActivityIndicator, Animated, Easing, Modal, PanResponder, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import { KeyboardView } from "../../components/KeyboardView";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { LinearGradient } from "expo-linear-gradient";
 import Ionicons from "@expo/vector-icons/Ionicons";
@@ -201,16 +202,18 @@ export default function Discover() {
         )}
 
         {!me?.hasLocation ? (
-          <ScrollView contentContainerStyle={styles.whereScroll} keyboardShouldPersistTaps="handled">
-            <View style={[styles.where, { backgroundColor: c.surface, borderColor: c.line }]}>
-              <View style={styles.whereIcon}>
-                <Ionicons name="location" size={28} color={colors.rose} />
+          <KeyboardView>
+            <ScrollView contentContainerStyle={styles.whereScroll} keyboardShouldPersistTaps="handled">
+              <View style={[styles.where, { backgroundColor: c.surface, borderColor: c.line }]}>
+                <View style={styles.whereIcon}>
+                  <Ionicons name="location" size={28} color={colors.rose} />
+                </View>
+                <Text style={[styles.whereTitle, { color: c.ink }]}>{t("location.title")}</Text>
+                <Text style={[styles.whereText, { color: c.muted }]}>{t("location.intro")}</Text>
+                <LocationPicker onSaved={setMe} />
               </View>
-              <Text style={[styles.whereTitle, { color: c.ink }]}>{t("location.title")}</Text>
-              <Text style={[styles.whereText, { color: c.muted }]}>{t("location.intro")}</Text>
-              <LocationPicker onSaved={setMe} />
-            </View>
-          </ScrollView>
+            </ScrollView>
+          </KeyboardView>
         ) : !people ? (
           <ActivityIndicator style={{ flex: 1 }} color={colors.rose} />
         ) : person ? (

@@ -3,7 +3,8 @@
 // when it opens. Six boxes on top of one real input, so typing, pasting and iOS's code suggestion from Mail all
 // work. Sends by itself at six digits.
 import { useEffect, useRef, useState } from "react";
-import { KeyboardAvoidingView, Platform, Pressable, ScrollView, Text, TextInput, View } from "react-native";
+import { Pressable, ScrollView, Text, TextInput, View } from "react-native";
+import { KeyboardView } from "../components/KeyboardView";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { StatusBar } from "expo-status-bar";
 import Ionicons from "@expo/vector-icons/Ionicons";
@@ -82,7 +83,7 @@ export default function ConfirmEmail() {
     <SafeAreaView style={styles.screen}>
       <StatusBar style={c.dark ? "light" : "dark"} />
       <View pointerEvents="none" style={styles.blob} />
-      <KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : undefined} style={{ flex: 1 }}>
+      <KeyboardView>
         <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
           <Logo size={26} style={{ alignSelf: "center", marginTop: 12 }} />
           <View style={styles.icon}>
@@ -147,7 +148,7 @@ export default function ConfirmEmail() {
             <Text style={styles.other}>{t("confirm.later")}</Text>
           </Pressable>
         </ScrollView>
-      </KeyboardAvoidingView>
+      </KeyboardView>
     </SafeAreaView>
   );
 }

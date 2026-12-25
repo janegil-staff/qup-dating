@@ -3,6 +3,7 @@
 // appearance, and at the bottom sign out, delete account and the legal pages. Everything saves as it changes.
 import { useEffect, useRef, useState } from "react";
 import { I18nManager, Pressable, ScrollView, Switch, Text, View } from "react-native";
+import { KeyboardView } from "../components/KeyboardView";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 import { StatusBar } from "expo-status-bar";
 import Ionicons from "@expo/vector-icons/Ionicons";
@@ -63,47 +64,49 @@ export default function Settings() {
         <Text style={styles.title}>{t("settings.title")}</Text>
       </View>
 
-      <ScrollView contentContainerStyle={[styles.content, { paddingBottom: 48 + insets.bottom }]} keyboardShouldPersistTaps="handled">
-        <Preferences />
+      <KeyboardView>
+        <ScrollView contentContainerStyle={[styles.content, { paddingBottom: 48 + insets.bottom }]} keyboardShouldPersistTaps="handled">
+          <Preferences />
 
-        <Card title={t("settings.notifications")} hint={t("settings.notifyHint")}>
-          <SwitchRow label={t("settings.notifyMessages")} value={me.notify?.messages !== false} onChange={notify("messages")} />
-          <SwitchRow label={t("settings.notifyMatches")} value={me.notify?.matches !== false} onChange={notify("matches")} />
-          <SwitchRow label={t("swipe.superLike")} value={me.notify?.likes !== false} onChange={notify("likes")} />
-        </Card>
+          <Card title={t("settings.notifications")} hint={t("settings.notifyHint")}>
+            <SwitchRow label={t("settings.notifyMessages")} value={me.notify?.messages !== false} onChange={notify("messages")} />
+            <SwitchRow label={t("settings.notifyMatches")} value={me.notify?.matches !== false} onChange={notify("matches")} />
+            <SwitchRow label={t("swipe.superLike")} value={me.notify?.likes !== false} onChange={notify("likes")} />
+          </Card>
 
-        <Card title={t("settings.privacy")}>
-          <SwitchRow
-            label={t("settings.showActive")}
-            hint={t("settings.showActiveText")}
-            value={me.showActive !== false}
-            onChange={(on) => save({ showActive: on }, () => api.updateSettings({ showActive: on }))}
-          />
-          <SwitchRow
-            label={t("settings.allowCalls")}
-            hint={t("settings.allowCallsText")}
-            value={me.allowCalls !== false}
-            onChange={(on) => save({ allowCalls: on }, () => api.updateSettings({ allowCalls: on }))}
-          />
-          <SwitchRow label={t("settings.pause")} hint={t("settings.pauseText")} value={Boolean(me.paused)} onChange={(on) => save({ paused: on }, () => api.setPaused(on))} />
-        </Card>
+          <Card title={t("settings.privacy")}>
+            <SwitchRow
+              label={t("settings.showActive")}
+              hint={t("settings.showActiveText")}
+              value={me.showActive !== false}
+              onChange={(on) => save({ showActive: on }, () => api.updateSettings({ showActive: on }))}
+            />
+            <SwitchRow
+              label={t("settings.allowCalls")}
+              hint={t("settings.allowCallsText")}
+              value={me.allowCalls !== false}
+              onChange={(on) => save({ allowCalls: on }, () => api.updateSettings({ allowCalls: on }))}
+            />
+            <SwitchRow label={t("settings.pause")} hint={t("settings.pauseText")} value={Boolean(me.paused)} onChange={(on) => save({ paused: on }, () => api.setPaused(on))} />
+          </Card>
 
-        <AccountCard />
+          <AccountCard />
 
-        <Card title={t("settings.language")}>
-          <LanguagePicker />
-        </Card>
+          <Card title={t("settings.language")}>
+            <LanguagePicker />
+          </Card>
 
-        <Appearance />
+          <Appearance />
 
-        <Pressable onPress={logout} accessibilityRole="button">
-          <Text style={styles.signOut}>{t("auth.signOut")}</Text>
-        </Pressable>
-        <Pressable onPress={() => router.push("/delete-account")} accessibilityRole="button">
-          <Text style={styles.delete}>{t("account.delete")}</Text>
-        </Pressable>
-        <LegalLinks />
-      </ScrollView>
+          <Pressable onPress={logout} accessibilityRole="button">
+            <Text style={styles.signOut}>{t("auth.signOut")}</Text>
+          </Pressable>
+          <Pressable onPress={() => router.push("/delete-account")} accessibilityRole="button">
+            <Text style={styles.delete}>{t("account.delete")}</Text>
+          </Pressable>
+          <LegalLinks />
+        </ScrollView>
+      </KeyboardView>
     </SafeAreaView>
   );
 }

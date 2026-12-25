@@ -3,6 +3,7 @@
 // basics. Settings (who you want to meet, notifications, privacy, account …) are behind the gear.
 import { useState } from "react";
 import { I18nManager, Modal, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
+import { KeyboardView } from "../../components/KeyboardView";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { LinearGradient } from "expo-linear-gradient";
 import Ionicons from "@expo/vector-icons/Ionicons";
@@ -98,149 +99,151 @@ export default function Profile() {
 
   return (
     <SafeAreaView edges={["top"]} style={{ flex: 1, backgroundColor: c.tint }}>
-      <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
-        {/* Meter */}
-        <View style={styles.meter}>
-          <View style={styles.meterRow}>
-            <View style={{ flex: 1 }}>
-              <Text style={[styles.meterTitle, align]}>{t("profile.edit")}</Text>
-              <Text style={[styles.meterText, align]}>
-                {t("profile.complete", { percent })}
-                {next ? ` · ${t("profile.next", { item: t(next) })}` : ""}
-              </Text>
-            </View>
-            <Pressable onPress={() => setPreview(true)} style={styles.previewButton} accessibilityLabel={t("swipe.viewProfile")}>
-              <Ionicons name="eye-outline" size={20} color={colors.white} />
-            </Pressable>
-            <Pressable onPress={() => router.push("/settings")} style={styles.previewButton} accessibilityRole="button" accessibilityLabel={t("settings.title")}>
-              <Ionicons name="settings-outline" size={20} color={colors.white} />
-            </Pressable>
-          </View>
-          <View style={styles.track} accessibilityRole="progressbar" accessibilityValue={{ min: 0, max: 100, now: percent }}>
-            <LinearGradient colors={gradients.rose} start={{ x: 0, y: 0 }} end={{ x: 1, y: 0 }} style={[styles.fill, { width: `${percent}%` }]} />
-          </View>
-        </View>
-
-        <PhotoGrid />
-
-        <Verify />
-
-        <Card title={t("profile.bio")}>
-          <TextInput style={styles.input} value={form.name} onChangeText={(name) => set({ name })} maxLength={50} placeholder={t("auth.name")} placeholderTextColor={c.muted} />
-          <TextInput style={[styles.input, { minHeight: 96, textAlignVertical: "top" }]} multiline maxLength={500} value={form.bio} onChangeText={(bio) => set({ bio })} />
-        </Card>
-
-        <Card title={t("profile.prompts")} hint={t("profile.promptsHint")}>
-          {form.prompts.map((p, i) => (
-            <View key={i} style={styles.promptBox}>
-              <View style={styles.promptHead}>
-                <Pressable onPress={() => setPicker({ kind: "prompt", index: i })} style={{ flex: 1, flexDirection: "row", alignItems: "center", gap: 4 }}>
-                  <Text style={[styles.promptQ, align]}>{t(`prompt.${p.key}`)}</Text>
-                  <Ionicons name="chevron-down" size={14} color={colors.rose} />
-                </Pressable>
-                <Pressable onPress={() => set({ prompts: form.prompts.filter((_, j) => j !== i) })} hitSlop={10} accessibilityLabel={t("profile.remove")}>
-                  <Ionicons name="close" size={20} color={c.muted} />
-                </Pressable>
+      <KeyboardView>
+        <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
+          {/* Meter */}
+          <View style={styles.meter}>
+            <View style={styles.meterRow}>
+              <View style={{ flex: 1 }}>
+                <Text style={[styles.meterTitle, align]}>{t("profile.edit")}</Text>
+                <Text style={[styles.meterText, align]}>
+                  {t("profile.complete", { percent })}
+                  {next ? ` · ${t("profile.next", { item: t(next) })}` : ""}
+                </Text>
               </View>
-              <TextInput
-                style={styles.promptInput}
-                multiline
-                maxLength={PROMPT_MAX_LENGTH}
-                value={p.answer}
-                placeholder={t("profile.answerPlaceholder")}
-                placeholderTextColor={c.muted}
-                onChangeText={(answer) => set({ prompts: form.prompts.map((x, j) => (j === i ? { ...x, answer } : x)) })}
-              />
-              <Text style={styles.counter}>
-                {p.answer.length}/{PROMPT_MAX_LENGTH}
-              </Text>
-            </View>
-          ))}
-          {form.prompts.length < MAX_PROMPTS && (
-            <Pressable onPress={() => setPicker({ kind: "prompt", index: null })} style={styles.addPrompt}>
-              <Text style={styles.addPromptText}>+ {t("profile.choosePrompt")}</Text>
-            </Pressable>
-          )}
-        </Card>
-
-        <Card title={t("profile.interests")} hint={`${t("profile.interestsHint", { max: MAX_INTERESTS })} · ${form.interests.length}/${MAX_INTERESTS}`}>
-          <View style={styles.chips}>
-            {INTEREST_KEYS.map((key) => {
-              const on = form.interests.includes(key);
-              return (
-                <Chip
-                  key={key}
-                  active={on}
-                  disabled={!on && form.interests.length >= MAX_INTERESTS}
-                  onPress={() => set({ interests: toggle(form.interests, key, MAX_INTERESTS) })}
-                  label={`${INTERESTS[key]} ${t(`interest.${key}`)}`}
-                />
-              );
-            })}
-          </View>
-        </Card>
-
-        <Card title={t("profile.goal")}>
-          {GOAL_KEYS.map((key) => (
-            <Pressable key={key} onPress={() => set({ goal: form.goal === key ? null : key })} style={[styles.goal, form.goal === key && styles.goalOn]} accessibilityState={{ selected: form.goal === key }}>
-              <Text style={styles.goalEmoji}>{GOALS[key]}</Text>
-              <Text style={[styles.goalText, align]}>{t(`goal.${key}`)}</Text>
-              {form.goal === key && <Ionicons name="checkmark-circle" size={22} color={colors.rose} />}
-            </Pressable>
-          ))}
-        </Card>
-
-        <Card title={t("profile.basics")}>
-          <View style={{ flexDirection: "row", gap: 10 }}>
-            <View style={{ width: 110, gap: 6 }}>
-              <Text style={[styles.label, align]}>{t("profile.height")}</Text>
-              <View style={[styles.input, styles.withUnit]}>
-                <TextInput style={styles.unitInput} keyboardType="number-pad" value={heightText} onChangeText={onHeight} maxLength={3} />
-                <Text style={styles.unit}>cm</Text>
-              </View>
-            </View>
-            <View style={{ flex: 1, gap: 6 }}>
-              <Text style={[styles.label, align]}>{t("profile.job")}</Text>
-              <TextInput style={styles.input} value={form.job} onChangeText={(job) => set({ job })} maxLength={60} />
-            </View>
-          </View>
-          <Text style={[styles.label, align, { marginTop: 6 }]}>{t("profile.languages")}</Text>
-          <View style={styles.chips}>
-            {form.languages.map((code) => (
-              <Pressable key={code} onPress={() => set({ languages: form.languages.filter((c) => c !== code) })} style={[styles.chip, styles.chipActive, styles.langChip]} accessibilityHint={t("profile.remove")}>
-                <Text style={[styles.chipText, { color: colors.white }]}>{LANGUAGES.find((l) => l.code === code)?.name ?? code}</Text>
-                <Ionicons name="close" size={14} color={colors.white} />
+              <Pressable onPress={() => setPreview(true)} style={styles.previewButton} accessibilityLabel={t("swipe.viewProfile")}>
+                <Ionicons name="eye-outline" size={20} color={colors.white} />
               </Pressable>
+              <Pressable onPress={() => router.push("/settings")} style={styles.previewButton} accessibilityRole="button" accessibilityLabel={t("settings.title")}>
+                <Ionicons name="settings-outline" size={20} color={colors.white} />
+              </Pressable>
+            </View>
+            <View style={styles.track} accessibilityRole="progressbar" accessibilityValue={{ min: 0, max: 100, now: percent }}>
+              <LinearGradient colors={gradients.rose} start={{ x: 0, y: 0 }} end={{ x: 1, y: 0 }} style={[styles.fill, { width: `${percent}%` }]} />
+            </View>
+          </View>
+
+          <PhotoGrid />
+
+          <Verify />
+
+          <Card title={t("profile.bio")}>
+            <TextInput style={styles.input} value={form.name} onChangeText={(name) => set({ name })} maxLength={50} placeholder={t("auth.name")} placeholderTextColor={c.muted} />
+            <TextInput style={[styles.input, { minHeight: 96, textAlignVertical: "top" }]} multiline maxLength={500} value={form.bio} onChangeText={(bio) => set({ bio })} />
+          </Card>
+
+          <Card title={t("profile.prompts")} hint={t("profile.promptsHint")}>
+            {form.prompts.map((p, i) => (
+              <View key={i} style={styles.promptBox}>
+                <View style={styles.promptHead}>
+                  <Pressable onPress={() => setPicker({ kind: "prompt", index: i })} style={{ flex: 1, flexDirection: "row", alignItems: "center", gap: 4 }}>
+                    <Text style={[styles.promptQ, align]}>{t(`prompt.${p.key}`)}</Text>
+                    <Ionicons name="chevron-down" size={14} color={colors.rose} />
+                  </Pressable>
+                  <Pressable onPress={() => set({ prompts: form.prompts.filter((_, j) => j !== i) })} hitSlop={10} accessibilityLabel={t("profile.remove")}>
+                    <Ionicons name="close" size={20} color={c.muted} />
+                  </Pressable>
+                </View>
+                <TextInput
+                  style={styles.promptInput}
+                  multiline
+                  maxLength={PROMPT_MAX_LENGTH}
+                  value={p.answer}
+                  placeholder={t("profile.answerPlaceholder")}
+                  placeholderTextColor={c.muted}
+                  onChangeText={(answer) => set({ prompts: form.prompts.map((x, j) => (j === i ? { ...x, answer } : x)) })}
+                />
+                <Text style={styles.counter}>
+                  {p.answer.length}/{PROMPT_MAX_LENGTH}
+                </Text>
+              </View>
             ))}
-            {form.languages.length < MAX_LANGUAGES && (
-              <Pressable onPress={() => setPicker({ kind: "language" })} style={[styles.chip, styles.dashed]} accessibilityLabel={t("profile.languages")}>
-                <Text style={[styles.chipText, { color: colors.rose }]}>+</Text>
+            {form.prompts.length < MAX_PROMPTS && (
+              <Pressable onPress={() => setPicker({ kind: "prompt", index: null })} style={styles.addPrompt}>
+                <Text style={styles.addPromptText}>+ {t("profile.choosePrompt")}</Text>
               </Pressable>
             )}
-          </View>
-        </Card>
+          </Card>
 
-        <Card title={t("profile.gender")}>
-          <View style={styles.chips}>
-            {GENDERS.map((g) => (
-              <Chip key={g} active={form.gender === g} onPress={() => set({ gender: g })} label={t(`gender.${g}`)} />
+          <Card title={t("profile.interests")} hint={`${t("profile.interestsHint", { max: MAX_INTERESTS })} · ${form.interests.length}/${MAX_INTERESTS}`}>
+            <View style={styles.chips}>
+              {INTEREST_KEYS.map((key) => {
+                const on = form.interests.includes(key);
+                return (
+                  <Chip
+                    key={key}
+                    active={on}
+                    disabled={!on && form.interests.length >= MAX_INTERESTS}
+                    onPress={() => set({ interests: toggle(form.interests, key, MAX_INTERESTS) })}
+                    label={`${INTERESTS[key]} ${t(`interest.${key}`)}`}
+                  />
+                );
+              })}
+            </View>
+          </Card>
+
+          <Card title={t("profile.goal")}>
+            {GOAL_KEYS.map((key) => (
+              <Pressable key={key} onPress={() => set({ goal: form.goal === key ? null : key })} style={[styles.goal, form.goal === key && styles.goalOn]} accessibilityState={{ selected: form.goal === key }}>
+                <Text style={styles.goalEmoji}>{GOALS[key]}</Text>
+                <Text style={[styles.goalText, align]}>{t(`goal.${key}`)}</Text>
+                {form.goal === key && <Ionicons name="checkmark-circle" size={22} color={colors.rose} />}
+              </Pressable>
             ))}
-          </View>
-        </Card>
+          </Card>
 
-        <PrimaryButton label={t("profile.save")} onPress={save} arrow={false} />
-        {!!status.text && <Text style={[styles.status, status.error && { color: colors.danger }]}>{status.text}</Text>}
-        <Pressable onPress={() => router.push("/settings")} style={styles.settingsRow} accessibilityRole="button">
-          <Ionicons name="settings-outline" size={22} color={colors.rose} />
-          <View style={{ flex: 1 }}>
-            <Text style={[styles.settingsTitle, align]}>{t("settings.title")}</Text>
-            <Text style={[styles.hint, align]} numberOfLines={1}>
-              {t("settings.summary")}
-            </Text>
-          </View>
-          <Ionicons name={I18nManager.isRTL ? "chevron-back" : "chevron-forward"} size={18} color={c.muted} />
-        </Pressable>
-      </ScrollView>
+          <Card title={t("profile.basics")}>
+            <View style={{ flexDirection: "row", gap: 10 }}>
+              <View style={{ width: 110, gap: 6 }}>
+                <Text style={[styles.label, align]}>{t("profile.height")}</Text>
+                <View style={[styles.input, styles.withUnit]}>
+                  <TextInput style={styles.unitInput} keyboardType="number-pad" value={heightText} onChangeText={onHeight} maxLength={3} />
+                  <Text style={styles.unit}>cm</Text>
+                </View>
+              </View>
+              <View style={{ flex: 1, gap: 6 }}>
+                <Text style={[styles.label, align]}>{t("profile.job")}</Text>
+                <TextInput style={styles.input} value={form.job} onChangeText={(job) => set({ job })} maxLength={60} />
+              </View>
+            </View>
+            <Text style={[styles.label, align, { marginTop: 6 }]}>{t("profile.languages")}</Text>
+            <View style={styles.chips}>
+              {form.languages.map((code) => (
+                <Pressable key={code} onPress={() => set({ languages: form.languages.filter((c) => c !== code) })} style={[styles.chip, styles.chipActive, styles.langChip]} accessibilityHint={t("profile.remove")}>
+                  <Text style={[styles.chipText, { color: colors.white }]}>{LANGUAGES.find((l) => l.code === code)?.name ?? code}</Text>
+                  <Ionicons name="close" size={14} color={colors.white} />
+                </Pressable>
+              ))}
+              {form.languages.length < MAX_LANGUAGES && (
+                <Pressable onPress={() => setPicker({ kind: "language" })} style={[styles.chip, styles.dashed]} accessibilityLabel={t("profile.languages")}>
+                  <Text style={[styles.chipText, { color: colors.rose }]}>+</Text>
+                </Pressable>
+              )}
+            </View>
+          </Card>
+
+          <Card title={t("profile.gender")}>
+            <View style={styles.chips}>
+              {GENDERS.map((g) => (
+                <Chip key={g} active={form.gender === g} onPress={() => set({ gender: g })} label={t(`gender.${g}`)} />
+              ))}
+            </View>
+          </Card>
+
+          <PrimaryButton label={t("profile.save")} onPress={save} arrow={false} />
+          {!!status.text && <Text style={[styles.status, status.error && { color: colors.danger }]}>{status.text}</Text>}
+          <Pressable onPress={() => router.push("/settings")} style={styles.settingsRow} accessibilityRole="button">
+            <Ionicons name="settings-outline" size={22} color={colors.rose} />
+            <View style={{ flex: 1 }}>
+              <Text style={[styles.settingsTitle, align]}>{t("settings.title")}</Text>
+              <Text style={[styles.hint, align]} numberOfLines={1}>
+                {t("settings.summary")}
+              </Text>
+            </View>
+            <Ionicons name={I18nManager.isRTL ? "chevron-back" : "chevron-forward"} size={18} color={c.muted} />
+          </Pressable>
+        </ScrollView>
+      </KeyboardView>
 
       {/* Pick a prompt question or a language */}
       <Modal visible={!!picker} transparent animationType="slide" onRequestClose={() => setPicker(null)}>

@@ -2,7 +2,8 @@
 // The guided first setup after sign-up: photos, interests, what you're looking for and one prompt, then into
 // Discover. Every step saves as you go and can be skipped; "Do this later" skips the rest. Shown once.
 import { useState } from "react";
-import { I18nManager, Image, KeyboardAvoidingView, Platform, Pressable, ScrollView, Text, TextInput, View } from "react-native";
+import { I18nManager, Image, Platform, Pressable, ScrollView, Text, TextInput, View } from "react-native";
+import { KeyboardView } from "../components/KeyboardView";
 import { SafeAreaView } from "react-native-safe-area-context";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { router } from "expo-router";
@@ -85,7 +86,7 @@ export default function Onboarding() {
 
   return (
     <SafeAreaView style={styles.screen} edges={["top", "bottom"]}>
-      <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === "ios" ? "padding" : undefined}>
+      <KeyboardView>
         <View style={styles.header}>
           <View style={styles.topRow}>
             {step > 0 ? (
@@ -189,7 +190,7 @@ export default function Onboarding() {
             <Text style={styles.topText}>{t("setup.skip")}</Text>
           </Pressable>
         </View>
-      </KeyboardAvoidingView>
+      </KeyboardView>
     </SafeAreaView>
   );
 }
